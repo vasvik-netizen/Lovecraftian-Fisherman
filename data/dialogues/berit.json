@@ -1,0 +1,280 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m05",
+     "s2"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m06",
+     "s1"
+    ]
+   },
+   "node": "valg"
+  },
+  {
+   "if": {
+    "flag": "anton_borte"
+   },
+   "node": "alene"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Kom inn, kom inn. Vi har kaffe. Anton, vi har besøk! Han er ute. Han er mye ute."
+   ],
+   "choices": [
+    {
+     "text": "Doktoren ba meg snakke med deg.",
+     "goto": "doktoren"
+    }
+   ]
+  },
+  "doktoren": {
+   "text": [
+    "Ja, hun er snill. Hun er så opptatt av den vekta.",
+    "Jeg vet hva du vil spørre om. Folk er pene i språket: «Så godt han ser ut, Berit.» «Så lik seg han er, Berit.»",
+    "De spurte meg hvordan han var. En fin mann med pene sko, med skjema. Jeg fortalte i tre dager. Jeg fortalte alt! Og så husket jeg etterpå at jeg hadde glemt hvorfor han lo. Det var alltid noe han lo av, og han ville aldri si det."
+   ],
+   "do": [
+    {
+     "set": "m05_berit"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Og nå?",
+     "goto": "naa"
+    }
+   ]
+  },
+  "naa": {
+   "text": [
+    "Nå ler han når jeg ler. Et lite øyeblikk etter.",
+    "Snakk med ham, du. Kanskje han sier det til deg."
+   ]
+  },
+  "valg": {
+   "text": [
+    "Du har vært på hvalplanet. Jeg ser det på deg. Jeg har også stått der, bak tranbua, og sett ham legge seg ned.",
+    "Du kom for å si noe. Så si det."
+   ],
+   "choices": [
+    {
+     "text": "Han vet at han ikke er Anton. Han leter etter det som mangler.",
+     "do": [
+      {
+       "set": "anton_fortalt"
+      }
+     ],
+     "goto": "sannheten"
+    },
+    {
+     "text": "Han er glad i deg. Resten betyr mindre.",
+     "do": [
+      {
+       "set": "anton_blir"
+      },
+      {
+       "sanity": 3
+      }
+     ],
+     "goto": "bli"
+    }
+   ]
+  },
+  "sannheten": {
+   "text": [
+    "Ja.",
+    "Jeg har visst det siden den første kaffen. Han drakk den varm. Anton lot den alltid bli kald, for han hadde alltid noe å fortelle ferdig.",
+    "Jeg vil at han skal få slippe. Men jeg klarer ikke å si det. Kan du?"
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal snakke med ham.",
+     "goto": null
+    },
+    {
+     "text": "Kanskje dere skal gi det litt tid.",
+     "do": [
+      {
+       "set": "anton_blir"
+      }
+     ],
+     "goto": "bli"
+    }
+   ]
+  },
+  "bli": {
+   "text": [
+    "Da setter jeg på mer kaffe. Han skal få lov til å lære det. Det tok den andre Anton tjue år.",
+    "Takk for at du sa det. Selv om du så bort da du sa det."
+   ]
+  },
+  "alene": {
+   "text": [
+    "Det er stille her. Men det er min egen stillhet.",
+    "Vet du hva jeg kom på i går? Han lo av måten jeg nøs på. Det var bare det! I tjue år. Jeg har ledd av det hele dagen."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Kaffe? Jeg har alltid på til én for mye."
+   ],
+   "choices": [
+    {
+     "text": "Jeg har et brev til deg.",
+     "if": {
+      "quest_active": "s01",
+      "not_flag": "post_berit"
+     },
+     "do": [
+      {
+       "set": "post_berit"
+      }
+     ],
+     "goto": "brev"
+    },
+    {
+     "text": "Kan du et vers av ei gammel vise?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_2"
+     },
+     "do": [
+      {
+       "set": "vers_2"
+      },
+      {
+       "note": "n_v2"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Er det noe jeg kan hjelpe med?",
+     "if": {
+      "quest_done": "m05",
+      "quest_not": "s10"
+     },
+     "do": [
+      {
+       "quest": [
+        "s10",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "dukke"
+    },
+    {
+     "text": "Jeg fant dukka.",
+     "if": {
+      "quest_active": "s10",
+      "has": [
+       "dukke",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "dukke",
+        1
+       ]
+      },
+      {
+       "set": "s10_ferdig"
+      }
+     ],
+     "goto": "dukke_ferdig"
+    },
+    {
+     "text": "Hvordan er det på fabrikken?",
+     "goto": "fabrikk"
+    },
+    {
+     "text": "Ha det, Berit.",
+     "goto": null
+    }
+   ]
+  },
+  "brev": {
+   "text": [
+    "Fra hermetikken. De vil vite om jeg er fornøyd med leveransen. På en skala."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "«Når røyken fra Skjelvøya legger seg ned, da snur du mot landet og lar den få fred.» Anton sang den hver kveld han kom inn. Den første Anton.",
+    "Den andre spurte om jeg kunne lære ham den. Jeg sa at jeg hadde glemt den. Det var det første jeg løy for ham om."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "dukke": {
+   "text": [
+    "Han skar ei dukke til oss, den vinteren vi trodde vi skulle bli tre. Den lå i båten da han gikk ned.",
+    "Hendene ble feil. Han var så lei seg for det. Hvis du finner en sunken færing øst for Vardholmen, så se under tofta."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "dukke_ferdig": {
+   "text": [
+    "Der er du. Se på de forferdelige hendene! Sju fingre på den ene. Å, som han bannet.",
+    "Du skal ha denne. Den lå i Anton sin jakkelomme da han kom igjen. Jeg hadde ikke skrevet noe om den."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fabrikk": {
+   "text": [
+    "Den går. Jeg jobbet der før. Nå er det ikke bruk for oss andre. De nye trenger ikke pause, og de klager aldri på lukta."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

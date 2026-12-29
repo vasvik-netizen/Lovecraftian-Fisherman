@@ -1,0 +1,308 @@
+[
+ {
+  "id": "motor_1",
+  "name": "Semidiesel, én sylinder",
+  "slot": "engine",
+  "tier": 1,
+  "price": 120,
+  "materials": {
+   "skrapjern": 2
+  },
+  "value": 8,
+  "desc": "Dunker så jevnt at folk går i takt med den."
+ },
+ {
+  "id": "motor_2",
+  "name": "Semidiesel, to sylindere",
+  "slot": "engine",
+  "tier": 2,
+  "price": 380,
+  "materials": {
+   "skrapjern": 3,
+   "messing": 2
+  },
+  "value": 10.5,
+  "desc": "Dobbelt så mye å skjenne på."
+ },
+ {
+  "id": "motor_3",
+  "name": "Råoljemotor fra «Fremad»",
+  "slot": "engine",
+  "tier": 3,
+  "price": 900,
+  "materials": {
+   "messing": 4,
+   "kobbertraad": 2
+  },
+  "value": 13,
+  "desc": "Den gikk da de fant den. Under vann."
+ },
+ {
+  "id": "motor_4",
+  "name": "Kompaniets stille motor",
+  "slot": "engine",
+  "tier": 4,
+  "price": 1900,
+  "materials": {
+   "messing": 5,
+   "dypblyet": 2
+  },
+  "value": 16,
+  "desc": "Lager ingen lyd. Etter en stund savner du lyden."
+ },
+ {
+  "id": "skrog_1",
+  "name": "Ny hud i baugen",
+  "slot": "hull",
+  "tier": 1,
+  "price": 100,
+  "materials": {
+   "planke": 2
+  },
+  "value": 130,
+  "desc": "Jørn spikrer og ber, i den rekkefølgen."
+ },
+ {
+  "id": "skrog_2",
+  "name": "Doble bord",
+  "slot": "hull",
+  "tier": 2,
+  "price": 340,
+  "materials": {
+   "planke": 4,
+   "seilduk": 1
+  },
+  "value": 170,
+  "desc": "To båter i én. Ingen av dem vil synke."
+ },
+ {
+  "id": "skrog_3",
+  "name": "Ishud av jern",
+  "slot": "hull",
+  "tier": 3,
+  "price": 820,
+  "materials": {
+   "planke": 4,
+   "skrapjern": 5
+  },
+  "value": 220,
+  "desc": "Laget for is. Virker mot det meste med kanter."
+ },
+ {
+  "id": "skrog_4",
+  "name": "Spant av hvalbein",
+  "slot": "hull",
+  "tier": 4,
+  "price": 1700,
+  "materials": {
+   "hvalbein": 4,
+   "skrapjern": 4
+  },
+  "value": 280,
+  "desc": "Skroget gir etter, som om det puster."
+ },
+ {
+  "id": "snore_1",
+  "name": "Juksa med svivel",
+  "slot": "rod",
+  "tier": 1,
+  "price": 90,
+  "materials": {
+   "messing": 1
+  },
+  "value": 4,
+  "desc": "For kyst og sokkel. Ei ærlig snor."
+ },
+ {
+  "id": "snore_2",
+  "name": "Dorg og hampeline",
+  "slot": "rod",
+  "tier": 2,
+  "price": 300,
+  "materials": {
+   "messing": 2,
+   "seilduk": 1
+  },
+  "value": 6,
+  "desc": "Når ned til der lyset gir opp."
+ },
+ {
+  "id": "snore_3",
+  "name": "Djupvinsj",
+  "slot": "rod",
+  "tier": 3,
+  "price": 850,
+  "materials": {
+   "skrapjern": 4,
+   "messing": 3
+  },
+  "value": 8,
+  "desc": "Stålvaier. Holder lenger enn du gjør."
+ },
+ {
+  "id": "snore_4",
+  "name": "Marbakkesnora",
+  "slot": "rod",
+  "tier": 4,
+  "price": 1800,
+  "materials": {
+   "kobbertraad": 3,
+   "dypblyet": 2
+  },
+  "value": 10,
+  "desc": "Spleiset av Signe. Du vet ikke hvor lang den er. La det være sånn."
+ },
+ {
+  "id": "lykt_1",
+  "name": "Karbidlykt",
+  "slot": "light",
+  "tier": 1,
+  "price": 80,
+  "materials": {
+   "messing": 1
+  },
+  "value": 45,
+  "desc": "Hvitt lys og litt eksplosjonsfare."
+ },
+ {
+  "id": "lykt_2",
+  "name": "Baugskinner",
+  "slot": "light",
+  "tier": 2,
+  "price": 280,
+  "materials": {
+   "messing": 2,
+   "kobbertraad": 1
+  },
+  "value": 70,
+  "desc": "Så sterkt at skjærene ser bort."
+ },
+ {
+  "id": "lykt_3",
+  "name": "Fyrlinse i miniatyr",
+  "slot": "light",
+  "tier": 3,
+  "price": 760,
+  "materials": {
+   "linse": 1,
+   "messing": 2
+  },
+  "value": 100,
+  "desc": "Halvards gamle reservelinse. Den blinker aldri én gang for mye."
+ },
+ {
+  "id": "lykt_4",
+  "name": "Taralykta",
+  "slot": "light",
+  "tier": 4,
+  "price": 1500,
+  "materials": {
+   "linse": 2,
+   "kobbertraad": 3
+  },
+  "value": 130,
+  "desc": "Brenner uten å måles i lys. Tingene der ute liker den ikke."
+ },
+ {
+  "id": "rom_1",
+  "name": "Større kasser",
+  "slot": "hold",
+  "tier": 1,
+  "price": 110,
+  "materials": {
+   "planke": 2
+  },
+  "value": 30,
+  "desc": "Plass til mer fisk og mindre bein."
+ },
+ {
+  "id": "rom_2",
+  "name": "Utvidet lasterom",
+  "slot": "hold",
+  "tier": 2,
+  "price": 360,
+  "materials": {
+   "planke": 4,
+   "skrapjern": 1
+  },
+  "value": 42,
+  "desc": "Jørn fant plass der det ikke var noen. Han vil ikke snakke om det."
+ },
+ {
+  "id": "rom_3",
+  "name": "Lasterom med is",
+  "slot": "hold",
+  "tier": 3,
+  "price": 880,
+  "materials": {
+   "planke": 5,
+   "skrapjern": 3
+  },
+  "value": 56,
+  "desc": "Isen er fra Skjelvøya. Sjekk den før du legger fisk i."
+ },
+ {
+  "id": "rom_4",
+  "name": "Rommet under rommet",
+  "slot": "hold",
+  "tier": 4,
+  "price": 1700,
+  "materials": {
+   "planke": 6,
+   "hvalbein": 2
+  },
+  "value": 72,
+  "desc": "Det er større enn båten. Ikke mål det."
+ },
+ {
+  "id": "lodd_1",
+  "name": "Snorlodd med talg",
+  "slot": "sonar",
+  "tier": 1,
+  "price": 70,
+  "materials": {
+   "skrapjern": 1
+  },
+  "value": 40,
+  "desc": "Talgen tar med seg litt av bunnen opp. Bunnen tar med seg litt av talgen ned."
+ },
+ {
+  "id": "lodd_2",
+  "name": "Loddmaskin",
+  "slot": "sonar",
+  "tier": 2,
+  "price": 320,
+  "materials": {
+   "messing": 2,
+   "kobbertraad": 1
+  },
+  "value": 80,
+  "desc": "Messingtrommel med telleverk. Dekk til telleverket."
+ },
+ {
+  "id": "lodd_3",
+  "name": "Ekkolodd, prøvemodell",
+  "slot": "sonar",
+  "tier": 3,
+  "price": 980,
+  "materials": {
+   "messing": 3,
+   "kobbertraad": 3
+  },
+  "value": 140,
+  "desc": "Sender en lyd og venter på svar. Du får alltid svar."
+ },
+ {
+  "id": "lodd_4",
+  "name": "Lyttelodd",
+  "slot": "sonar",
+  "tier": 4,
+  "price": 1700,
+  "materials": {
+   "kobbertraad": 4,
+   "dypblyet": 1
+  },
+  "value": 220,
+  "desc": "Sender ikke noe. Hører bare etter. Petra mener det er høfligst."
+ }
+]

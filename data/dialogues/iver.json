@@ -1,0 +1,148 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Tangen. Dykker. Hvis jeg snakker høyt, er det fordi jeg har vann i det ene øret."
+   ],
+   "choices": [
+    {
+     "text": "Jeg har fisk å selge.",
+     "do": [
+      {
+       "open": "market"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg vil handle.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Er slangen din tett?",
+     "if": {
+      "quest_done": "m11",
+      "quest_not": "s14"
+     },
+     "do": [
+      {
+       "quest": [
+        "s14",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "slange"
+    },
+    {
+     "text": "Tråd og duk til slangen.",
+     "if": [
+      {
+       "quest_active": "s14"
+      },
+      {
+       "has": [
+        "kobbertraad",
+        2
+       ]
+      },
+      {
+       "has": [
+        "seilduk",
+        2
+       ]
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "kobbertraad",
+        2
+       ]
+      },
+      {
+       "take": [
+        "seilduk",
+        2
+       ]
+      },
+      {
+       "set": "s14_ferdig"
+      }
+     ],
+     "goto": "slange_ferdig"
+    },
+    {
+     "text": "Hva har du sett der nede?",
+     "goto": "nede"
+    },
+    {
+     "text": "Hva går i det grunne vannet her om natta?",
+     "goto": "passer"
+    },
+    {
+     "text": "Ha det, Iver.",
+     "goto": null
+    }
+   ]
+  },
+  "nede": {
+   "text": [
+    "Hus. Tare. En gang ei dør som sto rett opp i sanden, uten vegg. Det var lys under sprekken.",
+    "Jeg banket på. Det var idiotisk. Den banket tilbake, like mange ganger."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "passer": {
+   "text": [
+    "Passeren. To bein, høyere enn fyret, og ingenting oppå. Den setter det ene beinet ned, svinger, setter ned det andre. Hele natta. Den måler hvor langt det er mellom oss.",
+    "Ser du den, så stans. Slukk lyset. Den går etter ting som flytter seg fra ett sted til et annet, for da er det en avstand."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "slange": {
+   "text": [
+    "Den er full av hull. Og ved et av dem er det tannmerker. Ikke bitt over, skjønner du. Bare prøvd litt.",
+    "To kobbertråder, to seilduker, så skal den holde. Sist jeg var nede, var det en annen i den andre enden av slangen. Han pustet når jeg pustet."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "slange_ferdig": {
+   "text": [
+    "Tett som ei tromme. Nå er det bare jeg som puster i den.",
+    "Tror jeg. Hør. Nei, det var meg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

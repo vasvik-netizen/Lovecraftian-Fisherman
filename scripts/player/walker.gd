@@ -1,0 +1,116 @@
+class_name Walker
+extends CharacterBody3D
+## Spilleren til fots. Terrenget sjekkes mot høydefeltet, bygninger med vanlig kollisjon.
+
+var world: World
+var active := false
+var model: Node3D
+var rig: CameraRig
+var phase := 0.0
+var step_acc := 0.0
+var parts := {}
+var lantern := OmniLight3D.new()
+var lamp_on := false
+var on_ground := true
+
+func _ready() -> void:
+	motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
+	floor_max_angle = deg_to_rad(52)
+	floor_snap_length = 0.4
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.3
+	cap.height = 1.7
+	cs.shape = cap
+	cs.position.y = 0.88
+	add_child(cs)
+	model = Models.make("fisher")
+	add_child(model)
+	for k in ["Head", "ArmL", "ArmR", "LegL", "LegR"]:
+		var p: Node3D = model.find_child(k, true, false)
+		if p: parts[k] = p
+	lantern.position = Vector3(0.35, 1.2, -0.4)
+	lantern.light_color = Color(1.0, 0.74, 0.44)
+	lantern.omni_range = 13.0
+	lantern.light_energy = 2.2
+	add_child(lantern)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if active and not get_tree().paused and e.is_action_pressed("lamp"):
+		lamp_on = not lamp_on
+		Sfx.play("ui_click")
+
+func ground() -> float:
+	return Terrain.height(position.x, position.z)
+
+func _physics_process(d: float) -> void:
+	visible = active
+	lantern.visible = active and lamp_on
+	if not active: return
+	var inp := Vector2(Input.get_axis("left", "right"), Input.get_axis("back", "fwd"))
+	if inp.length() > 1.0: inp = inp.normalized()
+	var run := Input.is_action_pressed("run")
+	var f := Vector3(-sin(rig.yaw), 0, -cos(rig.yaw))
+	var r := Vector3(cos(rig.yaw), 0, -sin(rig.yaw))
+	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9)
+	var h := ground()
+	# Bratt berg og dypt vann stopper deg.
+	if want.length() > 0.1:
+		var ahead := position + want.normalized() * 0.7
+		var ha := Terrain.height(ahead.x, ahead.z)
+		if position.y < h + 0.3:
+			if ha - h > 1.05: want = _slide(want)
+		if ha < -0.7 and position.y < 0.6: want = Vector3.ZERO
+	var hv := Vector3(velocity.x, 0, velocity.z).lerp(want, 1.0 - exp(-d * 9.0))
+	velocity = Vector3(hv.x, velocity.y - 20.0 * d, hv.z)
+	if on_ground and velocity.y < 0.0: velocity.y = -1.0
+	move_and_slide()
+	h = ground()
+	on_ground = is_on_floor()
+	if position.y <= h + 0.02 or (on_ground and position.y < h + 0.15):
+		position.y = lerpf(position.y, h, 0.6) if absf(position.y - h) < 0.4 else h
+		velocity.y = 0.0
+		on_ground = true
+	if position.y < -1.2: position.y = maxf(h, -1.2)
+	for t in world.trunks:
+		var dx: float = position.x - t[0].x
+		var dz: float = position.z - t[0].y
+		var rr: float = t[1] + 0.3
+		if absf(dx) < rr and absf(dz) < rr:
+			var v := Vector2(dx, dz)
+			if v.length() < rr and v.length() > 0.01:
+				v = v.normalized() * rr
+				position.x = t[0].x + v.x
+				position.z = t[0].y + v.y
+	_animate(d, Vector2(velocity.x, velocity.z).length())
+
+func _slide(want: Vector3) -> Vector3:
+	var g := Terrain.slope(position.x, position.z)
+	var n := Vector3(-g.x, 0, -g.y).normalized()
+	return want - n * minf(0.0, want.dot(n))
+
+func _animate(d: float, sp: float) -> void:
+	if sp > 0.3 and rig.mode != "walk1":
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(-velocity.x, -velocity.z), 1.0 - exp(-d * 10.0))
+	phase += sp * d * 2.3
+	var a := clampf(sp / 3.0, 0.0, 1.0) * 0.42
+	var s := sin(phase)
+	if parts.has("LegL"):
+		parts.LegL.rotation.x = s * a
+		parts.LegR.rotation.x = -s * a
+	if parts.has("ArmL"):
+		parts.ArmL.rotation.x = -s * a * 0.9
+		parts.ArmR.rotation.x = 0.9 if lamp_on else s * a * 0.9
+	model.position.y = absf(cos(phase)) * 0.045 * a * 2.0
+	step_acc += sp * d
+	if step_acc > 1.45 and on_ground:
+		step_acc = 0.0
+		var wood := position.y > ground() + 0.12
+		var stone: bool = Terrain.slope(position.x, position.z).length() > 0.5 or position.y < 1.4
+		Sfx.one_of("step_wood" if wood else ("step_stone" if stone else "step_grass"), 3, -7.0)
+
+func place(p: Vector3, yaw: float) -> void:
+	position = p
+	velocity = Vector3.ZERO
+	model.rotation.y = yaw
+	rig.yaw = yaw

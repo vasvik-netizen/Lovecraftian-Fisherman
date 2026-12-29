@@ -1,0 +1,347 @@
+extends Node3D
+## Limer alt sammen: lasting, meny, spilløkt, samhandling og musikk.
+
+var world: World
+var boat: Boat
+var walker: Walker
+var rig: CameraRig
+var ui: UI
+var ready_to_play := false
+var use := {}
+var _slow := 0.0
+var _ashore_harbor := ""
+var _t := 0.0
+var _saved_t := 0.0
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	Style.setup()
+	ui = UI.new()
+	ui.main = self
+	add_child(ui)
+	ui.fade.color.a = 1.0
+	var load_l := Style.label("", 34, Style.DIM, Style.caps)
+	load_l.position = Vector2(120, 960)
+	load_l.z_index = 60
+	ui.root.add_child(load_l)
+	world = World.new()
+	world.process_mode = PROCESS_MODE_PAUSABLE
+	add_child(world)
+	rig = CameraRig.new()
+	add_child(rig)
+	rig.cam.position = Vector3(0, 40, 0)
+	await world.build(func(s: String, k: float):
+		load_l.text = "%s … %d %%" % [s, int(k * 100)]
+		await get_tree().process_frame)
+	boat = Boat.new()
+	boat.world = world
+	boat.process_mode = PROCESS_MODE_PAUSABLE
+	add_child(boat)
+	walker = Walker.new()
+	walker.world = world
+	walker.rig = rig
+	walker.process_mode = PROCESS_MODE_PAUSABLE
+	add_child(walker)
+	rig.boat = boat
+	rig.walker = walker
+	world.threats.boat = boat
+	world.threats.walker = walker
+	ui.hud.boat = boat
+	ui.hud.walker = walker
+	ui.hud.world = world
+	ui.hud.rig = rig
+	world.act_poi.connect(_poi)
+	world.act_npc.connect(func(n): ui.talk(n.dialogue, n))
+	world.act_service.connect(func(_h, s): ui.service(s))
+	world.threats.scare.connect(func(p):
+		rig.shake = maxf(rig.shake, p)
+		Sfx.play("sting", -4.0 + p * 2.0))
+	boat.bumped.connect(func(p): rig.shake = maxf(rig.shake, p))
+	ui.fishing.done.connect(_fished)
+	Game.request.connect(_request)
+	Game.blackout.connect(_blackout)
+	load_l.queue_free()
+	ready_to_play = true
+	to_menu()
+	if OS.get_cmdline_user_args().size() > 0:
+		var dv: Node = load("res://scripts/dev/driver.gd").new()
+		dv.main = self
+		add_child(dv)
+
+func to_menu() -> void:
+	ui.close_all()
+	Game.playing = false
+	Game.S = {"hour": 19.7, "day": 1, "seed": 3, "sanity": 100.0, "flags": {}, "upgrades": {}, "fuel": 100.0}
+	world.threats.clear()
+	walker.active = false
+	boat.active = false
+	boat.lamp_on = true
+	var h: Dictionary = world.harbors[Data.game.start_harbor]
+	var out: Vector3 = (h.tip - h.center).normalized()
+	boat.place(h.tip + out * 34.0 + Vector3(-out.z, 0, out.x) * -8.0, h.yaw + 2.2)
+	rig.mode = "menu"
+	rig.global_position = h.tip + out * 50.0 + Vector3(-out.z, 0, out.x) * 6.0 + Vector3(0, 2.4, 0)
+	rig.look_at(h.tip + Vector3(0, 7.5, 0) + Vector3(-out.z, 0, out.x) * 9.0)
+	world.sky.snap()
+	Sfx.music("theme")
+	ui.menu()
+	ui.fade.color.a = 1.0
+	ui.black(0.0, 2.0)
+
+func play(slot: int, fresh: bool) -> void:
+	await ui.black(1.0, 0.6)
+	ui.close_all()
+	if fresh: Game.start_new(slot)
+	elif not Game.load_slot(slot):
+		to_menu()
+		return
+	if Game.S.flags.has("umaloya_synlig"): world.reveal("umaloya")
+	world.spots.respawn()
+	_restore()
+	world.sky.snap()
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if fresh: ui.read(Data.game.title, Data.game.intro, func(): ui.title("Vardhamna", "Oktober 1926"))
+	ui.black(0.0, 1.5)
+	save_now()
+
+func _restore() -> void:
+	boat.lamp_on = false
+	boat.fishing = false
+	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
+	if Game.S.boat.size() == 3: boat.place(Vector3(Game.S.boat[0], 0, Game.S.boat[1]), Game.S.boat[2])
+	else: boat.place(h.berth, h.yaw)
+	if Game.S.on_foot:
+		var p: Vector3 = h.deck
+		if Game.S.pos.size() == 3: p = Vector3(Game.S.pos[0], Game.S.pos[1], Game.S.pos[2])
+		_foot(p + Vector3(0, 0.1, 0), h.yaw + PI)
+	else: _sail()
+
+func save_now() -> bool:
+	if not Game.playing: return false
+	Game.S.on_foot = walker.active
+	Game.S.pos = [walker.position.x, walker.position.y, walker.position.z]
+	Game.S.boat = [boat.position.x, boat.position.z, boat.rotation.y]
+	return Game.save()
+
+func _foot(p: Vector3, yaw: float) -> void:
+	boat.active = false
+	boat.gear = 1
+	walker.active = true
+	walker.place(p, yaw)
+	rig.pitch = -0.12
+	rig.mode = "walk1" if rig.first_walk else "walk3"
+
+func _sail() -> void:
+	walker.active = false
+	boat.active = true
+	rig.set_mode("boat1" if rig.first_boat else "boat3")
+
+# --- Hvert bilde ------------------------------------------------------------------------
+func _process(d: float) -> void:
+	_t += d
+	if not ready_to_play: return
+	if rig.mode == "menu":
+		rig.global_position.y = 2.4 + sin(_t * 0.4) * 0.25
+		return
+	if not Game.playing or get_tree().paused:
+		ui.hud.prompt = ""
+		return
+	Game.S.played += d
+	Game.pass_time(d / Game.HOUR_SECONDS)
+	_mind(d)
+	if Game.S.sanity <= 0.0:
+		Game.faint("sanity")
+		return
+	use = {} if boat.fishing else _find_use()
+	ui.hud.prompt = use.label.call() if not use.is_empty() else ""
+	_slow -= d
+	if _slow <= 0.0:
+		_slow = 0.5
+		ChartView.mark(boat.position if boat.active else walker.position)
+		Game.update_quests()
+		_music()
+		_hints()
+	_saved_t += d
+	if _saved_t > 180.0 and world.threats.danger < 0.1 and not boat.fishing:
+		_saved_t = 0.0
+		save_now()
+
+func _mind(d: float) -> void:
+	var p := boat.position if boat.active else walker.position
+	var rate := 0.0
+	if world.threats.in_harbor(p, 110.0): rate = 0.25
+	elif Game.is_night():
+		rate = -0.17
+		if (boat.active and boat.lamp_on) or (walker.active and walker.lamp_on): rate = -0.07
+		if world.sky.weather == "skodde": rate -= 0.05
+	else: rate = 0.04
+	Game.S.sanity = clampf(Game.S.sanity + rate * d, 0.0, 100.0)
+	Sfx.loop("heartbeat", clampf(world.threats.danger * 0.9 + (0.4 if Game.S.sanity < 25.0 else 0.0), 0.0, 1.0), 1.0 + world.threats.danger * 0.6)
+
+func _music() -> void:
+	var p := boat.position if boat.active else walker.position
+	if world.threats.danger > 0.6: Sfx.music("chase")
+	elif world.threats.in_harbor(p, 110.0): Sfx.music("harbor")
+	elif walker.active: Sfx.music("island")
+	else: Sfx.music("sail_night" if Game.is_night() else "sail_day")
+	var tav := 0.0
+	if walker.active:
+		for h in world.harbors.values():
+			if h.d.buildings.has("tavern") and h.center.distance_to(walker.position) < 45.0: tav = 0.35
+	Sfx.loop("tavern", tav)
+
+func _hints() -> void:
+	var s := ""
+	if Game.S.played < 420.0:
+		if boat.active: s = "W/S maskin   A/D ror   E bruk   F lykt   V synsvinkel   M kart   J dagbok"
+		elif Game.S.played < 120.0: s = "WASD gå   Shift løp   E bruk   V synsvinkel   M kart   J dagbok"
+	ui.hud.hint = s
+
+func _find_use() -> Dictionary:
+	var best := {}
+	var bd := 1e9
+	if boat.active:
+		var p := boat.position
+		if absf(boat.speed()) > 3.2: return {}
+		for id in world.harbors:
+			var h: Dictionary = world.harbors[id]
+			if Vector2(h.tip.x - p.x, h.tip.z - p.z).length() < 19.0:
+				return {"label": func(): return "Legg til: " + h.d.name, "act": _dock.bind(id)}
+		for u in world.uses:
+			if u.foot: continue
+			var q := Vector2(u.pos.x - p.x, u.pos.z - p.z).length()
+			if q < u.r and q < bd:
+				bd = q
+				best = u
+		if not best.is_empty(): return best
+		var s := world.spots.near(p)
+		if not s.is_empty(): return {"label": func(): return "Fisk her", "act": _fish.bind(s)}
+		var l: Variant = boat.landing()
+		if l != null: return {"label": func(): return "Gå i land", "act": func(): _foot(l + Vector3(0, 0.1, 0), boat.rotation.y)}
+		return {}
+	var w := walker.position
+	for u in world.uses:
+		if not u.foot or not u.ok.call(): continue
+		var q := Vector2(u.pos.x - w.x, u.pos.z - w.z).length()
+		if q < u.r and absf(u.pos.y - w.y) < 4.0:
+			q -= u.get("prio", 0) * 0.6
+			if q < bd:
+				bd = q
+				best = u
+	if best.is_empty() and Vector2(boat.position.x - w.x, boat.position.z - w.z).length() < (9.0 if _ashore_harbor != "" else 24.0):
+		return {"label": func(): return "Gå om bord i Terna", "act": _board}
+	return best
+
+func _board() -> void:
+	if not Game.S.flags.has("terna_faatt"):
+		Game.message.emit("Signes båt. Jørn på slippen passer på henne.")
+		return
+	_ashore_harbor = ""
+	Sfx.play("step_wood1")
+	_sail()
+
+func _dock(id: String) -> void:
+	var h: Dictionary = world.harbors[id]
+	boat.active = false
+	await ui.black(1.0, 0.35)
+	var first: bool = not Game.S.visited.has(id)
+	Game.S.visited[id] = true
+	Game.S.harbor = id
+	_ashore_harbor = id
+	boat.place(h.berth, h.yaw)
+	boat.lamp_on = false
+	world.threats.clear()
+	_foot(h.deck, h.yaw + PI)
+	Sfx.play("anchor", -8.0)
+	Game.update_quests()
+	save_now()
+	await ui.black(0.0, 0.5)
+	if first: ui.title(h.d.name, h.d.desc, 5.0)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not Game.playing: 
+		if e.is_action_pressed("pause") and ui.stack.size() > 1: ui.close()
+		return
+	if e.is_action_pressed("pause"):
+		if ui.stack.is_empty(): ui.pause()
+		elif not _locked(): ui.close()
+		return
+	for k in [["journal", "Oppdrag"], ["map", "Kart"], ["hold", "Last"]]:
+		if e.is_action_pressed(k[0]):
+			if ui.stack.is_empty() and not boat.fishing: ui.journal(k[1])
+			elif ui.stack.size() == 1 and ui.stack[0].has_meta("journal"): ui.close()
+			return
+	if get_tree().paused or boat.fishing: return
+	if e.is_action_pressed("view"): rig.toggle()
+	elif e.is_action_pressed("use") and not use.is_empty():
+		var u := use
+		use = {}
+		u.act.call()
+
+## Samtaler og funn må leses ferdig, så effektene alltid blir gitt.
+func _locked() -> bool:
+	return ui.stack.any(func(c): return c.has_meta("locked"))
+
+# --- Handlinger ------------------------------------------------------------------------
+func _fish(s: Dictionary) -> void:
+	boat.fishing = true
+	boat.gear = 1
+	ui.fishing.begin(world.spots.roll(s.zone), s, maxf(4.0, -Terrain.quick(boat.position.x, boat.position.z)))
+
+func _fished(c: Dictionary, s: Dictionary) -> void:
+	boat.fishing = false
+	if c.is_empty(): return
+	s.stock -= 1
+	var f := Data.one("fish", c.id)
+	var first := Game.caught(c)
+	var ok := Game.add_fish(c)
+	if f.get("aberration_of") != null: Game.sanity(-4.0)
+	ui.catch_card(c, first, ok)
+	Game.update_quests()
+
+func _poi(p: Dictionary) -> void:
+	var talks: bool = p.get("do", []).any(func(e): return e.has("talk"))
+	if Game.S.visited.has(p.id) and not talks:
+		ui.read(p.name, p.get("after", p.text))
+	elif not Game.check(p.get("if")):
+		ui.read(p.name, [p.get("hint", "Her er det ingenting å gjøre ennå.")])
+	else:
+		# Effektene gis først, så ingenting går tapt om spillet lukkes mens teksten vises.
+		Game.S.visited[p.id] = true
+		ui.read(p.name, p.text)
+		Game.apply(p.get("do", []))
+		save_now()
+
+func _request(kind: String, a: Variant) -> void:
+	match kind:
+		"open": ui.later(func(): ui.service(a))
+		"talk": ui.later(func(): ui.talk(a, {}))
+		"note":
+			ui.toast("Nytt notat: " + Data.one("notes", a).get("title", ""))
+		"event": world.threats.event(a)
+		"flag":
+			if a == "umaloya_synlig": world.reveal("umaloya")
+		"ending":
+			var en := Data.one("endings", a)
+			Game.S.ending = a
+			save_now()
+			ui.close_all()
+			Sfx.music("ending")
+			ui.read(en.get("title", "Slutt"), en.get("text", []), func(): to_menu())
+
+func _blackout(reason: String) -> void:
+	boat.active = false
+	if boat.fishing: ui.fishing.stop(false)
+	ui.close_all()
+	await ui.black(1.0, 1.2)
+	world.threats.clear()
+	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
+	boat.place(h.berth, h.yaw)
+	_ashore_harbor = Game.S.harbor
+	_foot(h.deck, h.yaw + PI)
+	world.sky.snap()
+	save_now()
+	ui.read("Du våkner på kaia", ["Klærne er våte. Noen har fortøyd Terna, med knuter du ikke kan.",
+		"Skroget ga etter. Halve fangsten er borte." if reason == "hull" else "Det siste du husker, er at du telte noe. Halve fangsten er borte."])
+	await ui.black(0.0, 1.5)

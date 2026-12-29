@@ -1,0 +1,554 @@
+[
+ {
+  "id": "signes_brev",
+  "name": "Signes brev",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "«Kjære deg. Det er førti favner under kjølen i dag.» Blekket smitter fortsatt av."
+ },
+ {
+  "id": "handlodd",
+  "name": "Signes handlodd",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Et blylodd på ei snor. Snora er tørr, uansett hvor nylig den har vært i sjøen."
+ },
+ {
+  "id": "lampeolje",
+  "name": "Lampeolje til Sørskjeret",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Tre liter. Halvard sa ikke tallet. Han viste med hendene."
+ },
+ {
+  "id": "kistenokkel",
+  "name": "Kistenøkkel",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Passer til kista i kahytten på Terna."
+ },
+ {
+  "id": "iskjellernokkel",
+  "name": "Nøkkel til iskjelleren",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Så kald at den kjennes våt."
+ },
+ {
+  "id": "register",
+  "name": "Registeret over gjenfunne",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   2
+  ],
+  "desc": "Navn, lengde, vekt, arr. Til slutt en rubrikk: «Avvik»."
+ },
+ {
+  "id": "klokkeknebel",
+  "name": "Knebelen fra kirkeklokka",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   2
+  ],
+  "desc": "Støpt i 1613. Noe har tygd på den, forsiktig, som på ei skje."
+ },
+ {
+  "id": "nils_hefte",
+  "name": "Nils sitt regnehefte",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Først epler. Så båter. Så bare tall, nedover."
+ },
+ {
+  "id": "radioror",
+  "name": "Radiorør",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Glasset er varmt. Det er ikke koblet til noe."
+ },
+ {
+  "id": "signes_dagbok",
+  "name": "Signes loggbok",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Permen er merket D/S «Fremad», 1911."
+ },
+ {
+  "id": "karthallnokkel",
+  "name": "Petras nøkkel",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Messing. Filt for hånd om natta."
+ },
+ {
+  "id": "brevutkast",
+  "name": "Bunke med brevutkast",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   2
+  ],
+  "desc": "«Kjære de.» «Kjære dæg.» «Kjære deg.»"
+ },
+ {
+  "id": "sjokartet",
+  "name": "Det hele kartet",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   2,
+   2
+  ],
+  "desc": "Alt er med. Bare ett felt er blankt."
+ },
+ {
+  "id": "postsekk",
+  "name": "Postsekk",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   2
+  ],
+  "desc": "Ellen sier du ikke skal lese brevene som er adressert til deg."
+ },
+ {
+  "id": "fiolinstreng",
+  "name": "Felestreng",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Av tarm. Fra hva, står ikke på pakka."
+ },
+ {
+  "id": "falcks_foto",
+  "name": "Bildet av Falcks sønn",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "En gutt ved siden av en målestokk. 132 cm, står det på baksida."
+ },
+ {
+  "id": "gudruns_tavle",
+  "name": "Gudruns gamle tavle",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "«IKKE SVAR DEN», med store bokstaver."
+ },
+ {
+  "id": "dukke",
+  "name": "Tredukke",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Skåret av Anton før han druknet. Hendene er feil. De er fine likevel."
+ },
+ {
+  "id": "tomfering_aare",
+  "name": "Åre fra den tomme færingen",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   2
+  ],
+  "desc": "Håndtaket er varmt av hender."
+ },
+ {
+  "id": "pusset_stovel",
+  "name": "Pusset støvel",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Høyre fot. Den er like tung som om den var full."
+ },
+ {
+  "id": "blaaskjellpram",
+  "name": "Leirfigur",
+  "kind": "quest",
+  "price": 0,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "En liten mann av leire. Nøyaktig i målestokk 1:10. Av hvem, ser du etter hvert."
+ },
+ {
+  "id": "planke",
+  "name": "Eikeplanke",
+  "kind": "material",
+  "price": 25,
+  "size": [
+   2,
+   1
+  ],
+  "desc": "Tørr, rett og uten kvist. Sjelden vare i et land uten trær."
+ },
+ {
+  "id": "skrapjern",
+  "name": "Skrapjern",
+  "kind": "material",
+  "price": 18,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Var noe en gang. Kan bli noe igjen, i motsetning til de fleste."
+ },
+ {
+  "id": "messing",
+  "name": "Messingdeler",
+  "kind": "material",
+  "price": 45,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Fra instrumenter som ikke lenger ville stemme."
+ },
+ {
+  "id": "seilduk",
+  "name": "Seilduk",
+  "kind": "material",
+  "price": 22,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Bøtt av noen med pene sting."
+ },
+ {
+  "id": "kobbertraad",
+  "name": "Kobbertråd",
+  "kind": "material",
+  "price": 35,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Nynner svakt ved nordavind."
+ },
+ {
+  "id": "linse",
+  "name": "Fresnellinse",
+  "kind": "material",
+  "price": 120,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Samler lys. Samler også andre ting, hvis du glemmer å dekke den til."
+ },
+ {
+  "id": "hvalbein",
+  "name": "Hvalbein",
+  "kind": "material",
+  "price": 40,
+  "size": [
+   2,
+   1
+  ],
+  "desc": "Lett, seigt og til å sørge over."
+ },
+ {
+  "id": "dypblyet",
+  "name": "Dypbly",
+  "kind": "material",
+  "price": 90,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Bly som har vært under tusen favner. Det veier litt mer hver dag."
+ },
+ {
+  "id": "ambra",
+  "name": "Ambra",
+  "kind": "relic",
+  "price": 240,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Lukter hav, hest og penger."
+ },
+ {
+  "id": "lommeur",
+  "name": "Stanset lommeur",
+  "kind": "relic",
+  "price": 70,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Stanset på det klokkeslettet du fant det."
+ },
+ {
+  "id": "solvskilling",
+  "name": "Sølvskilling fra 1734",
+  "kind": "relic",
+  "price": 60,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Kongen på forsida har lukkede øyne. Det hadde han ikke i går."
+ },
+ {
+  "id": "tinnknapp",
+  "name": "Uniformsknapp",
+  "kind": "relic",
+  "price": 20,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Fra D/S «Fremad». De ble laget sytti av dem. Du er ikke den første som har funnet nitti."
+ },
+ {
+  "id": "skipsklokke",
+  "name": "Liten skipsklokke",
+  "kind": "relic",
+  "price": 110,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Slår ett slag når du ikke ser på den."
+ },
+ {
+  "id": "sekstant",
+  "name": "Bøyd sekstant",
+  "kind": "relic",
+  "price": 140,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Viser riktig, men for et annet sted."
+ },
+ {
+  "id": "glasskule",
+  "name": "Garnkule med noe i",
+  "kind": "relic",
+  "price": 80,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Grønt glass. Inni er det vær."
+ },
+ {
+  "id": "blyfigur",
+  "name": "Blyfigur",
+  "kind": "relic",
+  "price": 95,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "En båt med en person i. Den er av deg. Støpt for lenge siden."
+ },
+ {
+  "id": "kompass_syd",
+  "name": "Kompass uten nord",
+  "kind": "relic",
+  "price": 130,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Har alle de andre retningene, og noen til."
+ },
+ {
+  "id": "kaffe",
+  "name": "Kokekaffe",
+  "kind": "consumable",
+  "price": 12,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Svart som marbakken, men den har en bunn.",
+  "use": [
+   {
+    "sanity": 12
+   }
+  ]
+ },
+ {
+  "id": "lefse",
+  "name": "Lefse med smør og sukker",
+  "kind": "consumable",
+  "price": 10,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Det finnes ingen ondskap som er dypere enn ei god lefse.",
+  "use": [
+   {
+    "sanity": 10
+   }
+  ]
+ },
+ {
+  "id": "brennevin",
+  "name": "Heimbrent",
+  "kind": "consumable",
+  "price": 22,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Demper både det ene og det andre. Hodet betaler i morgen.",
+  "use": [
+   {
+    "sanity": 25
+   },
+   {
+    "hours": 2
+   }
+  ]
+ },
+ {
+  "id": "bek",
+  "name": "Bek og drev",
+  "kind": "consumable",
+  "price": 25,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Tetter det meste. Gjelder båter.",
+  "use": [
+   {
+    "hull": 30
+   }
+  ]
+ },
+ {
+  "id": "reparasjonssett",
+  "name": "Båtsmannskiste",
+  "kind": "consumable",
+  "price": 60,
+  "size": [
+   2,
+   1
+  ],
+  "desc": "Alt du trenger for å holde havet på utsida.",
+  "use": [
+   {
+    "hull": 70
+   }
+  ]
+ },
+ {
+  "id": "talglys",
+  "name": "Vigslet talglys",
+  "kind": "consumable",
+  "price": 30,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Elias har velsignet det. Gudrun har kontrollert.",
+  "use": [
+   {
+    "sanity": 30
+   }
+  ]
+ },
+ {
+  "id": "tarete",
+  "name": "Tarete",
+  "kind": "consumable",
+  "price": 15,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Smaker som å bli tilgitt av ei fjære.",
+  "use": [
+   {
+    "sanity": 16
+   }
+  ]
+ },
+ {
+  "id": "sovedraaper",
+  "name": "Doktor Winges dråper",
+  "kind": "consumable",
+  "price": 28,
+  "size": [
+   1,
+   1
+  ],
+  "desc": "Ti dråper. Ikke tell dem høyt.",
+  "use": [
+   {
+    "sanity": 40
+   },
+   {
+    "hours": 4
+   }
+  ]
+ }
+]

@@ -1,0 +1,277 @@
+[
+ {
+  "id": "magda",
+  "name": "Magda Torvik",
+  "title": "Landhandler",
+  "harbor": "vardhamna",
+  "building": 0,
+  "model": "woman_b",
+  "tint": "#7a3b2e",
+  "dialogue": "magda"
+ },
+ {
+  "id": "jorn",
+  "name": "Jørn Sletta",
+  "title": "Båtbygger",
+  "harbor": "vardhamna",
+  "building": 1,
+  "model": "man_b",
+  "tint": "#4f5b45",
+  "dialogue": "jorn"
+ },
+ {
+  "id": "ellen",
+  "name": "Ellen Kvam",
+  "title": "Postfører",
+  "harbor": "vardhamna",
+  "building": 3,
+  "model": "woman_a",
+  "tint": "#2f4a66",
+  "dialogue": "ellen"
+ },
+ {
+  "id": "nils",
+  "name": "Nils Torvik",
+  "title": "Magdas barnebarn",
+  "harbor": "vardhamna",
+  "building": null,
+  "model": "child",
+  "tint": "#b5893c",
+  "dialogue": "nils",
+  "if": {
+   "any": [
+    {
+     "quest_not": "m12"
+    },
+    {
+     "flag": "nils_hjemme"
+    }
+   ]
+  }
+ },
+ {
+  "id": "halvard",
+  "name": "Halvard Brekke",
+  "title": "Fyrvokter",
+  "model": "elder",
+  "tint": "#3a4450",
+  "dialogue": "halvard",
+  "island": "vardholmen",
+  "angle": 330,
+  "dist": 0.55
+ },
+ {
+  "id": "alma",
+  "name": "Doktor Alma Winge",
+  "title": "Distriktslege",
+  "harbor": "skjelvika",
+  "building": 1,
+  "model": "woman_a",
+  "tint": "#8a8f8c",
+  "dialogue": "alma"
+ },
+ {
+  "id": "berit",
+  "name": "Berit Solhaug",
+  "title": "Enke, inntil nylig",
+  "harbor": "skjelvika",
+  "building": 2,
+  "model": "woman_b",
+  "tint": "#a08a4a",
+  "dialogue": "berit"
+ },
+ {
+  "id": "anton",
+  "name": "Anton Solhaug",
+  "title": "Kom igjen",
+  "harbor": "skjelvika",
+  "building": 4,
+  "model": "man_a",
+  "tint": "#5f6b6e",
+  "dialogue": "anton",
+  "if": {
+   "not_flag": "anton_borte"
+  }
+ },
+ {
+  "id": "rustad",
+  "name": "Disponent Konrad Rustad",
+  "title": "Rustad Canning",
+  "harbor": "skjelvika",
+  "building": 0,
+  "model": "man_b",
+  "tint": "#4a3f36",
+  "dialogue": "rustad"
+ },
+ {
+  "id": "elias",
+  "name": "Sokneprest Elias Thorsen",
+  "title": "Sokneprest",
+  "harbor": "klokkarhamna",
+  "building": 0,
+  "model": "priest",
+  "tint": "#1d1d22",
+  "dialogue": "elias"
+ },
+ {
+  "id": "gudrun",
+  "name": "Gudrun Moe",
+  "title": "Klokker",
+  "harbor": "klokkarhamna",
+  "building": 1,
+  "model": "woman_b",
+  "tint": "#56634f",
+  "dialogue": "gudrun"
+ },
+ {
+  "id": "aase",
+  "name": "Mor Åse",
+  "title": "Eldst på Taraværet",
+  "harbor": "flatehamna",
+  "building": 0,
+  "model": "elder",
+  "tint": "#8c6a2f",
+  "dialogue": "aase"
+ },
+ {
+  "id": "iver",
+  "name": "Iver Tangen",
+  "title": "Dykker",
+  "harbor": "flatehamna",
+  "building": 1,
+  "model": "man_a",
+  "tint": "#3f6b5c",
+  "dialogue": "iver"
+ },
+ {
+  "id": "sanna",
+  "name": "Sanna",
+  "title": "Visesanger",
+  "harbor": "flatehamna",
+  "building": 3,
+  "model": "woman_a",
+  "tint": "#a4552f",
+  "dialogue": "sanna"
+ },
+ {
+  "id": "krogh",
+  "name": "Reidar Krogh",
+  "title": "Vrakplukker",
+  "harbor": "kroghs_vrak",
+  "building": 0,
+  "model": "man_b",
+  "tint": "#6e4a30",
+  "dialogue": "krogh"
+ },
+ {
+  "id": "olsen",
+  "name": "Telegrafist Olsen",
+  "title": "På lufta siden 1911",
+  "model": "robed",
+  "tint": "#26343a",
+  "dialogue": "olsen",
+  "island": "villskjera",
+  "angle": 300,
+  "dist": 0.6
+ },
+ {
+  "id": "falck",
+  "name": "Kaptein Aksel Falck",
+  "title": "Dybdekompaniet",
+  "harbor": "nullkaia",
+  "building": 1,
+  "model": "man_a",
+  "tint": "#23303f",
+  "dialogue": "falck"
+ },
+ {
+  "id": "petra",
+  "name": "Ingeniør Petra Lund",
+  "title": "Dybdekompaniet",
+  "harbor": "nullkaia",
+  "building": 0,
+  "model": "woman_a",
+  "tint": "#66727a",
+  "dialogue": "petra"
+ },
+ {
+  "id": "nummer_ni",
+  "name": "Nummer Ni",
+  "title": "Målemann",
+  "harbor": "nullkaia",
+  "building": null,
+  "model": "man_a",
+  "tint": "#c9ccc6",
+  "dialogue": "nummer_ni"
+ },
+ {
+  "id": "agent",
+  "name": "Falcks utsending",
+  "title": "Dybdekompaniet",
+  "harbor": "vardhamna",
+  "building": null,
+  "model": "man_a",
+  "tint": "#23303f",
+  "dialogue": "agent",
+  "if": [
+   {
+    "quest_done": "m02"
+   },
+   {
+    "quest_not": "m17"
+   }
+  ]
+ },
+ {
+  "id": "lykt",
+  "name": "Lyktekona",
+  "title": "Handler om natta",
+  "model": "robed",
+  "tint": "#c9a24a",
+  "dialogue": "lykt",
+  "island": "hvalgrava",
+  "angle": 90,
+  "dist": 0.8,
+  "if": {
+   "time": "natt"
+  }
+ },
+ {
+  "id": "to_nilser",
+  "name": "To like gutter",
+  "title": "Nils og Nils",
+  "model": "child",
+  "tint": "#b5893c",
+  "dialogue": "to_nilser",
+  "island": "passergrunnen",
+  "angle": 200,
+  "dist": 0.6,
+  "if": [
+   {
+    "quest": [
+     "m13",
+     "s2"
+    ]
+   },
+   {
+    "not_flag": "nils_rett"
+   },
+   {
+    "not_flag": "nils_feil"
+   }
+  ]
+ },
+ {
+  "id": "signe",
+  "name": "Signe Aarvik",
+  "title": "Søsteren din",
+  "harbor": "umalhamna",
+  "building": 0,
+  "model": "woman_a",
+  "tint": "#7f97a3",
+  "dialogue": "signe",
+  "if": {
+   "flag": "alle_vers"
+  }
+ }
+]

@@ -1,0 +1,130 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m17",
+     "s2"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest_done": "s19"
+   },
+   "node": "johan"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "God dag. Jeg er Nummer Ni. 174 centimeter. Kan jeg hjelpe Dem med en avstand?"
+   ],
+   "choices": [
+    {
+     "text": "Hvem var du før?",
+     "goto": "for"
+    }
+   ]
+  },
+  "for": {
+   "text": [
+    "Før er ikke en avstand jeg har.",
+    "Ingeniør Lund ba meg gi Dem denne lappen. Hun skalv 4 ganger i sekundet. Er det mye?"
+   ],
+   "do": [
+    {
+     "set": "m17_ni"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Det er ganske mye.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Det er 41 skritt til kaia. Det er alltid 41. Jeg går dem om natta for å være sikker."
+   ],
+   "choices": [
+    {
+     "text": "Vil du vite hva du het?",
+     "if": {
+      "quest_done": "m17",
+      "quest_not": "s19"
+     },
+     "do": [
+      {
+       "quest": [
+        "s19",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "navn"
+    },
+    {
+     "text": "Du heter Johan Nerli.",
+     "if": {
+      "quest": [
+       "s19",
+       "s2"
+      ]
+     },
+     "do": [
+      {
+       "set": "s19_ferdig"
+      }
+     ],
+     "goto": "johan_ny"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "navn": {
+   "text": [
+    "Het. Ja. Det er en strek der på skjemaet. Jeg har sett på streken. Den er 6 centimeter.",
+    "Mannskapslista til «Fremad» ble kastet i sjøen på ei flaske. Midtbåen, midt i leia, sa noen en gang. Jeg teller ikke med det. Jeg bare nevner det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "johan_ny": {
+   "text": [
+    "Johan.",
+    "Johan Nerli, matros."
+   ],
+   "choices": [
+    {
+     "text": "Du synger falskt. Du er redd for måker. Du er en god kamerat.",
+     "goto": "falskt"
+    }
+   ]
+  },
+  "falskt": {
+   "text": [
+    "Måker. Ja! De ser på deg med det ene øyet. Fæle fugler.",
+    "Jeg gikk til kaia nå. Jeg vet ikke hvor mange skritt det var. Hører du? Jeg vet ikke!"
+   ]
+  },
+  "johan": {
+   "text": [
+    "Hei! Hør her, jeg har øvd: Hold fyret i ryyyggen ...",
+    "Han synger veldig falskt. Det er det beste du har hørt på hele Nullholmen."
+   ]
+  }
+ }
+}

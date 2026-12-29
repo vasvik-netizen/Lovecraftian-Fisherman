@@ -1,0 +1,557 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m02",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m02",
+     "s3"
+    ]
+   },
+   "node": "snora"
+  },
+  {
+   "if": {
+    "quest": [
+     "m04",
+     "s1"
+    ]
+   },
+   "node": "nokkel"
+  },
+  {
+   "if": {
+    "quest": [
+     "m04",
+     "s3"
+    ]
+   },
+   "node": "kart"
+  },
+  {
+   "if": {
+    "quest": [
+     "m15",
+     "s5"
+    ]
+   },
+   "node": "sannhet"
+  },
+  {
+   "if": {
+    "quest": [
+     "m19",
+     "s1"
+    ]
+   },
+   "node": "siste"
+  },
+  {
+   "if": {
+    "time": "natt"
+   },
+   "node": "natt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Du går tungt i trappa. Signe gikk tungt i trappa.",
+    "Kom inn. Ikke tell trinnene når du går ned igjen."
+   ],
+   "choices": [
+    {
+     "text": "Når så du henne sist?",
+     "goto": "sist"
+    },
+    {
+     "text": "Hvorfor skal jeg ikke telle?",
+     "goto": "telle"
+    }
+   ]
+  },
+  "sist": {
+   "text": [
+    "Trettende november 1911. Hun rodde nordover med lodd og lykt, og hun sang.",
+    "Hver november siden har jeg stått her og hørt etter. I år hørte jeg noe."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "telle"
+    }
+   ]
+  },
+  "telle": {
+   "text": [
+    "Det ligger noe under oss. Ikke ondt, tror jeg. Bare stort, og nysgjerrig på hvor det slutter.",
+    "Når noen sier et tall over djupt vann, hører det etter. Det som er målt, er kjent. Det som er kjent, kan nås. Det er det hele. Det er derfor vi ennå er her, og derfor du ikke har hørt om oss."
+   ],
+   "choices": [
+    {
+     "text": "Det høres ut som overtro.",
+     "goto": "overtro"
+    },
+    {
+     "text": "Hva kan jeg gjøre?",
+     "goto": "olje"
+    }
+   ]
+  },
+  "overtro": {
+   "text": [
+    "Ja, ikke sant? Så fint det ville ha vært."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "olje"
+    }
+   ]
+  },
+  "olje": {
+   "text": [
+    "Lykta på Sørskjeret er slukket. Kneet mitt orker ikke stigen. Ta med oljen her, tenn den og kom rett tilbake.",
+    "Vær ferdig før det blir natt. Og blir du ikke det: Kommer det noe opp langs båten, så stå stille. Tenk på ei fjøsdør. Det pleier å hjelpe meg."
+   ],
+   "do": [
+    {
+     "set": "m02_halvard"
+    },
+    {
+     "give": [
+      "lampeolje",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg drar nå.",
+     "goto": null
+    }
+   ]
+  },
+  "snora": {
+   "text": [
+    "Du er blek. Den har kjent på båten."
+   ],
+   "choices": [
+    {
+     "text": "Det kom et lodd opp av havet.",
+     "goto": "lodd"
+    }
+   ]
+  },
+  "lodd": {
+   "text": [
+    "Ja. Vi lodder nedover, og den lodder oppover. Det er bare rimelig, når du tenker over det.",
+    "Den har målt Terna hundre ganger. Det nye er deg. Neste gang vil den vite hvor høy du er.",
+    "Her er reglene. Jeg har skrevet dem ned, uten tall. Unntatt fyret. Fire blink. Det tallet har jeg lånt bort til folk, og det angrer jeg på."
+   ],
+   "do": [
+    {
+     "set": "m02_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Det står en mann på kaia og spør etter meg.",
+     "goto": "mann"
+    },
+    {
+     "text": "Takk, Halvard.",
+     "goto": null
+    }
+   ]
+  },
+  "mann": {
+   "text": [
+    "Dybdekompaniet. Pene sko. Han kommer til å tilby deg penger for å måle noe.",
+    "Jeg kan ikke nekte deg. Du må jo spise. Men husk at ingen kan kontrollere hvilket tall du gir ham. Det er bare én som vet hvor djupt det er."
+   ]
+  },
+  "nokkel": {
+   "text": [
+    "Du målte. Jeg så det herfra. Havet la seg flatt rundt båten, som når noen holder pusten.",
+    "Bua til Signe, ja. Jeg har hatt nøkkelen i femten år. Hver uke feier jeg trappa. Hver uke er det sand på innsida av vinduet."
+   ],
+   "do": [
+    {
+     "set": "m04_nokkel"
+    },
+    {
+     "give": [
+      "kistenokkel",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Har du ikke gått inn?",
+     "goto": "ikke_inn"
+    },
+    {
+     "text": "Takk.",
+     "goto": null
+    }
+   ]
+  },
+  "ikke_inn": {
+   "text": [
+    "Det er lys der inne enkelte kvelder. Jeg har vært redd for at det skulle være henne. Og så har jeg vært redd for at det ikke skulle være det."
+   ]
+  },
+  "kart": {
+   "text": [
+    "Legg det bort. Jeg vil ikke se det. Hvor mye er hvitt?"
+   ],
+   "choices": [
+    {
+     "text": "Det meste.",
+     "goto": "hvitt"
+    },
+    {
+     "text": "Mindre enn i går.",
+     "goto": "hvitt"
+    }
+   ]
+  },
+  "hvitt": {
+   "text": [
+    "Så lenge det er hvitt, er det vårt.",
+    "Hva står det nederst? «Hva Anton veier.» Ja. Anton Solhaug druknet i 1919. Jeg bar kista. Den var tom.",
+    "Han kom hjem i våres. Dra til Skjelvøya, i vest. Snakk med doktoren før du snakker med kona. Og ta med deg noe varmt å drikke."
+   ],
+   "do": [
+    {
+     "set": "m04_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Han kom hjem?",
+     "goto": "hjem"
+    },
+    {
+     "text": "Jeg drar til Skjelvøya.",
+     "goto": null
+    }
+   ]
+  },
+  "hjem": {
+   "text": [
+    "Gikk rett opp av sjøen og hengte fra seg lua. Folk gråt av glede. Så begynte de å snakke lavere."
+   ]
+  },
+  "sannhet": {
+   "text": [
+    "Det er loggboka hennes. Ja. Da vet du det."
+   ],
+   "choices": [
+    {
+     "text": "Hun skriver at du leste beskrivelsen.",
+     "goto": "feilen"
+    }
+   ]
+  },
+  "feilen": {
+   "text": [
+    "Hun kom hit den siste kvelden. Hun hadde skrevet ned seg selv på fire ark. Høyde, vekt, arr, hva hun ler av. Hun spurte om jeg fant noen feil.",
+    "Jeg fant én. Hun hadde skrevet at hun ikke var redd.",
+    "Jeg sa det til henne. Hun sa: «La det stå, så kommer jeg modigere hjem.» Og jeg lot henne gå, fordi jeg var glad i henne og ikke hadde fått sagt det. Så det sto ikke på arkene, det heller."
+   ],
+   "do": [
+    {
+     "set": "m15_ferdig"
+    },
+    {
+     "set": "vet_om_feilen"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Så det var hun som fant opp det hele.",
+     "goto": "metode"
+    }
+   ]
+  },
+  "metode": {
+   "text": [
+    "Hun ville ha faren deres hjem. Falck ville ha gutten sin. De var ikke onde. De var bare nøyaktige.",
+    "Nå må du nordover. Krogh vet vegen til Nullholmen. Vær forsiktig på sjøen. Det har ligget en båt utenfor i natt, og jeg trodde det var din."
+   ]
+  },
+  "siste": {
+   "text": [
+    "Så. Marbakken.",
+    "Jeg har tenkt på hva jeg skulle si. Jeg har hatt femten år på meg, og det ble ikke bedre enn dette: Den kommer til å ha stemmen hennes. Den kommer til å mene det den sier. Du skal være snill mot den. Men du skal ikke hjelpe den med noe."
+   ],
+   "choices": [
+    {
+     "text": "Hva hvis det er henne?",
+     "goto": "hvis"
+    },
+    {
+     "text": "Hva ville du ha gjort?",
+     "goto": "gjort"
+    }
+   ]
+  },
+  "hvis": {
+   "text": [
+    "Spør den om den er redd. Signe var livredd. Det var det fineste ved henne."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "gjort"
+    }
+   ]
+  },
+  "gjort": {
+   "text": [
+    "Kartet må ikke bli ferdig. Om du brenner det, blir vi borte for verden, og det kan jeg leve med.",
+    "Og kan du hele visa, så syng. Det er alt jeg vet. Dra nå, før jeg blir gammel."
+   ],
+   "do": [
+    {
+     "set": "m19_halvard"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Tenn lykta for meg.",
+     "goto": null
+    }
+   ]
+  },
+  "natt": {
+   "text": [
+    "Hysj. Hør. Fire. Ja, det var fire."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Sett deg i vinduet hvis du vil. Der er det tørt."
+   ],
+   "choices": [
+    {
+     "text": "Kan du et vers av ei gammel vise?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_1"
+     },
+     "do": [
+      {
+       "set": "vers_1"
+      },
+      {
+       "note": "n_v1"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Trenger fyret noe?",
+     "if": {
+      "quest_done": "m02",
+      "quest_not": "s06"
+     },
+     "do": [
+      {
+       "quest": [
+        "s06",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "linse"
+    },
+    {
+     "text": "Jeg har ei linse til deg.",
+     "if": {
+      "quest_active": "s06",
+      "has": [
+       "linse",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "linse",
+        1
+       ]
+      },
+      {
+       "set": "s06_ferdig"
+      }
+     ],
+     "goto": "linse_ferdig"
+    },
+    {
+     "text": "Har du sett noe merkelig der ute?",
+     "if": {
+      "quest_done": "m04",
+      "quest_not": "s20"
+     },
+     "do": [
+      {
+       "quest": [
+        "s20",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "faering"
+    },
+    {
+     "text": "Årene rodde av seg selv.",
+     "if": {
+      "quest_active": "s20",
+      "has": [
+       "tomfering_aare",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "tomfering_aare",
+        1
+       ]
+      },
+      {
+       "set": "s20_ferdig"
+      }
+     ],
+     "goto": "faering_ferdig"
+    },
+    {
+     "text": "Fortell om Signe.",
+     "if": {
+      "quest_done": "m02"
+     },
+     "goto": "signe"
+    },
+    {
+     "text": "Hva er den femte blinken?",
+     "if": {
+      "quest_done": "m02"
+     },
+     "goto": "femte"
+    },
+    {
+     "text": "Ha det, Halvard.",
+     "goto": null
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "Hun kunne se på vannet og si hvor djupt det var. På favnen. Du kan det du også, ikke sant? Du har bare vett til å tie om det.",
+    "Hun lo høyt i kirka. Hun kokte kaffe som smakte tau. Hun rettet på folk. Alle trodde det var fordi hun var stolt, men hun kunne ikke la en feil ligge der helt alene."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "femte": {
+   "text": [
+    "Fire blink er mine. Mellom dem er det mørkt. Noen netter kommer det en til, litt lenger nord, i samme takt.",
+    "Den prøver å være et fyr. Jeg tror den mener det godt. To båter har styrt etter den."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "Å, den. Mor sang den. «Hold fyret i ryggen til skuldra blir varm, og skjæret med lykt under venstre arm.»",
+    "Resten har jeg ikke. Vi fikk ett hver, slik at ingen skulle kunne miste alt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "linse": {
+   "text": [
+    "Det er en sprekk i linsa. Når lyset går gjennom den, blir det nesten en blink til. Jeg vil ikke hjelpe den.",
+    "Det sto ei linse i Blindfyret, utenfor Villskjera. Det fyret har aldri gjort noen nytte. Ta den."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "linse_ferdig": {
+   "text": [
+    "Ren som en vintermorgen. Se nå. Fire. Og så skikkelig mørkt.",
+    "Du aner ikke hvor godt et skikkelig mørke er."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "faering": {
+   "text": [
+    "En færing sør for oss. Tom. Den går mot strømmen, og årene ror.",
+    "Jeg vil vite hvem sin den er. Var. Er."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "faering_ferdig": {
+   "text": [
+    "Den er varm. Dette er Peders åre. Se, han risset inn initialene.",
+    "Han ror hjem. Han har bare ikke fått med seg at han ikke er der. Vi lar ham holde på."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

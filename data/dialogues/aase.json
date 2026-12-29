@@ -1,0 +1,337 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m11",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m11",
+     "s5"
+    ]
+   },
+   "node": "ferdig"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Nei, nei. Ikke kom inn med det. Legg det igjen ute."
+   ],
+   "choices": [
+    {
+     "text": "Legge igjen hva?",
+     "goto": "hva"
+    }
+   ]
+  },
+  "hva": {
+   "text": [
+    "Loddet. Klokka. Alt som sier hvor mye. Så, ja. Nå kan du komme inn, og nå kan jeg se deg."
+   ],
+   "choices": [
+    {
+     "text": "Hvor mange er dere her?",
+     "goto": "mange"
+    },
+    {
+     "text": "Hvorfor har den aldri tatt noen herfra?",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "mange": {
+   "text": [
+    "Alle."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "hvorfor": {
+   "text": [
+    "Fordi den ikke vet om oss. Den kjenner det som er målt. Vi har aldri vært så-og-så mange, så-og-så lange, så-og-så djupt. Vi er bare her. Det går an å være bare her.",
+    "Dere der ute er så redde for det dere ikke vet. Vi har levd av det i mange år. Hvor mange? Mange.",
+    "Gå til Sanna. Hun lærer bort méd. Kan du finne fram uten tall, kan du komme tilbake og spørre meg om noe ordentlig."
+   ],
+   "do": [
+    {
+     "set": "m11_aase"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvor er Sanna?",
+     "goto": "hvor"
+    }
+   ]
+  },
+  "hvor": {
+   "text": [
+    "Der det synges, kjære deg."
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "Du er tilbake. Du er lettere i skrittet. Fortell hvor du har vært."
+   ],
+   "choices": [
+    {
+     "text": "Der taket er gull. Og der noen hilste i et vindu.",
+     "goto": "bra"
+    },
+    {
+     "text": "Elleve meter ned, trehundre meter nordøst ...",
+     "goto": "uff"
+    }
+   ]
+  },
+  "uff": {
+   "text": [
+    "Au. Nei. Prøv igjen, og bruk munnen denne gangen, ikke målebåndet."
+   ],
+   "choices": [
+    {
+     "text": "Der taket er gull. Og der noen hilste i et vindu.",
+     "goto": "bra"
+    }
+   ]
+  },
+  "bra": {
+   "text": [
+    "Se der. Nå har du vært der, og ingen andre vet det.",
+    "Søsteren din satt der du sitter. Hun spurte hvordan vi klarte å la være. Jeg sa at vi ikke lar være, vi bare begynner ikke. Hun gråt litt. Så målte hun opp døra mi på veg ut. Hun merket det ikke selv, stakkars jente."
+   ],
+   "do": [
+    {
+     "set": "m11_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Kan den stanses?",
+     "goto": "stanses"
+    },
+    {
+     "text": "Takk, Mor Åse.",
+     "goto": null
+    }
+   ]
+  },
+  "stanses": {
+   "text": [
+    "Stanses? Den er ikke på veg noe sted. Det er vi som tegner vegen for den.",
+    "Men et barn som graver i jorda di, kan du gi et annet sted å grave. Hvis du vet om et som er stort nok."
+   ]
+  },
+  "hub": {
+   "text": [
+    "Sett deg, barnet mitt. Du får suppe."
+   ],
+   "choices": [
+    {
+     "text": "Et brev til deg.",
+     "if": {
+      "quest_active": "s01",
+      "not_flag": "post_aase"
+     },
+     "do": [
+      {
+       "set": "post_aase"
+      }
+     ],
+     "goto": "brev"
+    },
+    {
+     "text": "Kan du et vers?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_4"
+     },
+     "do": [
+      {
+       "set": "vers_4"
+      },
+      {
+       "note": "n_v4"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Skal dere ha fest?",
+     "if": {
+      "quest_done": "m11",
+      "quest_not": "s15"
+     },
+     "do": [
+      {
+       "quest": [
+        "s15",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "fest"
+    },
+    {
+     "text": "To berggylter til festen.",
+     "if": {
+      "quest": [
+       "s15",
+       "s1"
+      ],
+      "has": [
+       "berggylt",
+       2
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "berggylt",
+        2
+       ]
+      },
+      {
+       "set": "s15_a"
+      }
+     ],
+     "goto": "fest_a"
+    },
+    {
+     "text": "Skjell og krabber til festen.",
+     "if": [
+      {
+       "quest": [
+        "s15",
+        "s2"
+       ]
+      },
+      {
+       "has": [
+        "hakskjell",
+        3
+       ]
+      },
+      {
+       "has": [
+        "taskekrabbe",
+        2
+       ]
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "hakskjell",
+        3
+       ]
+      },
+      {
+       "take": [
+        "taskekrabbe",
+        2
+       ]
+      },
+      {
+       "set": "s15_ferdig"
+      }
+     ],
+     "goto": "fest_ferdig"
+    },
+    {
+     "text": "Hva gjør du når du er redd?",
+     "goto": "redd"
+    },
+    {
+     "text": "Takk for suppa.",
+     "goto": null
+    }
+   ]
+  },
+  "redd": {
+   "text": [
+    "Jeg rører i gryta. Redsel vil ha svar, og gryta vil bare røres i. Til slutt går den ene hjem."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "brev": {
+   "text": [
+    "Åh, et brev. Fyr opp med det, er du snill. Jeg kan ikke lese, og det har reddet livet mitt flere ganger."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "«Der taren står stille og strømmen går inn, der løfter du åra og lytter på vind.»",
+    "Det er mitt. Nå er det ditt også. Se, det ble ikke noe mindre av det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fest": {
+   "text": [
+    "Alltid. Vi trenger berggylt, et par. Fine i fargen. Si unnskyld til dem først, de er naboer."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fest_a": {
+   "text": [
+    "Nydelig. Nå mangler det skjell og krabber. Noen skjell. Og et par krabber. Du ser det når det er nok."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fest_ferdig": {
+   "text": [
+    "Da er bordet helt. Kom, kom! Her er du. Du sitter mellom Iver og hun der, og hun der er ikke død, hun er bare stille.",
+    "Du spiser til du har glemt hvilken dag det er. Da du kommer på det igjen, kjennes det som å ta på et vått plagg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

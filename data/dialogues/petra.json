@@ -1,0 +1,260 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m17",
+     "s3"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": [
+    {
+     "quest": [
+      "m18",
+      "s1"
+     ]
+    },
+    {
+     "has": [
+      "messing",
+      2
+     ]
+    },
+    {
+     "has": [
+      "kobbertraad",
+      1
+     ]
+    }
+   ],
+   "node": "nokkel"
+  },
+  {
+   "if": {
+    "quest": [
+     "m18",
+     "s1"
+    ]
+   },
+   "node": "mangler"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Du fikk lappen. Snakk lavt. Nei, snakk normalt. Lavt er mistenkelig.",
+    "Jeg bygde ekkoloddet. Jeg trodde vi skulle hindre forlis. Så begynte det å svare før jeg hadde sendt.",
+    "Kartet i Karthallen er et ordrett bilde av alt. Når det siste feltet er fylt, tror Falck at han får sønnen sin igjen. Jeg tror at det som ligger der nede, endelig vet hvor alt er. Og så reiser det seg."
+   ],
+   "do": [
+    {
+     "set": "m17_petra"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvor er det siste feltet?",
+     "goto": "felt"
+    }
+   ]
+  },
+  "felt": {
+   "text": [
+    "Marbakken. Den kan ikke måle det selv, for det er der den ligger. Du kan jo ikke se ditt eget øye.",
+    "Det er derfor den trenger noen. En som kan lodde. En som tror at hun venter.",
+    "Skaff meg messing og kobbertråd, så lager jeg en nøkkel til Karthallen."
+   ]
+  },
+  "mangler": {
+   "text": [
+    "To messingdeler og en kobbertråd. Vrak, butikker, hva som helst. Jeg skulle gjerne ha skrudd fra hverandre noe her, men alt er talt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nokkel": {
+   "text": [
+    "Bra. Gi meg et øyeblikk. Så ... så. Den er litt skeiv. Det er med vilje, for da vet ikke låsen helt hva den skal tro.",
+    "Gå inn når du er klar. Bak kartet er det ei dør til. Jeg har aldri åpnet den. Det er alltid noen som skriver der inne."
+   ],
+   "do": [
+    {
+     "take": [
+      "messing",
+      2
+     ]
+    },
+    {
+     "take": [
+      "kobbertraad",
+      1
+     ]
+    },
+    {
+     "give": [
+      "karthallnokkel",
+      1
+     ]
+    },
+    {
+     "set": "m18_nokkel"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk, Petra.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Lund. Hvis noen spør, snakker vi om sveising."
+   ],
+   "choices": [
+    {
+     "text": "Bygg om båten min.",
+     "do": [
+      {
+       "open": "shipyard"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg vil handle.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg har ting å selge.",
+     "do": [
+      {
+       "open": "market"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Kan du et vers av ei vise?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_6"
+     },
+     "do": [
+      {
+       "set": "vers_6"
+      },
+      {
+       "note": "n_v6"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Trenger du noen som lytter?",
+     "if": {
+      "quest_done": "m17",
+      "quest_not": "s18"
+     },
+     "do": [
+      {
+       "quest": [
+        "s18",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "lytte"
+    },
+    {
+     "text": "Noen teller. Den stanset på nittini.",
+     "if": {
+      "quest": [
+       "s18",
+       "s3"
+      ]
+     },
+     "do": [
+      {
+       "set": "s18_ferdig"
+      }
+     ],
+     "goto": "lytte_ferdig"
+    },
+    {
+     "text": "Hvorfor blir du her?",
+     "goto": "blir"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "blir": {
+   "text": [
+    "Noen må gjøre målingene litt feil. En halv favn her, en grad der. Jeg har gjort det i seks år. Det er antakelig derfor vi lever."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "Nei. Eller ... Bestemor var fra Taraværet. Det er ikke noe jeg sier høyt her.",
+    "«Legg messing og måler i skuffen og lukk, et hav uten tall er et hav uten sukk.» Hun sang det da jeg fortalte at jeg skulle bli ingeniør."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lytte": {
+   "text": [
+    "Alle sender lyd ned og venter på svar. Ingen har bare lyttet. Legg deg over Håkjerringdjupet og over Tomrommet i sør. Stans motoren. Fortell hva du hører, og ikke pynt på det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lytte_ferdig": {
+   "text": [
+    "Nittini. Som i gjemsel.",
+    "Den har telt siden 1911, og så stanset den. Den er høflig. Den venter på at noen skal si «kom».",
+    "Da vet vi i hvert fall hva vi ikke skal si."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+class_name Style
+extends RefCounted
+## Farger, fonter og felles byggeklosser for skjermbildene.
+
+const BONE := Color("e4dbc3")
+const DIM := Color("9c9a86")
+const RUST := Color("c8713d")
+const SEA := Color("6fa39b")
+const INK := Color("241f1c")
+const DARK := Color(0.035, 0.05, 0.055, 0.93)
+static var body: Font
+static var ital: Font
+static var head: Font
+static var caps: Font
+static var hand: Font
+static var theme: Theme
+
+static func box(bg: Color, border := Color("5d5a4a"), w := 2, pad := 22) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.border_color = border
+	s.set_border_width_all(w)
+	s.set_corner_radius_all(3)
+	s.set_content_margin_all(pad)
+	return s
+
+static func setup() -> Theme:
+	if theme: return theme
+	body = load("res://assets/fonts/Alegreya.ttf")
+	ital = load("res://assets/fonts/Alegreya-Italic.ttf")
+	head = load("res://assets/fonts/IMFeENrm28P.ttf")
+	caps = load("res://assets/fonts/IMFeENsc28P.ttf")
+	hand = load("res://assets/fonts/ReenieBeanie.ttf")
+	theme = Theme.new()
+	theme.default_font = body
+	theme.default_font_size = 26
+	theme.set_color("font_color", "Label", BONE)
+	theme.set_color("font_color", "Button", BONE)
+	theme.set_color("font_hover_color", "Button", Color.WHITE)
+	theme.set_color("font_focus_color", "Button", Color.WHITE)
+	theme.set_color("font_pressed_color", "Button", RUST)
+	theme.set_color("font_disabled_color", "Button", Color("6b685c"))
+	theme.set_stylebox("normal", "Button", box(Color(0.10, 0.13, 0.135, 0.85), Color("4a4a3f"), 1, 11))
+	theme.set_stylebox("hover", "Button", box(Color(0.17, 0.21, 0.21, 0.95), RUST, 1, 11))
+	theme.set_stylebox("pressed", "Button", box(Color(0.07, 0.09, 0.09, 1), RUST, 2, 11))
+	theme.set_stylebox("disabled", "Button", box(Color(0.07, 0.08, 0.08, 0.7), Color("33332d"), 1, 11))
+	var fb := box(Color(0, 0, 0, 0), BONE, 2, 11)
+	fb.draw_center = false
+	theme.set_stylebox("focus", "Button", fb)
+	theme.set_stylebox("panel", "PanelContainer", box(DARK))
+	theme.set_constant("separation", "VBoxContainer", 10)
+	theme.set_constant("separation", "HBoxContainer", 14)
+	return theme
+
+static func label(t: String, size := 26, col := BONE, font: Font = null) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	if font: l.add_theme_font_override("font", font)
+	return l
+
+static func para(t: String, size := 26, col := BONE, font: Font = null) -> Label:
+	var l := label(t, size, col, font)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+static func button(t: String, cb: Callable, size := 26) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.add_theme_font_size_override("font_size", size)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(func():
+		Sfx.play("ui_click")
+		cb.call())
+	return b
+
+static func icon(id: String) -> Texture2D:
+	var p := "res://assets/icons/%s.png" % id
+	return load(p) if ResourceLoader.exists(p) else null
+
+static func scroll(content: Control) -> ScrollContainer:
+	var s := ScrollContainer.new()
+	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	s.follow_focus = true
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.add_child(content)
+	return s

@@ -1,0 +1,419 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m11",
+     "s2"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "s24",
+     "s1"
+    ],
+    "flag": "vers_4",
+    "any": [
+     {
+      "flag": "vers_1"
+     },
+     {
+      "flag": "vers_2"
+     },
+     {
+      "flag": "vers_3"
+     },
+     {
+      "flag": "vers_5"
+     },
+     {
+      "flag": "vers_6"
+     }
+    ],
+    "not_flag": "tre_vers"
+   },
+   "node": "sjekk"
+  },
+  {
+   "if": [
+    {
+     "quest": [
+      "s24",
+      "s2"
+     ]
+    },
+    {
+     "flag": "vers_1"
+    },
+    {
+     "flag": "vers_2"
+    },
+    {
+     "flag": "vers_3"
+    },
+    {
+     "flag": "vers_4"
+    },
+    {
+     "flag": "vers_5"
+    },
+    {
+     "flag": "vers_6"
+    }
+   ],
+   "node": "seks"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Hysj. Hør. Vannet svarer på tonen. Når det er riktig, blir det helt flatt.",
+    "Du er søskenet til hun som målte. Du har det samme blikket. Du så akkurat hvor bred flåten er, ikke sant?"
+   ],
+   "choices": [
+    {
+     "text": "Fire meter og ... unnskyld.",
+     "goto": "unnskyld"
+    },
+    {
+     "text": "Åse sa at du kan lære meg méd.",
+     "goto": "med"
+    }
+   ]
+  },
+  "unnskyld": {
+   "text": [
+    "Det går bra. Det går over, hvis du vil at det skal gå over."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "med"
+    }
+   ]
+  },
+  "med": {
+   "text": [
+    "Du skal finne to steder. Du får ikke kart. Du får det her:",
+    "«Seil dit havet har vegger og taket er gull.» Det er nordøst i leia, forbi oss, der sola kommer fra om morgenen.",
+    "«Finn huset som sank, der lyset står på. Hils pent, og så er det best du får gå.» Det er i sørvest, mellom oss og Vardholmen."
+   ],
+   "do": [
+    {
+     "set": "m11_sanna"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvordan vet jeg at jeg er framme?",
+     "goto": "framme"
+    }
+   ]
+  },
+  "framme": {
+   "text": [
+    "Du slutter å lure på det."
+   ]
+  },
+  "sjekk": {
+   "text": [
+    "Har du begynt å samle? Syng for meg det du har."
+   ],
+   "choices": [
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_1"
+      },
+      {
+       "flag": "vers_2"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_1"
+      },
+      {
+       "flag": "vers_3"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_2"
+      },
+      {
+       "flag": "vers_3"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_1"
+      },
+      {
+       "flag": "vers_5"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_2"
+      },
+      {
+       "flag": "vers_5"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Syng det du har.",
+     "if": [
+      {
+       "flag": "vers_3"
+      },
+      {
+       "flag": "vers_5"
+      }
+     ],
+     "do": [
+      {
+       "set": "tre_vers"
+      },
+      {
+       "set": "umaloya_synlig"
+      }
+     ],
+     "goto": "tre"
+    },
+    {
+     "text": "Jeg har ikke nok ennå.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tre": {
+   "text": [
+    "Tre vers. Kjente du vannet? Det ble flatt helt ut til skjæret.",
+    "Med tre vers kan man få øye på Umåløya. Lengst nordvest, der kartet er tomt. Den er bare der for folk som ikke trenger å vite hvor.",
+    "Finn resten. Og hils når du kommer dit."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "seks": {
+   "text": [
+    "Alle seks. Bestemor hadde bare fire. Hør på det, det er nesten en veg.",
+    "Det siste har ingen her. Det står på Umåløya. Dra dit nå. Ikke let. Bare seil nordvest til du er der."
+   ],
+   "do": [
+    {
+     "set": "seks_vers"
+    },
+    {
+     "set": "umaloya_synlig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvor fører visa, Sanna?",
+     "goto": "forer"
+    }
+   ]
+  },
+  "forer": {
+   "text": [
+    "Til et sted vi fant på. Bestemor sa at det måtte være stort nok til at ingen kunne komme til enden av det. Hun sa at det en dag ville trenges, til noen som ikke har noe sted å være."
+   ]
+  },
+  "hub": {
+   "text": [
+    "Sett deg på kanten. Beina i vannet. Det biter ikke her."
+   ],
+   "choices": [
+    {
+     "text": "Er det flere vers av visa?",
+     "if": {
+      "quest_done": "m11",
+      "quest_not": "s24"
+     },
+     "do": [
+      {
+       "quest": [
+        "s24",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "visa"
+    },
+    {
+     "text": "Hva er det med fela di?",
+     "if": {
+      "quest_done": "m11",
+      "quest_not": "s16"
+     },
+     "do": [
+      {
+       "quest": [
+        "s16",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "fele"
+    },
+    {
+     "text": "Jeg fant en streng.",
+     "if": {
+      "quest_active": "s16",
+      "has": [
+       "fiolinstreng",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "fiolinstreng",
+        1
+       ]
+      },
+      {
+       "set": "s16_ferdig"
+      }
+     ],
+     "goto": "fele_ferdig"
+    },
+    {
+     "text": "Syng noe for meg.",
+     "do": [
+      {
+       "sanity": 6
+      },
+      {
+       "hours": 1
+      }
+     ],
+     "goto": "syng"
+    },
+    {
+     "text": "Ha det, Sanna.",
+     "goto": null
+    }
+   ]
+  },
+  "visa": {
+   "text": [
+    "Sju. Å! Unnskyld. Vi pleier ikke å si det.",
+    "Méd-visa. Folk på øyene har ett vers hver. Halvard, Berit, Gudrun, Åse, Krogh på vraket. Og ei på Nullholmen som later som hun ikke husker det.",
+    "Få Åses vers først, hun sitter rett her borte. Kom til meg når du har tre."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fele": {
+   "text": [
+    "Kvinten røk i fjor. Jeg har latt den henge. Men om natta spiller noen på den likevel, og da er kvinten der.",
+    "På Hvalgrava er det noe som nynner. Kanskje det er en streng."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fele_ferdig": {
+   "text": [
+    "Den er varm. Den har spilt helt alene der ute. Hør! Nå er den hjemme.",
+    "I natt lå fela stille. Jeg savnet det litt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "syng": {
+   "text": [
+    "Hun synger uten ord. Vannet legger seg. For en stund er det ingenting under deg annet enn vann."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

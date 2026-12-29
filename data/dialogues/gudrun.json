@@ -1,0 +1,336 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m08",
+     "s2"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m09",
+     "s2"
+    ],
+    "has": [
+     "klokkeknebel",
+     1
+    ]
+   },
+   "node": "knebel"
+  },
+  {
+   "if": {
+    "quest": [
+     "m10",
+     "s2"
+    ]
+   },
+   "node": "farvel"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Kvinnen peker på øret sitt, rister på hodet og tar fram ei tavle. Krittet går fort.",
+    "«JEG ER DØV. DET ER EN FORDEL.»"
+   ],
+   "choices": [
+    {
+     "text": "Skriv: Hvorfor teller du ikke kirkegjengerne?",
+     "goto": "teller"
+    }
+   ]
+  },
+  "teller": {
+   "text": [
+    "«TELLER KNAGGER. FOLK LYVER. FRAKKER DRYPPER.»",
+    "«ALLTID EN FOR MYE. DEN SITTER BAKERST. SNILL. SKUMMEL. SYNGER, SER JEG. PUSTER IKKE.»",
+    "Hun pusser tavla med ermet og skriver igjen, mindre denne gangen.",
+    "«PRESTEN HØRER DEN. DET ER DET SOM ER GALT MED HAM.»"
+   ],
+   "do": [
+    {
+     "set": "m08_gudrun"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk.",
+     "goto": null
+    }
+   ]
+  },
+  "knebel": {
+   "text": [
+    "Hun ser på knebelen i hendene dine og blir hvit. Så skriver hun, og krittet knekker.",
+    "«GI MEG. JEG GRAVER DEN NED DER INGEN HØRER. JEG HØRER JO INGENTING.»"
+   ],
+   "choices": [
+    {
+     "text": "Gi henne knebelen.",
+     "do": [
+      {
+       "take": [
+        "klokkeknebel",
+        1
+       ]
+      },
+      {
+       "set": "knebel_gudrun"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "knebel_ja"
+    },
+    {
+     "text": "Elias vil ha den i tårnet.",
+     "goto": "knebel_nei"
+    }
+   ]
+  },
+  "knebel_ja": {
+   "text": [
+    "«BRA. NÅ BLIR DET STILLE FOR DERE ANDRE OGSÅ. DERE KOMMER TIL Å LIKE DET.»",
+    "«PRESTEN VIL HA DEG I KIRKA I NATT. IKKE SETT DEG BAKERST.»"
+   ]
+  },
+  "knebel_nei": {
+   "text": [
+    "«PRESTEN VIL SÅ MYE.»"
+   ]
+  },
+  "farvel": {
+   "text": [
+    "Hun har ventet på deg på kaia. Tavla er allerede skrevet.",
+    "«PÅ TARAVÆRET HAR DET ALDRI HENTET NOEN. SPØR HVORFOR.»",
+    "Under har hun skrevet med mindre bokstaver: «DU ER MODIG. DET SYNES PÅ RYGGEN.»"
+   ],
+   "do": [
+    {
+     "set": "m10_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Skriv: Takk, Gudrun.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«JA?»"
+   ],
+   "choices": [
+    {
+     "text": "Gi henne brevet.",
+     "if": {
+      "quest_active": "s01",
+      "not_flag": "post_gudrun"
+     },
+     "do": [
+      {
+       "set": "post_gudrun"
+      }
+     ],
+     "goto": "brev"
+    },
+    {
+     "text": "Skriv: Kan du et vers av ei vise?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_3"
+     },
+     "do": [
+      {
+       "set": "vers_3"
+      },
+      {
+       "note": "n_v3"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Skriv: Har du mistet noe?",
+     "if": {
+      "quest_done": "m08",
+      "quest_not": "s13"
+     },
+     "do": [
+      {
+       "quest": [
+        "s13",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "tavle"
+    },
+    {
+     "text": "Gi henne den gamle tavla.",
+     "if": {
+      "quest_active": "s13",
+      "has": [
+       "gudruns_tavle",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "gudruns_tavle",
+        1
+       ]
+      },
+      {
+       "set": "s13_ferdig"
+      }
+     ],
+     "goto": "tavle_ferdig"
+    },
+    {
+     "text": "Skriv: Hva er det med støvlene i vika?",
+     "if": {
+      "quest_done": "m08",
+      "quest_not": "s21"
+     },
+     "do": [
+      {
+       "quest": [
+        "s21",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "stovler"
+    },
+    {
+     "text": "Gi henne støvelen.",
+     "if": {
+      "quest_active": "s21",
+      "has": [
+       "pusset_stovel",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "pusset_stovel",
+        1
+       ]
+      },
+      {
+       "set": "s21_ferdig"
+      }
+     ],
+     "goto": "stovler_ferdig"
+    },
+    {
+     "text": "Skriv: Når ble du døv?",
+     "goto": "dov"
+    },
+    {
+     "text": "Vink farvel.",
+     "goto": null
+    }
+   ]
+  },
+  "dov": {
+   "text": [
+    "«1911. NOVEMBER. HELE ØYA HØRTE KLOKKA. JEG STO NÆRMEST.»",
+    "«DET SISTE JEG HØRTE, VAR EI JENTE SOM SANG. PENT. LITT SURT.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "brev": {
+   "text": [
+    "Hun leser brevet, ler lydløst og snur det mot deg. «Kjære Gudrun, hører du meg nå?» Det er undertegnet av ingen.",
+    "«HVER HØST,» skriver hun. «NEI, SVARER JEG. NEI.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "Hun skriver uten å nøle, med pen skrift: «Hør klokka som tier, og styr dit den var, for den som vil spørre, må tåle et svar.»",
+    "«MORS VERS. JEG KJENNER DET I HENDENE NÅR JEG SKRIVER.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tavle": {
+   "text": [
+    "«MISTET EI TAVLE PÅ SJØEN. FOLK HAR SETT DEN I DØDMANNSVIKA. NOEN HAR SVART PÅ DEN. JEG VIL VITE HVA DEN SVARTE.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tavle_ferdig": {
+   "text": [
+    "Hun leser svaret under sitt eget. «Hvorfor ikke.» Hun står lenge.",
+    "«DET ER ET RIMELIG SPØRSMÅL,» skriver hun til slutt. Så knuser hun tavla mot kneet."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "stovler": {
+   "text": [
+    "«TOLV PAR. PUSSET HVER NATT. TA MED EN. JEG KJENNER SKOKREM.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "stovler_ferdig": {
+   "text": [
+    "Hun lukter på læret, og gnir med fingeren.",
+    "«IKKE SKOKREM. SPYTT. NOEN HAR SETT MAMMAEN SIN GJØRE DET.»",
+    "Hun setter støvelen pent ved døra, som til noen som kommer hjem seint."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

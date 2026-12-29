@@ -1,0 +1,112 @@
+{
+ "start": [
+  {
+   "node": "start"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "text": [
+    "To gutter sitter på skjæret i samme genser. Rundt dem er det slått en fullkommen sirkel i steinen. Langt ute går noe høyt på to bein forbi, og stanser.",
+    "Begge ser opp samtidig. «Er du kommet for å hente meg?»"
+   ],
+   "choices": [
+    {
+     "text": "Spør: Hvor mange båter er det i havna hjemme?",
+     "goto": "baater"
+    },
+    {
+     "text": "Spør: Hva liker bestemor å synge?",
+     "goto": "synge"
+    },
+    {
+     "text": "Spør: Er dere redde?",
+     "goto": "redde"
+    }
+   ]
+  },
+  "baater": {
+   "text": [
+    "Den venstre: «Fire. Og én til som ikke er der ennå. Fem og tjue skritt mellom dem.»",
+    "Den høyre: «Jeg ... jeg vet ikke lenger. Jeg telte så lenge at det gikk i stykker.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "velg"
+    }
+   ]
+  },
+  "synge": {
+   "text": [
+    "Den venstre: «Bestemor Magda Torvik, født 1861, synger 'Kjærringa med staven'.»",
+    "Den høyre: «Hun synger ikke. Hun skjenner i takt.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "velg"
+    }
+   ]
+  },
+  "redde": {
+   "text": [
+    "Den venstre: «Ja. Jeg er redd.» Han sier det tydelig og pent.",
+    "Den høyre svarer ikke. Han holder seg fast i genseren din, og nesa hans renner."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "velg"
+    }
+   ]
+  },
+  "velg": {
+   "text": [
+    "Det er bare plass til én til i båten. Det kjennes plutselig veldig sikkert."
+   ],
+   "choices": [
+    {
+     "text": "Spør om noe mer.",
+     "goto": "start"
+    },
+    {
+     "text": "Ta med den venstre.",
+     "do": [
+      {
+       "set": "nils_feil"
+      },
+      {
+       "sanity": -12
+      }
+     ],
+     "goto": "feil"
+    },
+    {
+     "text": "Ta med den høyre.",
+     "do": [
+      {
+       "set": "nils_rett"
+      },
+      {
+       "sanity": 8
+      }
+     ],
+     "goto": "rett"
+    }
+   ]
+  },
+  "feil": {
+   "text": [
+    "Han går rett om bord og setter seg midt på tofta. Han veier akkurat så mye at båten ligger helt vannrett.",
+    "Bak dere roper den andre. Så roper han lavere. Så teller han."
+   ]
+  },
+  "rett": {
+   "text": [
+    "Han kommer om bord, snubler, slår kneet og griner høyt. Det er en vidunderlig lyd.",
+    "Den andre blir sittende. Han vinker. Så legger han seg ned i midten av sirkelen, som en brikke som settes tilbake i eska."
+   ]
+  }
+ }
+}

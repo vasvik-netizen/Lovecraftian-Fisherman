@@ -1,0 +1,446 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m08",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m08",
+     "s4"
+    ]
+   },
+   "node": "grav"
+  },
+  {
+   "if": {
+    "quest": [
+     "m09",
+     "s2"
+    ],
+    "has": [
+     "klokkeknebel",
+     1
+    ]
+   },
+   "node": "knebel"
+  },
+  {
+   "if": {
+    "quest": [
+     "m10",
+     "s1"
+    ],
+    "time": "natt"
+   },
+   "node": "nattverd"
+  },
+  {
+   "if": {
+    "quest": [
+     "m10",
+     "s1"
+    ]
+   },
+   "node": "kveld"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Velkommen til Guds hus. Vi er mange i dag."
+   ],
+   "choices": [
+    {
+     "text": "Kirka er tom.",
+     "goto": "tom"
+    },
+    {
+     "text": "Navnet ditt står i registeret på Skjelvøya.",
+     "goto": "register"
+    }
+   ]
+  },
+  "tom": {
+   "text": [
+    "Ja, det er slik det ser ut herfra."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "register"
+    }
+   ]
+  },
+  "register": {
+   "text": [
+    "Så det kommer altså en dag og spør. Jeg har ventet på det. Jeg skrev under, ja. For de som ikke hadde noen å begrave.",
+    "Jeg tenkte at oppstandelsen måtte ha en metode. Det er en forferdelig tanke for en prest. Særlig når den virker.",
+    "Spør Gudrun om kirkegjengerne. Hun er døv og ser klarere enn oss andre. Se på grava ytterst på kirkegården etterpå. Så skal du få svar."
+   ],
+   "do": [
+    {
+     "set": "m08_elias"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg kommer tilbake.",
+     "goto": null
+    }
+   ]
+  },
+  "grav": {
+   "text": [
+    "Du har sett den. Elleve meter."
+   ],
+   "choices": [
+    {
+     "text": "Hvem er den til?",
+     "goto": "hvem"
+    }
+   ]
+  },
+  "hvem": {
+   "text": [
+    "Til den. Han under. Den har spurt meg hva som skjer med dem vi legger i jorda. Jeg forklarte. Da ville den også ha en.",
+    "Jeg vet ikke om den ønsker å dø. Jeg tror den ønsker å være noe som kan.",
+    "Men den kommer til gudstjeneste, og den kaller på folk med klokka som sank. Hent knebelen, så blir det kanskje stille. Klokkegropa ligger rett vest for øya."
+   ],
+   "do": [
+    {
+     "set": "m08_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Er du på vår side, Elias?",
+     "goto": "side"
+    },
+    {
+     "text": "Jeg henter den.",
+     "goto": null
+    }
+   ]
+  },
+  "side": {
+   "text": [
+    "Jeg er på sida til dem som står utenfor. Det er bare blitt så mange av dem."
+   ]
+  },
+  "knebel": {
+   "text": [
+    "Du har den! Fem generasjoner ble døpt til den lyden.",
+    "La meg henge den i tårnet igjen. Da kan vi ringe dem hjem. Eller ringe dem bort. Jeg har ikke bestemt meg."
+   ],
+   "choices": [
+    {
+     "text": "Den er din. Ring dem bort.",
+     "do": [
+      {
+       "take": [
+        "klokkeknebel",
+        1
+       ]
+      },
+      {
+       "set": "knebel_elias"
+      }
+     ],
+     "goto": "knebel_ja"
+    },
+    {
+     "text": "Gudrun skal ha den.",
+     "goto": "knebel_nei"
+    }
+   ]
+  },
+  "knebel_ja": {
+   "text": [
+    "Takk. Jeg skal ringe når det er tåke. Hører du den, så styr mot den. Den er i hvert fall ekte.",
+    "Kom i natt. Det blir gudstjeneste. Dørene skal stå åpne."
+   ]
+  },
+  "knebel_nei": {
+   "text": [
+    "Ja. Hun kommer til å gjemme den godt. Det er kanskje det klokeste. Kom i natt likevel. Vi holder gudstjeneste, med eller uten klokke."
+   ]
+  },
+  "kveld": {
+   "text": [
+    "Kom når det er natt. Han kommer ikke før det er mørkt. Han er sjenert."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nattverd": {
+   "text": [
+    "Sitt. Ikke snu deg. De siste har satt seg.",
+    "Kalken går rundt. Det er sjøvann i den. Det har det vært siden i høst. Vinen blir til vann, her ute, det er den vegen det går.",
+    "Alle drikker, og så er vi det samme. Det er tanken. Den bak deg har drukket. Den venter på deg."
+   ],
+   "choices": [
+    {
+     "text": "Drikk.",
+     "do": [
+      {
+       "set": "m10_drakk"
+      },
+      {
+       "set": "m10_valgt"
+      },
+      {
+       "sanity": -20
+      },
+      {
+       "money": 50
+      }
+     ],
+     "goto": "drakk"
+    },
+    {
+     "text": "Hell det ut på golvet.",
+     "do": [
+      {
+       "set": "m10_helte"
+      },
+      {
+       "set": "m10_valgt"
+      },
+      {
+       "sanity": 10
+      }
+     ],
+     "goto": "helte"
+    },
+    {
+     "text": "Rekk kalken bakover.",
+     "do": [
+      {
+       "set": "m10_ga"
+      },
+      {
+       "set": "m10_valgt"
+      },
+      {
+       "sanity": -5
+      }
+     ],
+     "goto": "ga"
+    }
+   ]
+  },
+  "drakk": {
+   "text": [
+    "Det smaker av alle steder du har vært, og ett du ikke har vært ennå.",
+    "Ei hånd legger seg på skulderen din. Den er veldig forsiktig. Den måler ikke. For første gang måler den ikke.",
+    "Snakk med Gudrun før du reiser."
+   ]
+  },
+  "helte": {
+   "text": [
+    "Vannet renner oppover midtgangen og ut av døra. En etter en reiser de seg, de som ikke er her, og går pent etter.",
+    "Du har rett. Du har nok rett. Jeg skal låse døra i morgen. Snakk med Gudrun før du reiser."
+   ]
+  },
+  "ga": {
+   "text": [
+    "Du strekker kalken bakover uten å snu deg. Den blir tatt imot. Du hører noen svelge, feil veg.",
+    "«Takk,» sier noen med din stemme. Så er benken tom.",
+    "Ingen har bydd den noe før. Jeg aner ikke hva du har gjort. Snakk med Gudrun."
+   ]
+  },
+  "hub": {
+   "text": [
+    "Fred være med deg. Og med den."
+   ],
+   "choices": [
+    {
+     "text": "Har kirka noe å selge?",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Trenger du hjelp?",
+     "if": {
+      "quest_done": "m08",
+      "quest_not": "s12"
+     },
+     "do": [
+      {
+       "quest": [
+        "s12",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "tran"
+    },
+    {
+     "text": "Her er håkjerringa.",
+     "if": {
+      "quest_active": "s12",
+      "has": [
+       "haakjerring",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "haakjerring",
+        1
+       ]
+      },
+      {
+       "set": "s12_ferdig"
+      }
+     ],
+     "goto": "tran_ferdig"
+    },
+    {
+     "text": "Skal det ligge noe i den lange grava?",
+     "if": {
+      "quest_done": "m10",
+      "quest_not": "s11"
+     },
+     "do": [
+      {
+       "quest": [
+        "s11",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "elleve"
+    },
+    {
+     "text": "Jeg har noe på elleve meter.",
+     "if": {
+      "quest_active": "s11",
+      "has": [
+       "sildekonge",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "sildekonge",
+        1
+       ]
+      },
+      {
+       "set": "s11_ferdig"
+      }
+     ],
+     "goto": "elleve_ferdig"
+    },
+    {
+     "text": "Den er elleve meter, helt nøyaktig.",
+     "if": {
+      "quest_active": "s11",
+      "has": [
+       "varselkonge",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "varselkonge",
+        1
+       ]
+      },
+      {
+       "set": "s11_ferdig"
+      }
+     ],
+     "goto": "elleve_ferdig"
+    },
+    {
+     "text": "Tror du ennå, Elias?",
+     "goto": "tro"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "tro": {
+   "text": [
+    "Ja. Det er det som er problemet. Jeg ba om et svar i tretti år, og så fikk jeg et, og det var ikke fra ham jeg spurte."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tran": {
+   "text": [
+    "Lysene på gravene. De skal brenne på tran av håkjerring. Vi prøvde parafin, og da kom de og klaget. Høflig, men mange."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tran_ferdig": {
+   "text": [
+    "Et gammelt dyr. Den kan ha svømt her da kirka var et tre. Vi skal brenne den med respekt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "elleve": {
+   "text": [
+    "En sildekonge. Den kommer opp fra det djupeste om natta. Folk sier at den varsler ulykke. Jeg tror den er et bud. Eller et utkast.",
+    "Legger vi den i grava, har den der nede kanskje fått det den ba om. En begravelse. Det er det minste vi kan by på."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "elleve_ferdig": {
+   "text": [
+    "Den passer. Den passer helt perfekt.",
+    "Jeg holdt en kort tale. Jeg sa at ingen av oss visste hvor stor den var. Og havet ble stille, helt ut til streken. Jeg tror det var rørt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

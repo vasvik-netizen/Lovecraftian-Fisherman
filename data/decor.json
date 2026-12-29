@@ -1,0 +1,15 @@
+[
+ {"model":"lighthouse","island":"vardholmen","angle":336,"dist":0.6,"beam":true,"solid":true},
+ {"model":"bench","island":"vardholmen","angle":326,"dist":0.6},
+ {"model":"rowboat","island":"vardholmen","angle":255,"dist":0.93},
+ {"model":"boathouse","island":"vardholmen","angle":252,"dist":0.64,"solid":true},
+ {"model":"whale_carcass","island":"hvalgrava","angle":30,"dist":0.55},
+ {"model":"whale_carcass","island":"hvalgrava","angle":300,"dist":0.5},
+ {"model":"whale_carcass","island":"skjelvoya","angle":272,"dist":0.93},
+ {"model":"sea_idol","island":"passergrunnen","angle":20,"dist":0.3},
+ {"model":"grave","island":"klokkaroya","angle":100,"dist":0.62},
+ {"model":"grave","island":"klokkaroya","angle":104,"dist":0.62},
+ {"model":"grave","island":"klokkaroya","angle":108,"dist":0.62},
+ {"model":"birch_dead","island":"umaloya","angle":0,"dist":0.13},
+ {"model":"sea_idol","island":"taravaeret","angle":60,"dist":0.6}
+]

@@ -1,0 +1,482 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_active": "m13",
+    "flag": "nils_feil"
+   },
+   "node": "nils_feil"
+  },
+  {
+   "if": {
+    "quest": [
+     "m13",
+     "s3"
+    ]
+   },
+   "node": "nils_rett"
+  },
+  {
+   "if": {
+    "quest": [
+     "m12",
+     "s2"
+    ]
+   },
+   "node": "savnet"
+  },
+  {
+   "if": {
+    "quest": [
+     "m01",
+     "s1"
+    ]
+   },
+   "node": "velkommen"
+  },
+  {
+   "if": {
+    "quest": [
+     "m01",
+     "s4"
+    ]
+   },
+   "node": "fangst"
+  },
+  {
+   "if": {
+    "quest_active": "m13"
+   },
+   "node": "venter"
+  },
+  {
+   "if": {
+    "time": "natt"
+   },
+   "node": "kveld"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "velkommen": {
+   "text": [
+    "Vi har stengt. Nei, vent. Snu deg mot lyset.",
+    "Herregud. Du har haka til Signe."
+   ],
+   "choices": [
+    {
+     "text": "Jeg leter etter henne. Hun skrev til meg.",
+     "goto": "brevet"
+    },
+    {
+     "text": "Hvem er du?",
+     "goto": "hvem"
+    }
+   ]
+  },
+  "hvem": {
+   "text": [
+    "Magda Torvik. Jeg eier butikken, kaffen og gjelda til de fleste. Og du er en Aarvik, for ingen andre står i døra og drypper på akkurat den måten."
+   ],
+   "choices": [
+    {
+     "text": "Signe skrev til meg.",
+     "goto": "brevet"
+    }
+   ]
+  },
+  "brevet": {
+   "text": [
+    "Skrev til deg. Når da?",
+    "Femten år er lang tid i posten. Selv for Ellen."
+   ],
+   "choices": [
+    {
+     "text": "Brevet er tre uker gammelt.",
+     "goto": "tre_uker"
+    }
+   ]
+  },
+  "tre_uker": {
+   "text": [
+    "Da skal du gjøre som jeg sier. Du legger det brevet innerst i lomma, og du leser det ikke høyt i nærheten av sjøen.",
+    "Båten hennes, Terna, kom inn i september. Alene. Den var nytjæret, og snørene var våte. Jørn har den på slippen. Han har ikke turt å ta betalt for plassen.",
+    "Vil du bli her, må du leve av noe. Jeg kjøper fisk. Jeg kjøper ikke historier."
+   ],
+   "do": [
+    {
+     "set": "m01_magda"
+    },
+    {
+     "give": [
+      "signes_brev",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk, Magda.",
+     "goto": null
+    }
+   ]
+  },
+  "fangst": {
+   "text": [
+    "Få se. Ja. Det er fisk, ikke noe tull med den.",
+    "Tell den på disken, ikke om bord. Det er en regel, og jeg spøker ikke, for det er dårlig for forretningen.",
+    "Halvard på fyret har sett lys i båten din. Gå opp til ham før det blir kveld. Han kjente Signe bedre enn han vil si."
+   ],
+   "do": [
+    {
+     "set": "m01_levert"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hva slags regel er det?",
+     "goto": "regel"
+    },
+    {
+     "text": "Jeg går til Halvard.",
+     "goto": null
+    }
+   ]
+  },
+  "regel": {
+   "text": [
+    "På land kan du telle alt du vil. Jeg gjør ikke annet. Men ute på sjøen lar vi det være.",
+    "Mannen min telte sild. Han kom til fire hundre. Så hørte vi noen si «fire hundre og én»."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "savnet": {
+   "text": [
+    "Han var i senga klokka åtte. Jeg sjekket. Klokka ni var senga redd opp.",
+    "Nils har aldri redd opp ei seng i hele sitt liv.",
+    "Han telte båter fra Minnesteinen om kveldene. Jeg syntes det var bra for regninga hans. Jeg syntes det var bra."
+   ],
+   "do": [
+    {
+     "set": "m12_magda"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg finner ham.",
+     "goto": "finn"
+    }
+   ]
+  },
+  "finn": {
+   "text": [
+    "Du er en Aarvik. Dere finner ting. Det er det å la dem ligge dere aldri har fått til.",
+    "Gå nå. Jeg skal ha kakao klar. Jeg skal ha den klar hver kveld."
+   ]
+  },
+  "venter": {
+   "text": [
+    "Jeg har kakao på ovnen. Ikke stå her."
+   ],
+   "choices": [
+    {
+     "text": "Jeg trenger varer.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg går.",
+     "goto": null
+    }
+   ]
+  },
+  "nils_rett": {
+   "text": [
+    "Nils! Å, din forferdelige, elendige, velsignede unge.",
+    "Kjenn på ham. Han har snørr. Han har ulike sokker. Han er helt håpløs."
+   ],
+   "do": [
+    {
+     "set": "nils_hjemme"
+    },
+    {
+     "take": [
+      "nils_hefte",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Han vet ikke hvor mange båter det er.",
+     "goto": "glemt"
+    }
+   ]
+  },
+  "glemt": {
+   "text": [
+    "Bra. Han skal få bli noe annet. Han kan bli maler. De trenger ikke å kunne noen verdens ting.",
+    "Vent. Heftet hans. Det står noe bakpå om «Fremad». Det var skipet til Signe. Reidar Krogh bor i vrakene der ute. Han er gal, men han er vår."
+   ]
+  },
+  "nils_feil": {
+   "text": [
+    "Nils. Der er du. Å, takk.",
+    "Du har så ren krage."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "nils_feil_x"
+    }
+   ]
+  },
+  "nils_feil_x": {
+   "text": [
+    "Hei, bestemor. Du er 164 centimeter."
+   ],
+   "speaker": "nils",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "nils_feil_xx"
+    }
+   ]
+  },
+  "nils_feil_xx": {
+   "text": [
+    "Ja. Ja, det er jeg vel. Kom inn, gutten min. Kom inn, da."
+   ],
+   "do": [
+    {
+     "set": "nils_hjemme"
+    },
+    {
+     "take": [
+      "nils_hefte",
+      1
+     ]
+    },
+    {
+     "sanity": -15
+    }
+   ],
+   "choices": [
+    {
+     "text": "Magda ...",
+     "goto": "ikke_si"
+    }
+   ]
+  },
+  "ikke_si": {
+   "text": [
+    "Ikke si noe. Jeg er butikkdame. Jeg ser når jeg får feil vare.",
+    "Jeg tar den likevel. Hører du? Jeg tar den likevel.",
+    "Heftet hans har noe om «Fremad» bakpå. Reidar Krogh på Villskjera kjenner det skipet. Gå og gjør ferdig det du kom for."
+   ]
+  },
+  "kveld": {
+   "text": [
+    "Det er sent. Hvis du skal handle, så handle. Og lukk døra ordentlig."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Torvik Landhandel. Kontant eller med dårlig samvittighet."
+   ],
+   "choices": [
+    {
+     "text": "Jeg har fisk å selge.",
+     "do": [
+      {
+       "open": "market"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg vil handle.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Skylder Signe deg penger?",
+     "if": {
+      "quest_done": "m01",
+      "quest_not": "s02"
+     },
+     "do": [
+      {
+       "quest": [
+        "s02",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "gjeld"
+    },
+    {
+     "text": "Jeg vil betale Signes gjeld.",
+     "if": {
+      "quest_active": "s02",
+      "money": 400
+     },
+     "do": [
+      {
+       "money": -400
+      },
+      {
+       "set": "s02_ferdig"
+      }
+     ],
+     "goto": "gjeld_betalt"
+    },
+    {
+     "text": "Trenger du hjelp med noe?",
+     "if": {
+      "quest_done": "m02",
+      "quest_not": "s03"
+     },
+     "do": [
+      {
+       "quest": [
+        "s03",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "hummer"
+    },
+    {
+     "text": "Her er hummeren.",
+     "if": {
+      "quest_active": "s03",
+      "has": [
+       "hummer",
+       2
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "hummer",
+        2
+       ]
+      },
+      {
+       "set": "s03_ferdig"
+      }
+     ],
+     "goto": "hummer_ferdig"
+    },
+    {
+     "text": "Hvordan har Nils det?",
+     "if": {
+      "flag": "nils_hjemme"
+     },
+     "goto": "nils_naa"
+    },
+    {
+     "text": "Fortell om stedet.",
+     "goto": "stedet"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "stedet": {
+   "text": [
+    "Nattværet. Det heter ikke det på papiret. På papiret heter det ingenting, for det finnes ikke noe papir. Det har vi sørget for.",
+    "Skjelvøya i vest lukter penger. Klokkarøya lukter røkelse. Taraværet lukter tare, og der er folk enten kloke eller fulle. Nordover har du ikke noe å gjøre."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gjeld": {
+   "text": [
+    "Fire hundre kroner. Mest snor.",
+    "Ei jente som kjøper seks hundre favner snor på ei uke, og aldri spør om prisen. Jeg skulle ha nektet henne. I stedet ga jeg rabatt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gjeld_betalt": {
+   "text": [
+    "Da er boka gjort opp. Her. Hun satte igjen denne som pant.",
+    "Og ta arket fra kontoen hennes. Les den siste linja når du er alene. Eller helst når du ikke er det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hummer": {
+   "text": [
+    "Gamle Peder skal begraves på lørdag. Han har bedt om hummer til kaffen. Han kommer innom og minner meg på det.",
+    "Nei, han er død. Det er det jeg sier. To hummer, så gir han seg kanskje."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hummer_ferdig": {
+   "text": [
+    "Fine dyr. Peder blir fornøyd.",
+    "Han sto her i går og målte disken med hendene. Jeg sa: «Peder, dette er ikke din butikk.» Og så ble han så lei seg, stakkar."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nils_naa": {
+   "text": [
+    "Han spiser. Han sover. Mer ber jeg ikke om."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

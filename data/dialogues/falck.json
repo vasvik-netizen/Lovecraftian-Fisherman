@@ -1,0 +1,273 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m17",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m18",
+     "s4"
+    ]
+   },
+   "node": "oppgjor"
+  },
+  {
+   "if": {
+    "flag": "falck_vendt"
+   },
+   "node": "vendt"
+  },
+  {
+   "if": {
+    "flag": "falck_fiende"
+   },
+   "node": "fiende"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Aarvik. Presis. Sett Dem, kaffen er akkurat 60 grader.",
+    "De har søsterens hender. Unnskyld. Jeg legger merke til slikt. Det er blitt en uvane."
+   ],
+   "choices": [
+    {
+     "text": "Hvor er Signe?",
+     "goto": "signe"
+    },
+    {
+     "text": "Hva er det dere driver med her?",
+     "goto": "driver"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "Hun er 99 prosent ferdig. Hun beskrev seg selv, og hun gjorde det strålende, men det mangler noe. Bare den som kjente henne som barn, kan fylle det ut."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "driver"
+    }
+   ]
+  },
+  "driver": {
+   "text": [
+    "Alle har mistet noen, Aarvik. Vi godtar det fordi vi er dårlige til å notere.",
+    "Jeg hadde en sønn. Aksel. Han falt av kaia her i 1910. Hadde jeg visst alt om ham da, hver centimeter, hver tanke, ville han ikke ha vært borte. Bare forlagt.",
+    "Når kartet er komplett, kan ingenting forsvinne mer. Det gjenstår ett punkt. Vi trenger en Aarvik til å lodde det. Se Dem om. Snakk med folkene. Bli overbevist."
+   ],
+   "do": [
+    {
+     "set": "m17_falck"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg ser meg om.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "De er velkommen overalt unntatt der det er låst. Det er av hensyn til orden."
+   ],
+   "choices": [
+    {
+     "text": "Fortell om sønnen din.",
+     "goto": "sonn"
+    },
+    {
+     "text": "Hvor mange jobber her?",
+     "goto": "jobber"
+    },
+    {
+     "text": "Ha det, kaptein.",
+     "goto": null
+    }
+   ]
+  },
+  "sonn": {
+   "text": [
+    "132 centimeter. 29 kilo. Han hadde lyst hår med virvel til venstre. Han likte ...",
+    "Han likte ... Jeg har det notert et sted."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "jobber": {
+   "text": [
+    "To. Og Nummer Ni, og de andre numrene."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "oppgjor": {
+   "text": [
+    "De har vært i Brevrommet. Petra. Ja, det måtte bli Petra.",
+    "Så da vet De at hun ikke skrev til Dem. Men tenk på hvor mye arbeid den har lagt ned! Femten år! Hvem har noen gang gjort noe slikt for Dem?"
+   ],
+   "choices": [
+    {
+     "text": "Den lærte seg å savne meg for å lokke meg hit.",
+     "goto": "lokke"
+    },
+    {
+     "text": "Hvordan var han da han lo, Aksel?",
+     "goto": "lo"
+    },
+    {
+     "text": "Vis ham bildet av sønnen.",
+     "if": {
+      "has": [
+       "falcks_foto",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "falcks_foto",
+        1
+       ]
+      }
+     ],
+     "goto": "foto"
+    }
+   ]
+  },
+  "lokke": {
+   "text": [
+    "Er det ikke det kjærlighet er? Noen som øver?"
+   ],
+   "choices": [
+    {
+     "text": "Hvordan var han da han lo, Aksel?",
+     "goto": "lo"
+    },
+    {
+     "text": "Nei. Og jeg skal brenne kartet ditt.",
+     "do": [
+      {
+       "set": "falck_fiende"
+      }
+     ],
+     "goto": "fiende_ny"
+    }
+   ]
+  },
+  "lo": {
+   "text": [
+    "Han ... Det var en lys latter.",
+    "Nei. Det var det jeg skrev. «Lys latter.» Jeg husker at jeg skrev det."
+   ],
+   "choices": [
+    {
+     "text": "Du målte ham til du glemte ham.",
+     "do": [
+      {
+       "set": "falck_vendt"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vendt_ny"
+    },
+    {
+     "text": "Da er han borte, Falck. Gi opp.",
+     "do": [
+      {
+       "set": "falck_fiende"
+      }
+     ],
+     "goto": "fiende_ny"
+    }
+   ]
+  },
+  "foto": {
+   "text": [
+    "Hvor fant De ... Han lager grimase. Se. Han stakk ut tunga akkurat da fotografen telte.",
+    "Det hadde jeg glemt. Det står ikke i papirene. Han var umulig å fotografere. Han var helt umulig, den ungen!"
+   ],
+   "do": [
+    {
+     "set": "falck_vendt"
+    },
+    {
+     "set": "falck_foto"
+    },
+    {
+     "sanity": 8
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "vendt_ny"
+    }
+   ]
+  },
+  "vendt_ny": {
+   "text": [
+    "Han går her ennå, vet De. Aksel. I Loddtårnet. Jeg måler ham hver bursdag. Han sier «takk, far».",
+    "Ta kartet. Dra til Marbakken. Når De er der, så si til den at jeg angrer bestillingen. Nei. Si at det var min feil. At jeg beskrev ham så dårlig.",
+    "Jeg skal gå opp i tårnet nå. Vi skal ikke måle noe. Vi skal bare sitte der litt."
+   ]
+  },
+  "fiende_ny": {
+   "text": [
+    "Som De vil. De kommer til å dra dit uansett, for De tåler ikke et blankt felt. Ingen Aarvik har noen gang gjort det.",
+    "Når De er der ute og hører stemmen hennes, så husk at det var jeg som var ærlig om hva jeg ville."
+   ]
+  },
+  "vendt": {
+   "text": [
+    "Vi spilte ludo i går. Han vant. Jeg tror han jukset. Tenk det! Han jukset."
+   ],
+   "choices": [
+    {
+     "text": "Er bildet kommet på veggen?",
+     "if": {
+      "flag": "falck_foto"
+     },
+     "goto": "bilde"
+    },
+    {
+     "text": "Ha det, Aksel.",
+     "goto": null
+    }
+   ]
+  },
+  "bilde": {
+   "text": [
+    "Rett over kartbordet. Med tunga ute. Han så på det lenge, og så gjorde han det samme. Helt av seg selv."
+   ]
+  },
+  "fiende": {
+   "text": [
+    "Vi ses når det er ferdig, Aarvik."
+   ]
+  }
+ }
+}

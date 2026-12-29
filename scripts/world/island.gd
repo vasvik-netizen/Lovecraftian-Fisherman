@@ -1,0 +1,220 @@
+class_name Island
+extends Node3D
+## Bygger én øy: terreng, planter, havn, folk og funnsteder.
+
+var d: Dictionary
+var world: Node3D
+var near := Node3D.new()      # detaljer som bare vises tett på
+var mid := Node3D.new()       # trær, hus
+var low: MeshInstance3D
+var high: MeshInstance3D
+var rng := RandomNumberGenerator.new()
+var blocked := []             # [Vector2, radius] der det ikke skal vokse noe
+
+func build(data: Dictionary, w: Node3D) -> void:
+	d = data
+	world = w
+	rng.seed = int(d.seed)
+	add_child(near)
+	add_child(mid)
+	high = _mesh(1)
+	low = _mesh(4)
+	for h in Data.list("harbors"):
+		if h.island == d.id: _harbor(h)
+	for o in Data.list("decor"):
+		if o.island == d.id: _decor(o)
+	for p in Data.list("pois"):
+		if p.get("island", "") == d.id: _block(Terrain.place(d.id, p.angle, p.dist), 5.0)
+	for p in Data.list("npcs"):
+		if p.get("island", "") == d.id: _block(Terrain.place(d.id, p.angle, p.dist), 3.0)
+	_scatter()
+
+func _mesh(step: int) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	m.mesh = Terrain.mesh(d.id, step)
+	m.material_override = world.terrain_mat
+	add_child(m)
+	return m
+
+func _block(p: Vector3, r: float) -> void:
+	blocked.append([Vector2(p.x, p.z), r])
+
+func update(cam: Vector3) -> void:
+	var q: float = Vector2(cam.x - d.x, cam.z - d.z).length() - d.radius
+	var s: float = [0.7, 1.0, 1.4][Settings.q()]
+	high.visible = q < 260.0 * s
+	low.visible = not high.visible
+	near.visible = q < 110.0 * s
+	mid.visible = q < 750.0 * s
+
+func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false, scale := 1.0) -> Node3D:
+	var n := Models.make(model)
+	parent.add_child(n)
+	n.global_position = pos
+	n.rotation.y = yaw
+	n.scale = Vector3.ONE * scale
+	if solid: Models.collider(n)
+	return n
+
+func _decor(o: Dictionary) -> void:
+	var p := Terrain.place(d.id, o.angle, o.dist)
+	var n := put(o.model, p, deg_to_rad(-o.angle) + PI, mid, o.get("solid", false) or o.model == "whale_carcass")
+	_block(p, 7.0)
+	if o.get("beam", false): world.add_beam(n)
+
+const FRONT := {"boathouse": 10.2, "church": 8.6, "tavern": 7.4, "lighthouse": 5.4}
+
+# --- Havn --------------------------------------------------------------------
+func _harbor(h: Dictionary) -> void:
+	var out := Terrain.dir(h.angle)
+	var o3 := Vector3(out.x, 0, out.y)
+	var side := Vector3(-out.y, 0, out.x)
+	var rr := minf(34.0, d.radius * 0.24)
+	var c := Terrain.place(d.id, h.angle, 1.0 - rr * 0.95 / d.radius)
+	_block(c, rr * 1.15)
+	# Finn strandlinja og bygg kaia utover til det er dypt nok.
+	var p := c
+	while Terrain.height(p.x, p.z) > 1.15 and p.distance_to(c) < 120.0: p += o3
+	var yaw := atan2(-out.x, -out.y)
+	var start := p - o3 * 3.0
+	var k := 0
+	var q := start
+	while k < 14:
+		q = start + o3 * (k * 4.0)
+		q.y = 0.0
+		put("pier_section", q, yaw, mid, true)
+		world.obstacles.append([Vector2(q.x, q.z), 2.0])
+		k += 1
+		if Terrain.height(q.x, q.z) < -3.6 and k > 4: break
+	var tip := q + o3 * 5.0
+	var pe := put("pier_end", tip, yaw, mid, true)
+	world.obstacles.append([Vector2(tip.x, tip.z), 3.6])
+	world.add_lamp(pe.to_global(Vector3(1.94, 3.4, -2.64)), Color(1.0, 0.72, 0.42), 16.0, mid)
+	var berth := tip - o3 * 5.0 + side * 4.4
+	berth.y = 0.0
+	world.harbors[h.id] = {"d": h, "tip": tip, "berth": berth, "yaw": yaw, "center": c, "deck": Vector3(tip.x, 1.2, tip.z) - o3 * 5.0, "island": d.id}
+	# Hus i bue rundt plassen, med døra mot midten.
+	var n: int = h.buildings.size()
+	var doors := []
+	for i in n:
+		var a := 0.0 if n == 1 else lerpf(-1.95, 1.95, i / float(n - 1))
+		var v := (-o3).rotated(Vector3.UP, -a)
+		var r := rr * (0.86 if absf(a) < 1.0 else 0.8)
+		var bp := c + v * r
+		if h.buildings[i] == "lighthouse": bp = c + v * r * 1.15
+		bp.y = Terrain.height(bp.x, bp.z)
+		var to := c - bp
+		var by := atan2(-to.x, -to.z) + rng.randf_range(-0.12, 0.12)
+		var b := put(h.buildings[i], bp, by, mid, true)
+		var fwd := -b.global_basis.z
+		var door = bp + fwd * FRONT.get(h.buildings[i], 5.6)
+		door.y = Terrain.height(door.x, door.z)
+		doors.append({"p": door, "f": fwd, "s": b.global_basis.x})
+		if h.buildings[i] == "lighthouse": world.add_beam(b)
+		if i % 2 == 0: world.add_lamp(door + Vector3(0, 2.6, 0), Color(1.0, 0.66, 0.36), 11.0, mid)
+	_props(h, c, rr, side, o3)
+	# Folk foran husene sine, tjenester ved døra.
+	var used := {}
+	var loose := 0
+	for npc in Data.list("npcs"):
+		if npc.get("harbor", "") != h.id: continue
+		var np: Vector3
+		var face: Vector3
+		if npc.get("building") != null and int(npc.building) < doors.size():
+			var dr: Dictionary = doors[int(npc.building)]
+			var cnt: int = used.get(int(npc.building), 0)
+			used[int(npc.building)] = cnt + 1
+			np = dr.p + dr.f * 0.8 + dr.s * (1.9 + cnt * 1.7)
+			face = dr.f
+		else:
+			np = c + side * (5.0 - loose * 9.0) + o3 * (6.0 + loose * 2.0)
+			face = -o3 if loose % 2 else side
+			loose += 1
+		np.y = Terrain.height(np.x, np.z)
+		world.add_npc(npc, np, atan2(-face.x, -face.z), near)
+	var where := {"market": ["shop", 0], "store": ["shop", 0], "shipyard": ["boathouse", 1], "bed": ["tavern", -1]}
+	var stack := {}
+	for s in h.services:
+		var bi: int = h.buildings.find(where[s][0])
+		if bi < 0 and s == "bed": bi = h.buildings.find("house_a")
+		if bi < 0: bi = clampi(where[s][1], 0, n - 1)
+		var cnt2: int = stack.get(bi, 0)
+		stack[bi] = cnt2 + 1
+		var dr2: Dictionary = doors[bi]
+		world.add_service(h, s, dr2.p - dr2.f * 1.4 - dr2.s * (cnt2 * 2.4), near)
+
+func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3) -> void:
+	var kinds := ["crate", "barrel", "net_rack", "fish_rack", "rope_coil", "crab_pot", "cart", "anchor", "crate", "barrel", "fish_rack", "crab_pot"]
+	for i in kinds.size() + int(rr * 0.2):
+		var a := rng.randf() * TAU
+		var r := rr * rng.randf_range(0.42, 0.62)
+		var p := c + Vector3(cos(a) * r, 0, sin(a) * r)
+		# Hold gangveien ned til kaia fri.
+		if absf((p - c).dot(side)) < 3.5: continue
+		p.y = Terrain.height(p.x, p.z)
+		if p.y < 0.8: continue
+		put(kinds[i % kinds.size()], p, rng.randf() * TAU, near, true)
+
+# --- Planter og stein ----------------------------------------------------------
+const FLORA := {
+	"gress": {"pine_b": 6, "birch_dead": 10, "rock_a": 26, "rock_c": 14, "grass_tuft": 900, "heather": 420, "driftwood": 12, "kelp_pile": 18},
+	"furu": {"pine_a": 210, "pine_b": 120, "tree_twisted": 14, "rock_a": 30, "rock_c": 16, "grass_tuft": 550, "heather": 420, "driftwood": 14, "kelp_pile": 16},
+	"stein": {"birch_dead": 10, "rock_a": 60, "rock_b": 60, "rock_c": 46, "grass_tuft": 300, "heather": 240, "driftwood": 20, "kelp_pile": 22},
+	"myr": {"tree_twisted": 22, "birch_dead": 26, "reed": 1000, "rock_a": 12, "grass_tuft": 500, "driftwood": 26, "kelp_pile": 50},
+	"aske": {"birch_dead": 14, "tree_twisted": 8, "rock_a": 40, "rock_b": 34, "rock_c": 24, "grass_tuft": 90, "driftwood": 20, "kelp_pile": 8},
+}
+
+func _scatter() -> void:
+	var area: float = pow(d.radius / 200.0, 2.0)
+	var dens: float = [0.35, 0.8, 1.2][Settings.q()]
+	for kind in FLORA[d.biome]:
+		var small: bool = kind in ["grass_tuft", "heather", "reed", "kelp_pile"]
+		var beach: bool = kind in ["driftwood", "kelp_pile", "reed"]
+		var tree: bool = kind.begins_with("pine") or kind == "birch_dead" or kind == "tree_twisted"
+		var want := int(FLORA[d.biome][kind] * area * (dens if small else maxf(dens, 0.7)))
+		var list: Array[Transform3D] = []
+		var tries := 0
+		while list.size() < want and tries < want * 6:
+			tries += 1
+			var a := rng.randf() * 360.0
+			var t := rng.randf_range(0.93, 1.0) if beach else sqrt(rng.randf()) * 0.95
+			var p := Terrain.place(d.id, a, t)
+			if p.y < (0.1 if beach else 1.7): continue
+			var sl := Terrain.slope(p.x, p.z).length()
+			if (small or tree) and sl > 0.75: continue
+			if tree and _sparse(p): continue
+			var bad := false
+			for b in blocked:
+				if Vector2(p.x, p.z).distance_to(b[0]) < b[1]: bad = true
+			if bad: continue
+			var s := rng.randf_range(0.7, 1.45)
+			var up := Vector3.UP
+			var yaw := rng.randf() * TAU
+			if tree: yaw = rng.randf_range(-0.5, 0.5)    # alle bøyd av samme vind
+			list.append(Transform3D(Basis(up, yaw).scaled(Vector3(s, s * rng.randf_range(0.85, 1.2), s)), p - Vector3(0, 0.12, 0)))
+			if tree and d.radius < 400: world.trunks.append([Vector2(p.x, p.z), 0.35 * s])
+			elif kind.begins_with("rock") and s > 0.9: world.trunks.append([Vector2(p.x, p.z), 0.85 * s])
+		_multi(kind, list, near if small or beach else mid, Models.plant if small or tree else Models.body)
+
+func _sparse(p: Vector3) -> bool:
+	return Terrain.isl[d.id].noise.get_noise_2d(p.x * 1.7 + 333.0, p.z * 1.7) < -0.12
+
+func _multi(kind: String, list: Array[Transform3D], parent: Node3D, mat: Material) -> void:
+	if list.is_empty(): return
+	# Del i fire ruter, så det som er bak kameraet slipper å tegnes.
+	var parts := {}
+	for t in list:
+		var key := Vector2i(int(t.origin.x > d.x), int(t.origin.z > d.z))
+		if not parts.has(key): parts[key] = []
+		parts[key].append(t)
+	for key in parts:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = Models.mesh(kind)
+		mm.instance_count = parts[key].size()
+		for i in parts[key].size(): mm.set_instance_transform(i, parts[key][i])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if parent == mid else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		parent.add_child(mi)

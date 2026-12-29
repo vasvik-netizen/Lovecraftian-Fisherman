@@ -1,0 +1,234 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m07",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": [
+    {
+     "quest": [
+      "m07",
+      "s2"
+     ]
+    },
+    {
+     "has": [
+      "lange",
+      1
+     ]
+    },
+    {
+     "has": [
+      "brosme",
+      1
+     ]
+    },
+    {
+     "has": [
+      "uer",
+      1
+     ]
+    }
+   ],
+   "node": "levert"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Konrad Rustad, disponent. Tjue mann i arbeid, tre skift, null fravær. Null! Vet De hvor sjelden det er i næringen?"
+   ],
+   "choices": [
+    {
+     "text": "Jeg vil se iskjelleren.",
+     "goto": "kjeller"
+    }
+   ]
+  },
+  "kjeller": {
+   "text": [
+    "Iskjelleren? Der er det is.",
+    "Men la gå. Jeg har revisjon fra kompaniet og mangler prøver fra sokkelen. Ei lange, en brosme, en uer. Vanlige! Ikke noen av de pene. De pene har vi nok av.",
+    "Skaff meg dem, så kan De få nøkkelen en time. Jeg har ikke lyst til å gå ned dit selv."
+   ],
+   "do": [
+    {
+     "set": "m07_rustad"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvorfor ikke?",
+     "goto": "hvorfor"
+    },
+    {
+     "text": "Avtale.",
+     "goto": null
+    }
+   ]
+  },
+  "hvorfor": {
+   "text": [
+    "Fordi det er kaldt. Og fordi noen har satt fram ei kasse med mitt navn på. Kasser pakkes før levering, ikke sant? Det er bare god orden."
+   ]
+  },
+  "levert": {
+   "text": [
+    "Lange, brosme, uer. Se så forskjellige de er! Skjeve og fæle. Nydelig.",
+    "Her er nøkkelen. Ta ikke på isen med bare hender. Den husker."
+   ],
+   "do": [
+    {
+     "take": [
+      "lange",
+      1
+     ]
+    },
+    {
+     "take": [
+      "brosme",
+      1
+     ]
+    },
+    {
+     "take": [
+      "uer",
+      1
+     ]
+    },
+    {
+     "set": "m07_levert"
+    },
+    {
+     "give": [
+      "iskjellernokkel",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk for tilliten.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Rustad Canning. Alltid like mange i boksen!"
+   ],
+   "choices": [
+    {
+     "text": "Jeg har fisk å selge.",
+     "do": [
+      {
+       "open": "market"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg vil handle.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Trenger fabrikken noe?",
+     "if": {
+      "quest_done": "m07",
+      "quest_not": "s09"
+     },
+     "do": [
+      {
+       "quest": [
+        "s09",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "brosmer"
+    },
+    {
+     "text": "Fire brosmer.",
+     "if": {
+      "quest_active": "s09",
+      "has": [
+       "brosme",
+       4
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "brosme",
+        4
+       ]
+      },
+      {
+       "set": "s09_ferdig"
+      }
+     ],
+     "goto": "brosmer_ferdig"
+    },
+    {
+     "text": "Vet du hva arbeiderne dine er?",
+     "if": {
+      "quest_done": "m07"
+     },
+     "goto": "arbeidere"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "brosmer": {
+   "text": [
+    "Jubileumsboksen. Fire brosmer. Jeg vet ikke hva vi feirer. Invitasjonen kom innenfra."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "brosmer_ferdig": {
+   "text": [
+    "Prima! Her er en av etikettene, til minne. Ikke se på baksida. Jeg gjorde det, og jeg har ikke fri igjen før i 1941."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "arbeidere": {
+   "text": [
+    "Jeg hadde tjue mann på «Solglimt» i 1920. Gode karer, alle sammen. Båten gikk ned med dem på veg til fest. En fest jeg holdt.",
+    "Så kom Falck og spurte om jeg kunne beskrive dem. Jeg kunne ikke mer enn vakta deres og lønna. Det er jo det som er så fælt. Det var alt jeg visste om dem."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

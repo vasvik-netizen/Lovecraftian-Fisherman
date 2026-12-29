@@ -1,0 +1,118 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Lys, lys, lys. Har du med noe til meg? Ansiktet hennes er skjult bak alle lyktene. Kanskje er det bare lykter."
+   ],
+   "choices": [
+    {
+     "text": "Hva er det du vil ha?",
+     "if": {
+      "quest_not": "s22"
+     },
+     "do": [
+      {
+       "quest": [
+        "s22",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "vil"
+    },
+    {
+     "text": "Fem lysprikkfisk.",
+     "if": {
+      "quest_active": "s22",
+      "has": [
+       "lysprikk",
+       5
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "lysprikk",
+        5
+       ]
+      },
+      {
+       "set": "s22_ferdig"
+      }
+     ],
+     "goto": "ferdig"
+    },
+    {
+     "text": "Kan jeg få varme meg litt?",
+     "do": [
+      {
+       "sanity": 8
+      },
+      {
+       "hours": 1
+      }
+     ],
+     "goto": "varme"
+    },
+    {
+     "text": "Hvem er du?",
+     "goto": "hvem"
+    },
+    {
+     "text": "Gå.",
+     "goto": null
+    }
+   ]
+  },
+  "vil": {
+   "text": [
+    "Små lys fra djupet. Lysprikkfisk. Fem. Jeg har lov til å telle, jeg er ikke redd for den. Den er redd for meg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "Å, så fine. Nå har jeg nesten hele himmelen fra 1911.",
+    "Ta ei linse. Jeg har så mange øyne fra før."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "varme": {
+   "text": [
+    "Det er varmt mellom lyktene. En stund er det ingen skygger noe sted, ikke engang din."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hvem": {
+   "text": [
+    "Jeg tente et lys i vinduet for noen som var ute på sjøen. Så ett til. Det er alt jeg er, tror jeg. Resten har brent opp."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "id": "vardhamna",
+  "name": "Vardhamna",
+  "island": "vardholmen",
+  "angle": 180,
+  "buildings": [
+   "shop",
+   "boathouse",
+   "house_a",
+   "tavern",
+   "house_b"
+  ],
+  "services": [
+   "market",
+   "shipyard",
+   "store",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Rødmalte buer, tørrfisk på hjell og lys i alle vinduer unntatt ett."
+ },
+ {
+  "id": "skjelvika",
+  "name": "Skjelvika",
+  "island": "skjelvoya",
+  "angle": 150,
+  "buildings": [
+   "shop",
+   "house_a",
+   "house_b",
+   "boathouse",
+   "house_c"
+  ],
+  "services": [
+   "market",
+   "store",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Betongkai med skinner rett ut i sjøen. Skrittene i gata går i takt."
+ },
+ {
+  "id": "klokkarhamna",
+  "name": "Klokkarhamna",
+  "island": "klokkaroya",
+  "angle": 120,
+  "buildings": [
+   "church",
+   "house_c",
+   "house_a"
+  ],
+  "services": [
+   "store",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Steintrapp rett opp til kirka. Tangen vokser på feil side av flomålet."
+ },
+ {
+  "id": "flatehamna",
+  "name": "Flåtehamna",
+  "island": "taravaeret",
+  "angle": 250,
+  "buildings": [
+   "house_c",
+   "boathouse",
+   "house_b",
+   "tavern"
+  ],
+  "services": [
+   "market",
+   "store",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Hytter på påler, lykter av fiskeskinn, sang. Ingen klokker."
+ },
+ {
+  "id": "kroghs_vrak",
+  "name": "Kroghs vrak",
+  "island": "villskjera",
+  "angle": 230,
+  "buildings": [
+   "boathouse",
+   "house_c"
+  ],
+  "services": [
+   "market",
+   "shipyard",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Halvparten av et lasteskip, kilt fast i berget. Det ryker fra skorsteinen."
+ },
+ {
+  "id": "nullkaia",
+  "name": "Nullkaia",
+  "island": "nullholmen",
+  "angle": 180,
+  "buildings": [
+   "shop",
+   "house_a",
+   "house_b",
+   "lighthouse"
+  ],
+  "services": [
+   "market",
+   "shipyard",
+   "store",
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Vannstanden er malt på kaia. Den stemmer alltid."
+ },
+ {
+  "id": "umalhamna",
+  "name": "En kai",
+  "island": "umaloya",
+  "angle": 135,
+  "buildings": [
+   "house_a"
+  ],
+  "services": [
+   "bed"
+  ],
+  "music": "harbor",
+  "desc": "Noen har lagt fram ei trosse til deg."
+ }
+]

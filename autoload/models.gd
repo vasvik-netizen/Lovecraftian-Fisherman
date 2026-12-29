@@ -1,0 +1,93 @@
+extends Node
+## Henter glb-modeller og gir dem spillets felles materialer.
+
+var body: ShaderMaterial
+var plant: ShaderMaterial
+var glow: ShaderMaterial      # vinduer og lykter, dempes om dagen
+var glow_fx: ShaderMaterial   # øyne og magi, alltid på
+var noise: Texture2D
+var _tints := {}
+
+func _ready() -> void:
+	noise = load("res://assets/textures/noise.png")
+	body = _mat("res://shaders/prop.gdshader")
+	body.set_shader_parameter("grunge", noise)
+	plant = _mat("res://shaders/plant.gdshader")
+	glow = _mat("res://shaders/glow.gdshader")
+	glow_fx = _mat("res://shaders/glow.gdshader")
+	glow_fx.set_shader_parameter("energy", 1.8)
+
+func _mat(p: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load(p)
+	return m
+
+func has(n: String) -> bool:
+	return ResourceLoader.exists("res://assets/models/%s.glb" % n)
+
+func make(n: String, tint: Variant = null, fx := false) -> Node3D:
+	if not has(n):
+		push_warning("Mangler modell: " + n)
+		var b := MeshInstance3D.new()
+		b.mesh = BoxMesh.new()
+		return b
+	var s: Node3D = load("res://assets/models/%s.glb" % n).instantiate()
+	paint(s, tint, fx)
+	return s
+
+func paint(n: Node, tint: Variant, fx: bool) -> void:
+	for mi: MeshInstance3D in meshes(n):
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i)
+			if m and m.resource_name.begins_with("Glow"):
+				mi.set_surface_override_material(i, glow_fx if fx else glow)
+			elif tint != null and not String(mi.name).begins_with("Head"):
+				mi.set_surface_override_material(i, tinted(tint))
+			else:
+				mi.set_surface_override_material(i, body)
+
+func tinted(c: Color) -> ShaderMaterial:
+	if not _tints.has(c):
+		var m: ShaderMaterial = body.duplicate()
+		m.set_shader_parameter("tint", c)
+		m.set_shader_parameter("tint_amt", 0.6)
+		_tints[c] = m
+	return _tints[c]
+
+func meshes(n: Node) -> Array:
+	var out := []
+	if n is MeshInstance3D: out.append(n)
+	for c in n.get_children(): out.append_array(meshes(c))
+	return out
+
+func mesh(n: String) -> Mesh:
+	if not has(n): return BoxMesh.new()
+	var s: Node = load("res://assets/models/%s.glb" % n).instantiate()
+	var m: Mesh = meshes(s)[0].mesh
+	s.free()
+	return m
+
+## Statisk kollisjon fra modellens egne trekanter.
+func collider(node: Node3D) -> void:
+	for mi: MeshInstance3D in meshes(node):
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		cs.shape = mi.mesh.create_trimesh_shape()
+		sb.add_child(cs)
+		mi.add_child(sb)
+
+func fish(f: Dictionary) -> Node3D:
+	var ab: bool = f.get("aberration_of") != null
+	var model: String = "fish_" + f.shape
+	if ab and f.shape == "torsk" and hash(f.id) % 2 == 0: model = "fish_aberrant"
+	var s := make(model)
+	var m := _mat("res://shaders/fish.gdshader")
+	m.set_shader_parameter("back", Color(f.color))
+	m.set_shader_parameter("belly", Color(f.color2))
+	m.set_shader_parameter("noise", noise)
+	m.set_shader_parameter("wrong", 1.0 if ab else 0.0)
+	for mi: MeshInstance3D in meshes(s):
+		for i in mi.mesh.get_surface_count():
+			var o := mi.mesh.surface_get_material(i)
+			mi.set_surface_override_material(i, glow_fx if o and o.resource_name.begins_with("Glow") else m)
+	return s

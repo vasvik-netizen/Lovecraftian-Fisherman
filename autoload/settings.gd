@@ -1,0 +1,89 @@
+extends Node
+## Innstillinger, tastekart og grafikkvalitet.
+
+signal changed
+
+const PATH := "user://settings.json"
+const QUALITY := ["Lav (Raspberry Pi)", "Middels", "Høy"]
+const RES := [[960, 540], [1280, 720], [1600, 900], [1920, 1080]]
+
+var v := {
+	"quality": 2, "res": 3, "fullscreen": true, "vol_master": 0.9, "vol_music": 0.6, "vol_sfx": 0.9,
+	"sens": 1.0, "invert_y": false, "shake": true, "fps": false,
+}
+var is_pi := false
+
+const KEYS := {
+	"fwd": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
+	"use": [KEY_E], "view": [KEY_V], "lamp": [KEY_F], "horn": [KEY_H], "run": [KEY_SHIFT],
+	"stop": [KEY_X], "reel": [KEY_SPACE], "journal": [KEY_J, KEY_TAB], "map": [KEY_M], "hold": [KEY_I],
+	"rotate": [KEY_R], "pause": [KEY_ESCAPE],
+}
+const PADS := {
+	"use": JOY_BUTTON_A, "view": JOY_BUTTON_Y, "lamp": JOY_BUTTON_X, "horn": JOY_BUTTON_LEFT_STICK, "run": JOY_BUTTON_LEFT_SHOULDER,
+	"stop": JOY_BUTTON_B, "reel": JOY_BUTTON_RIGHT_SHOULDER, "journal": JOY_BUTTON_BACK, "map": JOY_BUTTON_DPAD_UP,
+	"hold": JOY_BUTTON_DPAD_DOWN, "rotate": JOY_BUTTON_DPAD_LEFT, "pause": JOY_BUTTON_START,
+}
+const AXES := {"fwd": [JOY_AXIS_LEFT_Y, -1.0], "back": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0]}
+
+func _ready() -> void:
+	is_pi = OS.has_feature("arm64") and OS.has_feature("linux")
+	if is_pi:
+		v.quality = 0
+		v.res = 1
+	var saved: Variant = null
+	if FileAccess.file_exists(PATH):
+		saved = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	if saved is Dictionary:
+		for k in saved:
+			if v.has(k): v[k] = saved[k]
+	for a in KEYS:
+		InputMap.add_action(a, 0.3)
+		for k in KEYS[a]:
+			var e := InputEventKey.new()
+			e.physical_keycode = k
+			InputMap.action_add_event(a, e)
+	for a in PADS:
+		var e := InputEventJoypadButton.new()
+		e.button_index = PADS[a]
+		InputMap.action_add_event(a, e)
+	for a in AXES:
+		var e := InputEventJoypadMotion.new()
+		e.axis = AXES[a][0]
+		e.axis_value = AXES[a][1]
+		InputMap.action_add_event(a, e)
+	for b in ["Music", "Sfx", "Amb"]:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
+		AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+	apply()
+
+func q() -> int:
+	return int(v.quality)
+
+func apply() -> void:
+	var size: Array = RES[clampi(int(v.res), 0, 3)]
+	var root := get_tree().root
+	# Bildet tegnes aldri større enn 1920x1080. UI bruker alltid 1920x1080-koordinater.
+	root.content_scale_size = Vector2i(size[0], size[1])
+	root.content_scale_factor = size[0] / 1920.0
+	root.scaling_3d_scale = [0.75, 1.0, 1.0][q()]
+	root.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q()]
+	Engine.max_fps = [30, 60, 120][q()]
+	if DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().has("--windowed"):
+		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if v.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != want:
+			DisplayServer.window_set_mode(want)
+	_vol("Master", v.vol_master)
+	_vol("Music", v.vol_music)
+	_vol("Sfx", v.vol_sfx)
+	_vol("Amb", v.vol_sfx)
+	changed.emit()
+
+func _vol(bus: String, x: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(x, 0.0001)))
+
+func save() -> void:
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify(v))
+	apply()

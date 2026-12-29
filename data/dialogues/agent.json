@@ -1,0 +1,147 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m03",
+     "s1"
+    ]
+   },
+   "node": "tilbud"
+  },
+  {
+   "if": {
+    "quest": [
+     "m03",
+     "s5"
+    ]
+   },
+   "node": "rapport"
+  },
+  {
+   "if": {
+    "quest_active": "m03"
+   },
+   "node": "venter"
+  },
+  {
+   "if": {
+    "quest_done": "m03"
+   },
+   "node": "etter"
+  },
+  {
+   "node": "avvis"
+  }
+ ],
+ "nodes": {
+  "avvis": {
+   "text": [
+    "God dag. Fint vær. Jeg venter på noen. Jeg har god tid."
+   ]
+  },
+  "tilbud": {
+   "text": [
+    "Aarvik. Kaptein Falck hilser. Vi i Dybdekompaniet satte stor pris på søsteren Deres.",
+    "Tre punkter, tre dybder. Hundre og tjue kroner. De har allerede loddet om bord, ser jeg. Terna er godt utstyrt."
+   ],
+   "choices": [
+    {
+     "text": "Hva skal dere med tallene?",
+     "goto": "hvorfor"
+    },
+    {
+     "text": "Greit. Jeg gjør det.",
+     "do": [
+      {
+       "set": "m03_tatt"
+      }
+     ],
+     "goto": "avtale"
+    }
+   ]
+  },
+  "hvorfor": {
+   "text": [
+    "Et kart. Det finnes ikke kart over Nattværet. Det er en skam, synes De ikke? At det skal finnes et sted der folk kan bli borte.",
+    "Tenk om det gikk an å slippe å miste noen. Det er alt kapteinen vil."
+   ],
+   "choices": [
+    {
+     "text": "Greit. Jeg gjør det.",
+     "do": [
+      {
+       "set": "m03_tatt"
+      }
+     ],
+     "goto": "avtale"
+    }
+   ]
+  },
+  "avtale": {
+   "text": [
+    "Utmerket. Kryssene er merket av. Hestebåen, Lomsrenna, og ett til. Det siste har ikke noe navn. Vi venter på forslag."
+   ]
+  },
+  "venter": {
+   "text": [
+    "Tre punkter. Ta den tida De trenger. Jeg har allerede notert når De blir ferdig."
+   ]
+  },
+  "rapport": {
+   "text": [
+    "De er tilbake. To minutter etter skjema. Hvor djupt er det?"
+   ],
+   "choices": [
+    {
+     "text": "Oppgi de riktige tallene.",
+     "do": [
+      {
+       "set": "tall_ekte"
+      },
+      {
+       "money": 120
+      },
+      {
+       "sanity": -10
+      }
+     ],
+     "goto": "ekte"
+    },
+    {
+     "text": "Dikt opp tre tall.",
+     "do": [
+      {
+       "set": "tall_falske"
+      },
+      {
+       "money": 120
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "falske"
+    }
+   ]
+  },
+  "ekte": {
+   "text": [
+    "Takk. Sytten. Tjuefire. Og ... ja. Den siste skriver jeg med blyant.",
+    "Kjente De det? Det var akkurat som om noen svelget. Kapteinen gleder seg til å møte Dem."
+   ]
+  },
+  "falske": {
+   "text": [
+    "Ni. Tretti. Og sju hundre og tolv.",
+    "Interessant. Det er ikke de tallene vi hadde. Men De er en Aarvik, så da er det vel bunnen som tar feil.",
+    "Jeg noterer det. Jeg noterer det med blekk."
+   ]
+  },
+  "etter": {
+   "text": [
+    "Kapteinen er på Nullholmen. Når De er klar, finner De vegen. Eller den finner Dem."
+   ]
+  }
+ }
+}

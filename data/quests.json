@@ -1,0 +1,2124 @@
+[
+ {
+  "id": "m01",
+  "title": "Brevet",
+  "type": "main",
+  "giver": "magda",
+  "summary": "Signe skrev at du skulle komme. Noen i Vardhamna må vite hvor hun er.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Spør på Torvik Landhandel etter Signe.",
+    "done_if": {
+     "flag": "m01_magda"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "magda"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Magda sier Signes båt ligger på slippen. Snakk med Jørn Sletta.",
+    "done_if": {
+     "flag": "terna_faatt"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "jorn"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Ta Terna ut og fisk. Et par sei, torsk, hyse, hvitting, sild eller makrell holder.",
+    "done_if": {
+     "any": [
+      {
+       "has": [
+        "sei",
+        2
+       ]
+      },
+      {
+       "has": [
+        "torsk",
+        2
+       ]
+      },
+      {
+       "has": [
+        "hyse",
+        2
+       ]
+      },
+      {
+       "has": [
+        "hvitting",
+        2
+       ]
+      },
+      {
+       "has": [
+        "sild",
+        2
+       ]
+      },
+      {
+       "has": [
+        "makrell",
+        2
+       ]
+      },
+      {
+       "has": [
+        "lyr",
+        2
+       ]
+      },
+      {
+       "has": [
+        "brisling",
+        2
+       ]
+      }
+     ]
+    },
+    "next": "s4",
+    "marker": {
+     "island": "vardholmen"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Vis Magda fangsten før det blir mørkt.",
+    "done_if": {
+     "flag": "m01_levert"
+    },
+    "next": null,
+    "marker": {
+     "npc": "magda"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 40
+   },
+   {
+    "give": [
+     "kaffe",
+     2
+    ]
+   },
+   {
+    "quest": [
+     "m02",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "title": "Ikke si tallet",
+  "type": "main",
+  "giver": "halvard",
+  "summary": "Fyrvokter Halvard Brekke kjente Signe. Han kjenner også reglene her ute.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Gå opp til fyret på nordsida av Vardholmen og snakk med Halvard.",
+    "done_if": {
+     "flag": "m02_halvard"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "halvard"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Fyll olje på lykta på Sørskjeret. Halvard ba deg være ferdig før natta. Han så ikke ut som han trodde på det.",
+    "done_if": {
+     "visited": "sorskjer_lykt"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "sorskjer_lykt"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Fortell Halvard om snora som kom opp av havet.",
+    "done_if": {
+     "flag": "m02_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "halvard"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 60
+   },
+   {
+    "note": "n_regler"
+   },
+   {
+    "give": [
+     "lefse",
+     2
+    ]
+   },
+   {
+    "quest": [
+     "m03",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "title": "Tre kryss på kartet",
+  "type": "main",
+  "giver": "agent",
+  "summary": "En velkledd mann på kaia betaler godt for tre dybdemålinger. Det er tre målinger for mye, spør du folk her.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Snakk med mannen fra Dybdekompaniet på kaia i Vardhamna.",
+    "done_if": {
+     "flag": "m03_tatt"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "agent"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Mål dybden ved Hestebåen, vest for Vardholmen.",
+    "done_if": {
+     "visited": "lodd_a"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "lodd_a"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Mål dybden i Lomsrenna, øst for Vardholmen.",
+    "done_if": {
+     "visited": "lodd_b"
+    },
+    "next": "s4",
+    "marker": {
+     "poi": "lodd_b"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Mål dybden ved det tredje krysset, nord for fyret.",
+    "done_if": {
+     "visited": "lodd_c"
+    },
+    "next": "s5",
+    "marker": {
+     "poi": "lodd_c"
+    }
+   },
+   {
+    "id": "s5",
+    "text": "Gi tallene til utsendingen. Hvilke tall er din sak.",
+    "done_if": {
+     "any": [
+      {
+       "flag": "tall_ekte"
+      },
+      {
+       "flag": "tall_falske"
+      }
+     ]
+    },
+    "next": null,
+    "marker": {
+     "npc": "agent"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m04",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "title": "Femten års støv",
+  "type": "main",
+  "giver": "halvard",
+  "summary": "Signes bu har vært låst siden 1911. Trappa er nyfeid.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Spør Halvard om nøkkelen til Signes bu.",
+    "done_if": {
+     "flag": "m04_nokkel"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "halvard"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Åpne kista i Signes bu, vest på Vardholmen.",
+    "done_if": {
+     "visited": "signes_kiste"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "signes_kiste"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Vis Halvard kartet som tegner seg selv.",
+    "done_if": {
+     "flag": "m04_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "halvard"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "sanity": -5
+   },
+   {
+    "note": "n_kart"
+   },
+   {
+    "quest": [
+     "m05",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m05",
+  "title": "Hva Anton veier",
+  "type": "main",
+  "giver": "alma",
+  "summary": "Nederst på kartet sto det med fersk skrift: «Spør legen på Skjelvøya hva Anton veier.»",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn legen på Skjelvøya.",
+    "done_if": {
+     "flag": "m05_alma"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "alma"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Snakk med Berit Solhaug om mannen hennes, som druknet i 1919.",
+    "done_if": {
+     "flag": "m05_berit"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "berit"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Snakk med Anton Solhaug, som druknet i 1919.",
+    "done_if": {
+     "flag": "m05_anton"
+    },
+    "next": "s4",
+    "marker": {
+     "npc": "anton"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Se hva Anton gjør på hvalplanet.",
+    "done_if": {
+     "visited": "hvalplanet"
+    },
+    "next": "s5",
+    "marker": {
+     "poi": "hvalplanet"
+    }
+   },
+   {
+    "id": "s5",
+    "text": "Fortell doktor Winge hva du så.",
+    "done_if": {
+     "flag": "m05_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "alma"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 80
+   },
+   {
+    "note": "n_journal"
+   },
+   {
+    "quest": [
+     "m06",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "title": "Nesten",
+  "type": "main",
+  "giver": "berit",
+  "summary": "Mål mannen, og du får mannen. Nesten. Noen må avgjøre hva nesten er verdt.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Bestem hva som skal skje med Anton. Snakk med ham eller Berit.",
+    "done_if": {
+     "any": [
+      {
+       "flag": "anton_borte"
+      },
+      {
+       "flag": "anton_blir"
+      }
+     ]
+    },
+    "next": null,
+    "marker": {
+     "npc": "berit"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m07",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "title": "Alltid like mange i boksen",
+  "type": "main",
+  "giver": "rustad",
+  "summary": "Doktor Winge tror svaret ligger på is. Disponent Rustad har nøkkelen til kjelleren.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Be disponent Rustad om å få se iskjelleren.",
+    "done_if": {
+     "flag": "m07_rustad"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "rustad"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Rustad vil ha tre fisk fra sokkelen først: ei lange, en brosme og en uer.",
+    "done_if": {
+     "flag": "m07_levert"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "rustad"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Gå ned i iskjelleren på Skjelvøya.",
+    "done_if": {
+     "visited": "iskjeller"
+    },
+    "next": "s4",
+    "marker": {
+     "poi": "iskjeller"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Vis registeret til doktor Winge.",
+    "done_if": {
+     "flag": "m07_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "alma"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 120
+   },
+   {
+    "give": [
+     "sovedraaper",
+     1
+    ]
+   },
+   {
+    "quest": [
+     "m08",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m08",
+  "title": "En for mye",
+  "type": "main",
+  "giver": "elias",
+  "summary": "I registeret står det «ref. Thorsen, Klokkarøya» ved hver fjerde drukning. Presten har skrevet under for de døde.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Snakk med sokneprest Elias Thorsen på Klokkarøya.",
+    "done_if": {
+     "flag": "m08_elias"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "elias"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Klokker Gudrun Moe teller ikke kirkegjengerne. Spør henne hvorfor.",
+    "done_if": {
+     "flag": "m08_gudrun"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "gudrun"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Se på den lange grava ytterst på kirkegården.",
+    "done_if": {
+     "visited": "lang_grav"
+    },
+    "next": "s4",
+    "marker": {
+     "poi": "lang_grav"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Be presten forklare grava.",
+    "done_if": {
+     "flag": "m08_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "elias"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m09",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "title": "Klokka under vann",
+  "type": "main",
+  "giver": "gudrun",
+  "summary": "Kirkeklokka sank i 1734. Den ringer til gudstjeneste ennå, og noen møter opp.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Hent opp knebelen fra klokka i Klokkegropa, vest for Klokkarøya.",
+    "done_if": {
+     "visited": "klokkegropa"
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "klokkegropa"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Gi knebelen til Gudrun, som vil gjemme den, eller til Elias, som vil henge den opp.",
+    "done_if": {
+     "any": [
+      {
+       "flag": "knebel_gudrun"
+      },
+      {
+       "flag": "knebel_elias"
+      }
+     ]
+    },
+    "next": null,
+    "marker": {
+     "harbor": "klokkarhamna"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 90
+   },
+   {
+    "give": [
+     "talglys",
+     1
+    ]
+   },
+   {
+    "quest": [
+     "m10",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "title": "Nattverd",
+  "type": "main",
+  "giver": "elias",
+  "summary": "Det holdes gudstjeneste i natt. Dørene står åpne mot sjøen.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Kom til Elias i kirka når det er natt.",
+    "done_if": {
+     "flag": "m10_valgt"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "elias"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Snakk med Gudrun før du reiser.",
+    "done_if": {
+     "flag": "m10_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "gudrun"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "note": "n_nattverd"
+   },
+   {
+    "quest": [
+     "m11",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "title": "De talløse",
+  "type": "main",
+  "giver": "aase",
+  "summary": "Gudrun skrev én setning på tavla: «På Taraværet har det aldri hentet noen. Spør hvorfor.»",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn den eldste på Taraværet.",
+    "done_if": {
+     "flag": "m11_aase"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "aase"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Lær av Sanna hva ei méd-vise er.",
+    "done_if": {
+     "flag": "m11_sanna"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "sanna"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Følg visa: «Der havet har vegger og taket er gull.»",
+    "done_if": {
+     "visited": "med_gull"
+    },
+    "next": "s4",
+    "marker": {
+     "poi": "med_gull"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Følg visa: «Der huset har sunket, men lyset står på.»",
+    "done_if": {
+     "visited": "med_hus"
+    },
+    "next": "s5",
+    "marker": {
+     "poi": "med_hus"
+    }
+   },
+   {
+    "id": "s5",
+    "text": "Fortell Mor Åse hvor du har vært, uten å bruke et eneste tall.",
+    "done_if": {
+     "flag": "m11_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "aase"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "tarete",
+     2
+    ]
+   },
+   {
+    "note": "n_med"
+   },
+   {
+    "quest": [
+     "m12",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "title": "Telegram fra Vardhamna",
+  "type": "main",
+  "giver": "ellen",
+  "summary": "Ellen Kvam har seilt hele natta for å finne deg. Hun gjør ikke slikt for et brev.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Reis tilbake til Vardhamna og snakk med Ellen.",
+    "done_if": {
+     "flag": "m12_ellen"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "ellen"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Snakk med Magda.",
+    "done_if": {
+     "flag": "m12_magda"
+    },
+    "next": null,
+    "marker": {
+     "npc": "magda"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m13",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m13",
+  "title": "Nils teller ned",
+  "type": "main",
+  "giver": "magda",
+  "summary": "Nils telte båter hver kveld. I går begynte noen å telle tilbake.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Let etter spor etter Nils ved Minnesteinen på Vardholmen.",
+    "done_if": {
+     "visited": "nils_spor"
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "nils_spor"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Regneheftet peker mot Passergrunnen, langt nord i øst. Finn Nils.",
+    "done_if": {
+     "any": [
+      {
+       "flag": "nils_rett"
+      },
+      {
+       "flag": "nils_feil"
+      }
+     ]
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "to_nilser"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Ta med Nils hjem til Magda.",
+    "done_if": {
+     "flag": "nils_hjemme"
+    },
+    "next": null,
+    "marker": {
+     "npc": "magda"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 150
+   },
+   {
+    "quest": [
+     "m14",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m14",
+  "title": "Skipet som ble talt",
+  "type": "main",
+  "giver": "krogh",
+  "summary": "På ryggen av regneheftet: «D/S Fremad, 1911. 70 mann ut. 70 mann inn. 70 mann inn. 70 mann inn.»",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn vrakplukkeren Reidar Krogh på Villskjera.",
+    "done_if": {
+     "flag": "m14_krogh"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "krogh"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Undersøk vraket av D/S «Fremad», nord for Villskjera.",
+    "done_if": {
+     "visited": "fremad"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "fremad"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Fortell Krogh hvor mange køyer du så.",
+    "done_if": {
+     "flag": "m14_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "krogh"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 130
+   },
+   {
+    "quest": [
+     "m15",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "title": "Død manns signal",
+  "type": "main",
+  "giver": "olsen",
+  "summary": "Noen sender morse fra ei telegrafstue uten tak, uten strøm og uten folk.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Gå til telegrafstua vest på Villskjera.",
+    "done_if": {
+     "flag": "m15_olsen"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "olsen"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Finn et radiorør i Rekka, vrakene sørøst for Villskjera.",
+    "done_if": {
+     "visited": "rekka"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "rekka"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Sett røret i apparatet hos Olsen.",
+    "done_if": {
+     "flag": "m15_ror"
+    },
+    "next": "s4",
+    "marker": {
+     "npc": "olsen"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Finn skapet fra «Fremad» som går rundt i Svelget.",
+    "done_if": {
+     "visited": "svelget"
+    },
+    "next": "s5",
+    "marker": {
+     "poi": "svelget"
+    }
+   },
+   {
+    "id": "s5",
+    "text": "Vis Signes loggbok til Halvard på Vardholmen.",
+    "done_if": {
+     "flag": "m15_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "halvard"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "sanity": -10
+   },
+   {
+    "quest": [
+     "m16",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m16",
+  "title": "Speilbåten",
+  "type": "main",
+  "giver": "krogh",
+  "summary": "Krogh vet vegen til Nullholmen. Det gjør båten som har fulgt etter deg også.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Be Krogh om vegen til Nullholmen.",
+    "done_if": {
+     "flag": "m16_krogh"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "krogh"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Møt det som følger etter deg, ved Kompassrosa om natta.",
+    "done_if": {
+     "visited": "kompassrosa"
+    },
+    "next": null,
+    "marker": {
+     "poi": "kompassrosa"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "bek",
+     2
+    ]
+   },
+   {
+    "quest": [
+     "m17",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "title": "Nullpunktet",
+  "type": "main",
+  "giver": "falck",
+  "summary": "Dybdekompaniet har ventet på deg. De har til og med dekket på.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Møt kaptein Aksel Falck på Nullholmen.",
+    "done_if": {
+     "flag": "m17_falck"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "falck"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Snakk med målemannen de kaller Nummer Ni.",
+    "done_if": {
+     "flag": "m17_ni"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "nummer_ni"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Ingeniør Lund ga deg en lapp med hånda skjelvende. Finn henne.",
+    "done_if": {
+     "flag": "m17_petra"
+    },
+    "next": null,
+    "marker": {
+     "npc": "petra"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m18",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m18",
+  "title": "Det blanke feltet",
+  "type": "main",
+  "giver": "petra",
+  "summary": "Alt i Nattværet er målt, unntatt ett punkt. Petra vet hvor kartet henger.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Petra to messingdeler og en kobbertråd, så lager hun en nøkkel.",
+    "done_if": {
+     "flag": "m18_nokkel"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "petra"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Gå inn i Karthallen.",
+    "done_if": {
+     "visited": "karthallen"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "karthallen"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Åpne døra innerst i Karthallen.",
+    "done_if": {
+     "visited": "brevrommet"
+    },
+    "next": "s4",
+    "marker": {
+     "poi": "brevrommet"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Konfronter Falck.",
+    "done_if": {
+     "any": [
+      {
+       "flag": "falck_vendt"
+      },
+      {
+       "flag": "falck_fiende"
+      }
+     ]
+    },
+    "next": null,
+    "marker": {
+     "npc": "falck"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "quest": [
+     "m19",
+     "s1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m19",
+  "title": "Marbakken",
+  "type": "main",
+  "giver": "halvard",
+  "summary": "Signe er der nede, eller noe som har øvd på å være henne. Det finnes ett sted igjen uten tall.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Snakk med Halvard en siste gang.",
+    "done_if": {
+     "flag": "m19_halvard"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "halvard"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Seil til Kanten, nord for Nullholmen.",
+    "done_if": {
+     "visited": "kanten"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "kanten"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Seil inn i Det blanke feltet.",
+    "done_if": {
+     "visited": "blanke_felt"
+    },
+    "next": null,
+    "marker": {
+     "poi": "blanke_felt"
+    }
+   }
+  ],
+  "reward": []
+ },
+ {
+  "id": "s01",
+  "title": "Postrunden",
+  "type": "side",
+  "giver": "ellen",
+  "summary": "Ellen har for mange brev og for få armer.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Lever brev til Berit på Skjelvøya.",
+    "done_if": {
+     "flag": "post_berit"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "berit"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Lever brev til Gudrun på Klokkarøya.",
+    "done_if": {
+     "flag": "post_gudrun"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "gudrun"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Lever brev til Mor Åse på Taraværet.",
+    "done_if": {
+     "flag": "post_aase"
+    },
+    "next": "s4",
+    "marker": {
+     "npc": "aase"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Kom tilbake til Ellen med tom sekk.",
+    "done_if": {
+     "flag": "s01_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "ellen"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 180
+   },
+   {
+    "give": [
+     "kaffe",
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "title": "Signes konto",
+  "type": "side",
+  "giver": "magda",
+  "summary": "Signe skylder 400 kroner i landhandelen. Renta er av det menneskelige slaget.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Betal Signes gjeld hos Magda: 400 kr.",
+    "done_if": {
+     "flag": "s02_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "magda"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "sekstant",
+     1
+    ]
+   },
+   {
+    "note": "n_konto"
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "title": "Hummer til begravelsen",
+  "type": "side",
+  "giver": "magda",
+  "summary": "Det skal begraves en mann. Han har bedt om hummer.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff to hummer til Magda. De tas på kysten om natta.",
+    "done_if": {
+     "flag": "s03_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "magda"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 160
+   },
+   {
+    "give": [
+     "lefse",
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "title": "Tørt trevirke",
+  "type": "side",
+  "giver": "jorn",
+  "summary": "Jørn trenger tre eikeplanker og ingen spørsmål.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Jørn tre eikeplanker.",
+    "done_if": {
+     "flag": "s04_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "jorn"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 140
+   },
+   {
+    "give": [
+     "reparasjonssett",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "title": "Nils vil se en ulke",
+  "type": "side",
+  "giver": "nils",
+  "summary": "Nils samler på stygge fisk. Han mangler den styggeste.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Fang en ulke og vis den til Nils.",
+    "done_if": {
+     "flag": "s05_ulke"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "nils"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Nå vil Nils se en knurr, for han har hørt at den kan snakke.",
+    "done_if": {
+     "flag": "s05_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "nils"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "glasskule",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "title": "Reservelinsa",
+  "type": "side",
+  "giver": "halvard",
+  "summary": "Fyrlinsa har fått en sprekk. Halvard vil ikke at den femte blinken skal få hjelp.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn ei fresnellinse. Blindfyret utenfor Villskjera hadde ei.",
+    "done_if": {
+     "flag": "s06_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "halvard"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 200
+   },
+   {
+    "give": [
+     "talglys",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "title": "Fiskedoktoren",
+  "type": "side",
+  "giver": "alma",
+  "summary": "Doktor Winge vil studere fisk som har begynt å stemme for godt.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff doktor Winge en gradert sei.",
+    "done_if": {
+     "flag": "s07_a"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "alma"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Skaff doktor Winge en talltorsk.",
+    "done_if": {
+     "flag": "s07_b"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "alma"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Skaff doktor Winge ei passerflyndre.",
+    "done_if": {
+     "flag": "s07_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "alma"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 220
+   },
+   {
+    "note": "n_fiskedoktor"
+   },
+   {
+    "give": [
+     "sovedraaper",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "title": "Djupe prøver",
+  "type": "side",
+  "giver": "alma",
+  "summary": "Tallene i fiskene fortsetter nedover. Doktor Winge må vite hvor de begynner.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff doktor Winge en okularuer.",
+    "done_if": {
+     "flag": "s08_a"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "alma"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Skaff doktor Winge ei kjennemus.",
+    "done_if": {
+     "flag": "s08_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "alma"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 380
+   },
+   {
+    "give": [
+     "dypblyet",
+     1
+    ]
+   },
+   {
+    "note": "n_kjennemus"
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "title": "Ekstra prima",
+  "type": "side",
+  "giver": "rustad",
+  "summary": "Rustad mangler råstoff til jubileumsboksen. Han vil ikke si hva jubileet gjelder.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Lever fire brosmer til Rustad.",
+    "done_if": {
+     "flag": "s09_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "rustad"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 170
+   },
+   {
+    "note": "n_boks"
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "title": "Dukka",
+  "type": "side",
+  "giver": "berit",
+  "summary": "Anton skar ei dukke før han druknet. Berit husker hendene på den bedre enn hendene hans.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn tredukka på Ternebåen, øst for Vardholmen.",
+    "done_if": {
+     "has": [
+      "dukke",
+      1
+     ]
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "ternebaaen"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Gi dukka til Berit.",
+    "done_if": {
+     "flag": "s10_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "berit"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 60
+   },
+   {
+    "give": [
+     "ambra",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "title": "Elleve meter",
+  "type": "side",
+  "giver": "elias",
+  "summary": "Den lange grava er tom. Presten vet hva som skal ligge der, og det er ikke noe menneske.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Fang en sildekonge i avgrunnen om natta, og gi den til Elias. En målebåndskonge duger også.",
+    "done_if": {
+     "flag": "s11_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "elias"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 600
+   },
+   {
+    "give": [
+     "kompass_syd",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "title": "Olje til de døde",
+  "type": "side",
+  "giver": "elias",
+  "summary": "Lysene på kirkegården går på håkjerringtran. De døde liker ikke parafin.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Elias ei håkjerring fra djupet.",
+    "done_if": {
+     "flag": "s12_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "elias"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 240
+   },
+   {
+    "give": [
+     "talglys",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "title": "Tavla i vika",
+  "type": "side",
+  "giver": "gudrun",
+  "summary": "Gudrun mistet ei tavle på sjøen. Noen har svart på den.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn Gudruns gamle tavle i Dødmannsvika, på Klokkarøya.",
+    "done_if": {
+     "has": [
+      "gudruns_tavle",
+      1
+     ]
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "dodmannsvika"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Gi tavla til Gudrun.",
+    "done_if": {
+     "flag": "s13_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "gudrun"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 110
+   },
+   {
+    "give": [
+     "lefse",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "title": "Luft til Iver",
+  "type": "side",
+  "giver": "iver",
+  "summary": "Dykkerslangen til Iver har hull. Det har vært noen andre i den andre enden.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Iver to kobbertråder og to seilduker.",
+    "done_if": {
+     "flag": "s14_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "iver"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 160
+   },
+   {
+    "give": [
+     "messing",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s15",
+  "title": "Hele bordet",
+  "type": "side",
+  "giver": "aase",
+  "summary": "Det er fest på Taraværet. Åse sier hvem som kommer: alle.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Mor Åse to berggylter.",
+    "done_if": {
+     "flag": "s15_a"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "aase"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Skaff Mor Åse tre kamskjell og to taskekrabber.",
+    "done_if": {
+     "flag": "s15_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "aase"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "sanity": 40
+   },
+   {
+    "money": 150
+   },
+   {
+    "give": [
+     "tarete",
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s16",
+  "title": "Strengen som mangler",
+  "type": "side",
+  "giver": "sanna",
+  "summary": "Fela til Sanna har stått uten kvint siden i fjor. Noen spiller den om natta likevel.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Let etter en felestreng på Hvalgrava, sørvest.",
+    "done_if": {
+     "has": [
+      "fiolinstreng",
+      1
+     ]
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "hvalribbein"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Gi strengen til Sanna.",
+    "done_if": {
+     "flag": "s16_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "sanna"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 120
+   },
+   {
+    "sanity": 20
+   }
+  ]
+ },
+ {
+  "id": "s17",
+  "title": "Kroghs museum",
+  "type": "side",
+  "giver": "krogh",
+  "summary": "Krogh samler på ting som har stanset.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Krogh et stanset lommeur, ei liten skipsklokke og en bøyd sekstant.",
+    "done_if": {
+     "flag": "s17_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "krogh"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 450
+   },
+   {
+    "give": [
+     "dypblyet",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s18",
+  "title": "Lytteposten",
+  "type": "side",
+  "giver": "petra",
+  "summary": "Petra vil høre hva djupet sier når ingen spør.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Ligg stille over Håkjerringdjupet, vest i havet.",
+    "done_if": {
+     "visited": "lytt_a"
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "lytt_a"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Ligg stille over Tomrommet, sør i havet.",
+    "done_if": {
+     "visited": "lytt_b"
+    },
+    "next": "s3",
+    "marker": {
+     "poi": "lytt_b"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Fortell Petra hva du hørte.",
+    "done_if": {
+     "flag": "s18_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "petra"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 260
+   },
+   {
+    "give": [
+     "kobbertraad",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s19",
+  "title": "Navnet til Nummer Ni",
+  "type": "side",
+  "giver": "nummer_ni",
+  "summary": "Han husker målene sine på en brøkdel. Navnet står det bare strek ved.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn mannskapslista på Midtbåen, midt i leia.",
+    "done_if": {
+     "visited": "midtbaaen"
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "midtbaaen"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Si navnet hans høyt.",
+    "done_if": {
+     "flag": "s19_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "nummer_ni"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 100
+   },
+   {
+    "sanity": 15
+   },
+   {
+    "give": [
+     "messing",
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s20",
+  "title": "Den tomme færingen",
+  "type": "side",
+  "giver": "halvard",
+  "summary": "En færing driver mot strømmen sør for Vardholmen. Årene går.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn den tomme færingen, sør i havet.",
+    "done_if": {
+     "visited": "tomfaering"
+    },
+    "next": "s2",
+    "marker": {
+     "poi": "tomfaering"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Vis åra til Halvard.",
+    "done_if": {
+     "flag": "s20_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "halvard"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 90
+   },
+   {
+    "give": [
+     "blyfigur",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s21",
+  "title": "Tolv par støvler",
+  "type": "side",
+  "giver": "gudrun",
+  "summary": "Støvlene i Dødmannsvika er alltid pusset. Gudrun vil vite hvem som pusser.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Ta med en støvel fra Dødmannsvika til Gudrun.",
+    "done_if": {
+     "flag": "s21_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "gudrun"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 80
+   },
+   {
+    "give": [
+     "solvskilling",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s22",
+  "title": "Lys til Lyktekona",
+  "type": "side",
+  "giver": "lykt",
+  "summary": "Hun kjøper lys. Hun betaler med ting som er blitt lyst på.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Gi Lyktekona fem lysprikkfisk. De tas i djupet om natta.",
+    "done_if": {
+     "flag": "s22_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "lykt"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "linse",
+     1
+    ]
+   },
+   {
+    "money": 80
+   }
+  ]
+ },
+ {
+  "id": "s23",
+  "title": "Den største",
+  "type": "side",
+  "giver": "jorn",
+  "summary": "Jørn har løyet om ei makrellstørje i tjue år. Han vil gjerne slutte.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Fang ei makrellstørje, så Jørn slipper å lyve.",
+    "done_if": {
+     "flag": "s23_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "jorn"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 400
+   },
+   {
+    "give": [
+     "reparasjonssett",
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s24",
+  "title": "Méd-visa",
+  "type": "side",
+  "giver": "sanna",
+  "summary": "Visa har sju vers, sier Sanna, og ser skamfull ut etterpå. Folk på øyene har ett hver.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Finn tre vers. Spør dem som har bodd her lenge.",
+    "done_if": {
+     "flag": "tre_vers"
+    },
+    "next": "s2",
+    "marker": {
+     "npc": "sanna"
+    }
+   },
+   {
+    "id": "s2",
+    "text": "Finn seks vers i alt.",
+    "done_if": {
+     "flag": "seks_vers"
+    },
+    "next": "s3",
+    "marker": {
+     "npc": "sanna"
+    }
+   },
+   {
+    "id": "s3",
+    "text": "Finn det siste verset på øya som ikke er på kartet, lengst nordvest.",
+    "done_if": {
+     "flag": "alle_vers"
+    },
+    "next": "s4",
+    "marker": {
+     "island": "umaloya"
+    }
+   },
+   {
+    "id": "s4",
+    "text": "Snakk med den som bor på Umåløya.",
+    "done_if": {
+     "flag": "signe_mott"
+    },
+    "next": null,
+    "marker": {
+     "npc": "signe"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "sanity": 50
+   },
+   {
+    "note": "n_vise"
+   }
+  ]
+ }
+]

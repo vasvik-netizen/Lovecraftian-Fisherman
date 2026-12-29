@@ -1,0 +1,179 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m05",
+     "s3"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m06",
+     "s1"
+    ],
+    "flag": "anton_fortalt"
+   },
+   "node": "slippe"
+  },
+  {
+   "if": {
+    "flag": "anton_blir"
+   },
+   "node": "blir"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "God dag. Jeg er Anton Solhaug. Det er fint vær. Kneet er vondt."
+   ],
+   "choices": [
+    {
+     "text": "Husker du at du druknet?",
+     "goto": "druknet"
+    },
+    {
+     "text": "Hva liker du å gjøre?",
+     "goto": "liker"
+    }
+   ]
+  },
+  "druknet": {
+   "text": [
+    "Nei. Det sto ikke noe om det.",
+    "Jeg husker bryllupet. Det regnet, og onkel Severin falt i bekken. Så ler vi der. Ha, ha."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "liker"
+    }
+   ]
+  },
+  "liker": {
+   "text": [
+    "Jeg liker klippfisk, Berit og å skjære i tre. Jeg skar i tre i går. Det ble en bit som var mindre.",
+    "Kan jeg spørre deg om noe? Når du er alene i et rom, hva er det du er?"
+   ],
+   "do": [
+    {
+     "set": "m05_anton"
+    },
+    {
+     "sanity": -4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg er vel bare meg.",
+     "goto": "bare"
+    },
+    {
+     "text": "Jeg vet ikke.",
+     "goto": "vetikke"
+    }
+   ]
+  },
+  "bare": {
+   "text": [
+    "Ja. Det sier de andre også. Dere sier det så lett."
+   ]
+  },
+  "vetikke": {
+   "text": [
+    "Takk. Du er den første som ikke har svart fort."
+   ]
+  },
+  "slippe": {
+   "text": [
+    "Berit har sendt deg. Hun gråter på kjøkkenet. Jeg har stått her og hørt på hvordan man gjør det."
+   ],
+   "choices": [
+    {
+     "text": "Du kan gå tilbake, hvis du vil.",
+     "goto": "tilbake"
+    },
+    {
+     "text": "Du kan bli, hvis du vil.",
+     "do": [
+      {
+       "set": "anton_blir"
+      }
+     ],
+     "goto": "vilbli"
+    }
+   ]
+  },
+  "tilbake": {
+   "text": [
+    "Går det an? Å ville det?",
+    "Da vil jeg. Det er det første jeg har kommet på selv. Kan du skrive det ned? Nei, ikke skriv det ned.",
+    "Si til henne at jeg ikke vet hvorfor han lo. Men jeg vet hvorfor jeg gjør det nå."
+   ],
+   "do": [
+    {
+     "set": "anton_borte"
+    },
+    {
+     "sanity": 8
+    }
+   ],
+   "choices": [
+    {
+     "text": "Farvel, Anton.",
+     "goto": null
+    }
+   ]
+  },
+  "vilbli": {
+   "text": [
+    "Da blir jeg. Jeg skal øve på å la kaffen bli kald."
+   ]
+  },
+  "blir": {
+   "text": [
+    "God dag. Kaffen min ble kald i dag. Helt av seg selv! Jeg hadde glemt den. Jeg har aldri glemt noe før."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Kneet er vondt. Det blir uvær, sier man da."
+   ],
+   "choices": [
+    {
+     "text": "Hvordan var det der nede?",
+     "goto": "nede"
+    },
+    {
+     "text": "Ha det, Anton.",
+     "goto": null
+    }
+   ]
+  },
+  "nede": {
+   "text": [
+    "Det var ikke mørkt. Det var bare ingen kanter. Så sa noen «178 cm», og så hadde jeg en topp og en bunn.",
+    "Det var vennlig sagt. Jeg tror den ville gi oss noe. Den har aldri fått noe selv."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

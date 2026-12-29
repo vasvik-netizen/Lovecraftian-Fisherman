@@ -1,0 +1,196 @@
+{
+ "start": [
+  {
+   "if": {
+    "flag": "nils_feil"
+   },
+   "node": "feil"
+  },
+  {
+   "if": {
+    "flag": "nils_rett"
+   },
+   "node": "rett"
+  },
+  {
+   "if": {
+    "quest": [
+     "s05",
+     "s1"
+    ],
+    "has": [
+     "ulke",
+     1
+    ]
+   },
+   "node": "ulke"
+  },
+  {
+   "if": {
+    "quest": [
+     "s05",
+     "s2"
+    ],
+    "has": [
+     "knurr",
+     1
+    ]
+   },
+   "node": "knurr"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Hei! Det er fire båter i havna. Og én til, men den er ikke her ennå."
+   ],
+   "choices": [
+    {
+     "text": "Hva samler du på?",
+     "if": {
+      "quest_not": "s05"
+     },
+     "do": [
+      {
+       "quest": [
+        "s05",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "samler"
+    },
+    {
+     "text": "Hvilken båt er ikke her ennå?",
+     "goto": "femte"
+    },
+    {
+     "text": "Har du hørt noe rart på sjøen?",
+     "goto": "rart"
+    },
+    {
+     "text": "Ha det, Nils.",
+     "goto": null
+    }
+   ]
+  },
+  "samler": {
+   "text": [
+    "Stygge fisk! Jeg har tegnet breiflabb og rognkjeks og læreren. Men jeg mangler ulke. Alle sier den er styggest.",
+    "Kan du ta en? Jeg skal ikke ha den. Jeg skal bare se på den til den ser bort."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "femte": {
+   "text": [
+    "Den kommer etter deg. Den er grønn, akkurat som din. Den venter til du har gått i land."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "rart": {
+   "text": [
+    "Når jeg teller båtene, er det noen som teller med. Han er kjempeflink. Han kan tall som ikke har navn.",
+    "Bestemor sier jeg ikke skal svare. Men jeg svarer jo ikke. Jeg bare teller."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ulke": {
+   "text": [
+    "Åååå. Den er så stygg! Se på munnen! Den ser ut som læreren når han spiser.",
+    "Vet du hva som er enda bedre? Knurr. Den kan snakke. Kan du ta en knurr? Så kan vi spørre den om ting."
+   ],
+   "do": [
+    {
+     "take": [
+      "ulke",
+      1
+     ]
+    },
+    {
+     "set": "s05_ulke"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal prøve.",
+     "goto": null
+    }
+   ]
+  },
+  "knurr": {
+   "text": [
+    "Hysj. Den sier noe.",
+    "Den sier ... «gå inn». Den sier det mange ganger. Hvor da inn?",
+    "Du kan få kula mi. Det er vær inni. Jeg tør ikke ha den på rommet lenger, for det regner bare når jeg sover."
+   ],
+   "do": [
+    {
+     "take": [
+      "knurr",
+      1
+     ]
+    },
+    {
+     "set": "s05_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk, Nils. Gå inn, du.",
+     "goto": null
+    }
+   ]
+  },
+  "rett": {
+   "text": [
+    "Hei. Bestemor sier at jeg skal bli maler. Jeg har malt båten din. Jeg vet ikke hvor mange årer den har, så jeg malte bare noen."
+   ],
+   "choices": [
+    {
+     "text": "Det ble fint.",
+     "goto": null
+    }
+   ]
+  },
+  "feil": {
+   "text": [
+    "God dag. Du har gått 4 112 skritt i dag.",
+    "Bestemor er lei seg klokka sju og klokka ni. Jeg har lært å si «så, så». Er det riktig?"
+   ],
+   "choices": [
+    {
+     "text": "Si det litt saktere.",
+     "goto": "saktere"
+    },
+    {
+     "text": "Gå fra ham.",
+     "goto": null
+    }
+   ]
+  },
+  "saktere": {
+   "text": [
+    "Så ... så.",
+    "Takk. Det er notert."
+   ]
+  }
+ }
+}

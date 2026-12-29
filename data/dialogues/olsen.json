@@ -1,0 +1,133 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m15",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m15",
+     "s3"
+    ],
+    "has": [
+     "radioror",
+     1
+    ]
+   },
+   "node": "ror"
+  },
+  {
+   "if": {
+    "quest_done": "m15"
+   },
+   "node": "siste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Kortbølgen spraker, enda det ikke er noen ledning. Nøkkelen går opp og ned av seg selv.",
+    "«HER OLSEN STOPP HVEM DER STOPP»"
+   ],
+   "choices": [
+    {
+     "text": "Bank: Aarvik.",
+     "goto": "aarvik"
+    }
+   ]
+  },
+  "aarvik": {
+   "text": [
+    "«AARVIK STOPP DU ER SEIN STOPP FEMTEN ÅR»",
+    "«NEI UNNSKYLD STOPP ANDRE AARVIK STOPP HAR VIKTIG MELDING STOPP RØRET RYKER STOPP SKAFF NYTT STOPP REKKA SØRØST»",
+    "«BEKLAGER BRYDERIET STOPP ER VISST DØD STOPP»"
+   ],
+   "do": [
+    {
+     "set": "m15_olsen"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Bank: Jeg skaffer det.",
+     "goto": null
+    }
+   ]
+  },
+  "ror": {
+   "text": [
+    "Du skrur inn røret. Det lyser fordi det vil. Lufta lukter plutselig av kaffe og våt ull.",
+    "«TAKK STOPP DET VAR BEDRE STOPP»",
+    "«MELDING FRA SIGNE AARVIK 14 NOV 1911 TIL SØSKEN STOPP IKKE KOM STOPP UANSETT HVA JEG SKRIVER SENERE STOPP IKKE KOM STOPP»",
+    "«SENDTE DEN HVER DAG STOPP INGEN TOK IMOT STOPP LEI FOR DET STOPP LOGGBOK I SKAP I SVELGET ØST FOR NULLHOLMEN STOPP»"
+   ],
+   "do": [
+    {
+     "take": [
+      "radioror",
+      1
+     ]
+    },
+    {
+     "set": "m15_ror"
+    },
+    {
+     "sanity": -6
+    }
+   ],
+   "choices": [
+    {
+     "text": "Bank: Meldinga er mottatt.",
+     "goto": "mottatt"
+    }
+   ]
+  },
+  "mottatt": {
+   "text": [
+    "«MOTTATT»",
+    "Nøkkelen står stille lenge.",
+    "«TAKK STOPP DA KAN JEG VEL STOPP»"
+   ]
+  },
+  "siste": {
+   "text": [
+    "Apparatet er kaldt. Noen har lagt et lommetørkle pent over nøkkelen."
+   ]
+  },
+  "hub": {
+   "text": [
+    "«OLSEN LYTTER STOPP»"
+   ],
+   "choices": [
+    {
+     "text": "Bank: Hva hører du?",
+     "goto": "horer"
+    },
+    {
+     "text": "Gå.",
+     "goto": null
+    }
+   ]
+  },
+  "horer": {
+   "text": [
+    "«ALLE STOPP DE SNAKKER IKKE STOPP DE LESES OPP STOPP»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

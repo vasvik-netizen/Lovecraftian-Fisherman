@@ -1,0 +1,17 @@
+{
+ "title": "Marbakken",
+ "subtitle": "Det som er målt, er kjent. Det som er kjent, kan nås.",
+ "start_harbor": "vardhamna",
+ "start_money": 60,
+ "start_quest": [
+  "m01",
+  "s1"
+ ],
+ "intro": [
+  "Høsten 1911 reiste søsteren din, Signe Aarvik, ut til Nattværet for å lodde dybder for Dybdekompaniet. Hun skrev hver uke. I november sluttet brevene å komme.",
+  "Du sørget. Du ble voksen. Du lærte å leve av fisk og ikke av svar.",
+  "Så, i oktober 1926, kom det et brev til. Hennes håndskrift. Hennes måte å sette komma på. Blekket var ikke tørt.",
+  "«Kjære deg. Det er førti favner under kjølen i dag. I går var det trettiåtte. Kom og se. Ta med lodd.»",
+  "Postbåten satte deg av i Vardhamna i grålysninga, og snudde uten å legge til."
+ ]
+}

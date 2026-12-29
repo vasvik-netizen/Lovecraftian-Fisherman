@@ -1,0 +1,211 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m12",
+     "s1"
+    ]
+   },
+   "node": "telegram"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "telegram": {
+   "text": [
+    "Der er du. Sett deg. Nei, ikke sett deg.",
+    "Nils er borte. Magda har ikke sagt et ord siden i går, og det har aldri skjedd før.",
+    "Jeg gikk ut for å lete, og jeg så fyret blinke fem. Jeg er en voksen kvinne, og jeg snudde. Du må snakke med henne."
+   ],
+   "do": [
+    {
+     "set": "m12_ellen"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg går til Magda nå.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Kvam, postfører. Alt kommer fram. Jeg lover ikke til hvem."
+   ],
+   "choices": [
+    {
+     "text": "Har du arbeid til meg?",
+     "if": {
+      "quest_done": "m04",
+      "quest_not": "s01"
+     },
+     "do": [
+      {
+       "quest": [
+        "s01",
+        "s1"
+       ]
+      },
+      {
+       "give": [
+        "postsekk",
+        1
+       ]
+      }
+     ],
+     "goto": "post"
+    },
+    {
+     "text": "Sekken er tom.",
+     "if": {
+      "quest": [
+       "s01",
+       "s4"
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "postsekk",
+        1
+       ]
+      },
+      {
+       "set": "s01_ferdig"
+      }
+     ],
+     "goto": "post_ferdig"
+    },
+    {
+     "text": "Hvem leverte brevet fra Signe?",
+     "goto": "brevet"
+    },
+    {
+     "text": "Hvem bor hvor her ute?",
+     "goto": "folk"
+    },
+    {
+     "text": "Kan du ta meg med hjem?",
+     "if": {
+      "quest_done": "m04",
+      "not_flag": "hjem_spurt"
+     },
+     "do": [
+      {
+       "set": "hjem_spurt"
+      }
+     ],
+     "goto": "hjem"
+    },
+    {
+     "text": "Jeg vil hjem, Ellen. Nå.",
+     "if": {
+      "flag": "hjem_spurt"
+     },
+     "goto": "hjem2"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "brevet": {
+   "text": [
+    "Det lå i sekken da jeg kom på morgenen. Tørr sekk, vått brev. Jeg tok betalt av meg selv for portoen, så det skulle være i orden.",
+    "Det er mange slike om høsten. Jeg pleier å levere dem tilbake."
+   ],
+   "choices": [
+    {
+     "text": "Tilbake til hvem?",
+     "goto": "tilbake"
+    }
+   ]
+  },
+  "tilbake": {
+   "text": [
+    "Over ripa, nord for Klokkarøya. Jeg sier «ukjent adressat» når jeg slipper dem.",
+    "Ditt klarte jeg ikke å slippe. Unnskyld for det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "folk": {
+   "text": [
+    "Doktor Winge på Skjelvøya er fornuftig. Gudrun på Klokkarøya er den eneste der som sover om natta. Åse på Taraværet vet alt, men du må spørre pent og ikke bruke tall.",
+    "Krogh bor i et vrak. Han er hyggelig hvis du roper før du klatrer."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "post": {
+   "text": [
+    "Berit Solhaug, Gudrun Moe, Mor Åse. Tre brev. Jeg skal til tannlegen.",
+    "Finner du et brev i sekken med ditt eget navn, så la det ligge. Det blir borte av seg selv hvis ingen åpner det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "post_ferdig": {
+   "text": [
+    "Lett sekk. Bra jobba.",
+    "Var det noe til deg i den? Nei, ikke svar. Du er blek nok."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hjem": {
+   "text": [
+    "Ja. Når som helst. Det er plass, og det er gratis. Jeg har kjørt mange ut, og jeg skulle ønske flere spurte om å få bli med tilbake.",
+    "Men du kan ikke ta med det kartet. Og du kommer ikke til å finne vegen hit igjen.",
+    "Tenk på det. Si det høyt når du er sikker."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hjem2": {
+   "text": [
+    "Da kaster jeg loss. Hvis du går om bord nå, er det slutt her. Er du sikker?"
+   ],
+   "choices": [
+    {
+     "text": "Ja. Ta meg hjem.",
+     "do": [
+      {
+       "ending": "hjem"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Nei. Ikke ennå.",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

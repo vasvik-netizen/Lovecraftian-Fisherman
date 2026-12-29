@@ -1,0 +1,439 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m05",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m05",
+     "s5"
+    ]
+   },
+   "node": "rapport"
+  },
+  {
+   "if": {
+    "quest": [
+     "m07",
+     "s4"
+    ]
+   },
+   "node": "register"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Legekontoret. Er du syk eller nysgjerrig? Jeg har bare medisin mot det første."
+   ],
+   "choices": [
+    {
+     "text": "Hva veier Anton Solhaug?",
+     "goto": "anton"
+    }
+   ]
+  },
+  "anton": {
+   "text": [
+    "Hvem har bedt deg spørre om det?"
+   ],
+   "choices": [
+    {
+     "text": "Et kart.",
+     "goto": "kart"
+    },
+    {
+     "text": "Søsteren min.",
+     "goto": "kart"
+    }
+   ]
+  },
+  "kart": {
+   "text": [
+    "Ja vel. Lukk døra.",
+    "Åttien kilo. På grammet. Hver dag. Jeg har veid ham før middag, etter middag, med støvler og uten. Åttien.",
+    "Han druknet i 1919. Jeg skrev dødsattesten. I våres satt han på venteværelset med lua i hendene og sa at han hadde vondt i kneet. Det høyre. Der han har et arr som jeg sydde.",
+    "Snakk med Berit først. Så med ham. Og se etter ham på hvalplanet når det skumrer, for jeg tør ikke gå dit alene, og det er ikke noe en lege sier."
+   ],
+   "do": [
+    {
+     "set": "m05_alma"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hva skal jeg se etter?",
+     "goto": "etter"
+    },
+    {
+     "text": "Jeg snakker med dem.",
+     "goto": null
+    }
+   ]
+  },
+  "etter": {
+   "text": [
+    "Etter det hun ikke har fortalt oss. Kom tilbake når du har funnet det."
+   ]
+  },
+  "rapport": {
+   "text": [
+    "Fortell. Fort, før kaffen min blir kald og jeg blir fornuftig igjen."
+   ],
+   "choices": [
+    {
+     "text": "Han leter etter noe som er like langt som ham.",
+     "goto": "leter"
+    }
+   ]
+  },
+  "leter": {
+   "text": [
+    "Så han vet det. Stakkars menneske. Eller stakkars ... Ja. Stakkars, uansett.",
+    "Han er riktig i alle mål. Det er bare det umålte som mangler. Hva han tenker på når han ikke tenker på noe. Hvorfor han ler.",
+    "Jeg kan ikke skrive det på en resept. Han eller Berit må bestemme hva han er. Snakk med dem. Jeg har ikke rett til det."
+   ],
+   "do": [
+    {
+     "set": "m05_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal snakke med dem.",
+     "goto": null
+    }
+   ]
+  },
+  "register": {
+   "text": [
+    "Så det er sånn de gjør det. De etterlatte skriver bestillingen.",
+    "Hver fjerde drukning er sendt videre av prest Thorsen. Og her ... Signe. «Returnert: delvis.» Jeg er lei for det."
+   ],
+   "choices": [
+    {
+     "text": "Hva betyr delvis?",
+     "goto": "delvis"
+    }
+   ]
+  },
+  "delvis": {
+   "text": [
+    "At noe av henne ikke lot seg beskrive. Det er den fineste diagnosen jeg har lest på denne øya.",
+    "Dra til Klokkarøya. Presten skylder deg et svar. Ta disse dråpene, og ikke tell dem høyt."
+   ],
+   "do": [
+    {
+     "set": "m07_ferdig"
+    },
+    {
+     "take": [
+      "register",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Takk, doktor.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Winge. Er det akutt, eller er det bare her du er?"
+   ],
+   "choices": [
+    {
+     "text": "Trenger du noe undersøkt?",
+     "if": {
+      "quest_done": "m05",
+      "quest_not": "s07"
+     },
+     "do": [
+      {
+       "quest": [
+        "s07",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "prove"
+    },
+    {
+     "text": "Her er en gradert sei.",
+     "if": {
+      "quest": [
+       "s07",
+       "s1"
+      ],
+      "has": [
+       "gradsei",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "gradsei",
+        1
+       ]
+      },
+      {
+       "set": "s07_a"
+      }
+     ],
+     "goto": "sei"
+    },
+    {
+     "text": "Her er en talltorsk.",
+     "if": {
+      "quest": [
+       "s07",
+       "s2"
+      ],
+      "has": [
+       "talltorsk",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "talltorsk",
+        1
+       ]
+      },
+      {
+       "set": "s07_b"
+      }
+     ],
+     "goto": "torsk"
+    },
+    {
+     "text": "Her er ei passerflyndre.",
+     "if": {
+      "quest": [
+       "s07",
+       "s3"
+      ],
+      "has": [
+       "passerflyndre",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "passerflyndre",
+        1
+       ]
+      },
+      {
+       "set": "s07_ferdig"
+      }
+     ],
+     "goto": "flyndre"
+    },
+    {
+     "text": "Hva er neste steg i forskningen?",
+     "if": {
+      "quest_done": "s07",
+      "quest_not": "s08"
+     },
+     "do": [
+      {
+       "quest": [
+        "s08",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "djup"
+    },
+    {
+     "text": "En okularuer. Den ser på deg.",
+     "if": {
+      "quest": [
+       "s08",
+       "s1"
+      ],
+      "has": [
+       "okularuer",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "okularuer",
+        1
+       ]
+      },
+      {
+       "set": "s08_a"
+      }
+     ],
+     "goto": "uer"
+    },
+    {
+     "text": "Denne har et ansikt.",
+     "if": {
+      "quest": [
+       "s08",
+       "s2"
+      ],
+      "has": [
+       "kjennemus",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "kjennemus",
+        1
+       ]
+      },
+      {
+       "set": "s08_ferdig"
+      }
+     ],
+     "goto": "mus"
+    },
+    {
+     "text": "Hvordan går det med Anton?",
+     "if": {
+      "quest_done": "m06"
+     },
+     "goto": "anton_naa"
+    },
+    {
+     "text": "Jeg sover dårlig.",
+     "goto": "sover"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "anton_naa": {
+   "text": [
+    "Jeg veier ikke folk lenger. Vekta står på gangen, vendt mot veggen. Det hjelper oss alle."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sover": {
+   "text": [
+    "Bra. Det er de som sover godt, jeg er bekymret for. Drikk noe varmt, gå i land om natta og tenn lys. Det er alt legevitenskapen har å si om denne øya."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "prove": {
+   "text": [
+    "Fisk. Noen av dem er begynt å stemme. Skaff meg en gradert sei. Du kjenner den igjen, den har streker som en linjal.",
+    "De tar som regel når det er mørkt og du er sliten. Det sier noe, men jeg vet ikke om hva."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sei": {
+   "text": [
+    "Én meter. Jeg har målt førti sei i mitt liv, og ingen av dem har hatt slik respekt for metersystemet.",
+    "Neste: torsk med tall på."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "torsk": {
+   "text": [
+    "Tallene er ikke tilfeldige. Se: 40, 38, 31, 24. Det er dybder. Den har vært på alle stedene du har målt.",
+    "Er det noe jeg liker dårligere enn dybder, er det rekkefølger. Den kommer nærmere. Finn ei flyndre med sirkler."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "flyndre": {
+   "text": [
+    "Fullkomne sirkler, med stikk i midten. Noen har stukket passeren i en levende fisk. Forsiktig. Det er ikke blødd noe.",
+    "Den prøver å la være å gjøre vondt. Jeg vet ikke hvorfor det gjør meg så redd. Her, dette har du fortjent."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "djup": {
+   "text": [
+    "Nedover. Jeg vil se hvordan de ser ut nærmere kilden. En okularuer først. Fiskerne kaster dem ut igjen, for de liker ikke å bli fokusert på."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "uer": {
+   "text": [
+    "Å. Den stiller inn. Hei. Ja, hei.",
+    "Bra, legg et håndkle over den. Det siste jeg trenger, er ei havmus som folk sier de kjenner igjen."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "mus": {
+   "text": [
+    "Legg den på ... Nei.",
+    "Det er min mor. Det er ansiktet til min mor. Det er bare ansiktet jeg pleide å tegne, da jeg var liten.",
+    "Ta pengene. Ta blyet. Jeg vil være alene med feilene hennes litt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

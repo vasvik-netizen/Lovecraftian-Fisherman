@@ -1,0 +1,1369 @@
+[
+ {
+  "id": "sorskjer_lykt",
+  "type": "lighthouse",
+  "name": "Sørskjer lykt",
+  "island": "sorskjeret",
+  "angle": 0,
+  "dist": 0.0,
+  "text": [
+   "Lykta er tom. Du heller i oljen og tenner veken. Lyset faller utover vannet, og vannet flytter seg litt unna.",
+   "Da ser du snora. Den står rett opp av havet ved siden av båten din, stram som ei felestreng, uten noe som holder i den øvre enden.",
+   "Så kommer loddet opp. Det kjenner seg langsomt langs skroget på Terna, fra akter til baug. Det stanser ved årefestet. Det kjenner på det to ganger.",
+   "Så går det ned igjen. Noen der nede har fått målt det de skulle."
+  ],
+  "if": {
+   "flag": "m02_halvard"
+  },
+  "do": [
+   {
+    "take": [
+     "lampeolje",
+     1
+    ]
+   },
+   {
+    "sanity": -12
+   },
+   {
+    "event": "loddsnor"
+   },
+   {
+    "note": "n_loddsnora"
+   }
+  ],
+  "after": [
+   "Lykta brenner rolig. Du ser ikke på vannet, og det er nok gjensidig."
+  ],
+  "hint": "Lykta på Sørskjeret er slukket."
+ },
+ {
+  "id": "lodd_a",
+  "type": "stone",
+  "name": "Målepunkt: Hestebåen",
+  "x": -420,
+  "z": 560,
+  "text": [
+   "Du lar loddet gå. Snora stanser der den skal. Talgen har tatt med seg sand, skjellbiter og et hestehår.",
+   "Sytten favner. Et helt vanlig tall. Du skriver det ned og får lyst til å stryke det ut."
+  ],
+  "if": {
+   "flag": "m03_tatt"
+  },
+  "do": [
+   {
+    "sanity": -3
+   }
+  ],
+  "after": [
+   "Sytten favner. Du kan ikke la være å huske det."
+  ],
+  "hint": "Falcks første kryss."
+ },
+ {
+  "id": "lodd_b",
+  "type": "stone",
+  "name": "Målepunkt: Lomsrenna",
+  "x": 400,
+  "z": 470,
+  "text": [
+   "Tjuefire favner. Da du haler inn, er knutene på snora knyttet på nytt. De er penere nå.",
+   "Talgen har et avtrykk. Det er av en tommel."
+  ],
+  "if": {
+   "flag": "m03_tatt"
+  },
+  "do": [
+   {
+    "sanity": -5
+   }
+  ],
+  "after": [
+   "Tjuefire favner, og en tommel."
+  ],
+  "hint": "Falcks andre kryss."
+ },
+ {
+  "id": "lodd_c",
+  "type": "stone",
+  "name": "Målepunkt: Uten navn",
+  "x": -60,
+  "z": 250,
+  "text": [
+   "Førti favner. Du måler en gang til for å være sikker.",
+   "Førtien.",
+   "Du måler en gang til. Førtitre. Ikke fordi snora sklir. Du kjenner bunnen gå fra deg, høflig, som når noen flytter seg på en benk for å gi plass.",
+   "Signe skrev om dette stedet. Hun skrev det for tre uker siden."
+  ],
+  "if": {
+   "flag": "m03_tatt"
+  },
+  "do": [
+   {
+    "sanity": -10
+   },
+   {
+    "note": "n_trekryss"
+   },
+   {
+    "event": "fog"
+   }
+  ],
+  "after": [
+   "Du har sluttet å måle her. Bunnen har ikke sluttet."
+  ],
+  "hint": "Det tredje krysset. Fiskerne ror utenom."
+ },
+ {
+  "id": "signes_kiste",
+  "type": "chest",
+  "name": "Signes bu",
+  "island": "vardholmen",
+  "angle": 255,
+  "dist": 0.6,
+  "text": [
+   "Bua er tørr og ryddig. Senga er redd opp. På bordet ligger en blyant som er spisset i dag tidlig.",
+   "I kista ligger et sjøkart over Nattværet. Det er halvferdig. Mens du ser på det, kommer det til en strek ved Sørskjeret, der du var i går. Så et lite, ryddig dybdetall. Signes sjutall har alltid hatt strek.",
+   "Nederst står det med fersk skrift: «Spør legen på Skjelvøya hva Anton veier.»"
+  ],
+  "if": {
+   "flag": "m04_nokkel"
+  },
+  "do": [
+   {
+    "take": [
+     "kistenokkel",
+     1
+    ]
+   },
+   {
+    "give": [
+     "handlodd",
+     1
+    ]
+   },
+   {
+    "sanity": -10
+   },
+   {
+    "note": "n_signe_1"
+   }
+  ],
+  "after": [
+   "Blyanten er spisset igjen."
+  ],
+  "hint": "Signes bu. Noen har feid trappa."
+ },
+ {
+  "id": "hvalplanet",
+  "type": "ruin",
+  "name": "Hvalplanet",
+  "island": "skjelvoya",
+  "angle": 265,
+  "dist": 0.7,
+  "text": [
+   "Knoklene ligger sortert etter lengde. Midt på planet står Anton Solhaug med ryggen til.",
+   "Han legger seg ned ved siden av det første ribbeinet, stivt og rett. Reiser seg. Går til neste. Legger seg igjen. Han leter etter det som er like langt som ham.",
+   "Han har gjort dette mange ganger. Det er slitt et mannsformet merke i bakken ved hvert bein."
+  ],
+  "do": [
+   {
+    "sanity": -8
+   },
+   {
+    "give": [
+     "hvalbein",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Det er tretti merker i bakken. Ett av dem er ditt mål. Du sjekket ikke. Du bare vet det."
+  ],
+  "hint": "Gammel flenseplan. Noen er der om kvelden."
+ },
+ {
+  "id": "iskjeller",
+  "type": "cave",
+  "name": "Iskjelleren",
+  "island": "skjelvoya",
+  "angle": 200,
+  "dist": 0.45,
+  "text": [
+   "Isblokkene er stablet pent i to høyder. Mellom dem ligger det frakker, støvler og lommebøker, merket med nummer.",
+   "På en pult ligger et register. «Solhaug, Anton. 178 cm. 81 kg. Arr høyre kne. Beskrevet av: hustru. Bestilt: 3. mai. Returnert: 9. mai. Avvik: vet ikke hvorfor han ler.»",
+   "Du blar til A. «Aarvik, Signe. 171 cm. 61 kg. Arr venstre hånd. Beskrevet av: seg selv. Returnert: delvis.»"
+  ],
+  "if": {
+   "flag": "m07_levert"
+  },
+  "do": [
+   {
+    "take": [
+     "iskjellernokkel",
+     1
+    ]
+   },
+   {
+    "give": [
+     "register",
+     1
+    ]
+   },
+   {
+    "sanity": -12
+   },
+   {
+    "note": "n_register"
+   }
+  ],
+  "after": [
+   "Det er kaldere nå. Noen har lagt fram ei tom kasse med ditt etternavn på."
+  ],
+  "hint": "Tung dør. Kald luft gjennom nøkkelhullet."
+ },
+ {
+  "id": "lang_grav",
+  "type": "grave",
+  "name": "Den lange grava",
+  "island": "klokkaroya",
+  "angle": 60,
+  "dist": 0.62,
+  "text": [
+   "Alle gravene her er korte. Det er plass til støvler og litt til. Folk begraver det havet gir tilbake.",
+   "Ytterst ligger en som er elleve meter lang. Steinen er blank, bortsett fra ett ord: «RESERVERT».",
+   "Jorda er løs. Den er blitt snudd fra undersida."
+  ],
+  "do": [
+   {
+    "sanity": -6
+   }
+  ],
+  "after": [
+   "Grava er tolv meter nå. Du telte ikke. Du tok bare noen skritt."
+  ],
+  "hint": "Ei grav for noe som ikke er et menneske."
+ },
+ {
+  "id": "klokkegropa",
+  "type": "well",
+  "name": "Klokkegropa",
+  "x": -1160,
+  "z": -560,
+  "text": [
+   "Du slipper dreggen, og den får tak med én gang, som om noen rakk den noe.",
+   "Opp kommer knebelen fra kirkeklokka. Den er blank av bruk.",
+   "Så slår klokka der nede. Uten knebel. Det er ikke lyden av metall. Det er lyden av noen som sier «bong», veldig nøyaktig."
+  ],
+  "if": {
+   "quest_active": "m09"
+  },
+  "do": [
+   {
+    "give": [
+     "klokkeknebel",
+     1
+    ]
+   },
+   {
+    "sanity": -10
+   },
+   {
+    "event": "calm"
+   }
+  ],
+  "after": [
+   "Klokka øver fortsatt. Den er blitt flinkere."
+  ],
+  "hint": "Kirkeklokka sank her i 1734."
+ },
+ {
+  "id": "med_gull",
+  "type": "shrine",
+  "name": "Gullbotn",
+  "x": 1110,
+  "z": 360,
+  "text": [
+   "Her står taren tett på alle kanter, og sola faller rett ned til bunnen. Havet har vegger, og taket er gull.",
+   "Du fant det uten kart. Du kjenner etter, og oppdager at hodet er stille for første gang på mange dager."
+  ],
+  "if": {
+   "flag": "m11_sanna"
+  },
+  "do": [
+   {
+    "sanity": 20
+   }
+  ],
+  "after": [
+   "Taket er like gyllent. Du blir litt."
+  ],
+  "hint": "«Der havet har vegger og taket er gull.»"
+ },
+ {
+  "id": "med_hus",
+  "type": "wreck",
+  "name": "Den druknede stua",
+  "x": 620,
+  "z": 700,
+  "text": [
+   "Et helt hus står på bunnen, med gardiner. Det lyser i vinduet.",
+   "Visa sa at du skal hilse og ikke stanse. Du hilser. Ei hånd bak gardinen hilser tilbake, og lar det være med det."
+  ],
+  "if": {
+   "flag": "m11_sanna"
+  },
+  "do": [
+   {
+    "give": [
+     "lommeur",
+     1
+    ]
+   },
+   {
+    "sanity": -4
+   }
+  ],
+  "after": [
+   "Det lyser fortsatt. Du hilser. Det er folkeskikk."
+  ],
+  "hint": "«Der huset har sunket, men lyset står på.»"
+ },
+ {
+  "id": "nils_spor",
+  "type": "stone",
+  "name": "Minnesteinen",
+  "island": "vardholmen",
+  "angle": 40,
+  "dist": 0.45,
+  "text": [
+   "Navn på dem havet tok. Noen av navnene er hogd bort igjen, fra den dagen de kom hjem.",
+   "Ved foten ligger regneheftet til Nils. Første side: epler. Så båter. Så bare tall, nedover, side etter side. De siste er ikke skrevet av et barn.",
+   "På siste side er det tegnet en passer, og et skjær langt nord i øst."
+  ],
+  "if": {
+   "quest_active": "m13"
+  },
+  "do": [
+   {
+    "give": [
+     "nils_hefte",
+     1
+    ]
+   },
+   {
+    "sanity": -6
+   },
+   {
+    "note": "n_nils"
+   }
+  ],
+  "after": [
+   "Det er hogd inn et nytt navn. Det er bare begynt på: «N»."
+  ],
+  "hint": "Steinen med alle navnene."
+ },
+ {
+  "id": "fremad",
+  "type": "wreck",
+  "name": "D/S «Fremad»",
+  "x": 1180,
+  "z": -800,
+  "text": [
+   "Skipet står rett opp og ned på grunna, som om det er lagt til kai. Lanternene brenner.",
+   "I mannskapslugaren er det sytti køyer. Bak den er det en lugar til, med sytti køyer. Bak den igjen er det en til. Alle er varme.",
+   "I messa er det dekket til én person. Kortet ved tallerkenen har etternavnet ditt."
+  ],
+  "if": {
+   "flag": "m14_krogh"
+  },
+  "do": [
+   {
+    "give": [
+     "tinnknapp",
+     1
+    ]
+   },
+   {
+    "sanity": -14
+   },
+   {
+    "note": "n_fremad"
+   },
+   {
+    "event": "ghost_ship"
+   }
+  ],
+  "after": [
+   "Noen har spist opp maten din."
+  ],
+  "hint": "Et målefartøy fra 1911 med lys i lanternene."
+ },
+ {
+  "id": "rekka",
+  "type": "wreck",
+  "name": "Rekka",
+  "x": 1290,
+  "z": -250,
+  "text": [
+   "Sju vrak på rekke, med det minste først. Noen har ryddet.",
+   "I det midterste finner du et radiorør. Glasset er varmt."
+  ],
+  "if": {
+   "flag": "m15_olsen"
+  },
+  "do": [
+   {
+    "give": [
+     "radioror",
+     1
+    ]
+   },
+   {
+    "give": [
+     "skrapjern",
+     3
+    ]
+   },
+   {
+    "give": [
+     "skipsklokke",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Det er åtte vrak nå. Det siste er malt som Terna."
+  ],
+  "hint": "Vrak på rekke, sortert etter størrelse."
+ },
+ {
+  "id": "svelget",
+  "type": "wreck",
+  "name": "Svelget",
+  "x": 640,
+  "z": -260,
+  "text": [
+   "Malstrømmen går rundt feil vei. I midten driver et stålskap, tålmodig, runde etter runde.",
+   "Skapet åpner seg før du rører det. Loggboka til Signe er tørr.",
+   "«12. november 1911. De vi har beskrevet, kommer tilbake. Nesten. Det mangler alltid det ingen kom på å skrive ned. Jeg vet hvordan jeg kan fikse det. Noen må gå ned og forklare.»",
+   "«Jeg har beskrevet meg selv så godt jeg kan. Søskenet mitt vil finne feilene.»"
+  ],
+  "if": {
+   "flag": "m15_ror"
+  },
+  "do": [
+   {
+    "give": [
+     "signes_dagbok",
+     1
+    ]
+   },
+   {
+    "sanity": -12
+   },
+   {
+    "note": "n_signe_2"
+   }
+  ],
+  "after": [
+   "Skapet går fortsatt rundt. Du ser i hvert fall ikke etter om det er tomt."
+  ],
+  "hint": "Hold deg i ytterkant."
+ },
+ {
+  "id": "kompassrosa",
+  "type": "stone",
+  "name": "Kompassrosa",
+  "x": 560,
+  "z": -1130,
+  "text": [
+   "Trettito skjær i ring. Kompasset snurrer pent hele vegen rundt.",
+   "På den andre sida av ringen ligger en båt. Den er lik Terna. Den har en person i oljehyre om bord, og personen løfter hånda når du gjør det, et lite øyeblikk før.",
+   "Den er nesten riktig. Den står bare litt for stille. Du skjønner at den har fulgt etter deg for å øve."
+  ],
+  "if": {
+   "flag": "m16_krogh",
+   "time": "natt"
+  },
+  "do": [
+   {
+    "sanity": -15
+   },
+   {
+    "event": "speilbaat"
+   },
+   {
+    "note": "n_speil"
+   }
+  ],
+  "after": [
+   "Ringen er tom. Du løfter hånda for sikkerhets skyld. Ingenting er litt før deg."
+  ],
+  "hint": "Et møtested. Bare om natta."
+ },
+ {
+  "id": "karthallen",
+  "type": "ruin",
+  "name": "Karthallen",
+  "island": "nullholmen",
+  "angle": 60,
+  "dist": 0.35,
+  "text": [
+   "Kartet dekker hele golvet. Det er ikke tegnet. Det er støpt i bly, med hver stein og hver båt. Vannet er ekte.",
+   "En liten båt ligger ved en liten kai. Den gynger i takt med Terna utenfor.",
+   "Langt nord er det ett felt uten noe. Metallet rundt er slitt blankt av fingre."
+  ],
+  "if": {
+   "flag": "m18_nokkel"
+  },
+  "do": [
+   {
+    "sanity": -10
+   },
+   {
+    "give": [
+     "dypblyet",
+     1
+    ]
+   },
+   {
+    "note": "n_karthall"
+   }
+  ],
+  "after": [
+   "Den lille båten har fått en liten person. Den ser opp."
+  ],
+  "hint": "Låst. Petra kan lage nøkkel."
+ },
+ {
+  "id": "brevrommet",
+  "type": "cave",
+  "name": "Brevrommet",
+  "island": "nullholmen",
+  "angle": 85,
+  "dist": 0.25,
+  "text": [
+   "Hyller fra golv til tak, og alle er fulle av brev til deg.",
+   "De eldste er bare streker. Så kommer bokstaver, speilvendt. «Kjære de.» «Kjære dæg.» Hundrevis med «Kjære deg», hvert litt likere hennes hånd. Femten år med øving.",
+   "Det nyeste er brevet du fikk. På bordet ligger det neste, ferdig skrevet. Det er til noen andre, og det er fra deg."
+  ],
+  "if": {
+   "visited": "karthallen"
+  },
+  "do": [
+   {
+    "take": [
+     "karthallnokkel",
+     1
+    ]
+   },
+   {
+    "give": [
+     "brevutkast",
+     1
+    ]
+   },
+   {
+    "give": [
+     "sjokartet",
+     1
+    ]
+   },
+   {
+    "sanity": -20
+   },
+   {
+    "note": "n_utkast"
+   }
+  ],
+  "after": [
+   "Du trenger ikke lese flere. Du vet hvordan de slutter."
+  ],
+  "hint": "Ei dør innerst i Karthallen."
+ },
+ {
+  "id": "kanten",
+  "type": "stone",
+  "name": "Kanten",
+  "x": 150,
+  "z": -1130,
+  "text": [
+   "Her går bunnen rett ned. Fugl, bølger og vind stanser ved en strek i vannet, som om noen har tegnet den.",
+   "På den andre sida henger målesnorer fra himmelen, i tusentall. De er stramme."
+  ],
+  "if": {
+   "flag": "m19_halvard"
+  },
+  "do": [
+   {
+    "sanity": -10
+   },
+   {
+    "event": "calm"
+   }
+  ],
+  "after": [
+   "Streken er rett. Alle de andre strekene i verden er litt skeive, ser du nå."
+  ],
+  "hint": "Marbakken begynner her."
+ },
+ {
+  "id": "blanke_felt",
+  "type": "well",
+  "name": "Det blanke feltet",
+  "x": 100,
+  "z": -1380,
+  "text": [
+   "Kompasset peker på deg. Loddet hos deg begynner å gå ut av seg selv.",
+   "Snora går lenge. Så blir den stram, og noen i den andre enden napper to ganger, slik Signe gjorde da dere var små."
+  ],
+  "if": {
+   "visited": "kanten",
+   "flag": "m19_halvard"
+  },
+  "do": [
+   {
+    "event": "leviathan"
+   },
+   {
+    "talk": "marbakken"
+   }
+  ],
+  "hint": "Det siste stedet uten tall."
+ },
+ {
+  "id": "ternebaaen",
+  "type": "wreck",
+  "name": "Ternebåen",
+  "x": 330,
+  "z": 760,
+  "text": [
+   "En færing på grunna, full av sirlig stablet stein. Under tofta ligger ei tredukke pakket i seilduk."
+  ],
+  "do": [
+   {
+    "give": [
+     "dukke",
+     1
+    ]
+   },
+   {
+    "give": [
+     "seilduk",
+     1
+    ]
+   },
+   {
+    "give": [
+     "skrapjern",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Steinene er stablet på nytt. Pyramide denne gangen."
+  ],
+  "hint": "En sunket færing."
+ },
+ {
+  "id": "dodmannsvika",
+  "type": "camp",
+  "name": "Dødmannsvika",
+  "island": "klokkaroya",
+  "angle": 250,
+  "dist": 0.9,
+  "text": [
+   "Støvler på rad i fjæra. Alltid par, alltid pusset.",
+   "Ved den siste ligger Gudruns tavle. «IKKE SVAR DEN», står det med hennes skrift. Under, med ei annen: «Hvorfor ikke»."
+  ],
+  "do": [
+   {
+    "give": [
+     "gudruns_tavle",
+     1
+    ]
+   },
+   {
+    "give": [
+     "pusset_stovel",
+     1
+    ]
+   },
+   {
+    "sanity": -5
+   }
+  ],
+  "after": [
+   "Støvelen du tok, er erstattet. Den nye er i din størrelse."
+  ],
+  "hint": "Noe blankt i fjæra."
+ },
+ {
+  "id": "hvalribbein",
+  "type": "shrine",
+  "name": "Hvalgrava",
+  "island": "hvalgrava",
+  "angle": 0,
+  "dist": 0.2,
+  "text": [
+   "Ribbeina står i ring og nynner når vinden kommer. Mellom to av dem er det spent en felestreng.",
+   "Du løsner den. Ringen fortsetter å nynne, en kvint for lavt."
+  ],
+  "do": [
+   {
+    "give": [
+     "fiolinstreng",
+     1
+    ]
+   },
+   {
+    "give": [
+     "hvalbein",
+     2
+    ]
+   }
+  ],
+  "after": [
+   "Ribbeina nynner. Du kjenner igjen melodien, men ikke hvorfra."
+  ],
+  "hint": "Ribbein høye som kirkespir."
+ },
+ {
+  "id": "blindfyr",
+  "type": "lighthouse",
+  "name": "Blindfyret",
+  "x": 700,
+  "z": -760,
+  "text": [
+   "Et fyr som sender mørke. Det står på om dagen, og skyggen sveiper over sjøen, presis som en klokke.",
+   "Du skrur ut linsa. Dagen blir litt lysere, og et eller annet sted blir noen skuffet."
+  ],
+  "do": [
+   {
+    "give": [
+     "linse",
+     1
+    ]
+   },
+   {
+    "sanity": -6
+   }
+  ],
+  "after": [
+   "Fyret er slukket. Det mørkner likevel litt hver gang det skulle ha gjort det."
+  ],
+  "hint": "En mørk stråle over vannet."
+ },
+ {
+  "id": "lytt_a",
+  "type": "well",
+  "name": "Håkjerringdjupet",
+  "x": -1300,
+  "z": -150,
+  "text": [
+   "Du stanser motoren og lytter. Lenge er det ingenting.",
+   "Så hører du din egen motor, der nedenfra. Så hører du deg selv lytte."
+  ],
+  "if": {
+   "quest_active": "s18"
+  },
+  "do": [
+   {
+    "sanity": -6
+   }
+  ],
+  "after": [
+   "Stille. Eller høflig."
+  ],
+  "hint": "Petra vil høre hva som er her."
+ },
+ {
+  "id": "lytt_b",
+  "type": "well",
+  "name": "Tomrommet",
+  "x": 250,
+  "z": 1380,
+  "text": [
+   "Du stanser motoren og lytter. Noen teller, dypt og tålmodig, slik man teller for et barn som har gjemt seg.",
+   "Den stanser på nittini."
+  ],
+  "if": {
+   "quest_active": "s18"
+  },
+  "do": [
+   {
+    "sanity": -9
+   }
+  ],
+  "after": [
+   "Den er ennå på nittini."
+  ],
+  "hint": "Petra vil høre hva som er her."
+ },
+ {
+  "id": "midtbaaen",
+  "type": "bottle",
+  "name": "Midtbåen",
+  "x": -420,
+  "z": -100,
+  "text": [
+   "En flaske står i ei sprekk. I den ligger mannskapslista fra «Fremad», skrevet av noen med dårlig tid.",
+   "«1. Falck, A. 2. Olsen, P.» Og lenger ned: «9. Johan Nerli, matros. Synger falskt. Redd for måker. God kamerat.»"
+  ],
+  "do": [
+   {
+    "note": "n_liste"
+   },
+   {
+    "give": [
+     "solvskilling",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Tom flaske. Vinden låter litt falskt i halsen på den."
+  ],
+  "hint": "Noe glimter på grunna."
+ },
+ {
+  "id": "tomfaering",
+  "type": "wreck",
+  "name": "Den tomme færingen",
+  "x": -60,
+  "z": 1410,
+  "text": [
+   "Færingen driver mot strømmen. Årene går, jevnt og pent, uten noen som ror.",
+   "Du griper den ene. Den stanser og venter, slik ei hånd gjør når du tar den."
+  ],
+  "do": [
+   {
+    "give": [
+     "tomfering_aare",
+     1
+    ]
+   },
+   {
+    "sanity": -8
+   }
+  ],
+  "after": [
+   "Den ror med én åre nå. Den kommer seg fram likevel."
+  ],
+  "hint": "En båt uten folk, med fart."
+ },
+ {
+  "id": "jarnkista",
+  "type": "chest",
+  "name": "Smuglerkista",
+  "island": "vardholmen",
+  "angle": 100,
+  "dist": 0.85,
+  "text": [
+   "Ei kiste under ei presenning. Heimbrent, bek og en lapp: «Halvard: jeg har IKKE telt flaskene. M.»"
+  ],
+  "do": [
+   {
+    "give": [
+     "brennevin",
+     2
+    ]
+   },
+   {
+    "give": [
+     "bek",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Kista er tom. Lappen er byttet ut: «Halvard: JEG har.»"
+  ],
+  "hint": "En presenning i steinura."
+ },
+ {
+  "id": "skjelv_boyer",
+  "type": "stone",
+  "name": "Bøyerekka",
+  "x": -1330,
+  "z": 260,
+  "text": [
+   "Tolv bøyer på rett linje. I går var det elleve, sier folk.",
+   "Den tolvte har et ansikt malt på seg. Eller holdt opp mot innsida."
+  ],
+  "do": [
+   {
+    "sanity": -6
+   },
+   {
+    "give": [
+     "kobbertraad",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Tretten."
+  ],
+  "hint": "Bøyer på rett linje."
+ },
+ {
+  "id": "brakka",
+  "type": "camp",
+  "name": "Arbeiderbrakka",
+  "island": "skjelvoya",
+  "angle": 230,
+  "dist": 0.75,
+  "text": [
+   "Tjue senger, redd opp likt. På veggen henger skiftlista. Alle vaktene er fylt ut i ti år framover, og ingen har fri.",
+   "Under en madrass har noen gjemt et barnslig risset ord i treverket: «HVEM»."
+  ],
+  "do": [
+   {
+    "give": [
+     "messing",
+     1
+    ]
+   },
+   {
+    "note": "n_brakka"
+   }
+  ],
+  "after": [
+   "«HVEM» er strøket over. Under står det: «SKIFT 2»."
+  ],
+  "hint": "Lys i vinduene, ingen lyd."
+ },
+ {
+  "id": "sthans",
+  "type": "shrine",
+  "name": "Sankthanssteinen",
+  "island": "klokkaroya",
+  "angle": 0,
+  "dist": 0.8,
+  "text": [
+   "Flat stein med merker etter bål, og groper etter knær. Gropene vender mot sjøen.",
+   "I midten ligger en skilling med kongen på. Han har lukkede øyne."
+  ],
+  "do": [
+   {
+    "give": [
+     "solvskilling",
+     1
+    ]
+   },
+   {
+    "give": [
+     "talglys",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Bålplassen er varm."
+  ],
+  "hint": "En stein der noen har bedt."
+ },
+ {
+  "id": "prestebronn",
+  "type": "well",
+  "name": "Prestebrønnen",
+  "island": "klokkaroya",
+  "angle": 170,
+  "dist": 0.5,
+  "text": [
+   "Det står en kikkert på stativ, rettet ned i brønnen. Du ser i den.",
+   "Du ser et fyr. Fire blink, pause. Så én til. Fyret er veldig langt nede, og noen i vinduet ser opp i en kikkert."
+  ],
+  "do": [
+   {
+    "sanity": -8
+   },
+   {
+    "note": "n_bronn"
+   }
+  ],
+  "after": [
+   "Du ser ikke ned. Du vinker litt, bare for å være høflig."
+  ],
+  "hint": "En kikkert ved brønnen."
+ },
+ {
+  "id": "aarnes_flaske",
+  "type": "bottle",
+  "name": "Flaskepost",
+  "x": 430,
+  "z": 60,
+  "text": [
+   "«Til den som finner denne: Jeg er på et skjær vest for Taraværet. Jeg har mat til tre dager. Skynd deg. Datert 1888.» Blekket er vått."
+  ],
+  "do": [
+   {
+    "note": "n_flaske1"
+   },
+   {
+    "give": [
+     "glasskule",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Ei ny flaske er drevet inn. Du lar den ligge."
+  ],
+  "hint": "Ei flaske i dønningen."
+ },
+ {
+  "id": "flaske_2",
+  "type": "bottle",
+  "name": "Enda en flaskepost",
+  "x": -560,
+  "z": -1130,
+  "text": [
+   "«Til den som finner denne: Jeg er på et skjær vest for Taraværet. Takk for at du ikke skyndte deg. Det går fint nå. Vi er mange.»"
+  ],
+  "if": {
+   "visited": "aarnes_flaske"
+  },
+  "do": [
+   {
+    "note": "n_flaske2"
+   },
+   {
+    "money": 35
+   }
+  ],
+  "after": [
+   "Tom."
+  ],
+  "hint": "Ei flaske til."
+ },
+ {
+  "id": "taredukkene",
+  "type": "shrine",
+  "name": "Taremennene",
+  "island": "taravaeret",
+  "angle": 140,
+  "dist": 0.7,
+  "text": [
+   "Figurer flettet av tare står på påler, ansiktene vendt utover. Folk her sier de er pynt.",
+   "De har ikke noe ansikt på baksida. Det er derfor de fungerer, sier folk."
+  ],
+  "do": [
+   {
+    "sanity": 12
+   },
+   {
+    "give": [
+     "tarete",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "De har snudd seg litt. Fortsatt utover. Bra."
+  ],
+  "hint": "Flettede figurer på påler."
+ },
+ {
+  "id": "leirleir",
+  "type": "camp",
+  "name": "Leirmannens leir",
+  "island": "villskjera",
+  "angle": 90,
+  "dist": 0.7,
+  "text": [
+   "Et forlatt telt. På ei kasse står femti små leirfigurer, i nøyaktig målestokk. Fiskere, prester, et barn.",
+   "Den siste er ikke ferdig. Den har oljehyre som ditt. Noen har strevd med hendene."
+  ],
+  "do": [
+   {
+    "give": [
+     "blaaskjellpram",
+     1
+    ]
+   },
+   {
+    "give": [
+     "planke",
+     1
+    ]
+   },
+   {
+    "sanity": -7
+   }
+  ],
+  "after": [
+   "Figuren har fått hender."
+  ],
+  "hint": "Et telt som slår i vinden."
+ },
+ {
+  "id": "holke",
+  "type": "ruin",
+  "name": "Loddtårnet",
+  "island": "nullholmen",
+  "angle": 330,
+  "dist": 0.7,
+  "text": [
+   "Snora har gått ut i fjorten år. Trommelen er like full.",
+   "Telleverket står på 99999. Noen har limt på en ekstra plass, for hånd, og så en til."
+  ],
+  "do": [
+   {
+    "sanity": -7
+   },
+   {
+    "give": [
+     "messing",
+     2
+    ]
+   },
+   {
+    "note": "n_taarn"
+   }
+  ],
+  "after": [
+   "Det er limt på enda en plass."
+  ],
+  "hint": "Et tårn med ei snor rett ned i berget."
+ },
+ {
+  "id": "maaltavla",
+  "type": "stone",
+  "name": "Høydemerket",
+  "island": "nullholmen",
+  "angle": 240,
+  "dist": 0.8,
+  "text": [
+   "Hvite streker i berget, slik man måler barn mot et dørkarm. «Aksel jr. 1908. 1909. 1910.»",
+   "Så fortsetter det. 1911. 1920. 1926. Høyden er 132 cm, hvert år."
+  ],
+  "do": [
+   {
+    "sanity": -5
+   },
+   {
+    "give": [
+     "falcks_foto",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "132 cm. Fortsatt."
+  ],
+  "hint": "Streker i berget."
+ },
+ {
+  "id": "havhest",
+  "type": "wreck",
+  "name": "Isfarten",
+  "x": -430,
+  "z": 940,
+  "text": [
+   "Et isskip som aldri kom fram. Lasten har ikke smeltet. I den midterste blokka er det et tomrom, formet som en som sover."
+  ],
+  "do": [
+   {
+    "give": [
+     "planke",
+     2
+    ]
+   },
+   {
+    "give": [
+     "skrapjern",
+     2
+    ]
+   },
+   {
+    "sanity": -4
+   }
+  ],
+  "after": [
+   "Tomrommet har snudd seg på den andre sida."
+  ],
+  "hint": "Master over vannflata."
+ },
+ {
+  "id": "bruk",
+  "type": "wreck",
+  "name": "Tømmerlekteren",
+  "x": 500,
+  "z": 900,
+  "text": [
+   "En lekter full av eik på grunn. Mannskapet forlot den med middagen på bordet. Det gjør folk visst her."
+  ],
+  "do": [
+   {
+    "give": [
+     "planke",
+     4
+    ]
+   },
+   {
+    "give": [
+     "seilduk",
+     2
+    ]
+   }
+  ],
+  "after": [
+   "Middagen er ryddet av bordet. Oppvasken er tatt."
+  ],
+  "hint": "En lekter på grunna."
+ },
+ {
+  "id": "gruveinn",
+  "type": "cave",
+  "name": "Klokkerhola",
+  "island": "klokkaroya",
+  "angle": 300,
+  "dist": 0.75,
+  "text": [
+   "Ei smal hole med rissinger i berget: båter, sol, hval. Så en hånd. Så en litt bedre hånd. Så en perfekt hånd.",
+   "Rissingene er fire tusen år gamle. Den øver ennå."
+  ],
+  "do": [
+   {
+    "note": "n_hole"
+   },
+   {
+    "sanity": -8
+   },
+   {
+    "give": [
+     "hvalbein",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Det er risset inn et lodd."
+  ],
+  "hint": "Ei sprekk i berget."
+ },
+ {
+  "id": "sommertreet",
+  "type": "shrine",
+  "name": "Visetreet",
+  "island": "umaloya",
+  "angle": 0,
+  "dist": 0.1,
+  "text": [
+   "Ei bjørk full av bånd. Ett for hvert vers noen har husket.",
+   "Bak treet er det sommer hele vegen ned til sjøen. Du er ikke redd her. Du leter etter redselen, slik du leter etter ei tann som er trukket."
+  ],
+  "do": [
+   {
+    "sanity": 100
+   }
+  ],
+  "after": [
+   "Båndene rører seg. Det er bare vind."
+  ],
+  "hint": "Ei bjørk. Her ute."
+ },
+ {
+  "id": "sommervers",
+  "type": "stone",
+  "name": "Steinen under bjørka",
+  "island": "umaloya",
+  "angle": 180,
+  "dist": 0.15,
+  "text": [
+   "Ordene er hogd inn med Signes hånd. Sjutallene hennes hadde strek. Her er det ingen sjutall.",
+   "«Og spør noen etter hvor djupt det kan gå, så si at det går dit det går. Og la stå.»",
+   "Du nynner det for deg selv, og et eller annet sted under alt sammen er det noe som mister tellinga."
+  ],
+  "if": {
+   "flag": "seks_vers"
+  },
+  "do": [
+   {
+    "set": "vers_7"
+   },
+   {
+    "set": "alle_vers"
+   },
+   {
+    "sanity": 30
+   },
+   {
+    "note": "n_v7"
+   }
+  ],
+  "after": [
+   "«Så si at det går dit det går.»"
+  ],
+  "hint": "En stein med skrift."
+ },
+ {
+  "id": "speilvrak",
+  "type": "wreck",
+  "name": "Vrak uten navn",
+  "x": 1350,
+  "z": 200,
+  "text": [
+   "Vraket er en trebåt på ni meter med grønn ripe. Navnet er skrapt bort, men du ser omrisset: T, E, R.",
+   "Om bord ligger ei blyfigur av deg, og en kaffekopp av samme slag som du har."
+  ],
+  "do": [
+   {
+    "give": [
+     "blyfigur",
+     1
+    ]
+   },
+   {
+    "give": [
+     "messing",
+     1
+    ]
+   },
+   {
+    "sanity": -10
+   }
+  ],
+  "after": [
+   "Kaffekoppen er borte. Du har to nå."
+  ],
+  "hint": "Et vrak som ligner på noe."
+ },
+ {
+  "id": "kompassvrak",
+  "type": "wreck",
+  "name": "Målejolla",
+  "x": -200,
+  "z": -1000,
+  "text": [
+   "Ei jolle full av instrumenter som alle viser null. Du tar et par av dem. De protesterer ikke."
+  ],
+  "do": [
+   {
+    "give": [
+     "kobbertraad",
+     2
+    ]
+   },
+   {
+    "give": [
+     "messing",
+     1
+    ]
+   },
+   {
+    "give": [
+     "kompass_syd",
+     1
+    ]
+   }
+  ],
+  "after": [
+   "Resten viser fortsatt null."
+  ],
+  "hint": "Ei jolle for anker."
+ }
+]

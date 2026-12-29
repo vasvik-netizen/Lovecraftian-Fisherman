@@ -1,0 +1,222 @@
+class_name Terrain
+extends RefCounted
+## Høydefeltet for hele verden. Brukes av tegning, båt, gange, ekkolodd og kart.
+
+const WORLD := 3200.0
+const MAP_N := 512
+const CELL := 4.0
+
+static var isl := {}          # id -> bygget øydata
+static var mounds := []       # [x, z, radius, topphøyde]
+static var map := PackedFloat32Array()
+static var tex: ImageTexture
+static var _n := FastNoiseLite.new()
+
+static func setup() -> void:
+	isl.clear()
+	mounds.clear()
+	_n.seed = 1926
+	_n.frequency = 0.0035
+	_n.fractal_octaves = 3
+	for p in Data.list("pois"):
+		if p.has("x"):
+			if p.type == "wreck": mounds.append([p.x, p.z, 26.0, -2.4])
+			elif p.type == "lighthouse": mounds.append([p.x, p.z, 22.0, 2.0])
+	for i in Data.list("islands"):
+		if Game.check(i.get("if")) and (i.id != "umaloya" or Game.S.get("flags", {}).has("umaloya_synlig")):
+			build(i)
+	bake_map()
+
+static func sea_floor(x: float, z: float) -> float:
+	var d := 36.0 + _n.get_noise_2d(x, z) * 26.0
+	d += smoothstep(-300.0, -1000.0, z) * 46.0
+	d += smoothstep(-1070.0, -1230.0, z) * 130.0
+	d += 100.0 * exp(-((x + 1300.0) ** 2 + (z + 150.0) ** 2) / 26000.0)
+	d += 100.0 * exp(-((x - 250.0) ** 2 + (z - 1380.0) ** 2) / 22000.0)
+	d += smoothstep(1420.0, 1600.0, maxf(absf(x), absf(z))) * 60.0
+	var h := -maxf(d, 10.0)
+	for m in mounds:
+		var q: float = ((x - m[0]) ** 2 + (z - m[1]) ** 2) / (m[2] * m[2])
+		if q < 6.0: h = lerpf(h, m[3], exp(-q * 1.4))
+	return h
+
+static func dir(angle: float) -> Vector2:
+	var a := deg_to_rad(angle)
+	return Vector2(sin(a), -cos(a))
+
+static func shore_scale(b: Dictionary, x: float, z: float) -> float:
+	var v := Vector2(x, z).normalized() * 1.6
+	return 1.0 + b.noise.get_noise_2d(v.x * 100.0, v.y * 100.0) * (0.22 + 0.3 * b.d.rough)
+
+## Punkt på øya: kompassvinkel og andel av avstanden til strandlinja.
+static func place(id: String, angle: float, dist: float) -> Vector3:
+	var b: Dictionary = isl.get(id, {})
+	if b.is_empty():
+		var d := Data.one("islands", id)
+		return Vector3(d.get("x", 0.0), 0.0, d.get("z", 0.0))
+	var v := dir(angle)
+	var r: float = b.d.radius * shore_scale(b, v.x, v.y) * dist
+	var x: float = b.d.x + v.x * r
+	var z: float = b.d.z + v.y * r
+	return Vector3(x, height(x, z), z)
+
+static func build(d: Dictionary) -> void:
+	var n := FastNoiseLite.new()
+	n.seed = int(d.seed)
+	n.frequency = 0.011
+	n.fractal_octaves = 3
+	var rid := FastNoiseLite.new()
+	rid.seed = int(d.seed) + 5
+	rid.frequency = 0.02
+	rid.fractal_type = FastNoiseLite.FRACTAL_RIDGED
+	rid.fractal_octaves = 3
+	var size := ceili(d.radius * 1.75 / CELL) * 2 + 1
+	var b := {"d": d, "noise": n, "n": size, "ox": d.x - (size - 1) * CELL * 0.5, "oz": d.z - (size - 1) * CELL * 0.5}
+	# Flate plasser: havner, folk og funnsteder.
+	var flats := []
+	for h in Data.list("harbors"):
+		if h.island == d.id:
+			var r := minf(34.0, d.radius * 0.24)
+			flats.append(_flat(b, h.angle, 1.0 - r * 0.95 / d.radius, r, 2.3))
+	for src in [Data.list("npcs"), Data.list("pois"), Data.list("decor")]:
+		for p in src:
+			if p.get("island", "") == d.id: flats.append(_flat(b, p.angle, p.dist, 9.0 if p.get("model") == "lighthouse" else 5.0, -1.0))
+	var hs := PackedFloat32Array()
+	hs.resize(size * size)
+	for f in flats:
+		if f[3] < 0.0: f[3] = maxf(0.9, _raw(b, rid, f[0], f[1]))
+	for j in size:
+		for i in size:
+			var x: float = b.ox + i * CELL
+			var z: float = b.oz + j * CELL
+			var h := _raw(b, rid, x, z)
+			if h > -1.5:
+				var rr := _rr(b, x, z)
+				for f in flats:
+					var q := Vector2(x - f[0], z - f[1]).length()
+					if q < f[2] * 2.0: h = lerpf(h, f[3], (1.0 - smoothstep(f[2], f[2] * 2.0, q)) * smoothstep(1.02, 0.94, rr))
+			hs[j * size + i] = maxf(h, sea_floor(x, z))
+	b.h = hs
+	isl[d.id] = b
+
+static func _flat(b: Dictionary, angle: float, dist: float, r: float, h: float) -> Array:
+	var v := dir(angle)
+	var q: float = b.d.radius * shore_scale(b, v.x, v.y) * dist
+	return [b.d.x + v.x * q, b.d.z + v.y * q, r, h]
+
+static func _rr(b: Dictionary, x: float, z: float) -> float:
+	var v := Vector2(x - b.d.x, z - b.d.z)
+	return v.length() / (b.d.radius * shore_scale(b, v.x, v.y))
+
+static func _raw(b: Dictionary, rid: FastNoiseLite, x: float, z: float) -> float:
+	var d: Dictionary = b.d
+	var rr := _rr(b, x, z)
+	if rr > 1.0:
+		return -(rr - 1.0) * d.radius * 0.3 - smoothstep(1.0, 1.06, rr) * 0.6
+	var t := 1.0 - rr
+	var hills: float = b.noise.get_noise_2d(x, z) * 0.5 + 0.5
+	var dome := pow(smoothstep(0.0, 0.95, t), 1.15)
+	var h := minf(t * 16.0, 1.5)
+	h += d.height * dome * (0.3 + 1.0 * hills)
+	h += maxf(0.0, rid.get_noise_2d(x, z) + 0.25) * d.rough * minf(d.height * 0.4, 16.0) * smoothstep(0.03, 0.3, t)
+	return h
+
+static func height(x: float, z: float) -> float:
+	for id in isl:
+		var b: Dictionary = isl[id]
+		var fx: float = (x - b.ox) / CELL
+		var fz: float = (z - b.oz) / CELL
+		var n: int = b.n
+		if fx < 0.0 or fz < 0.0 or fx >= n - 1 or fz >= n - 1: continue
+		var i := int(fx)
+		var j := int(fz)
+		var u := fx - i
+		var w := fz - j
+		var h: PackedFloat32Array = b.h
+		var a := h[j * n + i]
+		var c := h[j * n + i + 1]
+		var e := h[(j + 1) * n + i]
+		var g := h[(j + 1) * n + i + 1]
+		# Samme trekantdeling som i nettet.
+		if u + w <= 1.0: return a + (c - a) * u + (e - a) * w
+		return g + (e - g) * (1.0 - u) + (c - g) * (1.0 - w)
+	return sea_floor(x, z)
+
+## Grov, rask dybde (samme kart som sjøen tegnes fra).
+static func quick(x: float, z: float) -> float:
+	var i := clampi(int((x / WORLD + 0.5) * MAP_N), 0, MAP_N - 1)
+	var j := clampi(int((z / WORLD + 0.5) * MAP_N), 0, MAP_N - 1)
+	return map[j * MAP_N + i]
+
+static func slope(x: float, z: float) -> Vector2:
+	return Vector2(height(x + 1.0, z) - height(x - 1.0, z), height(x, z + 1.0) - height(x, z - 1.0)) * 0.5
+
+static func bake_map() -> void:
+	map.resize(MAP_N * MAP_N)
+	for j in MAP_N:
+		for i in MAP_N:
+			map[j * MAP_N + i] = height(((i + 0.5) / MAP_N - 0.5) * WORLD, ((j + 0.5) / MAP_N - 0.5) * WORLD)
+	var img := Image.create_from_data(MAP_N, MAP_N, false, Image.FORMAT_RF, map.to_byte_array())
+	img.convert(Image.FORMAT_RH)
+	if tex: tex.update(img)
+	else: tex = ImageTexture.create_from_image(img)
+
+const PAL := {
+	"gress": [Color("5f6b3c"), Color("77743f"), Color("6d6f6b"), Color("8d8672")],
+	"furu": [Color("47553a"), Color("5b5a38"), Color("62635f"), Color("7f7a68")],
+	"stein": [Color("696c5a"), Color("7b775f"), Color("585c5e"), Color("7c7a72")],
+	"myr": [Color("5c5a34"), Color("746a3c"), Color("5a5a4c"), Color("6b6450")],
+	"aske": [Color("6b6a66"), Color("7d7a72"), Color("4c4d50"), Color("86837c")],
+}
+
+static func mesh(id: String, step: int) -> ArrayMesh:
+	var b: Dictionary = isl[id]
+	var n: int = b.n
+	var h: PackedFloat32Array = b.h
+	var pal: Array = PAL[b.d.biome].map(func(c): return c.srgb_to_linear())
+	var m := (n - 1) / step + 1
+	var idx := PackedInt32Array()
+	idx.resize(m * m)
+	idx.fill(-1)
+	var vs := PackedVector3Array()
+	var ns := PackedVector3Array()
+	var cs := PackedColorArray()
+	var ix := PackedInt32Array()
+	for j in m:
+		for i in m:
+			var gi := i * step
+			var gj := j * step
+			var y := h[gj * n + gi]
+			if y < -9.0: continue
+			var x0 := h[gj * n + maxi(gi - 1, 0)]
+			var x1 := h[gj * n + mini(gi + 1, n - 1)]
+			var z0 := h[maxi(gj - 1, 0) * n + gi]
+			var z1 := h[mini(gj + 1, n - 1) * n + gi]
+			var nn := Vector3(x0 - x1, CELL * 2.0, z0 - z1).normalized()
+			var wx: float = b.ox + gi * CELL
+			var wz: float = b.oz + gj * CELL
+			var k: float = b.noise.get_noise_2d(wx * 2.3 + 900.0, wz * 2.3) * 0.5 + 0.5
+			var c: Color = pal[0].lerp(pal[1], smoothstep(0.35, 0.65, k))
+			c = c.lerp(pal[2], smoothstep(0.88, 0.76, nn.y))
+			c = c.lerp(pal[3], smoothstep(2.4, 1.2, y))
+			idx[j * m + i] = vs.size()
+			vs.append(Vector3(wx, y, wz))
+			ns.append(nn)
+			cs.append(c)
+	for j in m - 1:
+		for i in m - 1:
+			var a := idx[j * m + i]
+			var c := idx[j * m + i + 1]
+			var e := idx[(j + 1) * m + i]
+			var g := idx[(j + 1) * m + i + 1]
+			if a >= 0 and c >= 0 and e >= 0: ix.append_array([a, c, e])
+			if g >= 0 and c >= 0 and e >= 0: ix.append_array([c, g, e])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = vs
+	arr[Mesh.ARRAY_NORMAL] = ns
+	arr[Mesh.ARRAY_COLOR] = cs
+	arr[Mesh.ARRAY_INDEX] = ix
+	var out := ArrayMesh.new()
+	if ix.size() > 0: out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return out

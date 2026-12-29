@@ -1,0 +1,2067 @@
+[
+ {
+  "id": "sei",
+  "name": "Sei",
+  "latin": "Pollachius virens",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 8,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 1.0,
+  "color": "#4a5a5c",
+  "color2": "#c4ccc6",
+  "shape": "torsk",
+  "desc": "Arbeidsfisk. Biter på alt, også skuffelse.",
+  "aberration_of": null
+ },
+ {
+  "id": "torsk",
+  "name": "Torsk",
+  "latin": "Gadus morhua",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 12,
+  "kg": [
+   2.0,
+   14.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.9,
+  "color": "#7d7a4e",
+  "color2": "#d9d3b0",
+  "shape": "torsk",
+  "desc": "Landet er bygd på denne. Du merker det på lukta.",
+  "aberration_of": null
+ },
+ {
+  "id": "hyse",
+  "name": "Hyse",
+  "latin": "Melanogrammus aeglefinus",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "dag",
+  "price": 11,
+  "kg": [
+   1.0,
+   4.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.8,
+  "color": "#6b6a72",
+  "color2": "#d8d8d8",
+  "shape": "torsk",
+  "desc": "Den svarte flekken heter fingermerket. Ingen her vil si hvem sin finger.",
+  "aberration_of": null
+ },
+ {
+  "id": "hvitting",
+  "name": "Hvitting",
+  "latin": "Merlangius merlangus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 6,
+  "kg": [
+   0.3,
+   1.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.9,
+  "color": "#9aa09a",
+  "color2": "#e8e8e2",
+  "shape": "torsk",
+  "desc": "Liten, blek og alltid blant de første til å gi opp.",
+  "aberration_of": null
+ },
+ {
+  "id": "lyr",
+  "name": "Lyr",
+  "latin": "Pollachius pollachius",
+  "zone": [
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 10,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.7,
+  "color": "#6e6a35",
+  "color2": "#b9ad6a",
+  "shape": "torsk",
+  "desc": "Står i tareskogen og ser ut som den venter på noen.",
+  "aberration_of": null
+ },
+ {
+  "id": "lange",
+  "name": "Lange",
+  "latin": "Molva molva",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 18,
+  "kg": [
+   3.0,
+   20.0
+  ],
+  "size": [
+   3,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.6,
+  "color": "#6a6152",
+  "color2": "#c9bfa4",
+  "shape": "aal",
+  "desc": "Lang nok til at gamlekara kalte den «et par».",
+  "aberration_of": null
+ },
+ {
+  "id": "brosme",
+  "name": "Brosme",
+  "latin": "Brosme brosme",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 15,
+  "kg": [
+   1.0,
+   8.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.6,
+  "color": "#7a5c38",
+  "color2": "#c8b48c",
+  "shape": "torsk",
+  "desc": "Bunnfisk med ansikt som ei stengt dør.",
+  "aberration_of": null
+ },
+ {
+  "id": "lysing",
+  "name": "Lysing",
+  "latin": "Merluccius merluccius",
+  "zone": [
+   "sokkel"
+  ],
+  "time": "natt",
+  "price": 16,
+  "kg": [
+   1.0,
+   7.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.5,
+  "color": "#5c6468",
+  "color2": "#cfd4d4",
+  "shape": "torsk",
+  "desc": "Kommer opp om natta. Tennene er vendt innover, som på alt som vil beholde.",
+  "aberration_of": null
+ },
+ {
+  "id": "sild",
+  "name": "Sild",
+  "latin": "Clupea harengus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 4,
+  "kg": [
+   0.1,
+   0.4
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 1.0,
+  "color": "#44627a",
+  "color2": "#dfe7ea",
+  "shape": "sild",
+  "desc": "Havets småpenger.",
+  "aberration_of": null
+ },
+ {
+  "id": "makrell",
+  "name": "Makrell",
+  "latin": "Scomber scombrus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 7,
+  "kg": [
+   0.3,
+   1.2
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.8,
+  "color": "#2f6a62",
+  "color2": "#dfe6df",
+  "shape": "sild",
+  "desc": "Spis den aldri i måneder du ikke vet navnet på.",
+  "aberration_of": null
+ },
+ {
+  "id": "brisling",
+  "name": "Brisling",
+  "latin": "Sprattus sprattus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 3,
+  "kg": [
+   0.02,
+   0.05
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.9,
+  "color": "#5b7586",
+  "color2": "#e4e9ea",
+  "shape": "sild",
+  "desc": "Bestemt for boks. Den vet det, tror du.",
+  "aberration_of": null
+ },
+ {
+  "id": "horngjel",
+  "name": "Horngjel",
+  "latin": "Belone belone",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 9,
+  "kg": [
+   0.3,
+   1.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.5,
+  "color": "#3e7a6d",
+  "color2": "#d6e6df",
+  "shape": "aal",
+  "desc": "Grønne bein. Det er helt normalt. Dette er normalt.",
+  "aberration_of": null
+ },
+ {
+  "id": "rodspette",
+  "name": "Rødspette",
+  "latin": "Pleuronectes platessa",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 10,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.8,
+  "color": "#6a5236",
+  "color2": "#c2612c",
+  "shape": "flyndre",
+  "desc": "Oransje prikker, spredt uten mønster. Nyt det så lenge det varer.",
+  "aberration_of": null
+ },
+ {
+  "id": "smorflyndre",
+  "name": "Smørflyndre",
+  "latin": "Glyptocephalus cynoglossus",
+  "zone": [
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 13,
+  "kg": [
+   0.4,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.6,
+  "color": "#8a7660",
+  "color2": "#cbb99c",
+  "shape": "flyndre",
+  "desc": "Tynn som et brev.",
+  "aberration_of": null
+ },
+ {
+  "id": "piggvar",
+  "name": "Piggvar",
+  "latin": "Scophthalmus maximus",
+  "zone": [
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 28,
+  "kg": [
+   2.0,
+   9.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 5,
+  "rarity": 0.3,
+  "color": "#6d6248",
+  "color2": "#a2946e",
+  "shape": "flyndre",
+  "desc": "En verdifull stein som svømmer.",
+  "aberration_of": null
+ },
+ {
+  "id": "kveite",
+  "name": "Kveite",
+  "latin": "Hippoglossus hippoglossus",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "dag",
+  "price": 60,
+  "kg": [
+   15.0,
+   150.0
+  ],
+  "size": [
+   3,
+   3
+  ],
+  "strength": 8,
+  "rarity": 0.18,
+  "color": "#4c4a3a",
+  "color2": "#e6e2d4",
+  "shape": "flyndre",
+  "desc": "Helligfisk. Første fangst skal du takke for. Ikke spør hvem.",
+  "aberration_of": null
+ },
+ {
+  "id": "blakveite",
+  "name": "Blåkveite",
+  "latin": "Reinhardtius hippoglossoides",
+  "zone": [
+   "djup"
+  ],
+  "time": "alle",
+  "price": 34,
+  "kg": [
+   2.0,
+   10.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#33383f",
+  "color2": "#6b727a",
+  "shape": "flyndre",
+  "desc": "Mørk på begge sider. Har ingenting å skjule, bare ingen å vise det til.",
+  "aberration_of": null
+ },
+ {
+  "id": "steinbit",
+  "name": "Steinbit",
+  "latin": "Anarhichas lupus",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 20,
+  "kg": [
+   2.0,
+   12.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 6,
+  "rarity": 0.5,
+  "color": "#56636a",
+  "color2": "#8c989c",
+  "shape": "aal",
+  "desc": "Knuser skjell med tenner som gravstøtter.",
+  "aberration_of": null
+ },
+ {
+  "id": "uer",
+  "name": "Uer",
+  "latin": "Sebastes norvegicus",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 22,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.6,
+  "color": "#c23b22",
+  "color2": "#f0b79a",
+  "shape": "torsk",
+  "desc": "Øynene er store fordi den har sett det som er under.",
+  "aberration_of": null
+ },
+ {
+  "id": "breiflabb",
+  "name": "Breiflabb",
+  "latin": "Lophius piscatorius",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "natt",
+  "price": 38,
+  "kg": [
+   5.0,
+   30.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 6,
+  "rarity": 0.35,
+  "color": "#4d4033",
+  "color2": "#9a8566",
+  "shape": "dyphav",
+  "desc": "Fisker etter andre med sitt eget lys. Yrkesstolthet.",
+  "aberration_of": null
+ },
+ {
+  "id": "rognkjeks",
+  "name": "Rognkjeks",
+  "latin": "Cyclopterus lumpus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 12,
+  "kg": [
+   0.5,
+   4.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.5,
+  "color": "#5d7a80",
+  "color2": "#a8584a",
+  "shape": "torsk",
+  "desc": "Hannen passer eggene til han dør. Så passer han dem litt til.",
+  "aberration_of": null
+ },
+ {
+  "id": "berggylt",
+  "name": "Berggylt",
+  "latin": "Labrus bergylta",
+  "zone": [
+   "fjaere",
+   "kyst",
+   "myr"
+  ],
+  "time": "dag",
+  "price": 11,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.6,
+  "color": "#3c7c56",
+  "color2": "#c98b3a",
+  "shape": "torsk",
+  "desc": "Fargerik og bofast. Taraværingene hilser på den.",
+  "aberration_of": null
+ },
+ {
+  "id": "ulke",
+  "name": "Vanlig ulke",
+  "latin": "Myoxocephalus scorpius",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 2,
+  "kg": [
+   0.1,
+   0.5
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.8,
+  "color": "#5c4a38",
+  "color2": "#a08a6a",
+  "shape": "torsk",
+  "desc": "Stygg, sint og uskyldig.",
+  "aberration_of": null
+ },
+ {
+  "id": "knurr",
+  "name": "Knurr",
+  "latin": "Eutrigla gurnardus",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 8,
+  "kg": [
+   0.2,
+   1.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.5,
+  "color": "#8a4e44",
+  "color2": "#d9bdae",
+  "shape": "torsk",
+  "desc": "Lager lyd når du tar den opp. Lytt ikke etter ord.",
+  "aberration_of": null
+ },
+ {
+  "id": "tobis",
+  "name": "Tobis",
+  "latin": "Ammodytes tobianus",
+  "zone": [
+   "fjaere"
+  ],
+  "time": "dag",
+  "price": 3,
+  "kg": [
+   0.01,
+   0.04
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.7,
+  "color": "#7f9a94",
+  "color2": "#e3ebe6",
+  "shape": "aal",
+  "desc": "Graver seg ned når noe går forbi. Følg med på sanden.",
+  "aberration_of": null
+ },
+ {
+  "id": "sjoorret",
+  "name": "Sjøørret",
+  "latin": "Salmo trutta",
+  "zone": [
+   "fjaere"
+  ],
+  "time": "dag",
+  "price": 24,
+  "kg": [
+   0.5,
+   5.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.35,
+  "color": "#7c8a8c",
+  "color2": "#e5e6e0",
+  "shape": "torsk",
+  "desc": "Blank som en ny unnskyldning.",
+  "aberration_of": null
+ },
+ {
+  "id": "laks",
+  "name": "Laks",
+  "latin": "Salmo salar",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 40,
+  "kg": [
+   3.0,
+   16.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 7,
+  "rarity": 0.18,
+  "color": "#5b7588",
+  "color2": "#e0e4e6",
+  "shape": "torsk",
+  "desc": "Finner alltid hjem. Det er ikke alltid en god egenskap.",
+  "aberration_of": null
+ },
+ {
+  "id": "aal",
+  "name": "Ål",
+  "latin": "Anguilla anguilla",
+  "zone": [
+   "fjaere",
+   "myr"
+  ],
+  "time": "natt",
+  "price": 18,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.6,
+  "color": "#3a3c28",
+  "color2": "#8c8650",
+  "shape": "aal",
+  "desc": "Ingen har sett dem gyte. De som bor her, har sluttet å lete.",
+  "aberration_of": null
+ },
+ {
+  "id": "haval",
+  "name": "Havål",
+  "latin": "Conger conger",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "natt",
+  "price": 26,
+  "kg": [
+   5.0,
+   35.0
+  ],
+  "size": [
+   3,
+   1
+  ],
+  "strength": 7,
+  "rarity": 0.35,
+  "color": "#3b4046",
+  "color2": "#7c848a",
+  "shape": "aal",
+  "desc": "Bor i vrak. Betaler ikke leie.",
+  "aberration_of": null
+ },
+ {
+  "id": "pigghaa",
+  "name": "Pigghå",
+  "latin": "Squalus acanthias",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 14,
+  "kg": [
+   1.0,
+   7.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.5,
+  "color": "#5d6468",
+  "color2": "#cdd2d2",
+  "shape": "hai",
+  "desc": "Går drektig i to år. Tålmodig folk.",
+  "aberration_of": null
+ },
+ {
+  "id": "haakjerring",
+  "name": "Håkjerring",
+  "latin": "Somniosus microcephalus",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "alle",
+  "price": 90,
+  "kg": [
+   150.0,
+   700.0
+  ],
+  "size": [
+   4,
+   2
+  ],
+  "strength": 10,
+  "rarity": 0.12,
+  "color": "#4b4a48",
+  "color2": "#7d7a74",
+  "shape": "hai",
+  "desc": "Den eldste av dem svømte her før fyret, kirka og ordene for dem.",
+  "aberration_of": null
+ },
+ {
+  "id": "skate",
+  "name": "Storskate",
+  "latin": "Dipturus batis",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 42,
+  "kg": [
+   10.0,
+   60.0
+  ],
+  "size": [
+   3,
+   2
+  ],
+  "strength": 7,
+  "rarity": 0.25,
+  "color": "#5a5044",
+  "color2": "#b0a48e",
+  "shape": "rokke",
+  "desc": "Kommer opp av mørket som et flygende gulv.",
+  "aberration_of": null
+ },
+ {
+  "id": "piggskate",
+  "name": "Piggskate",
+  "latin": "Raja clavata",
+  "zone": [
+   "kyst"
+  ],
+  "time": "natt",
+  "price": 19,
+  "kg": [
+   1.0,
+   8.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 4,
+  "rarity": 0.4,
+  "color": "#76633f",
+  "color2": "#b79d63",
+  "shape": "rokke",
+  "desc": "Tornene er til å lese med, sier de blinde.",
+  "aberration_of": null
+ },
+ {
+  "id": "taskekrabbe",
+  "name": "Taskekrabbe",
+  "latin": "Cancer pagurus",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "natt",
+  "price": 14,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.7,
+  "color": "#a4512c",
+  "color2": "#2b1d18",
+  "shape": "krabbe",
+  "desc": "Fullest ved fullmåne. Går aldri rett på sak.",
+  "aberration_of": null
+ },
+ {
+  "id": "hummer",
+  "name": "Hummer",
+  "latin": "Homarus gammarus",
+  "zone": [
+   "kyst"
+  ],
+  "time": "natt",
+  "price": 45,
+  "kg": [
+   0.5,
+   4.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.25,
+  "color": "#1f3350",
+  "color2": "#c86a3a",
+  "shape": "krabbe",
+  "desc": "Blåsvart ridder av kjelleren.",
+  "aberration_of": null
+ },
+ {
+  "id": "trollkrabbe",
+  "name": "Trollkrabbe",
+  "latin": "Lithodes maja",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 32,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 3,
+  "rarity": 0.4,
+  "color": "#b1452e",
+  "color2": "#e39b76",
+  "shape": "krabbe",
+  "desc": "Navnet er gitt av folk som ikke hadde sett ekte troll.",
+  "aberration_of": null
+ },
+ {
+  "id": "sjokreps",
+  "name": "Sjøkreps",
+  "latin": "Nephrops norvegicus",
+  "zone": [
+   "sokkel"
+  ],
+  "time": "natt",
+  "price": 26,
+  "kg": [
+   0.05,
+   0.3
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.5,
+  "color": "#d9764a",
+  "color2": "#f2c7a4",
+  "shape": "krabbe",
+  "desc": "Tynne klør, dyre vaner.",
+  "aberration_of": null
+ },
+ {
+  "id": "akkar",
+  "name": "Akkar",
+  "latin": "Todarodes sagittatus",
+  "zone": [
+   "kyst",
+   "sokkel",
+   "djup"
+  ],
+  "time": "natt",
+  "price": 17,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.6,
+  "color": "#8f3f3a",
+  "color2": "#e2b9a6",
+  "shape": "blekksprut",
+  "desc": "Kommer til lyset. Blir når det slukkes.",
+  "aberration_of": null
+ },
+ {
+  "id": "attearma",
+  "name": "Åttearma blekksprut",
+  "latin": "Eledone cirrhosa",
+  "zone": [
+   "kyst",
+   "sokkel",
+   "myr"
+  ],
+  "time": "natt",
+  "price": 23,
+  "kg": [
+   0.3,
+   1.5
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.35,
+  "color": "#a8562e",
+  "color2": "#e0a678",
+  "shape": "blekksprut",
+  "desc": "Teller til åtte uten å mene noe med det.",
+  "aberration_of": null
+ },
+ {
+  "id": "havmus",
+  "name": "Havmus",
+  "latin": "Chimaera monstrosa",
+  "zone": [
+   "djup"
+  ],
+  "time": "alle",
+  "price": 20,
+  "kg": [
+   0.5,
+   2.5
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.5,
+  "color": "#8a7f8e",
+  "color2": "#d8d2da",
+  "shape": "dyphav",
+  "desc": "Leveren ble brukt som lampeolje. Lyset var visst rart.",
+  "aberration_of": null
+ },
+ {
+  "id": "skolest",
+  "name": "Skolest",
+  "latin": "Coryphaenoides rupestris",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "alle",
+  "price": 16,
+  "kg": [
+   0.5,
+   1.6
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.6,
+  "color": "#5a5458",
+  "color2": "#948c90",
+  "shape": "dyphav",
+  "desc": "Mest hode og hale, som en dårlig fortelling.",
+  "aberration_of": null
+ },
+ {
+  "id": "vassild",
+  "name": "Vassild",
+  "latin": "Argentina silus",
+  "zone": [
+   "djup"
+  ],
+  "time": "alle",
+  "price": 13,
+  "kg": [
+   0.3,
+   1.5
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.6,
+  "color": "#8f8a62",
+  "color2": "#ded9b4",
+  "shape": "sild",
+  "desc": "Lukter agurk. Ingen vet hvorfor. La det ligge.",
+  "aberration_of": null
+ },
+ {
+  "id": "kolmule",
+  "name": "Kolmule",
+  "latin": "Micromesistius poutassou",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "natt",
+  "price": 7,
+  "kg": [
+   0.1,
+   0.5
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.8,
+  "color": "#3f5566",
+  "color2": "#c9d3d8",
+  "shape": "torsk",
+  "desc": "Svart i kjeften, som om den har smakt på noe.",
+  "aberration_of": null
+ },
+ {
+  "id": "lysprikk",
+  "name": "Lysprikkfisk",
+  "latin": "Benthosema glaciale",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "natt",
+  "price": 9,
+  "kg": [
+   0.01,
+   0.03
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.7,
+  "color": "#1f2f3f",
+  "color2": "#7fd6e0",
+  "shape": "dyphav",
+  "desc": "Små stjerner i feil himmel.",
+  "aberration_of": null
+ },
+ {
+  "id": "svarthaa",
+  "name": "Svarthå",
+  "latin": "Etmopterus spinax",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "natt",
+  "price": 21,
+  "kg": [
+   0.3,
+   1.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.5,
+  "color": "#17191d",
+  "color2": "#4fb0b8",
+  "shape": "hai",
+  "desc": "Lyser på undersida, for å skjule at den er der.",
+  "aberration_of": null
+ },
+ {
+  "id": "hakskjell",
+  "name": "Kamskjell",
+  "latin": "Pecten maximus",
+  "zone": [
+   "fjaere",
+   "myr"
+  ],
+  "time": "dag",
+  "price": 13,
+  "kg": [
+   0.1,
+   0.4
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.5,
+  "color": "#b36a4a",
+  "color2": "#ead2b6",
+  "shape": "krabbe",
+  "desc": "Har opptil to hundre øyne. De fleste er vennlige.",
+  "aberration_of": null
+ },
+ {
+  "id": "laksestorje",
+  "name": "Laksestørje",
+  "latin": "Lampris guttatus",
+  "zone": [
+   "djup"
+  ],
+  "time": "dag",
+  "price": 120,
+  "kg": [
+   20.0,
+   80.0
+  ],
+  "size": [
+   3,
+   3
+  ],
+  "strength": 8,
+  "rarity": 0.05,
+  "color": "#b2452f",
+  "color2": "#7a8fb0",
+  "shape": "flyndre",
+  "desc": "Rund og rød som en solnedgang ingen har bestilt.",
+  "aberration_of": null
+ },
+ {
+  "id": "storje",
+  "name": "Makrellstørje",
+  "latin": "Thunnus thynnus",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "dag",
+  "price": 150,
+  "kg": [
+   120.0,
+   400.0
+  ],
+  "size": [
+   4,
+   2
+  ],
+  "strength": 10,
+  "rarity": 0.05,
+  "color": "#1f3550",
+  "color2": "#c4ccd4",
+  "shape": "sild",
+  "desc": "Går den, så går du med.",
+  "aberration_of": null
+ },
+ {
+  "id": "sildekonge",
+  "name": "Sildekonge",
+  "latin": "Regalecus glesne",
+  "zone": [
+   "avgrunn"
+  ],
+  "time": "natt",
+  "price": 200,
+  "kg": [
+   20.0,
+   90.0
+  ],
+  "size": [
+   5,
+   1
+  ],
+  "strength": 9,
+  "rarity": 0.03,
+  "color": "#b9c4cc",
+  "color2": "#c2332b",
+  "shape": "aal",
+  "desc": "Når den viser seg i overflata, er det enten uvær eller besøk.",
+  "aberration_of": null
+ },
+ {
+  "id": "stordypulke",
+  "name": "Paddeulke",
+  "latin": "Cottunculus microps",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "alle",
+  "price": 15,
+  "kg": [
+   0.1,
+   0.6
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.5,
+  "color": "#8a6f70",
+  "color2": "#c2a8a4",
+  "shape": "dyphav",
+  "desc": "Bløt og trist. Har gitt opp formen under trykket.",
+  "aberration_of": null
+ },
+ {
+  "id": "gradsei",
+  "name": "Gradert sei",
+  "latin": "Pollachius virens mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 26,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.5,
+  "color": "#3b4a52",
+  "color2": "#f0f0e4",
+  "shape": "torsk",
+  "desc": "Sidelinja har fått streker. Ti små, én lang, ti små. Den er nøyaktig én meter. Det er de alle.",
+  "aberration_of": "sei"
+ },
+ {
+  "id": "talltorsk",
+  "name": "Talltorsk",
+  "latin": "Gadus morhua mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 38,
+  "kg": [
+   2.0,
+   14.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.5,
+  "color": "#8a865a",
+  "color2": "#1b1b1b",
+  "shape": "torsk",
+  "desc": "Flekkene på flanken er tall. De teller nedover fra halen mot hodet.",
+  "aberration_of": "torsk"
+ },
+ {
+  "id": "handhyse",
+  "name": "Håndhyse",
+  "latin": "Melanogrammus aeglefinus mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "dag",
+  "price": 36,
+  "kg": [
+   1.0,
+   4.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.4,
+  "color": "#74727c",
+  "color2": "#2a2226",
+  "shape": "torsk",
+  "desc": "Fingermerket er blitt til fem. Det er hånda til noen du kjenner.",
+  "aberration_of": "hyse"
+ },
+ {
+  "id": "toelyr",
+  "name": "Lyr og lyr",
+  "latin": "Pollachius pollachius mensurata",
+  "zone": [
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 34,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#7a7540",
+  "color2": "#d2c67a",
+  "shape": "torsk",
+  "desc": "To like fisk, vokst sammen på midten. Den ene er speilvendt og litt bedre utført.",
+  "aberration_of": "lyr"
+ },
+ {
+  "id": "favnlange",
+  "name": "Favnlange",
+  "latin": "Molva molva mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 58,
+  "kg": [
+   3.0,
+   20.0
+  ],
+  "size": [
+   4,
+   1
+  ],
+  "strength": 7,
+  "rarity": 0.4,
+  "color": "#5e5546",
+  "color2": "#ded2b2",
+  "shape": "aal",
+  "desc": "Nøyaktig en favn. Den strakte ut noe som lignet armer for å vise det.",
+  "aberration_of": "lange"
+ },
+ {
+  "id": "laasbrosme",
+  "name": "Låst brosme",
+  "latin": "Brosme brosme mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 48,
+  "kg": [
+   1.0,
+   8.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#6a4e2e",
+  "color2": "#c49a3a",
+  "shape": "torsk",
+  "desc": "Ansiktet er ei stengt dør. Nå har døra nøkkelhull.",
+  "aberration_of": "brosme"
+ },
+ {
+  "id": "rutesild",
+  "name": "Rutesild",
+  "latin": "Clupea harengus mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "alle",
+  "price": 14,
+  "kg": [
+   0.1,
+   0.4
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 1,
+  "rarity": 0.5,
+  "color": "#3a566c",
+  "color2": "#e8eef0",
+  "shape": "sild",
+  "desc": "Skjellene danner et rutenett. Hver tiende rute er tom.",
+  "aberration_of": "sild"
+ },
+ {
+  "id": "kursmakrell",
+  "name": "Kursmakrell",
+  "latin": "Scomber scombrus mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 24,
+  "kg": [
+   0.3,
+   1.2
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.5,
+  "color": "#23584f",
+  "color2": "#d8b04a",
+  "shape": "sild",
+  "desc": "Strekene på ryggen peker mot nord uansett hvordan du snur den. Den snur seg selv om du venter.",
+  "aberration_of": "makrell"
+ },
+ {
+  "id": "passerflyndre",
+  "name": "Passerflyndre",
+  "latin": "Pleuronectes platessa mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 32,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.5,
+  "color": "#5a452c",
+  "color2": "#d9e0dc",
+  "shape": "flyndre",
+  "desc": "Prikkene står i fullkomne sirkler. I midten av hver er det et lite stikk.",
+  "aberration_of": "rodspette"
+ },
+ {
+  "id": "brevflyndre",
+  "name": "Brevflyndre",
+  "latin": "Glyptocephalus cynoglossus mensurata",
+  "zone": [
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 40,
+  "kg": [
+   0.4,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.4,
+  "color": "#d8caa8",
+  "color2": "#2b2a33",
+  "shape": "flyndre",
+  "desc": "Buken er dekket av skrift. «Kjære deg», begynner den. Den begynner bare.",
+  "aberration_of": "smorflyndre"
+ },
+ {
+  "id": "kartkveite",
+  "name": "Kartkveite",
+  "latin": "Hippoglossus hippoglossus mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "dag",
+  "price": 190,
+  "kg": [
+   15.0,
+   150.0
+  ],
+  "size": [
+   3,
+   3
+  ],
+  "strength": 9,
+  "rarity": 0.3,
+  "color": "#3b4238",
+  "color2": "#d6e2cc",
+  "shape": "flyndre",
+  "desc": "Undersida viser et kystkart. Du kjenner igjen øyene. Det er tegnet inn en til.",
+  "aberration_of": "kveite"
+ },
+ {
+  "id": "vaterkveite",
+  "name": "Vaterkveite",
+  "latin": "Reinhardtius hippoglossoides mensurata",
+  "zone": [
+   "djup"
+  ],
+  "time": "alle",
+  "price": 90,
+  "kg": [
+   2.0,
+   10.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 6,
+  "rarity": 0.4,
+  "color": "#2b3038",
+  "color2": "#9fd0c0",
+  "shape": "flyndre",
+  "desc": "Ligger alltid vannrett, også når du holder den etter halen.",
+  "aberration_of": "blakveite"
+ },
+ {
+  "id": "kapittelbit",
+  "name": "Tannrekka",
+  "latin": "Anarhichas lupus mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 56,
+  "kg": [
+   2.0,
+   12.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 7,
+  "rarity": 0.4,
+  "color": "#4a565c",
+  "color2": "#efe9d8",
+  "shape": "aal",
+  "desc": "Tennene er nummerert. Nummer fjorten mangler. Tunga di finner hullet i din egen munn.",
+  "aberration_of": "steinbit"
+ },
+ {
+  "id": "okularuer",
+  "name": "Okularuer",
+  "latin": "Sebastes norvegicus mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 64,
+  "kg": [
+   1.0,
+   6.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.4,
+  "color": "#b03018",
+  "color2": "#e0d090",
+  "shape": "torsk",
+  "desc": "Øynene kan stilles inn. Den stiller inn på deg.",
+  "aberration_of": "uer"
+ },
+ {
+  "id": "fyrflabb",
+  "name": "Fyrflabb",
+  "latin": "Lophius piscatorius mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "natt",
+  "price": 110,
+  "kg": [
+   5.0,
+   30.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 7,
+  "rarity": 0.35,
+  "color": "#3f342a",
+  "color2": "#ffe08a",
+  "shape": "dyphav",
+  "desc": "Lykta på panna blinker fire ganger, og så en gang til.",
+  "aberration_of": "breiflabb"
+ },
+ {
+  "id": "faderkjeks",
+  "name": "Faderkjeks",
+  "latin": "Cyclopterus lumpus mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 38,
+  "kg": [
+   0.5,
+   4.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.4,
+  "color": "#4d6a70",
+  "color2": "#c86a5a",
+  "shape": "torsk",
+  "desc": "Den har egg i kjeften. Hvert egg har et lite, ferdig ansikt. Det er hans.",
+  "aberration_of": "rognkjeks"
+ },
+ {
+  "id": "urgylt",
+  "name": "Urgylt",
+  "latin": "Labrus bergylta mensurata",
+  "zone": [
+   "fjaere",
+   "kyst",
+   "myr"
+  ],
+  "time": "dag",
+  "price": 36,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.4,
+  "color": "#2f6a48",
+  "color2": "#d8b84a",
+  "shape": "torsk",
+  "desc": "Tikker. Åse nekter å ha den i huset.",
+  "aberration_of": "berggylt"
+ },
+ {
+  "id": "ordknurr",
+  "name": "Ordknurr",
+  "latin": "Eutrigla gurnardus mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 30,
+  "kg": [
+   0.2,
+   1.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 2,
+  "rarity": 0.4,
+  "color": "#7a3e36",
+  "color2": "#e4ccc0",
+  "shape": "torsk",
+  "desc": "Den lager lyd når du tar den opp. Du lyttet etter ord.",
+  "aberration_of": "knurr"
+ },
+ {
+  "id": "hjemlaks",
+  "name": "Hjemlaks",
+  "latin": "Salmo salar mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "dag",
+  "price": 130,
+  "kg": [
+   3.0,
+   16.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 8,
+  "rarity": 0.3,
+  "color": "#4a6478",
+  "color2": "#f0e6da",
+  "shape": "torsk",
+  "desc": "Den har merke fra elva hjemme hos dere. Den elva ble lagt i rør i 1909.",
+  "aberration_of": "laks"
+ },
+ {
+  "id": "snoraal",
+  "name": "Snorål",
+  "latin": "Anguilla anguilla mensurata",
+  "zone": [
+   "fjaere",
+   "myr"
+  ],
+  "time": "natt",
+  "price": 60,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   3,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#14140f",
+  "color2": "#f4f0dc",
+  "shape": "aal",
+  "desc": "Svart og hvit i jevne felt, som ei målesnor. Den har ingen hale. Den har en ende til.",
+  "aberration_of": "aal"
+ },
+ {
+  "id": "retthaa",
+  "name": "Retthå",
+  "latin": "Squalus acanthias mensurata",
+  "zone": [
+   "kyst",
+   "sokkel"
+  ],
+  "time": "alle",
+  "price": 46,
+  "kg": [
+   1.0,
+   7.0
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#4e565a",
+  "color2": "#e2e6e6",
+  "shape": "hai",
+  "desc": "Bare rette vinkler. Det er vondt å se på den svinge.",
+  "aberration_of": "pigghaa"
+ },
+ {
+  "id": "eldstekjerring",
+  "name": "Eldstekjerringa",
+  "latin": "Somniosus microcephalus mensurata",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "alle",
+  "price": 320,
+  "kg": [
+   150.0,
+   700.0
+  ],
+  "size": [
+   4,
+   2
+  ],
+  "strength": 10,
+  "rarity": 0.25,
+  "color": "#3a3836",
+  "color2": "#a09a8c",
+  "shape": "hai",
+  "desc": "Det er skåret streker i huden, én for hvert år. De eldste er eldre enn kniver.",
+  "aberration_of": "haakjerring"
+ },
+ {
+  "id": "teppeskate",
+  "name": "Kartrulla",
+  "latin": "Dipturus batis mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 140,
+  "kg": [
+   10.0,
+   60.0
+  ],
+  "size": [
+   3,
+   2
+  ],
+  "strength": 8,
+  "rarity": 0.3,
+  "color": "#4a4036",
+  "color2": "#e2d6ba",
+  "shape": "rokke",
+  "desc": "Vingene ruller seg ut og blir ikke ferdige.",
+  "aberration_of": "skate"
+ },
+ {
+  "id": "tellekrabbe",
+  "name": "Tellekrabbe",
+  "latin": "Cancer pagurus mensurata",
+  "zone": [
+   "fjaere",
+   "kyst"
+  ],
+  "time": "natt",
+  "price": 44,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.45,
+  "color": "#8a3e20",
+  "color2": "#f0e0c0",
+  "shape": "krabbe",
+  "desc": "Ti bein. Så elleve. Den venter til du har sett det før den lager det tolvte.",
+  "aberration_of": "taskekrabbe"
+ },
+ {
+  "id": "rettkreps",
+  "name": "Vinkelhummer",
+  "latin": "Homarus gammarus mensurata",
+  "zone": [
+   "kyst"
+  ],
+  "time": "natt",
+  "price": 140,
+  "kg": [
+   0.5,
+   4.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.3,
+  "color": "#152640",
+  "color2": "#c8c0a0",
+  "shape": "krabbe",
+  "desc": "Klørne er et skyvelær. Det passer til håndleddet ditt.",
+  "aberration_of": "hummer"
+ },
+ {
+  "id": "nulltrollkrabbe",
+  "name": "Tom trollkrabbe",
+  "latin": "Lithodes maja mensurata",
+  "zone": [
+   "sokkel",
+   "djup"
+  ],
+  "time": "alle",
+  "price": 88,
+  "kg": [
+   0.5,
+   3.0
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "strength": 2,
+  "rarity": 0.35,
+  "color": "#a03a26",
+  "color2": "#17100e",
+  "shape": "krabbe",
+  "desc": "Bare skallet. Det går videre likevel, med stor plikt.",
+  "aberration_of": "trollkrabbe"
+ },
+ {
+  "id": "blekkakkar",
+  "name": "Blekkakkar",
+  "latin": "Todarodes sagittatus mensurata",
+  "zone": [
+   "kyst",
+   "sokkel",
+   "djup"
+  ],
+  "time": "natt",
+  "price": 52,
+  "kg": [
+   0.3,
+   2.0
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "strength": 5,
+  "rarity": 0.4,
+  "color": "#1c1420",
+  "color2": "#d0c0d0",
+  "shape": "blekksprut",
+  "desc": "Blekket størkner i setninger. Den er i gang med å rette på noe.",
+  "aberration_of": "akkar"
+ },
+ {
+  "id": "kjennemus",
+  "name": "Kjennemus",
+  "latin": "Chimaera monstrosa mensurata",
+  "zone": [
+   "djup"
+  ],
+  "time": "alle",
+  "price": 66,
+  "kg": [
+   0.5,
+   2.5
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 4,
+  "rarity": 0.4,
+  "color": "#6e6474",
+  "color2": "#f0e8f0",
+  "shape": "dyphav",
+  "desc": "Ansiktet er blitt mye likere et ansikt. Den har øvd.",
+  "aberration_of": "havmus"
+ },
+ {
+  "id": "sistelest",
+  "name": "Sisteslest",
+  "latin": "Coryphaenoides rupestris mensurata",
+  "zone": [
+   "djup",
+   "avgrunn"
+  ],
+  "time": "alle",
+  "price": 58,
+  "kg": [
+   0.5,
+   1.6
+  ],
+  "size": [
+   2,
+   1
+  ],
+  "strength": 3,
+  "rarity": 0.4,
+  "color": "#484246",
+  "color2": "#b8b0b4",
+  "shape": "dyphav",
+  "desc": "Halen smalner av i det uendelige. Du har ennå ikke funnet slutten på den.",
+  "aberration_of": "skolest"
+ },
+ {
+  "id": "varselkonge",
+  "name": "Målebåndskongen",
+  "latin": "Regalecus glesne mensurata",
+  "zone": [
+   "avgrunn"
+  ],
+  "time": "natt",
+  "price": 700,
+  "kg": [
+   20.0,
+   90.0
+  ],
+  "size": [
+   5,
+   1
+  ],
+  "strength": 10,
+  "rarity": 0.4,
+  "color": "#dfe4e6",
+  "color2": "#d02a22",
+  "shape": "aal",
+  "desc": "Elleve meter. Nøyaktig. Den legger seg pent langs rekka og venter på å bli lest av.",
+  "aberration_of": "sildekonge"
+ }
+]

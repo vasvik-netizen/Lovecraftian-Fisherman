@@ -1,0 +1,222 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m01",
+     "s2"
+    ]
+   },
+   "node": "terna"
+  },
+  {
+   "if": {
+    "sanity_below": 30
+   },
+   "node": "gal"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "gal": {
+   "text": [
+    "Du ser ut som noe jeg ville ha brukt til opptenning. Sett deg. Drikk noe. Så snakker vi båt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "terna": {
+   "text": [
+    "Du er søskenet. Ja, jeg ser det. Du ser på båten som om den skylder deg noe.",
+    "Terna, ni meter, grønn ripe. Jeg bygde henne for Signe i 1909. Hun har ligget på bunnen i femten år, etter det alle vet. Nå er hun tørr som ei fyrstikkeske og har bedre sting i seilet enn jeg får til.",
+    "Jeg har gått over henne med hammer. Det er ikke en feil på henne. Jeg liker det ikke. Jeg gjorde to feil da jeg bygde henne."
+   ],
+   "do": [
+    {
+     "set": "terna_faatt"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Kan jeg bruke henne?",
+     "goto": "bruk"
+    }
+   ]
+  },
+  "bruk": {
+   "text": [
+    "Hun er din. Snøre ligger i kassa. Prøv rundt holmen her først, der bunnen er snill. Og kom inn før det mørkner.",
+    "Skal du ha henne bygd om, tar jeg penger og materialer. Kom gjerne med dårlig materiale. Jeg vil at det skal være noe å utsette på henne."
+   ]
+  },
+  "hub": {
+   "text": [
+    "Slippen er åpen. Hva har du ødelagt?"
+   ],
+   "choices": [
+    {
+     "text": "Jeg vil bygge om Terna.",
+     "do": [
+      {
+       "open": "shipyard"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Trenger du noe?",
+     "if": {
+      "quest_done": "m01",
+      "quest_not": "s04"
+     },
+     "do": [
+      {
+       "quest": [
+        "s04",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "planker"
+    },
+    {
+     "text": "Tre eikeplanker, tørre.",
+     "if": {
+      "quest_active": "s04",
+      "has": [
+       "planke",
+       3
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "planke",
+        3
+       ]
+      },
+      {
+       "set": "s04_ferdig"
+      }
+     ],
+     "goto": "planker_ferdig"
+    },
+    {
+     "text": "Hva er den største fisken du har tatt?",
+     "if": {
+      "quest_done": "m04",
+      "quest_not": "s23"
+     },
+     "do": [
+      {
+       "quest": [
+        "s23",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "storje"
+    },
+    {
+     "text": "Se her, Jørn.",
+     "if": {
+      "quest_active": "s23",
+      "has": [
+       "storje",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "storje",
+        1
+       ]
+      },
+      {
+       "set": "s23_ferdig"
+      }
+     ],
+     "goto": "storje_ferdig"
+    },
+    {
+     "text": "Hvem var Signe, da du kjente henne?",
+     "if": {
+      "quest_done": "m01"
+     },
+     "goto": "signe"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "Hun plystret mens hun jobbet. Det gjør man ikke i båt. Hun sa at hvis havet ikke tålte plystring, fikk det si ifra.",
+    "Jeg tror det var der det begynte. Hun mente det, skjønner du. Hun ville virkelig at det skulle si ifra."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "planker": {
+   "text": [
+    "Tre eikeplanker. Lange nok til en person, brede nok til ... Ja. Lange nok til en person.",
+    "Ingen har bestilt den. Jeg våknet i natt og hadde begynt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "planker_ferdig": {
+   "text": [
+    "Perfekt. Nei, ikke perfekt! Bra nok. Kvist her og her. Herlig.",
+    "Jeg gjør den litt for kort, så blir det ikke noe av."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "storje": {
+   "text": [
+    "Den største? En størje. Tre hundre kilo! Nei, fire! Den slepte meg til Klokkarøya og tilbake.",
+    "Det var ei hyse. Jeg har løyet i tjue år, og nå har den begynt å dukke opp, for folk har jo beskrevet den så nøye. Kan du ikke være så snill å fange en ordentlig en? Så er det i hvert fall noen som eier den."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "storje_ferdig": {
+   "text": [
+    "Å, se på den. Den er mindre enn min.",
+    "Neida. Takk. Den andre har sluttet å gå rundt huset mitt om natta. Jeg tror den er fornøyd med å ha rett."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

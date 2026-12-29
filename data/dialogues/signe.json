@@ -1,0 +1,103 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "signe_mott"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Du er blitt gammel.",
+    "Ikke se slik på meg. Jeg er det som ble igjen. «Returnert: delvis.» Den fikk høyden og arret og hva jeg ler av. Den fikk ikke dette, for jeg skrev det aldri ned. Jeg visste ikke at jeg hadde det."
+   ],
+   "choices": [
+    {
+     "text": "Er du Signe?",
+     "goto": "er"
+    }
+   ]
+  },
+  "er": {
+   "text": [
+    "Jeg er redd, jeg savner deg, og jeg kaller deg Småsei. Sto det i brevet?"
+   ],
+   "choices": [
+    {
+     "text": "Nei. Det sto ikke i brevet.",
+     "goto": "nei"
+    }
+   ]
+  },
+  "nei": {
+   "text": [
+    "Nei. Da så.",
+    "Hør nå. Den har aldri villet oss noe vondt. Den er så stor at den ikke vet hvor den slutter, og det er ensomt. Så kom vi med lodd og sa: «Her slutter det.» Den elsket oss for det.",
+    "Du kan ikke drepe den, og du kan ikke forklare den noe, for jeg har prøvd. Men du kan synge den et sted. Det er det visa er. Et hav uten tall, så stort at den kan strekke seg helt ut."
+   ],
+   "do": [
+    {
+     "set": "signe_mott"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Og du?",
+     "goto": "du"
+    }
+   ]
+  },
+  "du": {
+   "text": [
+    "Hvis den går, slipper den det den holder på. Da kan de to halvdelene av meg finne sammen. Jeg kommer til å ha så vondt i ryggen.",
+    "Hvis den spør deg om feil, så ikke rett på den. Uansett hvor mye du har lyst. Særlig hvis den sier navnet ditt nesten riktig."
+   ],
+   "choices": [
+    {
+     "text": "Jeg henter deg.",
+     "goto": null
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Du kan sove her hvis du vil. Det er alltid ettermiddag."
+   ],
+   "choices": [
+    {
+     "text": "Jeg trenger hvile.",
+     "do": [
+      {
+       "open": "bed"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Er far der nede?",
+     "goto": "far"
+    },
+    {
+     "text": "Jeg må dra.",
+     "goto": null
+    }
+   ]
+  },
+  "far": {
+   "text": [
+    "Noe med jakka hans er der. Han kaller meg «datter». Ikke let etter ham. La oss heller huske ham feil, begge to."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

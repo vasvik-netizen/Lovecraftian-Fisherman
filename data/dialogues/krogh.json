@@ -1,0 +1,327 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m14",
+     "s1"
+    ]
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "quest": [
+     "m14",
+     "s3"
+    ]
+   },
+   "node": "koyer"
+  },
+  {
+   "if": {
+    "quest": [
+     "m16",
+     "s1"
+    ]
+   },
+   "node": "vegen"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Stopp! Rop først! ... Ja, du ropte. Hyggelig. Kom om bord, pass på dekket, det er vegg."
+   ],
+   "choices": [
+    {
+     "text": "Jeg vil vite om D/S «Fremad».",
+     "goto": "fremad"
+    }
+   ]
+  },
+  "fremad": {
+   "text": [
+    "Å. Ja vel. Du får stå, for jeg har bare en stol, og nå må jeg ha den.",
+    "Jeg var fyrbøter på henne. Nitten år gammel. Sytti mann ut fra Bergen, 1911. Vi loddet for Falck.",
+    "Reis dit og se på køyene. Nord for her. Så skal du få høre hvordan det gikk. Jeg må vite at du har sett det, ellers tror du at jeg er gal på feil måte."
+   ],
+   "do": [
+    {
+     "set": "m14_krogh"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Er du ikke redd for å bo her?",
+     "goto": "redd"
+    },
+    {
+     "text": "Jeg drar dit.",
+     "goto": null
+    }
+   ]
+  },
+  "redd": {
+   "text": [
+    "Jo da. Men her er alt allerede sunket. Det er en stor lettelse."
+   ]
+  },
+  "koyer": {
+   "text": [
+    "Så? Hvor mange køyer?"
+   ],
+   "choices": [
+    {
+     "text": "Sytti. Og sytti. Og sytti.",
+     "goto": "tall"
+    },
+    {
+     "text": "Mange nok.",
+     "goto": "nok"
+    }
+   ]
+  },
+  "tall": {
+   "text": [
+    "Ikke si det ... Ja. Akkurat."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "nok"
+    }
+   ]
+  },
+  "nok": {
+   "text": [
+    "Vi mistet én mann over bord. Falck og søsteren din beskrev ham, og han kom igjen. Jubel! Så ville alle forsikre seg. Vi beskrev oss selv, hele gjengen, på hvert vårt ark. For sikkerhets skyld.",
+    "Det var ingen som var døde. Skjønner du? Det kom sytti til. Hvor skulle de sove?",
+    "Skipet sank av vekta. Jeg hadde ikke levert arket mitt. Jeg skriver så stygt."
+   ],
+   "do": [
+    {
+     "set": "m14_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hva med Signe?",
+     "goto": "signe"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "Hun gikk ned med vilje, to dager etterpå. For å forklare den at den hadde misforstått. Loggboka hennes lå i kapteinens skap, og skapet går rundt i Svelget.",
+    "Men før det må du høre hva Olsen har å si. Han sitter i telegrafstua i vest. Han har vært død lenge, men han er grundig."
+   ]
+  },
+  "vegen": {
+   "text": [
+    "Nullholmen? Den er ikke vanskelig å finne. Den er det eneste stedet her som ligger der den skal.",
+    "Midt på leia, nord for alt. Men du kommer ikke dit med den der etter deg."
+   ],
+   "choices": [
+    {
+     "text": "Hvilken der?",
+     "goto": "speil"
+    }
+   ]
+  },
+  "speil": {
+   "text": [
+    "Grønn båt. Ni meter. Den ligger bak skjæret der nå, og har gjort det siden du la til. Den øver.",
+    "Ved Kompassrosa kan du møte den. Ring av skjær, nord for Nullholmen mot øst. Om natta. Gjør noe den ikke har sett deg gjøre før. Da mister den tråden."
+   ],
+   "do": [
+    {
+     "set": "m16_krogh"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hva skal det være?",
+     "goto": "noe"
+    },
+    {
+     "text": "Takk, Krogh.",
+     "goto": null
+    }
+   ]
+  },
+  "noe": {
+   "text": [
+    "Hva vet jeg? Plystre. Det gjorde søsteren din."
+   ]
+  },
+  "hub": {
+   "text": [
+    "Krogh her! Kjøper, selger og snakker for mye."
+   ],
+   "choices": [
+    {
+     "text": "Jeg har ting å selge.",
+     "do": [
+      {
+       "open": "market"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Kan du flikke på båten?",
+     "do": [
+      {
+       "open": "shipyard"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Kan du et vers av ei vise?",
+     "if": {
+      "quest_active": "s24",
+      "not_flag": "vers_5"
+     },
+     "do": [
+      {
+       "set": "vers_5"
+      },
+      {
+       "note": "n_v5"
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "vers"
+    },
+    {
+     "text": "Hva samler du på?",
+     "if": {
+      "quest_done": "m14",
+      "quest_not": "s17"
+     },
+     "do": [
+      {
+       "quest": [
+        "s17",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "museum"
+    },
+    {
+     "text": "Alt til museet ditt.",
+     "if": [
+      {
+       "quest_active": "s17"
+      },
+      {
+       "has": [
+        "lommeur",
+        1
+       ]
+      },
+      {
+       "has": [
+        "skipsklokke",
+        1
+       ]
+      },
+      {
+       "has": [
+        "sekstant",
+        1
+       ]
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "lommeur",
+        1
+       ]
+      },
+      {
+       "take": [
+        "skipsklokke",
+        1
+       ]
+      },
+      {
+       "take": [
+        "sekstant",
+        1
+       ]
+      },
+      {
+       "set": "s17_ferdig"
+      }
+     ],
+     "goto": "museum_ferdig"
+    },
+    {
+     "text": "Er det farlig vann her?",
+     "goto": "farlig"
+    },
+    {
+     "text": "Ha det!",
+     "goto": null
+    }
+   ]
+  },
+  "farlig": {
+   "text": [
+    "Skjærene flytter seg. Ikke mye. De retter seg etter kartet. Har du tegnet et skjær litt feil, så ligger det der i morgen.",
+    "Tenk litt på det når du ligger våken."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vers": {
+   "text": [
+    "«Gå utenom vrakene, hils dem med navn, for den som blir talt, finner aldri ei havn.» Kokken på «Fremad» sang det mens han hogg erter. Jo, han hogg dem."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "museum": {
+   "text": [
+    "Ting som har stanset! Ur, klokker, instrumenter. Det er så beroligende. Alt annet her ute fortsetter jo.",
+    "Jeg mangler et lommeur, ei lita skipsklokke og en sekstant med bøy på. Magda har en slik sekstant liggende som pant, det vet jeg, for det var jeg som bøyde den."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "museum_ferdig": {
+   "text": [
+    "Se på dem. Urokkelige.",
+    "Ta denne klumpen. Dypbly. Jeg har den i fire tau om natta. Den vil ned, og jeg er for trøtt til å krangle."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

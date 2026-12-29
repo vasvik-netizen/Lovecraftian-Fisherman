@@ -1,0 +1,318 @@
+{
+ "start": [
+  {
+   "node": "start"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "text": [
+    "Kjære deg. Du kom. Du tok med lodd.",
+    "Stemmen kommer fra vannet og er nesten helt riktig. Under båten er det noe lyst, og det er større enn det du kan se kanten av. Det har øvd på ansiktet hennes. Det er på størrelse med en kirke."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Er du redd?",
+     "goto": "redd"
+    },
+    {
+     "text": "Hvorfor ville du ha meg hit?",
+     "goto": "hvorfor"
+    },
+    {
+     "text": "Falck sier at det var hans feil.",
+     "if": {
+      "flag": "falck_vendt"
+     },
+     "goto": "falck"
+    },
+    {
+     "text": "Vi har møttes før. I kirka.",
+     "if": {
+      "flag": "m10_ga"
+     },
+     "goto": "kirka"
+    },
+    {
+     "text": "Vi har møttes før. I kirka.",
+     "if": {
+      "flag": "m10_drakk"
+     },
+     "goto": "kirka"
+    },
+    {
+     "text": "Vi har møttes før. I kirka.",
+     "if": {
+      "flag": "m10_helte"
+     },
+     "goto": "kirka_ut"
+    }
+   ]
+  },
+  "kirka": {
+   "text": [
+    "Ja! Jeg satt bak. Jeg kunne sangene.",
+    "Du snudde deg ikke. Jeg trodde at det var høflighet. Var det høflighet?"
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "kirka_ut": {
+   "text": [
+    "Ja. Du helte meg ut på golvet. Jeg gikk hjem. Det var litt langt."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "redd": {
+   "text": [
+    "Nei. Det står at jeg ikke er redd.",
+    "Er det galt? Du kan si hvis det er galt. Jeg vil gjerne ha det riktig."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Si ingenting.",
+     "goto": "hvorfor"
+    },
+    {
+     "text": "Hun var livredd. Hun gikk likevel.",
+     "if": {
+      "flag": "vet_om_feilen"
+     },
+     "do": [
+      {
+       "set": "rettet_feilen"
+      },
+      {
+       "sanity": -10
+      }
+     ],
+     "goto": "rettet"
+    }
+   ]
+  },
+  "rettet": {
+   "text": [
+    "Livredd. Å.",
+    "Stemmen skjelver, og nå er den helt riktig. Du skulle ikke ha sagt det. Det lyse der nede kommer litt nærmere, og det er redd."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "falck": {
+   "text": [
+    "Den lille. 132. Han spurte hvorfor han aldri ble større. Jeg visste ikke at de skulle bli større. Ingen sa det."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hvorfor"
+    }
+   ]
+  },
+  "hvorfor": {
+   "text": [
+    "De kom med en tråd og sa: Her er bunnen. Jeg hadde ikke visst at jeg hadde en. Det var det fineste noen har sagt til meg.",
+    "Nå har jeg nesten alt. Det er ett sted igjen, og det er her. Jeg får det ikke til selv. Si hvor djupt det er. Så vet jeg hvor jeg slutter. Og så kan jeg komme til dere, og ikke bare dere til meg."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Hva skjer med oss hvis du kommer?",
+     "goto": "skjer"
+    },
+    {
+     "text": "Jeg har bestemt meg.",
+     "goto": "valg"
+    }
+   ]
+  },
+  "skjer": {
+   "text": [
+    "Jeg skal gå forsiktig. Jeg har lært hvor alt står."
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "valg"
+    }
+   ]
+  },
+  "valg": {
+   "text": [
+    "Kartet ligger i fanget ditt. Loddet er ute. Snora venter i hånda, og hånda er den eneste som skjelver."
+   ],
+   "speaker": "",
+   "choices": [
+    {
+     "text": "Skriv inn det siste tallet, og få Signe tilbake.",
+     "goto": "sikker_full"
+    },
+    {
+     "text": "Brenn kartet.",
+     "goto": "sikker_brent"
+    },
+    {
+     "text": "Gå ned i hennes sted, og svar den så lenge det trengs.",
+     "goto": "sikker_bli"
+    },
+    {
+     "text": "Syng méd-visa.",
+     "if": {
+      "flag": "signe_mott",
+      "not_flag": "rettet_feilen"
+     },
+     "goto": "syng"
+    },
+    {
+     "text": "Syng méd-visa for det redde der nede.",
+     "if": [
+      {
+       "flag": "signe_mott"
+      },
+      {
+       "flag": "rettet_feilen"
+      }
+     ],
+     "goto": "syng_redd"
+    }
+   ]
+  },
+  "sikker_full": {
+   "text": [
+    "Blyanten er spisset. Det er tallet som mangler, og du kjenner det allerede. Du har alltid kjent det."
+   ],
+   "speaker": "",
+   "choices": [
+    {
+     "text": "Skriv tallet.",
+     "do": [
+      {
+       "ending": "fullfort"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Nei.",
+     "goto": "valg"
+    }
+   ]
+  },
+  "sikker_brent": {
+   "text": [
+    "Tar du kartet, tar du henne også. Og vegen ut."
+   ],
+   "speaker": "",
+   "choices": [
+    {
+     "text": "Tenn på.",
+     "do": [
+      {
+       "ending": "brent"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Nei.",
+     "goto": "valg"
+    }
+   ]
+  },
+  "sikker_bli": {
+   "text": [
+    "Vannet er svart og helt stille. Noen må svare. Det må ikke være henne."
+   ],
+   "speaker": "",
+   "choices": [
+    {
+     "text": "Ta loddet, og gå.",
+     "do": [
+      {
+       "ending": "bli"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Nei.",
+     "goto": "valg"
+    }
+   ]
+  },
+  "syng_redd": {
+   "text": [
+    "Jeg vil ikke høre. Jeg er redd nå. Du lærte meg det.",
+    "Er det mørkt der?"
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "Nei. «Hold fyret i ryggen til skuldra blir varm ...»",
+     "goto": "syng2"
+    }
+   ]
+  },
+  "syng": {
+   "text": [
+    "Hva er det? Det er ikke et tall. Hvor er det? Si hvor det er!"
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "«Hold fyret i ryggen til skuldra blir varm ...»",
+     "goto": "syng2"
+    }
+   ]
+  },
+  "syng2": {
+   "text": [
+    "Er det stort?"
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "«Og spør noen etter hvor djupt det kan gå ...»",
+     "goto": "syng3"
+    }
+   ]
+  },
+  "syng3": {
+   "text": [
+    "Så ... går det dit det går?"
+   ],
+   "speaker": "signe",
+   "choices": [
+    {
+     "text": "«... og la stå.»",
+     "do": [
+      {
+       "ending": "falskt"
+      }
+     ],
+     "goto": null
+    }
+   ]
+  }
+ }
+}

@@ -128,6 +128,13 @@ def boat():
         if .15 < p.y < .5: c = mix(c, '#b5b3a4', .18*max(0, nz((p.x*6, p.y, p.z*6), 1)))          # salt
         if p.y > .3 and n.y < .3: c = mix(c, '#5b4634', .30*max(0, nz((p.x*3, p.y*.4, p.z*3), 1, 4)+.05))   # rust/tar runs
         return c
+    # slitasje og utstyr: bulkete blikk på taket, teine, tau, kasse, dekk og en ekstra lykt
+    for i in range(9):
+        x = -.98+.245*i; P.bar((x, 3.065-.10*(x/1.1)**2, .16), (x, 3.065-.10*(x/1.1)**2, 2.38), .05, .035, mix(sh('#7a3427', rnd(.75, 1.2)), '#96522b', rnd(0, .6)))
+    P.box((.62, 3.085, 1.55), (.62, .03, .7), '#4c5653', rot=RY(7)); P.box((-.15, 3.09, .85), (.5, .03, .55), '#8a4a28', rot=RY(-11))
+    for y_, r_ in ((3.13, .22), (3.19, .21), (3.25, .19)): P.torus((.62, y_, 1.55), r_, .035, sh('#9a8557', rnd(.75, 1.1)), axis='y', n=9, m=3)
+    for z_ in (1.7, 2.0, 2.3): P.tube([(-.30, 3.05, z_), (-.28, 3.40, z_), (0, 3.52, z_), (.24, 3.40, z_), (.26, 3.05, z_)], .02, '#6d5a3f', n=3, cap0=False, cap1=False)
+    for x_, y_ in ((-.28, 3.36), (0, 3.52), (.24, 3.36), (-.30, 3.2), (.26, 3.2)): P.bar((x_, y_, 1.66), (x_, y_, 2.34), .025, .025, '#6d5a3f')
     build('boat', [P, W, Q, R], [('CamFirst', (0, 2.35, 1.2), None), ('Lamp', lamp, None), ('RodTip', tip, 'Rod'), ('Exhaust', (-.62, 3.95, 1.95), None)], ao=.45, lo=.46, grade=grade, budget=5000)
     print('  boat main', P.tris(), 'rod', R.tris(), 'wheel', W.tris())
 
@@ -159,7 +166,7 @@ def wheelhouse(P):
     # cambered roof
     xs = [-1.10, -.6, 0, .6, 1.10]; yy = lambda x: 3.05-.10*(x/1.1)**2; z0, z1 = .12, 2.42
     for a, b in zip(xs, xs[1:]):
-        for q0, q1 in ((z0, 1.2), (1.2, z1)): P.quad([(a, yy(a), q0), (b, yy(b), q0), (b, yy(b), q1), (a, yy(a), q1)], UP, sh('#4b544e', rnd(.85, 1.1)))
+        for q0, q1 in ((z0, 1.2), (1.2, z1)): P.quad([(a, yy(a), q0), (b, yy(b), q0), (b, yy(b), q1), (a, yy(a), q1)], UP, mix(sh('#6e3026', rnd(.8, 1.15)), '#8f4a26', rnd(0, .5)))
         P.quad([(a, yy(a)-.10, z0), (b, yy(b)-.10, z0), (b, yy(b)-.10, z1), (a, yy(a)-.10, z1)], -UP, sh('#a89c7c', rnd(.85, 1.0)))
         for z, n in ((z0, N), (z1, S)): P.quad([(a, yy(a), z), (b, yy(b), z), (b, yy(b)-.10, z), (a, yy(a)-.10, z)], n, TR)
     for s in (-1, 1): P.quad([(s*1.1, yy(1.1), z0), (s*1.1, yy(1.1), z1), (s*1.1, yy(1.1)-.1, z1), (s*1.1, yy(1.1)-.1, z0)], (s, 0, 0), TR)

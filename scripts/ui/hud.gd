@@ -11,6 +11,7 @@ var depths: Array[float] = []
 var _s := 0.0
 var t := 0.0
 var hint := ""
+var _box := Style.plate("hud", 10, 0)
 
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
@@ -34,8 +35,7 @@ func txt(p: Vector2, s: String, size := 24, col := Style.BONE, font: Font = null
 	draw_string(f, p, s, align, w, size, col)
 
 func panel(r: Rect2) -> void:
-	draw_rect(r, Color(0.03, 0.045, 0.05, 0.62))
-	draw_rect(r, Color(0.55, 0.52, 0.42, 0.55), false, 1.5)
+	draw_style_box(_box, r.grow(3))
 
 func _draw() -> void:
 	if not Game.playing: return
@@ -70,13 +70,13 @@ func _draw() -> void:
 
 ## Mørk skygge som tones ut, så teksten kan leses mot lys himmel.
 func _soft(r: Rect2, flip := false) -> void:
-	var a := Color(0.02, 0.03, 0.035, 0.62)
-	var b := Color(0.02, 0.03, 0.035, 0.0)
+	var a := Color(0.03, 0.022, 0.028, 0.72)
+	var b := Color(0.03, 0.022, 0.028, 0.0)
 	var c := [a, b, b, a] if not flip else [b, a, a, b]
 	c[2] = b
 	c[3] = b
 	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray(c))
-	draw_rect(Rect2(r.position + Vector2(18, 12), r.size - Vector2(36, 24)), Color(0.02, 0.03, 0.035, 0.30))
+	draw_style_box(_box, Rect2(r.position + Vector2(18, 12), r.size - Vector2(36, 24)))
 
 func _candle(p: Vector2, k: float) -> void:
 	# Forstanden er et lys som brenner ned.
@@ -182,9 +182,9 @@ func _sonar(r: Rect2) -> void:
 	var fill := pts.duplicate()
 	fill.append(Vector2(r.end.x - 6, r.end.y - 6))
 	fill.append(Vector2(r.position.x + 6, r.end.y - 6))
-	draw_rect(Rect2(r.position.x + 6, top, r.size.x - 12, hgt + 6), Color(0.05, 0.13, 0.13, 0.8))
+	draw_rect(Rect2(r.position.x + 6, top, r.size.x - 12, hgt + 6), Color(0.035, 0.055, 0.06, 0.9))
 	for i in pts.size() - 1:
-		draw_colored_polygon(PackedVector2Array([pts[i], pts[i + 1], Vector2(pts[i + 1].x, r.end.y - 6), Vector2(pts[i].x, r.end.y - 6)]) if pts[i].y < r.end.y - 7 or pts[i + 1].y < r.end.y - 7 else PackedVector2Array([Vector2(pts[i].x, r.end.y - 7), Vector2(pts[i + 1].x, r.end.y - 7), Vector2(pts[i].x, r.end.y - 6)]), Color(0.36, 0.47, 0.36, 0.85))
+		draw_colored_polygon(PackedVector2Array([pts[i], pts[i + 1], Vector2(pts[i + 1].x, r.end.y - 6), Vector2(pts[i].x, r.end.y - 6)]) if pts[i].y < r.end.y - 7 or pts[i + 1].y < r.end.y - 7 else PackedVector2Array([Vector2(pts[i].x, r.end.y - 7), Vector2(pts[i + 1].x, r.end.y - 7), Vector2(pts[i].x, r.end.y - 6)]), Color(0.30, 0.35, 0.29, 0.95))
 	var s := world.spots.near(boat.position, 26.0)
 	if not s.is_empty():
 		for i in 7:

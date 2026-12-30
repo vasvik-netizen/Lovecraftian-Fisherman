@@ -6,16 +6,33 @@ var plant: ShaderMaterial
 var glow: ShaderMaterial      # vinduer og lykter, dempes om dagen
 var glow_fx: ShaderMaterial   # øyne og magi, alltid på
 var noise: Texture2D
+var malt: Texture2D        # penselstrøk, se design/stil.md
+var plant_live: ShaderMaterial   # plantene på Umåløya
+var head: ShaderMaterial   # ansikter: finere strøk og ingen rust
 var _tints := {}
 
 func _ready() -> void:
 	noise = load("res://assets/textures/noise.png")
+	malt = load("res://assets/textures/malt.png")
 	body = _mat("res://shaders/prop.gdshader")
-	body.set_shader_parameter("grunge", noise)
+	head = _mat("res://shaders/prop.gdshader")
+	head.set_shader_parameter("fine", 5.0)
+	head.set_shader_parameter("wear", 0.0)
 	plant = _mat("res://shaders/plant.gdshader")
+	plant_live = _mat("res://shaders/plant.gdshader")
+	plant_live.set_shader_parameter("autumn", 0.0)
+	for m in [body, head, plant, plant_live]: m.set_shader_parameter("malt", malt)
 	glow = _mat("res://shaders/glow.gdshader")
 	glow_fx = _mat("res://shaders/glow.gdshader")
 	glow_fx.set_shader_parameter("energy", 1.8)
+
+## Været styrer bare «plant» og «body». De to variantene følger etter.
+func _process(_d: float) -> void:
+	for k in ["t", "wind", "wet"]:
+		var v: Variant = plant.get_shader_parameter(k)
+		if v != null: plant_live.set_shader_parameter(k, v)
+	var w: Variant = body.get_shader_parameter("wet")
+	if w != null: head.set_shader_parameter("wet", w)
 
 func _mat(p: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
@@ -41,7 +58,9 @@ func paint(n: Node, tint: Variant, fx: bool) -> void:
 			var m := mi.mesh.surface_get_material(i)
 			if m and m.resource_name.begins_with("Glow"):
 				mi.set_surface_override_material(i, glow_fx if fx else glow)
-			elif tint != null and not String(mi.name).begins_with("Head"):
+			elif String(mi.name).begins_with("Head"):
+				mi.set_surface_override_material(i, head)
+			elif tint != null:
 				mi.set_surface_override_material(i, tinted(tint))
 			else:
 				mi.set_surface_override_material(i, body)

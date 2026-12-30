@@ -28,7 +28,7 @@ signal act_service(h: Dictionary, s: String)
 
 func build(progress: Callable) -> void:
 	terrain_mat.shader = load("res://shaders/terrain.gdshader")
-	terrain_mat.set_shader_parameter("noise", Models.noise)
+	terrain_mat.set_shader_parameter("malt", Models.malt)
 	await progress.call("Lodder dybdene", 0.05)
 	Terrain.setup()
 	marks = Landmarks.new()

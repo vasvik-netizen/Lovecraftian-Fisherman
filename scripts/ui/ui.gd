@@ -33,6 +33,7 @@ func _ready() -> void:
 	vm.set_shader_parameter("noise", Models.noise)
 	vignette.material = vm
 	root.add_child(vignette)
+	add_child(Brush.new())
 	hud = Hud.new()
 	root.add_child(hud)
 	fishing = Fishing.new()
@@ -119,7 +120,7 @@ func later(f: Callable) -> void:
 
 func toast(s: String) -> void:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Style.box(Color(0.03, 0.045, 0.05, 0.8), Color("5d5a4a"), 1, 10))
+	p.add_theme_stylebox_override("panel", Style.plate("hud", 12, 12))
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	p.add_child(Style.label(s, 24))
@@ -155,7 +156,7 @@ func black(to: float, secs: float) -> void:
 # --- Byggeklosser ---------------------------------------------------------------
 func _shade() -> Control:
 	var c := ColorRect.new()
-	c.color = Color(0, 0.01, 0.015, 0.55)
+	c.color = Color(0.02, 0.012, 0.015, 0.62)
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	return c
 
@@ -167,7 +168,7 @@ func _window(ttl: String, size: Vector2, sub := "") -> Array:
 	sh.add_child(p)
 	var v := VBoxContainer.new()
 	p.add_child(v)
-	if ttl != "": v.add_child(Style.label(ttl, 46, Style.BONE, Style.caps))
+	if ttl != "": v.add_child(Style.plaque(ttl))
 	if sub != "": v.add_child(Style.para(sub, 23, Style.DIM, Style.ital))
 	return [sh, v]
 

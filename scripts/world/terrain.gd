@@ -340,12 +340,13 @@ static func _make_tex() -> void:
 	if tex: tex.update(img)
 	else: tex = ImageTexture.create_from_image(img)
 
+# Lyng, gress, berg, strand. Mørke jordfarger etter design/stil.md; shaderen gjør dem enda mørkere.
 const PAL := {
-	"gress": [Color("5f6b3c"), Color("77743f"), Color("6d6f6b"), Color("8d8672")],
-	"furu": [Color("47553a"), Color("5b5a38"), Color("62635f"), Color("7f7a68")],
-	"stein": [Color("696c5a"), Color("7b775f"), Color("585c5e"), Color("7c7a72")],
-	"myr": [Color("5c5a34"), Color("746a3c"), Color("5a5a4c"), Color("6b6450")],
-	"aske": [Color("6b6a66"), Color("7d7a72"), Color("4c4d50"), Color("86837c")],
+	"gress": [Color("7d4f38"), Color("75663a"), Color("5c5552"), Color("7a6650")],
+	"furu": [Color("6b4a33"), Color("5a5a34"), Color("55504e"), Color("6e5f4c")],
+	"stein": [Color("6d5148"), Color("6f6247"), Color("524d50"), Color("6a6058")],
+	"myr": [Color("6a5a30"), Color("7a4c30"), Color("514c42"), Color("5e523c")],
+	"aske": [Color("5f5654"), Color("74594c"), Color("48464b"), Color("6e6660")],
 }
 
 static func mesh(id: String, step: int) -> ArrayMesh:
@@ -390,6 +391,7 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 				var q = Vector2(wx - y2[0], wz - y2[1]).length() / y2[2]
 				c = c.lerp(dirt, smoothstep(0.75, 0.3, q / y2[3] + (k - 0.5) * 0.5) * 0.85)
 			if b.trail[gj * n + gi] > 0.5: c = c.lerp(dirt, 0.75)
+			c.a = 0.0 if b.trail[gj * n + gi] > 0.5 else 1.0
 			idx[j * m + i] = vs.size()
 			vs.append(Vector3(wx, y, wz))
 			ns.append(nn)

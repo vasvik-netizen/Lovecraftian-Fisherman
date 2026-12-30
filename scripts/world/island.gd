@@ -30,6 +30,7 @@ func build(data: Dictionary, w: Node3D) -> void:
 	for p in Data.list("npcs"):
 		if p.get("island", "") == d.id: _block(Terrain.place(d.id, p.angle, p.dist), 3.0)
 	_scatter()
+	_cliffs()
 
 func finish() -> void:
 	for parent in [mid, near]: _merge(parent)
@@ -120,6 +121,11 @@ func _harbor(h: Dictionary) -> void:
 		var by2 := q + side * 5.7
 		if k > 4 and Terrain.height(q.x, q.z) < -3.6 and Terrain.height(by2.x, by2.z) < -3.0 and Terrain.height(by2.x - o3.x * 4.0, by2.z - o3.z * 4.0) < -2.4: break
 	var tip := q + o3 * 5.0
+	for e in [[-6.5, 9.0], [-7.5, -7.0]]:
+		var b: Vector3 = tip + side * e[0] + o3 * e[1]
+		if pl.get("bukk", true) and Terrain.height(b.x, b.z) < -1.5 and Terrain.height(b.x, b.z) > -7.0:
+			put("palebukk", Vector3(b.x, 0, b.z), k * 1.3, mid)
+			world.obstacles.append([Vector2(b.x, b.z), 0.8])
 	var pe := put(pl.get("pier_end", "pier_end"), tip, yaw, mid, true)
 	world.obstacles.append([Vector2(tip.x, tip.z), 3.6])
 	var glow := Color(pl.get("lamp", "ffb86b"))
@@ -211,13 +217,38 @@ func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3, do
 		if doors.any(func(e): return e.p.distance_to(p) < 4.5): continue
 		if blocked.any(func(e): return e[1] < 10.0 and e[0].distance_to(Vector2(p.x, p.z)) < e[1]): continue
 		put(kinds[i % kinds.size()], p, rng.randf() * TAU, near, true)
+	# Tette klynger av utstyr inntil husveggene og langs kanten av tunet.
+	var heaps: Array = Landmarks.harbor(h.id).get("heaps", ["klynge_a", "klynge_b", "klynge_d", "klynge_e", "klynge_c"])
+	if heaps.is_empty(): return
+	var spots := []
+	for e in doors:
+		for k in [-1.0, 1.0]: spots.append([e.p - e.f * 1.7 + e.s * k * rng.randf_range(5.6, 6.6), atan2(-e.f.x, -e.f.z)])
+	for i in [8, 16, 22][Settings.q()]:
+		var a := rng.randf() * TAU
+		spots.append([c + Vector3(cos(a), 0, sin(a)) * rr * rng.randf_range(0.55, 1.0), rng.randf() * TAU])
+	var n := 0
+	for e in spots:
+		var p: Vector3 = e[0]
+		p.y = Terrain.height(p.x, p.z)
+		var q := Vector2(p.x, p.z)
+		if p.y < 1.0 or absf((p - c).dot(side)) < 5.0 or Terrain.slope(p.x, p.z).length() > 0.3: continue
+		if doors.any(func(o): return o.p.distance_to(p) < 5.0): continue
+		if blocked.any(func(o): return o[1] < 10.0 and o[0].distance_to(q) < o[1] + 1.0): continue
+		var path := false
+		for k in 8:
+			if Terrain.on_trail(d.id, p.x + cos(k * TAU / 8.0) * 3.0, p.z + sin(k * TAU / 8.0) * 3.0): path = true
+		if path: continue
+		put(heaps[n % heaps.size()], p, e[1], near, true)
+		_block(p, 3.0)
+		tight.append([q, 1.8])
+		n += 1
 
 # --- Planter og stein ----------------------------------------------------------
 const FLORA := {
-	"gress": {"pine_b": 6, "birch_dead": 10, "rock_a": 26, "rock_c": 14, "grass_tuft": 900, "heather": 420, "driftwood": 12, "kelp_pile": 18},
-	"furu": {"pine_a": 210, "pine_b": 120, "tree_twisted": 14, "rock_a": 30, "rock_c": 16, "grass_tuft": 550, "heather": 420, "driftwood": 14, "kelp_pile": 16},
-	"stein": {"birch_dead": 10, "rock_a": 60, "rock_b": 60, "rock_c": 46, "grass_tuft": 300, "heather": 240, "driftwood": 20, "kelp_pile": 22},
-	"myr": {"tree_twisted": 22, "birch_dead": 26, "reed": 1000, "rock_a": 12, "grass_tuft": 500, "driftwood": 26, "kelp_pile": 50},
+	"gress": {"pine_b": 6, "birch_dead": 10, "rock_a": 26, "rock_c": 14, "grass_tuft": 1300, "heather": 900, "driftwood": 12, "kelp_pile": 18},
+	"furu": {"pine_a": 210, "pine_b": 120, "tree_twisted": 14, "rock_a": 30, "rock_c": 16, "grass_tuft": 800, "heather": 800, "driftwood": 14, "kelp_pile": 16},
+	"stein": {"birch_dead": 10, "rock_a": 60, "rock_b": 60, "rock_c": 46, "grass_tuft": 520, "heather": 520, "driftwood": 20, "kelp_pile": 22},
+	"myr": {"tree_twisted": 22, "birch_dead": 26, "reed": 1000, "rock_a": 12, "grass_tuft": 800, "heather": 300, "driftwood": 26, "kelp_pile": 50},
 	"aske": {"birch_dead": 14, "tree_twisted": 8, "rock_a": 40, "rock_b": 34, "rock_c": 24, "grass_tuft": 90, "driftwood": 20, "kelp_pile": 8},
 }
 
@@ -231,6 +262,8 @@ func _scatter() -> void:
 		var beach: bool = kind in ["driftwood", "kelp_pile", "reed"]
 		var tree: bool = kind.begins_with("pine") or kind.begins_with("birch") or kind == "tree_twisted"
 		var want := int(flora[kind] * area * (dens * 3.5 if small else maxf(dens, 0.7)))
+		# De nye tustene er tettere enn de gamle, så lav kvalitet trenger færre av dem.
+		if Settings.q() == 0 and kind in ["grass_tuft", "heather"]: want = int(want * 0.4)
 		var list: Array[Transform3D] = []
 		var tries := 0
 		while list.size() < want and tries < want * 6:
@@ -255,7 +288,40 @@ func _scatter() -> void:
 			list.append(Transform3D(Basis(up, yaw).scaled(Vector3(s, s * rng.randf_range(0.85, 1.2), s)), p - Vector3(0, 0.12, 0)))
 			if tree and d.radius < 400: world.trunks.append([Vector2(p.x, p.z), 0.35 * s])
 			elif kind.begins_with("rock") and s > 0.9: world.trunks.append([Vector2(p.x, p.z), 0.85 * s])
-		_multi(kind, list, near if small or beach else mid, Models.plant if small or tree else Models.body)
+		_multi(kind, list, near if small or beach else mid, (Models.plant_live if d.id == "umaloya" else Models.plant) if small or tree else Models.body)
+
+## Kantete klipper langs vannkanten og i de bratte bakkene. De gir øya mørk silhuett og bryter opp det myke terrenget.
+func _cliffs() -> void:
+	var r2 := RandomNumberGenerator.new()
+	r2.seed = int(d.seed) + 77
+	var amount: float = Landmarks.island(d.id).get("cliffs", 1.0) * [0.4, 0.8, 1.0][Settings.q()]
+	var shore := int(d.radius * 0.34 * amount)
+	var steep := int(d.radius * d.radius * 0.0016 * amount)
+	var set_out := []
+	for i in (shore + steep) * 14:
+		var at_sea := shore > 0
+		if not at_sea and steep <= 0: break
+		var p := Terrain.place(d.id, r2.randf() * 360.0, r2.randf_range(0.97, 1.015) if at_sea else sqrt(r2.randf_range(0.06, 0.92)))
+		if at_sea and (p.y < -0.9 or p.y > 1.5): continue
+		var g := Terrain.slope(p.x, p.z)
+		if not at_sea and (p.y < 3.0 or g.length() < 0.34): continue
+		var s := r2.randf_range(0.55, 1.25) * (1.0 if at_sea else 1.15)
+		var c := Vector2(p.x, p.z)
+		# God plass til stier, hus, folk og kaier.
+		if blocked.any(func(b): return b[0].distance_to(c) < b[1] + 4.5 * s): continue
+		if set_out.any(func(b): return b.distance_to(c) < 7.0): continue
+		if world.obstacles.any(func(b): return b[0].distance_to(c) < b[1] + 9.0): continue
+		var near_path := false
+		for k in 12:
+			for r in [2.5, 5.5]:
+				if Terrain.on_trail(d.id, p.x + cos(k * TAU / 12.0) * r * s, p.z + sin(k * TAU / 12.0) * r * s): near_path = true
+		if near_path: continue
+		set_out.append(c)
+		if at_sea: shore -= 1
+		else: steep -= 1
+		var kind: String = ["klippe_b", "klippe_a", "klippe_b", "klippe_c"][r2.randi() % 4] if at_sea else ["klippe_b", "klippe_a", "klippe_b"][r2.randi() % 3]
+		put(kind, p - Vector3(0, 0.35 + g.length() * 2.4, 0), atan2(-g.y, g.x) + r2.randf_range(-0.4, 0.4), mid, false, s)
+		world.trunks.append([c, 2.3 * s])
 
 func _sparse(p: Vector3) -> bool:
 	return Terrain.isl[d.id].noise.get_noise_2d(p.x * 1.7 + 333.0, p.z * 1.7) < -0.12

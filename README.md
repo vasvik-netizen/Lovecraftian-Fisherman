@@ -38,3 +38,6 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 `scripts/world/landmarks.gd` setter alt på plass og styrer det som rører seg. Modellene lages av `tools/blender/pr_harbors.py` og `pr_sites.py`.
 
 Driveren har fire kommandoer for å se på dette: `view <havn|øy|funnsted> x y z tx ty tz` (fritt kamera), `pois <øy>` (bilde av hvert funnsted fra stien) og `tour <havn>` (går til alle folk, tjenester og funnsteder til fots) og `dock <havn>` (legger båten til kai). `tools/scenarier/turer.txt` går alle sju havnene.
+
+## Utseendet
+Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har penselstrøk, fargekurve og lys i trinn, og brukes av `prop`, `plant` og `terrain`. `tools/malt.py` lager penselteksturen, `tools/ui_flater.py` menyflatene og `tools/blender/pr_stil.py` klipper, utstyrsklynger og gress. `scripts/ui/brush.gd` er penselfilteret over bildet, og er av på kvalitet Lav. `Island._cliffs` setter ut klippene; `cliffs` i `data/places.json` skrur mengden per øy, og `heaps` per havn velger klyngene.

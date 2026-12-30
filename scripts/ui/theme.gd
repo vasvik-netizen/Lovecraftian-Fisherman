@@ -7,7 +7,8 @@ const DIM := Color("bdb9a2")
 const RUST := Color("c8713d")
 const SEA := Color("6fa39b")
 const INK := Color("241f1c")
-const DARK := Color(0.035, 0.05, 0.055, 0.93)
+const DARK := Color(0.063, 0.055, 0.063, 0.94)
+const WINE := Color("5a1f24")
 static var body: Font
 static var ital: Font
 static var head: Font
@@ -21,6 +22,14 @@ static func box(bg: Color, border := Color("5d5a4a"), w := 2, pad := 22) -> Styl
 	s.border_color = border
 	s.set_border_width_all(w)
 	s.set_corner_radius_all(3)
+	s.set_content_margin_all(pad)
+	return s
+
+## Malt flate fra assets/ui (lages av tools/ui_flater.py).
+static func plate(n: String, edge := 14, pad := 22) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = load("res://assets/ui/%s.png" % n)
+	s.set_texture_margin_all(edge)
 	s.set_content_margin_all(pad)
 	return s
 
@@ -39,15 +48,16 @@ static func setup() -> Theme:
 	theme.set_color("font_hover_color", "Button", Color.WHITE)
 	theme.set_color("font_focus_color", "Button", Color.WHITE)
 	theme.set_color("font_pressed_color", "Button", RUST)
-	theme.set_color("font_disabled_color", "Button", Color("6b685c"))
-	theme.set_stylebox("normal", "Button", box(Color(0.10, 0.13, 0.135, 0.85), Color("4a4a3f"), 1, 11))
-	theme.set_stylebox("hover", "Button", box(Color(0.17, 0.21, 0.21, 0.95), RUST, 1, 11))
-	theme.set_stylebox("pressed", "Button", box(Color(0.07, 0.09, 0.09, 1), RUST, 2, 11))
-	theme.set_stylebox("disabled", "Button", box(Color(0.07, 0.08, 0.08, 0.7), Color("33332d"), 1, 11))
-	var fb := box(Color(0, 0, 0, 0), BONE, 2, 11)
-	fb.draw_center = false
+	theme.set_color("font_disabled_color", "Button", Color("948c7a"))
+	for e in [["normal", "knapp"], ["hover", "knapp_paa"], ["pressed", "knapp_ned"], ["disabled", "knapp_av"]]:
+		var k := plate(e[1], 12, 11)
+		k.content_margin_left = 18
+		k.content_margin_right = 18
+		theme.set_stylebox(e[0], "Button", k)
+	# Fokus: lys ramme, og vinrødt som skinner gjennom så teksten fortsatt er lett å lese.
+	var fb := box(Color(0.55, 0.13, 0.15, 0.28), BONE, 2, 11)
 	theme.set_stylebox("focus", "Button", fb)
-	theme.set_stylebox("panel", "PanelContainer", box(DARK))
+	theme.set_stylebox("panel", "PanelContainer", plate("panel", 22, 30))
 	theme.set_constant("separation", "VBoxContainer", 10)
 	theme.set_constant("separation", "HBoxContainer", 14)
 	return theme
@@ -59,6 +69,17 @@ static func label(t: String, size := 26, col := BONE, font: Font = null) -> Labe
 	l.add_theme_color_override("font_color", col)
 	if font: l.add_theme_font_override("font", font)
 	return l
+
+## Vinrød tavle med overskrift, øverst i vinduene.
+static func plaque(t: String, size := 42) -> PanelContainer:
+	var p := PanelContainer.new()
+	var st := plate("tittel", 14, 6)
+	st.content_margin_left = 34
+	st.content_margin_right = 34
+	p.add_theme_stylebox_override("panel", st)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	p.add_child(label(t, size, BONE, caps))
+	return p
 
 static func para(t: String, size := 26, col := BONE, font: Font = null) -> Label:
 	var l := label(t, size, col, font)

@@ -18,6 +18,7 @@ func _ready() -> void:
 	mat.shader = load("res://shaders/ocean.gdshader")
 	for i in 4: mat.set_shader_parameter("w%d" % i, waves[i])
 	mat.set_shader_parameter("noise", Models.noise)
+	mat.set_shader_parameter("malt", Models.malt)
 	mat.set_shader_parameter("ripple", load("res://assets/textures/ripple.png"))
 	mat.set_shader_parameter("hmap", Terrain.tex)
 	material_override = mat

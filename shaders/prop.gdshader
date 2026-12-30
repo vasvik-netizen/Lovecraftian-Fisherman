@@ -1,16 +1,33 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled, cull_back;
-uniform sampler2D grunge : repeat_enable, filter_linear_mipmap;
+render_mode specular_disabled, cull_back;
+#include "res://shaders/malt.gdshaderinc"
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float tint_amt = 0.0;
+uniform float fine = 1.0;      // større tall gir mindre strøk (hoder)
+uniform float wear = 1.0;      // slitasje, rust og renn
+uniform float wet = 0.0;
 varying vec3 lp;
-void vertex() { lp = VERTEX; }
+varying vec3 ln;
+void vertex() { lp = VERTEX; ln = NORMAL; }
 void fragment() {
 	vec3 c = COLOR.rgb;
-	float g = texture(grunge, lp.xz * 0.21 + lp.yy * vec2(0.17, 0.23)).r;
-	c *= 0.62 + 0.76 * g;
+	vec2 uv = plane_uv(lp, normalize(ln));
+	vec4 a = texture(malt, uv * 0.31 * fine);
+	vec4 b = texture(malt, uv.yx * 0.083 * fine + 0.37);
+	float side = 1.0 - smoothstep(0.55, 0.75, abs(ln.y));
+	brush = (a.r + b.a - 1.0);
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
-	c = mix(vec3(l), c, 0.86);
 	c = mix(c, tint * (0.15 + l * 3.0), tint_amt);
-	ALBEDO = c;
+	c = dusk(c) * 1.45;
+	// Strøkene er flate toner, ikke støy. Lyse flater får mindre kontrast, ellers ser de ut som kamuflasje.
+	float lum = dot(c, vec3(0.3, 0.6, 0.1));
+	float soft = 1.0 - 0.66 * smoothstep(0.05, 0.24, lum);
+	c *= 1.0 + soft * (-0.26 + 0.30 * step(0.42, a.r) + 0.26 * step(0.66, a.r)) + 0.42 * (b.a - 0.5);
+	// Maling som har flasset: bart, grått tre under.
+	float chip = smoothstep(0.90, 0.94, a.a * 0.55 + b.r * 0.66) * wear;
+	c = mix(c, vec3(0.075, 0.060, 0.050) * (0.6 + 0.9 * a.b), chip * 0.7);
+	// Rust og sot renner nedover veggene.
+	float run = smoothstep(0.40, 0.75, a.g * (0.35 + 1.0 * b.a)) * side * wear;
+	c = mix(c, mix(c * 0.45, vec3(0.17, 0.056, 0.022), step(0.52, b.a)), run * 0.6);
+	ALBEDO = c * (1.0 - 0.35 * wet);
 }

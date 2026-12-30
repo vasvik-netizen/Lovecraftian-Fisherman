@@ -31,7 +31,7 @@ func paintable() -> bool:
 func _faces(mat: String) -> Array:
 	var out := []
 	for mi: MeshInstance3D in Models.meshes(boat.model):
-		if is_ancestor_of(mi): continue
+		if mi.mesh == null or is_ancestor_of(mi): continue
 		for i in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(i)
 			if m and m.resource_name == mat: out.append([mi, i])

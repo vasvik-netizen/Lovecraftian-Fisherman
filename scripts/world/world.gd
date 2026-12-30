@@ -215,6 +215,11 @@ func add_npc(d: Dictionary, pos: Vector3, yaw: float, parent: Node3D) -> void:
 	parent.add_child(n)
 	n.global_position = pos
 	n.rotation.y = yaw
+	if d.get("twin", false):
+		# En helt lik ved siden av, som aldri rører hodet.
+		var to := Models.make(d.model, Color(d.get("tint", "#777777")))
+		n.add_child(to)
+		to.position = Vector3(-0.72, 0, 0.05)
 	var rec := {"d": d, "node": n, "pos": pos, "yaw": yaw, "ph": randf() * 9.0}
 	npcs.append(rec)
 	uses.append({"pos": pos, "r": 3.0, "foot": true, "label": func(): return "Snakk med " + d.name,

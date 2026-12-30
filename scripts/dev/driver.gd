@@ -78,6 +78,15 @@ func _do(l: String) -> void:
 			for n in main.world.npcs:
 				if n.d.id == a: await _goto(Vector2(n.pos.x, n.pos.z), 2.2, 60.0)
 			await _do("press use")
+		"meet":
+			# Stiller seg foran noen og snakker, uten å gå dit.
+			for n in main.world.npcs:
+				if n.d.id != a: continue
+				var f: Vector3 = -n.node.global_basis.z if n.get("node") else Vector3.FORWARD
+				var st: Vector3 = n.pos + f * 2.0
+				main._foot(st + Vector3(0, 0.3, 0), atan2(f.x, f.z))
+			await get_tree().create_timer(1.0).timeout
+			await _do("press use")
 		"poi":
 			var q: Vector3 = main.world.poi_pos[a]
 			await _goto(Vector2(q.x, q.z), 2.8 if main.walker.active else 12.0, 200.0)

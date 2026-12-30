@@ -23,8 +23,8 @@ La det være minst 120 m åpent vann mellom øyer. 6 til 10 øyer.
 Bygningene settes i rekkefølge rundt den flate plassen ved kaien.
 
 ### `npcs.json`: liste
-`{"id","name","title","harbor","building":indeks i harbors.buildings eller null,"model":"man_a|man_b|woman_a|woman_b|elder|child|priest|robed","tint":"#rrggbb","dialogue":"filnavn uten .json"}`
-For folk utenfor en havn: bruk `"island","angle","dist"` i stedet for `harbor`. Valgfritt `"if": vilkår` for når personen finnes.
+`{"id","name","title","harbor","building":indeks i harbors.buildings eller null,"model":"man_a|man_b|woman_a|woman_b|elder|elder_woman|child|priest|robed|lykt","tint":"#rrggbb","dialogue":"filnavn uten .json"}`
+For folk utenfor en havn: bruk `"island","angle","dist"` i stedet for `harbor`. Valgfritt `"if": vilkår` for når personen finnes. `"twin": true` setter en lik figur ved siden av.
 
 ### `pois.json`: liste
 `{"id","type":"wreck|shrine|cave|lighthouse|ruin|camp|stone|bottle|chest|well|grave","name","island","angle","dist","text":["avsnitt",...],"if":vilkår,"do":[effekter],"after":["tekst etter første besøk"],"hint"}`

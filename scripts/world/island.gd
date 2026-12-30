@@ -190,7 +190,9 @@ func _harbor(h: Dictionary) -> void:
 		var cnt2: int = stack.get(bi, 0)
 		stack[bi] = cnt2 + 1
 		var dr2: Dictionary = doors[bi]
-		world.add_service(h, s, dr2.p - dr2.f * 1.4 - dr2.s * (cnt2 * 2.4), near)
+		# Egne hus har «front» tett på veggen, så tjenesten må stå utenfor den.
+		var inn := 0.5 if bi < pl.get("buildings", []).size() else 1.4
+		world.add_service(h, s, dr2.p - dr2.f * inn - dr2.s * (cnt2 * 2.4), near)
 
 func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3, doors: Array) -> void:
 	var kinds: Array = ["crate", "barrel", "net_rack", "fish_rack", "rope_coil", "crab_pot", "cart", "bench", "anchor", "lamp_post", "crate", "barrel", "fish_rack", "crab_pot"]

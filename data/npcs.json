@@ -129,7 +129,7 @@
   "title": "Eldst på Taraværet",
   "harbor": "flatehamna",
   "building": 0,
-  "model": "elder",
+  "model": "elder_woman",
   "tint": "#8c6a2f",
   "dialogue": "aase"
  },
@@ -226,7 +226,7 @@
   "id": "lykt",
   "name": "Lyktekona",
   "title": "Handler om natta",
-  "model": "robed",
+  "model": "lykt",
   "tint": "#c9a24a",
   "dialogue": "lykt",
   "island": "hvalgrava",
@@ -259,7 +259,8 @@
    {
     "not_flag": "nils_feil"
    }
-  ]
+  ],
+  "twin": true
  },
  {
   "id": "signe",

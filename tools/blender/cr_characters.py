@@ -330,7 +330,47 @@ def robed():
         for f in range(4): a.tube([q(.045, -.50, .02+f*.022), q(.045, -.61, .015+f*.028), q(.040, -.70+.015*abs(f-1.5), .03+f*.026)], [.011, .009, 0], ['#7f8a84', '#8b958d', '#4c5350'], n=4, tip=True)
     return d
 
-CH = dict(fisher=fisher, man_a=man_a, man_b=man_b, woman_a=woman_a, woman_b=woman_b, elder=elder, child=child, priest=priest, robed=robed)
+def elder_woman():
+    """Mor Åse: samme krumme rygg og stokk som elder, men skaut, sjal og skjørt."""
+    d = parts(1.13, .185, (0, 1.215, -.215), None, .09, shz=-.15); t = d['t']; c = '#5a5148'; sw = '#6f5a3c'
+    prof = [(.02, .300, .270, .31, .04), (.12, .295, .262, .30, .04), (.45, .250, .212, .245, .03), (.78, .212, .172, .198, .02), (.92, .200, .150, .185, -.01), (1.05, .205, .140, .185, -.07), (1.15, .190, .120, .165, -.125), (1.215, .130, .09, .125, -.165), (1.245, .075, .07, .075, -.20)]
+    t.loft([ringy(y, x, f, b, cz=z, n=18, fold=.06 if y < .6 else .015, folds=8) for y, x, f, b, z in prof], wetfn(c, .02, .35, .12, '#2b2a2c', .6), cap1=False)
+    # forkle
+    t.loft([[V((x*w, y, z)) for x, z in ((-1, zc+.055), (-.5, zc+.012), (0, zc), (.5, zc+.012), (1, zc+.055), (0, zc+.09))] for y, w, zc in ((.18, .135, -.235), (.45, .125, -.195), (.78, .105, -.165), (.95, .085, -.172))], ['#7f7b72', '#a09b8e', '#aba698', '#aba698'])
+    # sjal over skuldrene, med tunger
+    pat = lambda a, b: [sh(a if (i % 3) else b, 1) for i in range(18)]
+    dy = lambda a: -.20*((1-cos(a))/2)**2.2-.03*sin(a)**2
+    t.loft([ringy(.93, .232, .190, .215, cz=-.03, n=18, dy=lambda a: dy(a)+.018*sin(9*a)), ringy(.97, .245, .185, .225, cz=-.04, n=18, dy=dy), ringy(1.10, .228, .150, .195, cz=-.10, n=18, dy=lambda a: dy(a)*.45), ringy(1.19, .165, .115, .145, cz=-.155, n=18), ringy(1.265, .095, .10, .085, cz=-.205, n=18), ringy(1.262, .07, .08, .07, cz=-.205, n=18)],
+           [pat(sh(sw, .6), sh(sw, .45)), pat('#a8988a', sw), pat(sw, sh(sw, 1.3)), pat(sh(sw, 1.1), sw), sh(sw, 1.15), sh(sw, .6)], cap0=False, cap1=False, jit=.07)
+    h = d['h']; sk = '#b98f7a'; head(h, h.pivot, skin=sk, brow='#c4beb2', nose=1.15, old=1, s=1.08, jaw=.92, fem=1, eye='#5b6b70', tilt=4, smile=.7)
+    hair(h, '#c9c4b8', low=.13, front=.232, vol=1.0, bald=1); scarfhead(h, '#8a3f34', dot='#cbb98f')
+    for s, k in ((-1, 'L'), (1, 'R')): arm(d['a'+k], s, c, L=.48, r=.062, cuff=sh(c, .7), skin=sk, hand=.92, fwd=.13 if s > 0 else .06)
+    a = d['aR']; x, y, z = .223, .615, -.30
+    a.tube([(x, y+.03, z+.10), (x, y+.055, z+.06), (x, y+.05, z), (x, y-.05, z-.015), (x+.012, .30, z-.04), (x, .0, z-.07)], [.011, .015, .017, .014, .013, .011], ['#3f2c1e', '#5a4029', '#6a4c31', '#4f3825', '#463222', '#2b2420'], n=5)
+    shoes(t, .08); return d
+
+def lamp(p, x, y, z, k=1.0):
+    """liten lykt som henger i ringen sin; y er toppen"""
+    f = '#2c2620'; q = lambda r, h: [V((x+r*k*sin(2*pi*i/6), y-h*k, z-r*k*cos(2*pi*i/6))) for i in range(6)]
+    p.tube([(x, y+.02*k, z), (x, y-.03*k, z)], [.004*k, .004*k], f, n=4)
+    p.loft([q(.010, .025), q(.040, .055), q(.036, .062)], f)
+    p.blob((x, y-.098*k, z), (.026*k, .036*k, .026*k), '#ffcf7a', mat=1, seg=6, rings=4, jit=0)
+    p.loft([q(.034, .134), q(.040, .140), q(.034, .158)], f)
+    for i in range(0, 6, 2):
+        a = 2*pi*i/6; u, w = x+.035*k*sin(a), z-.035*k*cos(a); p.tube([(u, y-.055*k, w), (u, y-.142*k, w)], [.004*k]*2, f, n=4)
+
+def lykt():
+    """Lyktekona: den hettekledde, med lykter der ansiktet skulle vært"""
+    d = robed(); t = d['t']; h = d['h']
+    # stang over skuldrene med lykter i hver ende
+    t.tube([(-.62, 1.40, -.02), (-.3, 1.475, .06), (0, 1.49, .09), (.3, 1.475, .06), (.62, 1.40, -.02)], [.013, .017, .019, .017, .013], '#4a3a2a', n=5)
+    for x, y, k in ((-.60, 1.385, 1.35), (-.44, 1.42, 1.0), (.46, 1.42, 1.1), (.61, 1.385, 1.45)): lamp(t, x, y, -.02, k)
+    for x, y, z, k in ((-.12, 1.00, -.235, 1.0), (.10, 1.02, -.235, .8), (.17, .86, -.235, 1.1), (-.02, .84, -.25, .85)): lamp(t, x, y, z, k)
+    # i hetta: bare lykter
+    for x, y, z, k in ((-.034, .235, -.115, .62), (.036, .225, -.120, .66), (.0, .150, -.135, .55)): lamp(h, x, y, z, k)
+    return d
+
+CH = dict(elder_woman=elder_woman, lykt=lykt, fisher=fisher, man_a=man_a, man_b=man_b, woman_a=woman_a, woman_b=woman_b, elder=elder, child=child, priest=priest, robed=robed)
 def make(name):
     build(name, list(CH[name]().values()), ao=.30, lo=.36, ground=0, var=.10, vs=6, sat=.80)
 JOBS = {k: (lambda k=k: make(k)) for k in CH}

@@ -69,7 +69,8 @@ func loop(id: String, level: float, pitch := 1.0) -> void:
 		p.play(randf() * 2.0)
 		loops[id] = {"p": p, "target": 0.0, "now": 0.0}
 	loops[id].target = level
-	loops[id].p.pitch_scale = maxf(0.05, pitch)
+	pitch = maxf(0.05, pitch)
+	if absf(loops[id].p.pitch_scale - pitch) > 0.004: loops[id].p.pitch_scale = pitch
 
 func music(id: String) -> void:
 	if id == music_id: return
@@ -85,8 +86,14 @@ func _process(d: float) -> void:
 	for id in loops:
 		var l: Dictionary = loops[id]
 		l.now = move_toward(l.now, l.target, d * 0.8)
-		l.p.volume_db = linear_to_db(maxf(l.now, 0.0001))
-		l.p.stream_paused = l.now <= 0.001 and l.target <= 0.001
-	music_a.volume_db = move_toward(music_a.volume_db, -4.0, d * 22.0)
-	music_b.volume_db = move_toward(music_b.volume_db, -60.0, d * 16.0)
+		_vol(l.p, linear_to_db(maxf(l.now, 0.0001)))
+		var still: bool = l.now <= 0.001 and l.target <= 0.001
+		if l.p.stream_paused != still: l.p.stream_paused = still
+	_vol(music_a, move_toward(music_a.volume_db, -4.0, d * 22.0))
+	_vol(music_b, move_toward(music_b.volume_db, -60.0, d * 16.0))
 	if music_b.volume_db <= -59.0 and music_b.playing: music_b.stop()
+
+## Setter styrken bare når den endrer seg. Hver endring lager nye data i lydtråden,
+## og Godot 4.6 kan krasje der hvis det skjer for mange sløyfer hvert eneste bilde.
+func _vol(p: AudioStreamPlayer, db: float) -> void:
+	if p.volume_db != db: p.volume_db = db

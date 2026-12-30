@@ -1,0 +1,1 @@
+playthrough mode=main secs=3000 v=1

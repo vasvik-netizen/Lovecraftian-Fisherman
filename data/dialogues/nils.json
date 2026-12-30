@@ -2,15 +2,31 @@
  "start": [
   {
    "if": {
-    "flag": "nils_feil"
+    "flag": "nils_feil",
+    "quest": [
+     "s05",
+     "s1"
+    ],
+    "has": [
+     "ulke",
+     1
+    ]
    },
-   "node": "feil"
+   "node": "ulke_feil"
   },
   {
    "if": {
-    "flag": "nils_rett"
+    "flag": "nils_feil",
+    "quest": [
+     "s05",
+     "s2"
+    ],
+    "has": [
+     "knurr",
+     1
+    ]
    },
-   "node": "rett"
+   "node": "knurr_feil"
   },
   {
    "if": {
@@ -37,6 +53,18 @@
     ]
    },
    "node": "knurr"
+  },
+  {
+   "if": {
+    "flag": "nils_feil"
+   },
+   "node": "feil"
+  },
+  {
+   "if": {
+    "flag": "nils_rett"
+   },
+   "node": "rett"
   },
   {
    "node": "hub"
@@ -165,6 +193,21 @@
    ],
    "choices": [
     {
+     "text": "Samler du på noe?",
+     "if": {
+      "quest_not": "s05"
+     },
+     "do": [
+      {
+       "quest": [
+        "s05",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "samler"
+    },
+    {
      "text": "Det ble fint.",
      "goto": null
     }
@@ -181,7 +224,80 @@
      "goto": "saktere"
     },
     {
+     "text": "Samler du på noe?",
+     "if": {
+      "quest_not": "s05"
+     },
+     "do": [
+      {
+       "quest": [
+        "s05",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "samler_feil"
+    },
+    {
      "text": "Gå fra ham.",
+     "goto": null
+    }
+   ]
+  },
+  "samler_feil": {
+   "text": [
+    "Gutten som bodde her, samlet på stygge fisk. Lista er ikke ferdig. Det mangler én ulke.",
+    "Jeg liker ikke når det mangler én."
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal se.",
+     "goto": null
+    }
+   ]
+  },
+  "ulke_feil": {
+   "text": [
+    "Dette er en ulke. Den er stygg. Jeg har lært at man skal si «åååå».",
+    "Åååå. Neste på lista er knurr. Den lager lyd. Gutten ville spørre den om ting."
+   ],
+   "do": [
+    {
+     "take": [
+      "ulke",
+      1
+     ]
+    },
+    {
+     "set": "s05_ulke"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal prøve.",
+     "goto": null
+    }
+   ]
+  },
+  "knurr_feil": {
+   "text": [
+    "Den sier «gå inn». Den snakker til meg.",
+    "Du kan få kula hans. Det er vær inni. Den regner bare når noen sover, og det gjør jeg ikke."
+   ],
+   "do": [
+    {
+     "take": [
+      "knurr",
+      1
+     ]
+    },
+    {
+     "set": "s05_ferdig"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Ta kula og gå.",
      "goto": null
     }
    ]

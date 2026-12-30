@@ -705,6 +705,7 @@ func score(dlg: Dictionary, c: Dictionary, want: String, used: Dictionary, node:
 		if e.has("ending"): return 1000.0 if e.ending == opt.get("end", "") else -1000.0
 		if e.has("open") or e.has("hours"): s -= 40.0
 		if e.has("quest") and opt.get("mode", "main") == "main" and not opt.has("only"): s -= 45.0
+		elif e.has("quest"): s += 8.0
 		if e.has("set"):
 			s += 5.0
 			if e.set == want: s += 60.0

@@ -38,9 +38,8 @@ P
 		Installed-Size: $(du -sk "$r/usr" | cut -f1)
 		Section: games
 		Priority: optional
-		Depends: libc6 (>= 2.28), libgl1, libegl1, libx11-6, libxcursor1, libxext6, libxi6, libxinerama1, libxkbcommon0, libxrandr2, libxrender1, libfontconfig1, libudev1, libasound2t64 | libasound2
-		Recommends: libgl1-mesa-dri, libpulse0
-		Suggests: mesa-vulkan-drivers
+		Depends: libc6 (>= 2.28), libgl1, libegl1, libgles2, libx11-6, libxcursor1, libxext6, libxi6, libxinerama1, libxkbcommon0, libxrandr2, libxrender1, libfontconfig1, libudev1, libasound2t64 | libasound2
+		Recommends: libgl1-mesa-dri, libpulse0, mesa-vulkan-drivers
 		Description: Fiske og mysterier langs en mørk kyst
 		 Et fiskespill i 3D med øyer, havner, oppdrag og noe som lever i dypet.
 		 Året er 1926, og du har fått brev fra søsteren din, som forsvant på havet.

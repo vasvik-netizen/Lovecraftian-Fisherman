@@ -13,3 +13,4 @@ cp assets/fonts/OFL.txt build/pi/FONTLISENS.txt; cp assets/fonts/OFL.txt build/l
 cd build
 tar czf marbakken-pi500.tar.gz pi & tar czf marbakken-linux.tar.gz linux & (cd windows && zip -qr ../marbakken-windows.zip .) & wait
 ls -la *.gz *.zip
+cd ..; tools/deb.sh; ls -la build/*.deb

@@ -25,6 +25,7 @@ var lamps := []
 var poi_pos := {}
 var floaters := []
 var swirl_mats := []
+var indoors := false    # spilleren er inne i et hus, ei hule eller et vrak
 var _tick := 0.0
 
 signal act_poi(p: Dictionary)
@@ -329,7 +330,7 @@ func _process(dt: float) -> void:
 		_tick = 0.4
 		for i in islands.values(): i.update(cp)
 		if Game.playing:
-			for n in npcs: n.node.visible = Game.check(n.d.get("if"))
+			for n in npcs: n.node.visible = not n.get("inne", false) and Game.check(n.d.get("if"))
 
 func _idle(n: Dictionary, t: float, cp: Vector3) -> void:
 	var node: Node3D = n.node

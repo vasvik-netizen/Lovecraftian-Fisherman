@@ -1,0 +1,5 @@
+# Alle hus, huler og vrak: inn, nå alt til fots, bruk alt, ut igjen. Kjør med --headless --fixed-fps 60.
+do m.play(1,true)
+wait 3
+do m.ui.close_all()
+rom alle

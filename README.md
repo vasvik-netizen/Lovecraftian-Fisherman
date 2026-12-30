@@ -47,6 +47,16 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - `wet` settes på bakke, hus og planter, `rain` og `storm` på havet. Shadere som ikke har dem, påvirkes ikke.
 - Skyteksturen lages av `tools/textures.py`, torden av `tools/audio/sfx.py`. `tegnetid <navn>` i driveren måler tegnetid.
 
+## Rom man kan gå inn i
+Kroa, landhandelen, kirka, fyret, Signes bu, Klokkerhola, Iskjelleren, Brevrommet og D/S Fremad.
+- `data/rom.json`: ett oppslag per rom. `inn` er døra (`harbor` + `building`, `poi` eller `decor`), `ting` er det man kan se på, `folk` og `gjester` hvem som sitter der når, `lys` og `luft` stemningen, `sloyfer` og `lyder` lyden. Oppdrag og notater som hører til rommene ligger i samme fil.
+- `scripts/world/interiors.gd` (`main.inne`) bygger rommet når døra åpnes, 400 m under døra, og river det når man går ut. Verden er skjult og står stille imens, så rommet får hele maskinen. Kart, oppdrag og havn virker som ute fordi x og z er de samme. Lagring inne legger plassen utenfor døra.
+- Det som er sett eller tatt, står i `Game.S.flags` som `rom_<rom>_<ting>`. Ikke endre id-ene.
+- Modellene: `tools/blender/pr_rom.py` (`python3 tools/blender/props.py rom_kro`). Deler som heter `Koll` er usynlige vegger, `Vindu` får lyset utenfra. Lydene: `tools/audio/rom.py`.
+- `lift` i `prop.gdshader` løfter mørke flater inne (`loft` i `rom.json`). Uten det blir bakt skygge svart.
+- `"mork": true` tenner lykta når man går inn.
+- Test: `tools/scenarier/rom.txt` går inn i alle rommene, ser at alt kan nås til fots og bruker alt. `rom inn <id>` og `rom se x,y,z,tx,ty,tz` i driveren er for skjermbilder.
+
 ## Regler
 - Lydsløyfer må ikke få ny styrke hvert bilde. Rund av til trinn, ellers kan lydtråden i Godot krasje.
 - Aldri endre id-er i `data/`, for lagrede spill bruker dem.

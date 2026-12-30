@@ -6,6 +6,7 @@ var boat: Boat
 var walker: Walker
 var rig: CameraRig
 var ui: UI
+var inne := Interiors.new()   # hus, huler og vrak man kan gå inn i
 var ready_to_play := false
 var use := {}
 var _slow := 0.0
@@ -59,6 +60,8 @@ func _ready() -> void:
 	ui.hud.walker = walker
 	ui.hud.world = world
 	ui.hud.rig = rig
+	add_child(inne)
+	inne.setup(self)
 	world.act_poi.connect(_poi)
 	world.act_npc.connect(func(n):
 		for r in world.npcs:
@@ -92,6 +95,7 @@ func _ready() -> void:
 
 func to_menu() -> void:
 	ui.close_all()
+	inne.quit()
 	Game.playing = false
 	Game.S = {"hour": 19.7, "day": 1, "seed": 3, "sanity": 100.0, "flags": {}, "upgrades": {}, "fuel": 100.0}
 	world.threats.clear()
@@ -131,6 +135,7 @@ func play(slot: int, fresh: bool) -> void:
 	save_now()
 
 func _restore() -> void:
+	inne.quit()
 	boat.lamp_on = false
 	boat.fishing = false
 	world.gear.clear()
@@ -145,8 +150,10 @@ func _restore() -> void:
 
 func save_now() -> bool:
 	if not Game.playing: return false
-	Game.S.on_foot = walker.active
-	Game.S.pos = [walker.position.x, walker.position.y, walker.position.z]
+	# Er du inne, lagres plassen utenfor døra.
+	var at := inne.out_pos if inne.on else walker.position
+	Game.S.on_foot = not inne.by_boat if inne.on else walker.active
+	Game.S.pos = [at.x, at.y, at.z]
 	Game.S.boat = [boat.position.x, boat.position.z, boat.rotation.y]
 	return Game.save()
 
@@ -197,7 +204,8 @@ func _process(d: float) -> void:
 func _mind(d: float) -> void:
 	var p := boat.position if boat.active else walker.position
 	var rate := 0.0
-	if world.threats.in_harbor(p, 110.0): rate = 0.25
+	if inne.on: rate = inne.rate()
+	elif world.threats.in_harbor(p, 110.0): rate = 0.25
 	elif Game.is_night():
 		rate = -0.17
 		if (boat.active and boat.lamp_on) or (walker.active and walker.lamp_on): rate = -0.07
@@ -209,6 +217,9 @@ func _mind(d: float) -> void:
 	Sfx.loop("heartbeat", clampf(world.threats.danger * 0.9 + (0.4 if Game.S.sanity < 25.0 else 0.0), 0.0, 1.0), 1.0 + world.threats.danger * 0.6)
 
 func _music() -> void:
+	if inne.on:
+		inne.loops_now()
+		return
 	var p := boat.position if boat.active else walker.position
 	if world.threats.danger > 0.6: Sfx.music("chase")
 	elif world.threats.in_harbor(p, 110.0): Sfx.music("harbor")
@@ -228,6 +239,7 @@ func _hints() -> void:
 	ui.hud.hints = s
 
 func _find_use() -> Dictionary:
+	if inne.on or inne.busy: return inne.find()
 	var best := {}
 	var bd := 1e9
 	if boat.active:
@@ -242,9 +254,9 @@ func _find_use() -> Dictionary:
 			if Vector2(h.tip.x - p.x, h.tip.z - p.z).length() < 19.0:
 				return {"label": func(): return "Legg til: " + h.d.name, "act": _dock.bind(id)}
 		for u in world.uses:
-			if u.foot: continue
-			var q := Vector2(u.pos.x - p.x, u.pos.z - p.z).length()
-			if q < u.r and q < bd:
+			if u.foot or not u.ok.call(): continue
+			var q: float = Vector2(u.pos.x - p.x, u.pos.z - p.z).length() - u.get("prio", 0)
+			if q < u.r - u.get("prio", 0) and q < bd:
 				bd = q
 				best = u
 		if not best.is_empty(): return best
@@ -432,6 +444,7 @@ func _blackout(reason: String) -> void:
 	if ui.salvage.on: ui.salvage.stop(false)
 	ui.close_all()
 	await ui.black(1.0, 1.2)
+	inne.quit()
 	world.threats.clear()
 	world.gear.clear()
 	Game.unload()

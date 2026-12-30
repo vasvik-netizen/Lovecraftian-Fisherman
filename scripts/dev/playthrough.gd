@@ -581,6 +581,7 @@ func reach() -> void:
 		var d: Dictionary = Terrain.isl[h.island].d
 		for u in main.world.uses:
 			if not u.foot or v2(u.pos).distance_to(Vector2(d.x, d.z)) > d.radius * 1.6: continue
+			if u.has("room") and not u.ok.call(): continue    # stengt til funnet er undersøkt
 			n += 1
 			Game.S.hour = 12.0
 			Game.S.sanity = 100.0

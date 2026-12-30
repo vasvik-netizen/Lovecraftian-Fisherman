@@ -8,6 +8,7 @@ uniform float wear = 1.0;      // slitasje, rust og renn
 uniform float wet = 0.0;
 uniform float gait = 0.0;      // folk som går: fase og skrittlengde, se Routines
 uniform float stride = 0.0;
+uniform float lift = 1.0;      // under 1 løfter mørke flater (inne, der bakt skygge ellers gjør alt svart)
 varying vec3 lp;
 varying vec3 ln;
 void vertex() {
@@ -19,7 +20,7 @@ void vertex() {
 	}
 }
 void fragment() {
-	vec3 c = COLOR.rgb;
+	vec3 c = pow(COLOR.rgb, vec3(lift));
 	vec2 uv = plane_uv(lp, normalize(ln));
 	vec4 a = texture(malt, uv * 0.31 * fine);
 	vec4 b = texture(malt, uv.yx * 0.083 * fine + 0.37);

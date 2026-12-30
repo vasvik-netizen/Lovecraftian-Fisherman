@@ -52,7 +52,7 @@ func talk(n: Dictionary) -> void:
 	q.exclude = [walker.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if hit: want = head + (hit.position - head) * 0.85
-	want.y = maxf(want.y, Terrain.height(want.x, want.z) + 0.5)
+	want.y = maxf(want.y, _under(want) + 0.5)
 	global_position = want
 	look_at(head + Vector3(0, -0.24, 0), Vector3.UP)
 	# Portrettet viser den som snakker. Da skal ikke figuren stå bak som en dobbeltgjenger.
@@ -114,7 +114,7 @@ func _process(d: float) -> void:
 			global_basis = Basis(q) * Basis.from_euler(Vector3(pitch, yaw, 0))
 		"walk3":
 			var r := Basis(Vector3.UP, yaw).x
-			_orbit(walker.global_position + Vector3(0, 1.65, 0) + r * 0.45, clampf(zoom * 0.33, 2.2, 6.5), d, 0.35)
+			_orbit(walker.global_position + Vector3(0, 1.65, 0) + r * 0.45, clampf(zoom * 0.33, 2.2, 6.5) if not walker.inside else clampf(zoom * 0.17, 1.3, 2.6), d, 0.35)
 		"walk1":
 			global_position = walker.global_position + Vector3(0, 1.62 + walker.model.position.y * 0.7, 0)
 			global_basis = Basis.from_euler(Vector3(pitch, yaw, 0))
@@ -126,6 +126,10 @@ func _process(d: float) -> void:
 	cam.position = Vector3(sin(t * 43.0), cos(t * 37.0), 0) * s * 0.12
 	cam.rotation = Vector3(sin(t * 31.0), cos(t * 29.0), sin(t * 23.0)) * s * 0.02
 
+## Bakken eller sjøen under kameraet. Inne i et rom tar veggene seg av det.
+func _under(p: Vector3) -> float:
+	return -1000.0 if walker.inside else maxf(Terrain.height(p.x, p.z), Ocean.height(p.x, p.z))
+
 func _orbit(c: Vector3, dist: float, d: float, clear: float) -> void:
 	var b := Basis.from_euler(Vector3(pitch, yaw, 0))
 	var dir := b.z
@@ -133,7 +137,7 @@ func _orbit(c: Vector3, dist: float, d: float, clear: float) -> void:
 	var k := dist
 	for i in range(1, 9):
 		var p := c + dir * dist * i / 8.0
-		if maxf(Terrain.height(p.x, p.z), Ocean.height(p.x, p.z)) + clear * 0.6 > p.y:
+		if _under(p) + clear * 0.6 > p.y:
 			k = dist * maxf(i - 1.0, 0.5) / 8.0
 			break
 	if mode == "walk3":
@@ -142,6 +146,6 @@ func _orbit(c: Vector3, dist: float, d: float, clear: float) -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(qy)
 		if hit: k = minf(k, maxf(0.5, c.distance_to(hit.position) - 0.25))
 	var want := c + dir * k
-	want.y = maxf(want.y, maxf(Terrain.height(want.x, want.z), Ocean.height(want.x, want.z)) + clear)
+	want.y = maxf(want.y, _under(want) + clear)
 	global_position = want
 	look_at(c, Vector3.UP)

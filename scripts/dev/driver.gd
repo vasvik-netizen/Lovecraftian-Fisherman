@@ -138,6 +138,12 @@ func _do(l: String) -> void:
 			RenderingServer.render_loop_enabled = false
 		"liv": await LivTest.run(main)
 		"sweep": await _sweep()
+		"rom":
+			var rm: Node = load("res://scripts/dev/room_test.gd").new()
+			rm.dv = self
+			rm.main = main
+			add_child(rm)
+			await rm.call(a.get_slice(" ", 0), a.get_slice(" ", 1) if " " in a else "")
 		"sjo":
 			var sj: Node = load("res://scripts/dev/sea_test.gd").new()
 			sj.dv = self

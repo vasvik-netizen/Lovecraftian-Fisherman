@@ -14,6 +14,9 @@ var lamp_on := false
 var on_ground := true
 var _near := []
 var _near_at := Vector3.INF
+var inside := false        # inne i et rom: golvet er modellen, ikke terrenget
+var floor_y := -1000.0
+var stone := false
 var dry := Vector3.ZERO    # siste trygge sted
 
 func _ready() -> void:
@@ -44,7 +47,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Sfx.play("ui_click")
 
 func ground() -> float:
-	return Terrain.height(position.x, position.z)
+	return floor_y if inside else Terrain.height(position.x, position.z)
 
 func _physics_process(d: float) -> void:
 	visible = active
@@ -58,7 +61,7 @@ func _physics_process(d: float) -> void:
 	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9) * (1.0 + 0.2 * Game.buff("bein"))
 	var h := ground()
 	# Bratt berg og dypt vann stopper deg.
-	if want.length() > 0.1:
+	if want.length() > 0.1 and not inside:
 		var ahead := position + want.normalized() * 0.7
 		var ha := Terrain.height(ahead.x, ahead.z)
 		if position.y < h + 0.3 and ha - h > 1.05: want = _slide(want)
@@ -81,7 +84,7 @@ func _physics_process(d: float) -> void:
 		position.y = lerpf(position.y, h, 0.6) if absf(position.y - h) < 0.4 else h
 		velocity.y = 0.0
 		on_ground = true
-	if h > 0.0 or (on_ground and position.y > 0.6): dry = position
+	if inside or h > 0.0 or (on_ground and position.y > 0.6): dry = position
 	elif position.y < -0.62:   # dypere enn man kan vade ut av (se _footing)
 		Sfx.play("splash")
 		position = dry + Vector3(0, 0.3, 0)
@@ -89,7 +92,7 @@ func _physics_process(d: float) -> void:
 	if _near_at.distance_to(position) > 8.0:
 		_near_at = position
 		var me := Vector2(position.x, position.z)
-		_near = world.trunks.filter(func(t): return t[0].distance_squared_to(me) < 196.0)
+		_near = [] if inside else world.trunks.filter(func(t): return t[0].distance_squared_to(me) < 196.0)
 	for t in _near:
 		var dx: float = position.x - t[0].x
 		var dz: float = position.z - t[0].y
@@ -131,13 +134,14 @@ func _animate(d: float, sp: float) -> void:
 	step_acc += sp * d
 	if step_acc > 1.45 and on_ground:
 		step_acc = 0.0
-		var wood := position.y > ground() + 0.12
-		var stone: bool = Terrain.slope(position.x, position.z).length() > 0.5 or position.y < 1.4
-		Sfx.one_of("step_wood" if wood else ("step_stone" if stone else "step_grass"), 3, -7.0)
+		var wood := not stone if inside else position.y > ground() + 0.12
+		var rock: bool = inside or Terrain.slope(position.x, position.z).length() > 0.5 or position.y < 1.4
+		Sfx.one_of("step_wood" if wood else ("step_stone" if rock else "step_grass"), 3, -7.0)
 
 func place(p: Vector3, yaw: float) -> void:
 	position = p
 	dry = p
 	velocity = Vector3.ZERO
+	_near_at = Vector3.INF
 	model.rotation.y = yaw
 	rig.yaw = yaw

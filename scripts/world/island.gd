@@ -201,6 +201,7 @@ func _harbor(h: Dictionary) -> void:
 		bi = int(pl.get("service_at", {}).get(s, bi))
 		var cnt2: int = stack.get(bi, 0)
 		stack[bi] = cnt2 + 1
+		if Interiors.opens(h.id, bi): cnt2 += 1    # døra er til å gå inn i
 		var dr2: Dictionary = doors[bi]
 		# Egne hus har «front» tett på veggen, så tjenesten må stå utenfor den.
 		var inn := 0.5 if bi < pl.get("buildings", []).size() else 1.4

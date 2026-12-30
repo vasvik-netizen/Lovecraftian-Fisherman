@@ -24,6 +24,10 @@ const WEATHER := {
 	"regn": {"cloud": 0.88, "gloom": 0.72, "haze": 0.25, "mist": 0.45, "fog": 0.0048, "amp": 0.95, "wind": 0.85, "rain": 0.55, "sun": 0.22},
 	"storm": {"cloud": 1.0, "gloom": 0.94, "haze": 0.12, "mist": 0.25, "fog": 0.0052, "amp": 1.85, "wind": 1.5, "rain": 1.0, "sun": 0.16},
 }
+# De malte flatene (malt.gdshaderinc) sluker mye lys. Dette løfter land, båt og sjø uten å lysne himmelen. [dag, natt]
+const LIFT_AMB := [2.3, 3.0]
+const LIFT_SUN := [1.45, 1.7]
+const LIFT_SEA := [1.7, 2.2]
 const NEWS := {
 	"klart": "Det klarner opp.", "skyet": "Skyene samler seg.", "skodde": "Skodda siger inn over sjøen.",
 	"regn": "Det begynner å regne.", "storm": "Stormen er over deg. Søk havn.",
@@ -297,9 +301,9 @@ func _process(d: float) -> void:
 	sun.look_at_from_position(ld * 100.0, Vector3.ZERO, Vector3.UP)
 	var sc: Color = col.call(3)
 	sun.light_color = sc.lerp(Color(0.72, 0.82, 1.0), clampf(fl * 2.0, 0.0, 1.0))
-	sun.light_energy = (col.call(3) as Color).v * lerpf(a[4], b[4], f) * now.sun * (0.35 + 0.65 * absf(night * 2.0 - 1.0)) * lerpf(1.0, 0.8 + 0.3 * full, night) + fl * 2.2
+	sun.light_energy = (col.call(3) as Color).v * lerpf(a[4], b[4], f) * now.sun * (0.35 + 0.65 * absf(night * 2.0 - 1.0)) * lerpf(1.0, 0.8 + 0.3 * full, night) * lerpf(LIFT_SUN[0], LIFT_SUN[1], night) + fl * 2.2
 	env.ambient_light_color = heavy.call(col.call(5), 0.8)
-	env.ambient_light_energy = lerpf(a[6], b[6], f) * lerpf(1.0, 0.8, murk) + fl * 0.5
+	env.ambient_light_energy = lerpf(a[6], b[6], f) * lerpf(1.0, 0.8, murk) * lerpf(LIFT_AMB[0], LIFT_AMB[1], night) + fl * 0.5
 	env.fog_light_color = horizon
 	env.fog_light_energy = 1.0
 	env.fog_density = now.fog * (1.0 + night * 0.6) * lerpf(mood[2], 1.0, clampf(now.fog / 0.006, 0.0, 1.0))
@@ -331,10 +335,11 @@ func _process(d: float) -> void:
 		if wm: wm.set_shader_parameter("wet", _wet)
 	Ocean.amp = lerpf(Ocean.amp, now.amp, 1.0 - exp(-d * 0.5))
 	if ocean:
-		ocean.mat.set_shader_parameter("deep", heavy.call(col.call(7), 0.6) * lerpf(1.0, dim, 0.5))
-		ocean.mat.set_shader_parameter("shallow", heavy.call(col.call(8), 0.6) * lerpf(1.0, dim, 0.5))
-		ocean.mat.set_shader_parameter("sky_h", horizon)
-		ocean.mat.set_shader_parameter("sky_z", zenith.lerp(shade, now.cloud * 0.6))
+		var sea := lerpf(LIFT_SEA[0], LIFT_SEA[1], night)
+		ocean.mat.set_shader_parameter("deep", heavy.call(col.call(7), 0.6) * lerpf(1.0, dim, 0.5) * sea)
+		ocean.mat.set_shader_parameter("shallow", heavy.call(col.call(8), 0.6) * lerpf(1.0, dim, 0.5) * sea)
+		ocean.mat.set_shader_parameter("sky_h", horizon * sea)
+		ocean.mat.set_shader_parameter("sky_z", zenith.lerp(shade, now.cloud * 0.6) * sea)
 		# Disse brukes hvis shaderne har dem. Ukjente navn gjør ingenting.
 		ocean.mat.set_shader_parameter("rain", now.rain)
 		ocean.mat.set_shader_parameter("storm", clampf((now.amp - 0.9) / 0.9, 0.0, 1.0))

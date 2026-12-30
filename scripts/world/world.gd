@@ -25,7 +25,6 @@ var lamps := []
 var poi_pos := {}
 var floaters := []
 var swirl_mats := []
-var indoors := false    # spilleren er inne i et hus, ei hule eller et vrak
 var _tick := 0.0
 
 signal act_poi(p: Dictionary)

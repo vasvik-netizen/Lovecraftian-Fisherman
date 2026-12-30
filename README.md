@@ -86,6 +86,14 @@ Husene, blikkfangene og utstyret på tunene lages av `tools/blender/pr_rikt.py`.
 
 `scripts/world/yards.gd` fyller tunene og stikantene. `tun` for hver havn i `data/places.json` sier hvilke gjerder, store ting og småting som brukes. Skriptet regner ut rutene folk går fra tunet til alt på øya og holder dem åpne. Småting får en rund kollisjonsform, så ingen henger fast. Nye modeller skal inn i gruppene i `tools/teksturer/merk.py` og merkes. Kjør `bake_terrain.tscn` når noe med `r` eller `front` flyttes.
 
+### Landskapet mellom husene
+
+- `Terrain` lager formen: knauser, søkk, bekker, tjern og hulveger, og stier som bukter seg. Nullholmen er trappet i like trinn, Passergrunnen har ringer og Hvalgrava har dyner. `_slakk` holder stiene under 0,6 i stigning, og `_detalj` lar stranda være slak. Alt ligger i `terreng.bin`, også vannet (`vann`).
+- `scripts/world/landskap.gd` setter ut det som står langs stiene, etter listene i `data/langs.json`: store ting, skogholt og kratt i klynger, par langs stien (`rad`), porter og funn med en kort tekst. Vannet er ett nett per øy med `shaders/vann.gdshader`.
+- Modellene lages av `tools/blender/pr_land.py`, og buskene av `tools/teksturer/planter.py --busker`.
+- Lav kvalitet får samme terreng og de samme funnene, men omtrent en tredel av plantene og de store tingene.
+- Driverkommandoen `langs <øy>` tar bilder i øyehøyde langs stiene, og `funn <øy>` tar bilde av hvert funn og tjern.
+
 Driveren har fire kommandoer for å se på dette: `view <havn|øy|funnsted> x y z tx ty tz` (fritt kamera), `pois <øy>` (bilde av hvert funnsted fra stien) og `tour <havn>` (går til alle folk, tjenester og funnsteder til fots) og `dock <havn>` (legger båten til kai). `tools/scenarier/turer.txt` går alle sju havnene.
 
 ## Monstre, nattfarer og krefter

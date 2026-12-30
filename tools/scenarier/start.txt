@@ -39,6 +39,7 @@ talkthrough
 wait 1
 expect G.S.quests["m01"] == "done"
 do G.S.quests
+goto 0 812 5
 npc halvard
 wait 1
 do m.walker.position

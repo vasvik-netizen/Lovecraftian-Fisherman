@@ -10,7 +10,7 @@ var malt: Texture2D        # penselstrøk, se design/stil.md
 var plant_live: ShaderMaterial   # plantene på Umåløya
 var head: ShaderMaterial   # ansikter: finere strøk og ingen rust
 ## Planter av malte kort. De må ha plantematerialet, også når de står som pynt.
-const KORT := ["grass_tuft", "heather", "reed", "flower_tuft", "kelp_tall", "kelp_pile", "pine_a", "pine_b", "birch_leaf", "bregne", "kjeks"]
+const KORT := ["grass_tuft", "heather", "reed", "flower_tuft", "kelp_tall", "kelp_pile", "pine_a", "pine_b", "birch_leaf", "bregne", "kjeks", "vier", "einer", "kratt", "storgress", "bjork_ung"]
 var _tints := {}
 var _folk := {}   # modell -> materialet, se shaders/folk.gdshader
 var _hi := -1

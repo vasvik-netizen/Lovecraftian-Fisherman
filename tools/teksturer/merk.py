@@ -16,18 +16,18 @@ AAR = {ID[n] for n in ('treverk', 'malt_tre', 'dekk', 'tau', 'bein', 'messing')}
 w = lambda s: s.split()
 G = {}
 for g, l in dict(
-    hus='house_a house_b house_c tavern shop boathouse church row_house parsonage rorbu signe_hut barrack summer_house radio_shack stilt_a stilt_b stilt_hall dive_hut sunken_house lychgate shrine honsehus utedo losvakta stopul paletarn boden bronn',
+    hus='house_a house_b house_c tavern shop boathouse church row_house parsonage rorbu signe_hut barrack summer_house radio_shack stilt_a stilt_b stilt_hall dive_hut sunken_house lychgate shrine honsehus utedo losvakta stopul paletarn boden bronn gapahuk minnekors hesje grind klopp flettverk huske mastevrak vrakgods torvstabel',
     steinhus='stone_cottage ruin well tele_well ice_cellar rom_iskjeller', rom='rom_kro rom_butikk rom_kirke rom_fyr rom_bu rom_brev', fyr='lighthouse sounding_tower tide_tower', blikkhus='cannery tin_shed',
-    betong='quay_rail quay_rail_end quay_white quay_white_end mole mole_end station_house station_main karthall punch_hole letter_door height_mark steel_cabinet loddstativ maalebord maalesnor',
-    baat='boat rowboat ghost_ship wreck timber_barge ice_wreck raft raft_end jekt baatdeler sjark skoyte', skip='half_ship bow_half pier_rust pier_rust_end hulk_ribs ruteskip rom_fremad',
-    metall='anchor boiler_house rail_cart rail_track scrap_pile tin_stack fiskekran skrueport platevegg kjetting rorbro boat_winch radio_mast buoy survey_buoy it_skrapjern dregg',
-    berg='cave klippe_a klippe_b klippe_c rock_a rock_b rock_c skerry small_skerry sea_stack kneel_stone lantern_cairn stone_step steingard varde rom_hule tangrygg kullhaug',
+    betong='quay_rail quay_rail_end quay_white quay_white_end mole mole_end station_house station_main karthall punch_hole letter_door height_mark steel_cabinet loddstativ maalebord maalesnor maalerad kloss',
+    baat='boat rowboat ghost_ship wreck timber_barge ice_wreck raft raft_end jekt baatrib baatdeler sjark skoyte', skip='half_ship bow_half pier_rust pier_rust_end hulk_ribs ruteskip rom_fremad',
+    metall='anchor boiler_house rail_cart rail_track scrap_pile tin_stack fiskekran skrueport platevegg kjetting rorbro skipsplate kjelevrak spant boat_winch radio_mast buoy survey_buoy it_skrapjern dregg',
+    berg='cave klippe_a klippe_b klippe_c rock_a rock_b rock_c skerry small_skerry sea_stack kneel_stone lantern_cairn stone_step steingard varde rom_hule tangrygg kullhaug knaus_a knaus_b knaus_c hullstein tuft sauekve',
     hogd='memorial standing_stone verse_stone short_grave long_grave grave merkestein stone_faering sea_idol',
     monster='leviathan lokker sluk tentacle follower blindhval eye_thing whale_carcass sea_legs klynger agn drowned draug haand gast blind_light landmaaler robed',
-    bein='rib_ring rib_row it_hvalbein hvalkjeve', messing='instruments it_kompass_syd it_linse it_lommeur it_messing it_sekstant it_skipsklokke it_kobbertraad divider_leg',
-    tre='pine_a pine_b tree_twisted', dyr='aerfugl hone hund hval katt kraake maake nise sau sel skarv gull', bjork='birch_dead birch_leaf ribbon_birch', tau='rope_coil', seil='it_seilduk', folk='fisher hands').items():
+    bein='ribbein virvler rib_ring rib_row it_hvalbein hvalkjeve', messing='instruments it_kompass_syd it_linse it_lommeur it_messing it_sekstant it_skipsklokke it_kobbertraad divider_leg',
+    tre='stokk trerot myrstokker pine_a pine_b tree_twisted', dyr='aerfugl hone hund hval katt kraake maake nise sau sel skarv gull', bjork='birch_dead birch_leaf ribbon_birch', tau='rope_coil', seil='it_seilduk', folk='fisher hands').items():
     for m in w(l): G[m] = g
-KORT = set('grass_tuft heather reed flower_tuft kelp_tall kelp_pile pine_a pine_b birch_leaf bregne kjeks'.split())   # lages av planter.py, som setter alt selv
+KORT = set('grass_tuft heather reed flower_tuft kelp_tall kelp_pile pine_a pine_b birch_leaf bregne kjeks vier einer kratt storgress bjork_ung'.split())   # lages av planter.py, som setter alt selv
 HOPP = ('fish_t', 'fish_s', 'fish_a', 'fish_b', 'fish_d', 'fish_f', 'fish_h', 'fish_k', 'fish_rokke')   # fisk har egen shader
 
 def hsv(c):

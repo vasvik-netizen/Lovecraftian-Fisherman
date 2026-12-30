@@ -92,6 +92,29 @@ func _do(l: String) -> void:
 			main.world.marks._slow = 0.0
 			await get_tree().process_frame
 			main.world.sky.snap()
+		"langs":
+			# langs øy [mål]: bilder i øyehøyde langs stien fra havna til hvert funnsted og hver person på øya.
+			await _along(a.get_slice(" ", 0), a.get_slice(" ", 1) if " " in a else "")
+		"funn":
+			# funn øy: bilde av hver ting det går an å se på langs stiene, og av tjernene.
+			var b: Dictionary = Terrain.isl[a]
+			var maal := []
+			for u in main.world.uses:
+				if u.has("ute") and Vector2(u.pos.x - b.d.x, u.pos.z - b.d.z).length() < b.d.radius * 1.3: maal.append([u.pos, u.r + 4.0])
+			for q in b.vann.dammer: maal.append([Vector3(q[0], q[1], q[2]), q[3] + 6.0])
+			for i in maal.size():
+				var best := Vector2.INF
+				for c2 in Landskap.trail(a):
+					if c2.distance_to(Vector2(maal[i][0].x, maal[i][0].z)) < best.distance_to(Vector2(maal[i][0].x, maal[i][0].z)): best = c2
+				var v: Vector3 = (Vector3(best.x, 0, best.y) - maal[i][0] * Vector3(1, 0, 1)).normalized().rotated(Vector3.UP, 0.35) * maal[i][1]
+				var p: Vector3 = maal[i][0] + v
+				main.rig.mode = "free"
+				main.rig.global_position = Vector3(p.x, maxf(Terrain.height(p.x, p.z), maal[i][0].y) + 2.0, p.z)
+				main.rig.look_at(maal[i][0] + Vector3(0, 1.2, 0))
+				main.world._tick = 0.0
+				for f in 25: await get_tree().process_frame
+				main.world.sky.snap()
+				await _do("shot %s_funn_%02d" % [a, i])
 		"oyeblikk":
 			# oyeblikk <id>: starter ett øyeblikk nå. Uten id prøves alle.
 			for id in ([a] if a != "" else Moments.FINT + Moments.GALT):
@@ -386,6 +409,40 @@ func _again(base: Dictionary) -> void:
 	get_tree().paused = false
 	await get_tree().process_frame
 
+func _along(id: String, only: String) -> void:
+	var b: Dictionary = Terrain.isl[id]
+	var goals := []
+	for src in ["pois", "npcs"]:
+		for p in Data.list(src):
+			if p.get("island", "") == id and (only == "" or p.id == only): goals.append([p.id, Terrain.place(id, p.angle, p.dist)])
+	var g := AStarGrid2D.new()
+	g.region = Rect2i(0, 0, b.n, b.n)
+	g.update()
+	for i in b.n * b.n:
+		if b.trail[i] < 0.5: g.set_point_weight_scale(Vector2i(i % b.n, i / b.n), 12.0)
+	var c := func(p: Vector3) -> Vector2i: return Vector2i(roundi((p.x - b.ox) / 4.0), roundi((p.z - b.oz) / 4.0))
+	var from: Vector3 = Terrain.place(id, rad_to_deg(atan2(goals[0][1].x - b.d.x, b.d.z - goals[0][1].z)), 0.95)
+	for h in main.world.harbors.values():
+		if h.d.island == id: from = h.center
+	main.rig.mode = "free"
+	for goal in goals:
+		var path := g.get_id_path(c.call(from), c.call(goal[1]))
+		for k in [0.4, 0.75]:
+			var i := int(path.size() * k)
+			var j := mini(i + 6, path.size() - 1)
+			var p := Vector3(b.ox + path[i].x * 4.0, 0, b.oz + path[i].y * 4.0)
+			var q := Vector3(b.ox + path[j].x * 4.0, 0, b.oz + path[j].y * 4.0)
+			if p.distance_to(q) < 4.0: continue
+			p.y = Terrain.height(p.x, p.z) + 1.8
+			q.y = lerpf(p.y, Terrain.height(q.x, q.z) + 1.8, 0.7)
+			main.rig.global_position = p
+			main.rig.look_at(q)
+			main.world._tick = 0.0
+			for f in 6: await get_tree().process_frame
+			main.world.sky.snap()
+			for f in 20: await get_tree().process_frame
+			await _do("shot %s_%s_%d" % [id, goal[0], int(k * 100)])
+
 ## Følger stien i steg, slik en spiller ville gjort.
 func _trail(to: Vector3) -> void:
 	for id in Terrain.isl:
@@ -407,16 +464,19 @@ func _trail(to: Vector3) -> void:
 		var path := g.get_id_path(c.call(main.walker.position), c.call(to))
 		Input.action_press("run")
 		for i in range(1, path.size()):
-			if i % 4 == 0 or i < 4 or i == path.size() - 1: await _goto(Vector2(b.ox + path[i].x * 4.0, b.oz + path[i].y * 4.0), 1.6, 12.0)
+			if i % 2 == 0 or i < 4 or i == path.size() - 1: await _goto(Vector2(b.ox + path[i].x * 4.0, b.oz + path[i].y * 4.0), 1.6, 12.0)
 		Input.action_release("run")
 
-## Går til fots fra kaia i ei havn til alle folk, tjenester og funnsteder på øya.
+## Går til fots fra kaia i ei havn til alle folk, tjenester og funnsteder på øya. Småtingene langs stien prøves av gangveger.txt.
 func _tour(id: String) -> void:
 	var h: Dictionary = main.world.harbors[id]
 	var isl: Dictionary = Data.one("islands", h.island)
 	for u in main.world.uses:
-		if not u.foot or Vector2(u.pos.x - isl.x, u.pos.z - isl.z).length() > isl.radius * 1.3: continue
+		if not u.foot or u.has("ute") or Vector2(u.pos.x - isl.x, u.pos.z - isl.z).length() > isl.radius * 1.3: continue
 		if u.pos.y > Terrain.height(u.pos.x, u.pos.z) + 5.0: continue    # oppe i fyret, prøves av «rom»
+		main.ui.close_all()
+		Game.S.hour = 10.0      # turen tar flere døgn, og om natta sovner man
+		Game.S.sanity = 100.0
 		main._foot(h.deck, h.yaw + PI)
 		await get_tree().physics_frame
 		await _goto(Vector2(h.center.x, h.center.z), 3.0, 60.0)

@@ -56,7 +56,6 @@ static func build(isl: Island, w: World, h: Dictionary) -> void:
 					if _place(s, t.smaa[n % t.smaa.size()], p + Vector3(cos(a), 0, sin(a)) * rng.randf_range(1.5, 5.0), rng.randf() * TAU, false): break
 				n += 1
 	_fence(s, h, rr, t.gjerde, [5, 11, 14][q])
-	if OS.has_environment("TUN"): print("TUN ", h.d.id, " ting ", s.isl.statics.size(), " hearts ", hearts.size(), " green ", s.green.size())
 	_grow(s)
 
 ## Hva som står der fra før, og hvor folk går.
@@ -119,7 +118,7 @@ static func _routes(s: Dictionary) -> void:
 				var last: Vector3 = h.center
 				var ids: Array = g.get_id_path(c.call(h.center), c.call(u.pos))
 				for i in range(1, ids.size()):
-					if not (i % 4 == 0 or i < 4 or i == ids.size() - 1): continue
+					if not (i % 2 == 0 or i < 4 or i == ids.size() - 1): continue
 					var q := Vector3(b.ox + ids[i].x * Terrain.CELL, 0, b.oz + ids[i].y * Terrain.CELL)
 					if not seen.has([last, q]): out.append([last, q, 1.1])
 					seen[[last, q]] = true
@@ -144,6 +143,12 @@ static func _take(s: Dictionary, e: Array) -> void:
 	s.taken.append(e)
 	_cells(s, e[0] - e[1], e[0] + e[1], e, "tk")
 
+## Bekker og tjern holdes fri.
+static func _vann(s: Dictionary, id: String) -> void:
+	for q in Terrain.isl[id].vann.dammer: s.taken.append([Vector2(q[0], q[2]), Vector2.ONE * q[3] * 0.85])
+	for b in Terrain.isl[id].vann.bekker:
+		for p in b: s.taken.append([Vector2(p.x, p.z), Vector2.ONE * 2.6])
+
 static func _index(s: Dictionary) -> void:
 	s.tk = {}
 	s.lk = {}
@@ -165,7 +170,7 @@ static func _in_lane(s: Dictionary, q: Vector2, r: float) -> bool:
 
 static func _free(s: Dictionary, p: Vector3, r: float) -> bool:
 	var q := Vector2(p.x, p.z)
-	if p.y < 1.1 or _in_lane(s, q, r) or Terrain.slope(p.x, p.z).length() > 0.3: return false
+	if p.y < 1.1 or _in_lane(s, q, r) or Terrain.slope(p.x, p.z).length() > s.get("bratt", 0.3): return false
 	for k in 9:
 		var e := q + (Vector2.from_angle(k * TAU / 8.0) * (r + 0.9) if k < 8 else Vector2.ZERO)
 		if Terrain.on_trail(s.isl.d.id, e.x, e.y) or Terrain.height(e.x, e.y) < 0.9: return false
@@ -188,7 +193,7 @@ static func _place(s: Dictionary, kind: String, p: Vector3, yaw: float, solid: b
 	for i in range(-k, k + 1):
 		var e := p + ax * (l * i / maxf(k, 1))
 		e.y = Terrain.height(e.x, e.z)
-		if absf(e.y - p.y) > 0.5 or not _free(s, e, r): return false
+		if absf(e.y - p.y) > s.get("hopp", 0.5) or not _free(s, e, r): return false
 	var node: Node3D = s.isl.put(kind, p, yaw, s.isl.near, solid)
 	if solid == false: _round(node, box, r)
 	for i in range(-k, k + 1):
@@ -307,6 +312,7 @@ static func paths(isl: Island, w: World) -> void:
 	for u in w.uses:
 		if u.foot and Vector2(u.pos.x - isl.d.x, u.pos.z - isl.d.z).length() < isl.d.radius * 1.2: s.lanes.append([u.pos, u.pos, 4.5])
 	_routes(s)
+	_vann(s, isl.d.id)
 	for e in isl.blocked: s.taken.append([e[0], Vector2.ONE * e[1] * 0.8])
 	for e in s.w.trunks:
 		if Vector2(e[0].x - isl.d.x, e[0].y - isl.d.z).length() < isl.d.radius * 1.3: s.taken.append([e[0], Vector2.ONE * e[1] * 0.7])

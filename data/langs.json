@@ -1,0 +1,146 @@
+{
+ "_om": "Det som står langs stiene, mellom havna og funnstedene. Leses av scripts/world/landskap.gd. store: ting som kan stå flere steder. kratt: planter i klynger. tre: småtrær i skogholt. funn: ett av hvert, med tekst når du ser på det. mengde ganger antallet store ting, tetthet ganger antallet planter. rad: modell som står parvis langs stien, og hvor mange celler på 4 m det er mellom parene.",
+ "vardholmen": {
+  "store": ["knaus_a", "stokk", "knaus_c", "hesje", "knaus_b", "torvstabel", "trerot", "vrakgods", "knaus_c"],
+  "kratt": ["vier", "einer", "kratt"],
+  "tre": ["bjork_ung"],
+  "gress": "storgress",
+  "tetthet": 1.0,
+  "port": 2,
+  "funn": [
+   {"model": "tuft", "navn": "Branntomta", "tekst": ["Et hus som brant for lenge siden. Pipa står. Noen har feid golvet.", "I gryta ligger det sju skjeer. Rundt bordet, der bordet må ha stått, er det merker etter åtte stoler."]},
+   {"model": "gapahuk", "navn": "Leskur", "tekst": ["Seil over to stolper, og ei bålgrop. Aska er lunken.", "Det er tre krakker. To er slitte. Den tredje er ny, og den står nærmest sjøen."]},
+   {"model": "minnekors", "navn": "Tre kors", "tekst": ["Ingen navn, bare årstall. Det siste er i år.", "Sydvesten på det midterste korset er våt innvendig."]},
+   {"model": "baatrib", "navn": "Båten som ble igjen", "tekst": ["Spantene etter en færing, satt på land så langt oppe at ingen flo kan ha gjort det.", "Årene ligger pent ved siden av. De er bundet sammen, slik en gjør når en ikke vil at noen skal ro."]},
+   {"model": "sauekve", "navn": "Sauekveet", "tekst": ["Steinmur i ring, og ei grind på gløtt. Sauene går utenfor. De går aldri inn.", "Inne i ringen er gresset lengre enn noe annet sted på øya."]}
+  ]
+ },
+ "skjelvoya": {
+  "store": ["knaus_b", "knaus_a", "stokk", "knaus_c", "vrakgods", "knaus_a", "virvler", "trerot"],
+  "kratt": ["einer", "kratt", "vier"],
+  "tre": ["bjork_ung"],
+  "gress": "storgress",
+  "tetthet": 0.85,
+  "port": 1,
+  "funn": [
+   {"model": "tuft", "navn": "Gammel boplass", "tekst": ["Her bodde det folk før fabrikken. Dørkarmen står, og terskelen er slitt i midten.", "Noen har skåret streker i karmen for et barn som vokste. Strekene fortsetter et stykke over karmen."]},
+   {"model": "kjelevrak", "navn": "Kjelen", "tekst": ["En dampkjel som rullet hit fra fabrikken, eller ble båret. Det er åtti meter motbakke.", "Du banker på den. Det banker tilbake, men høfligere."]},
+   {"model": "minnekors", "navn": "Skiftet som ikke gikk hjem", "tekst": ["Tre kors for ett skift. På fabrikken sier de at skiftet er på jobb.", "Du hører fløyta. Du kjenner etter om du er sulten."]},
+   {"model": "torvstabel", "navn": "Torva", "tekst": ["Torv til tørk. Hver blokk er like lang som underarmen din. Du har prøvd tre av dem.", "Spaden er stukket ned med bladet mot vest."]}
+  ],
+  "mengde": 1.3
+ },
+ "klokkaroya": {
+  "store": ["stokk", "knaus_b", "trerot", "knaus_a", "stokk", "knaus_c", "trerot", "torvstabel"],
+  "kratt": ["einer", "vier", "kratt"],
+  "tre": ["pine_b", "pine_a", "bjork_ung"],
+  "gress": "storgress",
+  "tetthet": 1.25,
+  "port": 2,
+  "funn": [
+   {"model": "minnekors", "navn": "Kors langs kirkeveien", "tekst": ["Her hvilte de når de bar noen til kirka. Ett kors for hver hvil.", "Det er langt fra det første korset til kirka. Det er kortere tilbake."]},
+   {"model": "tuft", "navn": "Klokkerens hus", "tekst": ["Bare muren og pipa er igjen. I peisen ligger det tau, kveilet opp som til bruk.", "Tauet er slitt på ett sted, der en hånd ville holdt."]},
+   {"model": "hullstein", "navn": "Steinen med hullet", "tekst": ["De gamle dro syke barn gjennom hullet. Det sto til den dagen det kom ett ekstra barn ut på den andre siden.", "Lufta gjennom hullet er kaldere enn lufta rundt."]},
+   {"model": "gapahuk", "navn": "Vaktstua til klokkeren", "tekst": ["Herfra kunne han høre klokka uten å se den.", "På ei fjøl har han skrevet slagene, natt for natt. Sju, sju, sju, sju. Så åtte, og så ikke mer."]}
+  ]
+ },
+ "taravaeret": {
+  "rad": ["fish_post", 6],
+  "store": ["myrstokker", "torvstabel", "flettverk", "myrstokker", "stokk", "knaus_c", "myrstokker", "tarestativ"],
+  "kratt": ["vier", "kratt", "vier"],
+  "tre": ["bjork_ung"],
+  "gress": "reed",
+  "tetthet": 1.35,
+  "port": 1,
+  "planker": 0.45,
+  "funn": [
+   {"model": "baatrib", "navn": "Båten i myra", "tekst": ["En båt midt i myra, langt fra sjøen. Mose på ripa, men kjølen er våt og blank.", "Folk her sier at myra går ned når ingen ser på."]},
+   {"model": "flettverk", "navn": "Skjermen", "tekst": ["Vier flettet så tett at vinden stopper. Noen har flettet inn sko. Tre par, og en enslig.", "Den enslige er din størrelse."]},
+   {"model": "gapahuk", "navn": "Torvkarens leir", "tekst": ["Et leskur på det eneste tørre stedet. Kaffekjelen er full.", "Kaffen er salt."]},
+   {"model": "torvstabel", "navn": "Torvstabelen", "tekst": ["Midt i stabelen, der torva er svartest, stikker det ut et hjørne av noe vevd.", "Du dytter det inn igjen."]}
+  ]
+ },
+ "villskjera": {
+  "rad": ["spant", 4],
+  "store": ["skipsplate", "knaus_b", "mastevrak", "scrap_pile", "knaus_a", "vrakgods", "kjelevrak", "tin_stack", "knaus_c", "kjetting", "skipsplate", "trerot"],
+  "kratt": ["kratt", "einer"],
+  "tre": [],
+  "gress": "",
+  "tetthet": 0.8,
+  "port": 0,
+  "funn": [
+   {"model": "mastevrak", "navn": "Masta fra «Solid»", "tekst": ["Masta knakk ikke i stormen. Den er sagd av, innenfra.", "Noen har skrevet «vi er åtte» i treet. Mannskapslista sier sju."]},
+   {"model": "kjelevrak", "navn": "Kjel uten skip", "tekst": ["Krogh har merket den med kritt. «Solgt.» Så en strek over, og «Kjøpt tilbake.»", "Det ligger ei pute i fyrgangen."]},
+   {"model": "skipsplate", "navn": "Lys i koøyet", "tekst": ["Skrogsida står alene i jorda. Bak den er det bare lyng.", "Det lyser i det midterste koøyet. Går du rundt, er det mørkt."]},
+   {"model": "gapahuk", "navn": "Vrakplyndrernes leir", "tekst": ["Tre krakker, ett krus. En liste over det de fant, i pen skrift.", "Nederst: «1 mann, tørr.»"]}
+  ],
+  "mengde": 2.2
+ },
+ "nullholmen": {
+  "rad": ["survey_post", 4],
+  "store": ["maalerad", "survey_post", "kloss", "survey_post", "maalesnor", "maalerad", "survey_post", "palebukk"],
+  "kratt": [],
+  "tre": [],
+  "gress": "",
+  "tetthet": 0.0,
+  "port": 0,
+  "rett": true,
+  "funn": [
+   {"model": "kloss", "navn": "Prøveklosser", "tekst": ["Hver kloss er nøyaktig halvparten så stor som den forrige. Det er seks av dem.", "Du leter etter den sjuende på alle fire. Den må være der."]},
+   {"model": "maalerad", "navn": "Fem staver", "tekst": ["Fire staver er to meter. Den femte er tre.", "Snora mellom dem er helt vannrett. Det er bakken som tar feil, står det på et skilt."]}
+  ],
+  "mengde": 2.0
+ },
+ "sorskjeret": {
+  "store": ["knaus_c", "knaus_a", "vrakgods"],
+  "kratt": ["kratt"],
+  "tre": [],
+  "gress": "storgress",
+  "tetthet": 0.6,
+  "port": 0,
+  "funn": [
+   {"model": "vrakgods", "navn": "Drivgods", "tekst": ["Ei kasse med merket til et rederi som ikke har mistet noe skip.", "Kassa er spikret igjen fra innsida."]}
+  ],
+  "mengde": 1.5
+ },
+ "hvalgrava": {
+  "rad": ["ribbein", 4],
+  "store": ["virvler", "knaus_c", "merkestein", "virvler", "vrakgods", "knaus_b"],
+  "kratt": ["kratt", "einer"],
+  "tre": [],
+  "gress": "storgress",
+  "tetthet": 0.8,
+  "port": 0,
+  "funn": [
+   {"model": "virvler", "navn": "Ryggraden", "tekst": ["Åtte virvler på rekke. Hvalen må ha ligget på rygg.", "Mellom den femte og den sjette har noen lagt ei pute av mose."]},
+   {"model": "baatrib", "navn": "Fangstbåten", "tekst": ["Spantene er av bein. Du trodde det var tre til du tok på dem."]}
+  ],
+  "mengde": 2.2
+ },
+ "passergrunnen": {
+  "rad": ["merkestein", 4],
+  "store": ["hullstein", "knaus_c", "merkestein", "knaus_b"],
+  "kratt": ["kratt"],
+  "tre": [],
+  "gress": "",
+  "tetthet": 0.3,
+  "port": 0,
+  "funn": [
+   {"model": "hullstein", "navn": "Siktestein", "tekst": ["Ser du gjennom hullet, ser du nullmerket på Nullholmen. Det er langt utenfor det en kan se.", "Noen ser tilbake."]}
+  ],
+  "mengde": 2.2
+ },
+ "umaloya": {
+  "store": ["hesje", "knaus_c", "bikuber", "hesje"],
+  "kratt": ["einer", "vier"],
+  "tre": ["birch_leaf", "bjork_ung"],
+  "gress": "storgress",
+  "tetthet": 0.8,
+  "port": 1,
+  "funn": [
+   {"model": "huske", "navn": "Huska", "tekst": ["Setet er malt rødt. Det er varmt, som om noen nettopp gikk.", "Nedenfor er det to striper i gresset etter føtter som bremset."]},
+   {"model": "bikuber", "navn": "Biene", "tekst": ["Tre kuber. Det summer i alle tre, på samme tone.", "Biene flyr ut på rekke og kommer hjem på rekke. Du teller dem ikke."]},
+   {"model": "hesje", "navn": "Høy til tørk", "tekst": ["Det lukter sommeren du var åtte. Akkurat den."]}
+  ]
+ }
+}

@@ -82,7 +82,9 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 	n.global_position = pos
 	n.rotation.y = yaw
 	n.scale = Vector3.ONE * scale
-	if solid: Models.collider(n)
+	# Løv er luft: av trær og busker er det bare stammen som stopper noen.
+	if solid and model in Models.KORT: world.trunks.append([Vector2(pos.x, pos.z), 0.25 * scale])
+	elif solid: Models.collider(n)
 	# Husene har et eget lag med småting: garn, tau, stiger, skodder og ved.
 	if solid and Settings.q() > 0 and Models.has("rik_" + model): put("rik_" + model, pos, yaw, near, false, scale)
 	# Planter svaier etter høyden over sin egen fot, så de kan ikke slås sammen med resten.
@@ -280,6 +282,7 @@ func _scatter() -> void:
 	var dens: float = [0.35, 0.8, 1.2][Settings.q()]
 	var flora: Dictionary = FLORA[d.biome].duplicate()
 	flora.merge(Landmarks.island(d.id).get("flora", {}), true)
+	var trail := Landskap.trail(d.id)
 	var state := 0
 	if d.id != "umaloya":
 		for k in EKSTRA[d.biome]: flora[k] = EKSTRA[d.biome][k]
@@ -301,6 +304,10 @@ func _scatter() -> void:
 			var t := rng.randf_range(0.93, 1.0) if beach else sqrt(rng.randf()) * 0.95
 			if kind == "kelp_tall": t = rng.randf_range(0.78, 0.98)    # tare på feil side av flomålet
 			var p := Terrain.place(d.id, a, t)
+			# De fleste småplantene står der folk går. Langt fra stien er det nok med noen få.
+			if small and not beach and left <= 0 and not trail.is_empty() and rng.randf() < 0.7:
+				var c: Vector2 = trail[rng.randi() % trail.size()] + Vector2.from_angle(a) * rng.randf_range(3.0, 17.0)
+				p = Vector3(c.x, Terrain.height(c.x, c.y), c.y)
 			# Plantene står i klynger, ikke jevnt utover: noen få spirer, og resten tett rundt dem.
 			if small and not beach and left > 0:
 				left -= 1
@@ -312,7 +319,7 @@ func _scatter() -> void:
 				left = rng.randi_range(3, 11)
 			if p.y < (0.1 if beach else 1.7): continue
 			var sl := Terrain.slope(p.x, p.z).length()
-			if (small or tree) and sl > 0.75: continue
+			if (small or tree) and (sl > 0.75 or Terrain.vann(d.id, p.x, p.z)): continue
 			if tree and _sparse(p): continue
 			var bad := Terrain.on_trail(d.id, p.x, p.z)
 			for b in (tight if small else blocked):
@@ -347,7 +354,7 @@ func _cliffs() -> void:
 		var s := r2.randf_range(0.55, 1.25) * (1.0 if at_sea else 1.15)
 		var c := Vector2(p.x, p.z)
 		# God plass til stier, hus, folk og kaier.
-		if blocked.any(func(b): return b[0].distance_to(c) < b[1] + 4.5 * s): continue
+		if blocked.any(func(b): return b[0].distance_to(c) < b[1] + 4.5 * s) or Terrain.vann(d.id, c.x, c.y): continue
 		if set_out.any(func(b): return b.distance_to(c) < 7.0): continue
 		if world.obstacles.any(func(b): return b[0].distance_to(c) < b[1] + 9.0): continue
 		var near_path := false

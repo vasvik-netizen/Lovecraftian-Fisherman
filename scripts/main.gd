@@ -151,6 +151,7 @@ func _restore() -> void:
 	if Game.S.on_foot:
 		var p: Vector3 = h.deck
 		if Game.S.pos.size() == 3: p = Vector3(Game.S.pos[0], Game.S.pos[1], Game.S.pos[2])
+		p.y = maxf(p.y, Terrain.height(p.x, p.z))      # bakken kan ha endret seg siden lagringen
 		_foot(p + Vector3(0, 0.1, 0), h.yaw + PI)
 	else: _sail()
 

@@ -146,6 +146,25 @@ def modeller():
         m.staa(10+i % 2, 2*w*.95, 1.9*w, y, r.normal(0, .3), (c[0], c[2]), c[1]-w, (.62, 1.0), bool(i % 3 == 0))
         if i % 2: m.stamme([(0, c[1]-.5, 0), tuple(c*[1.1, 1, 1.1])], [.03, .008], 24, (120, 112, 104), 3)
     m.lagre('birch_leaf')
+def busker():
+    """Kratt og småtrær av de samme rutene: vier, einer, tornekratt, høyt gress og ung bjørk."""
+    r = np.random.default_rng(31); m = Modell()   # vier, 2 m, mange stammer
+    for i in range(5):
+        a = i*1.26; e = (math.cos(a)*.62, 1.15, math.sin(a)*.62); m.stamme([(math.cos(a)*.1, -.2, math.sin(a)*.1), (e[0]*.6, .6, e[2]*.6), e], [.035, .025, .008], 22, (58, 46, 40), 3)
+        m.staa(11 if i % 2 else 10, 1.35, 1.25, a+math.pi/2+r.normal(0, .3), r.normal(0, .2), (e[0]*.8, e[2]*.8), .42+r.uniform(0, .35), (.45, 1), bool(i % 2))
+    m.staa(11, 1.3, 1.1, .4, 0, (0, 0), 1.0, (.7, 1)); m.lagre('vier')
+    m = Modell()                                  # einer, tett og mørk
+    for i in range(3): m.staa(14, 1.05-.1*i, 1.5-.25*i, i*1.05, .05*(i-1), k=(.3, .85), spei=bool(i % 2))
+    for i in range(3): m.staa(14, 1.1, .75, i*1.05+.5, .22, (math.cos(i*2.1)*.35, math.sin(i*2.1)*.35), k=(.3, .8)); 
+    m.lagre('einer')
+    m = Modell()                                  # tornekratt, lavt og bredt
+    for i in range(5): a = i*1.26; m.staa(3 if i % 2 else 2, 1.5, .95, a, .25, (math.cos(a)*.4, math.sin(a)*.4), k=(.35, .9), spei=bool(i % 2))
+    m.staa(12, 1.3, .8, .3, .1, k=(.5, 1)); m.lagre('kratt')
+    m = Modell(); [m.staa(q, 1.2, h_, y, l, spei=bool(k_)) for q, h_, y, l, k_ in ((1, 1.15, .2, .1, 0), (1, 1.0, 1.3, -.1, 1), (0, .8, 2.3, .15, 0), (4, 1.05, .8, .05, 1))]; m.lagre('storgress')
+    m = Modell(); m.stamme([(0, -.2, 0), (.05, 1.2, .02), (.16, 2.4, .05), (.32, 3.5, .06)], [.075, .055, .035, .01], 24, (150, 142, 130), 5)
+    for i in range(7): t = .34+.62*i/6; a = i*2.4; l = .55*(1.15-t); m.staa(10+i % 2, 1.15*(1.25-t*.6), 1.05*(1.2-t*.5), a+1.57, r.normal(0, .2), (math.cos(a)*l+.2*t*t, math.sin(a)*l), t*3.4-.45, (.6, 1), bool(i % 2))
+    m.lagre('bjork_ung')
 if __name__ == '__main__':
+    if '--busker' in sys.argv: busker(); sys.exit()
     ark()
-    if '--ark-bare' not in sys.argv: modeller()
+    if '--ark-bare' not in sys.argv: modeller(); busker()

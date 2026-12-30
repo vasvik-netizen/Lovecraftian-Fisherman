@@ -1002,10 +1002,11 @@ func land_grid(id: String) -> Dictionary:
 			if h < -9.0: continue
 			if h < 0.35 or on_pier(id, Vector2(x, z), h): continue
 			var free := true
+			var bru: bool = Terrain.isl[id].vann.klopper.any(func(q): return Vector2(q[0] - x, q[2] - z).length() < 3.9)
 			for up in [0.62, 1.2, 0.5]:
 				sp.radius = 0.35 if up == 0.5 else 0.45
 				sh.transform = Transform3D(Basis(), Vector3(x, h + up, z))
-				if not space.intersect_shape(sh, 1).is_empty(): free = false
+				if not bru and not space.intersect_shape(sh, 1).is_empty(): free = false
 			if not free: continue
 			ys[k] = h
 	for t in main.world.trunks:
@@ -1086,6 +1087,13 @@ func walk(to: Vector3, near: float, label: String) -> bool:
 		var path: PackedVector2Array = l.g.get_point_path(foot_node(l), l.g.get_closest_point(v2(to)))
 		if path.is_empty():
 			release()
+			var naer := []
+			for q in l.g.get_point_ids():
+				if l.g.get_point_position(q).distance_to(v2(to)) < 60.0 and not l.g.get_id_path(q, foot_node(l)).is_empty(): naer.append([l.g.get_point_position(q).distance_to(v2(to)), l.g.get_point_position(q)])
+			naer.sort()
+			# Målet kan ligge i ei lita lomme i rutenettet, bak en vegg eller nedi fjæra. Da går vi så nær det går an. Om det er nær nok, avgjør hits_label.
+			if not naer.is_empty() and naer[0][0] < 22.0: path = l.g.get_point_path(foot_node(l), l.g.get_closest_point(naer[0][1]))
+		if path.is_empty():
 			fail("ingen veg til fots på %s fra %s til %s (%s)" % [isl, pos(), v2(to), label])
 			return false
 		var pts := []

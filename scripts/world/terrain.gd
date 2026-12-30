@@ -37,7 +37,7 @@ static var _baked := {}
 
 ## Nøkkelen endrer seg når øyer, havner, folk eller steder endres. Da regnes alt ut på nytt.
 static func bake_key() -> int:
-	var s := "4"
+	var s := "6"
 	for n in ["islands", "harbors", "decor"]: s += JSON.stringify(Data.list(n))
 	for n in ["npcs", "pois"]:
 		for o in Data.list(n): s += str([o.get("island"), o.get("angle"), o.get("dist"), o.get("x"), o.get("z"), o.get("type"), o.get("model")])
@@ -64,7 +64,7 @@ static func bake_all(path := "user://terreng.bin") -> void:
 	bake_map(Rect2i(0, 0, MAP_N, MAP_N))
 	_baked.map = map
 	build(Data.one("islands", "umaloya"))
-	for id in isl: _baked.isl[id] = {"h": isl[id].h, "trail": isl[id].trail}
+	for id in isl: _baked.isl[id] = {"h": isl[id].h, "trail": isl[id].trail, "vann": isl[id].vann}
 	isl.clear()
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var f := FileAccess.open_compressed(path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
@@ -74,6 +74,7 @@ static func _use(d: Dictionary) -> void:
 	var b := _frame(d)
 	b.h = _baked.isl[d.id].h
 	b.trail = _baked.isl[d.id].trail
+	b.vann = _baked.isl[d.id].vann
 	isl[d.id] = b
 
 ## Øya som dukker opp senere i spillet.
@@ -161,6 +162,7 @@ static func build(d: Dictionary) -> void:
 			var x: float = b.ox + i * CELL
 			var z: float = b.oz + j * CELL
 			var h := _raw(b, rid, x, z)
+			if h > 1.4: h = _detalj(b, x, z, h)
 			if h > -1.5:
 				var rr := _rr(b, x, z)
 				for f in flats:
@@ -168,8 +170,12 @@ static func build(d: Dictionary) -> void:
 					if q < f[2] * 2.0: h = lerpf(h, f[3], (1.0 - smoothstep(f[2], f[2] * 2.0, q)) * smoothstep(1.02, 0.94, rr))
 			hs[j * size + i] = maxf(h, sea_floor(x, z))
 	for r in ramps: _ramp(b, hs, r, false)
-	_trails(b, hs)
+	b.vann = {"dammer": [], "bekker": [], "klopper": []}
+	var wet := _bekker(b, hs, flats)
+	_trails(b, hs, wet)
 	for r in ramps: _ramp(b, hs, r, true)
+	_kanter(b, hs, flats, wet)
+	_dammer(b, hs, flats, wet)
 	b.h = hs
 	isl[d.id] = b
 
@@ -190,7 +196,7 @@ static func _ramp(b: Dictionary, hs: PackedFloat32Array, r: Array, mark: bool) -
 			if mark and x < 2.9: b.trail[k] = 1.0
 
 ## Tråkker stier fra havna (eller stranda) til alle folk og funn på øya, så alt kan nås til fots.
-static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
+static func _trails(b: Dictionary, hs: PackedFloat32Array, wet: Dictionary) -> void:
 	var n: int = b.n
 	var mask := PackedFloat32Array()
 	mask.resize(n * n)
@@ -223,7 +229,7 @@ static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
 			if hs[k] < 0.5: g.set_point_solid(Vector2i(i, j))
 			else:
 				var s := Vector2(hs[k + 1] - hs[k - 1], hs[k + n] - hs[k - n]).length() / (CELL * 2.0)
-				g.set_point_weight_scale(Vector2i(i, j), 1.0 + s * s * 14.0)
+				g.set_point_weight_scale(Vector2i(i, j), 1.0 + s * s * 14.0 + _sving(b, b.ox + i * CELL, b.oz + j * CELL) + (9.0 if wet.has(k) else 0.0))
 	# Stien går rundt hus og landemerker, ikke gjennom dem.
 	for f in footprints(b):
 		var m: Vector2i = cell.call(f)
@@ -248,11 +254,231 @@ static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
 			for dj in range(-1, 2):
 				for di in range(-1, 2):
 					var k := (c.y + dj) * n + c.x + di
-					if hs[k] < 0.3: continue
+					if hs[k] < 0.3 or wet.get(k, 0) == 1: continue
 					hs[k] = lerpf(hs[k], ys[i], 0.85 if di == 0 and dj == 0 else 0.45)
 			mask[c.y * n + c.x] = 1.0
 			if g.get_point_weight_scale(c) < 40.0: g.set_point_weight_scale(c, 0.5)
 	b.trail = mask
+	_slakk(b, hs, wet)
+	# Der stien krysser en bekk ligger det ei klopp i samme høyde som stien.
+	for k in wet:
+		if mask[k] < 0.5 or wet[k] != 1: continue
+		var c := Vector2i(k % n, k / n)
+		var ends := []
+		for o in [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1)]:
+			var e1: int = (c.y + o.y) * n + c.x + o.x
+			var e2: int = (c.y - o.y) * n + c.x - o.x
+			if mask[e1] > 0.5 and mask[e2] > 0.5 and wet.get(e1, 0) != 1 and wet.get(e2, 0) != 1: ends = [o, e1, e2]
+		if ends.is_empty(): continue
+		var y := hs[k] + 0.75
+		hs[ends[1]] = y
+		hs[ends[2]] = y
+		b.vann.klopper.append([b.ox + c.x * CELL, y, b.oz + c.y * CELL, atan2(float(ends[0].x), float(ends[0].y)), CELL * Vector2(ends[0]).length()])
+
+## Stien skal kunne gås: ingen kneik er brattere enn 0,6, og sidene følger med.
+static func _slakk(b: Dictionary, hs: PackedFloat32Array, wet: Dictionary) -> void:
+	var n: int = b.n
+	var cells := []
+	for k in n * n:
+		if b.trail[k] > 0.5: cells.append(k)
+	for it in 120:
+		var moved := false
+		for k in cells:
+			for o in [1, n, n + 1, n - 1]:
+				var e: int = k + o
+				if b.trail[e] < 0.5: continue
+				var lim := CELL * 0.6 * (1.41 if absi(o) != 1 and o != n else 1.0)
+				var d := hs[e] - hs[k]
+				if absf(d) <= lim: continue
+				moved = true
+				var m := (absf(d) - lim) * 0.5 * signf(d)
+				if wet.get(k, 0) != 1: hs[k] += m
+				if wet.get(e, 0) != 1: hs[e] -= m
+		if not moved: break
+	for k in cells:
+		for o in [1, -1, n, -n]:
+			var e: int = k + o
+			if b.trail[e] < 0.5 and wet.get(e, 0) != 1 and hs[e] > 0.5: hs[e] = clampf(hs[e], hs[k] - 1.6, hs[k] + 2.0)
+
+## Støy som stiene styrer unna, så de bukter seg i stedet for å gå rett fram.
+static func _sving(b: Dictionary, x: float, z: float) -> float:
+	if b.d.id == "nullholmen": return 0.0
+	return 8.0 * smoothstep(-0.05, 0.3, b.noise.get_noise_2d(x * 3.1 + 4000.0, z * 3.1))
+
+## Knauser, søkk og trinn på 15 til 40 meter. Hver øy har sin egen form.
+static func _detalj(b: Dictionary, x: float, z: float, h: float) -> float:
+	var t := 1.0 - _rr(b, x, z)
+	var m := smoothstep(4.0, 24.0, t * b.d.radius)      # stranda er slak, så det går an å komme i land
+	var n: FastNoiseLite = b.noise
+	var a: float = n.get_noise_2d(x * 3.4 + 2000.0, z * 3.4)
+	var c: float = n.get_noise_2d(x * 2.0 - 3000.0, z * 2.0)
+	var out := h
+	match b.d.id:
+		"nullholmen":
+			# Bakken er gradert. Hvert trinn er nøyaktig like høyt.
+			out = lerpf(h, floorf(h / 2.0) * 2.0 + 2.0 * smoothstep(0.55, 1.0, fposmod(h, 2.0) / 2.0), 0.9)
+		"passergrunnen":
+			var q := Vector2(x - b.d.x, z - b.d.z).length()
+			out += sin(q * TAU / 14.0) * 0.55
+		"hvalgrava":
+			out += pow(absf(sin((x * 0.8 + z * 0.35) * 0.11 + c * 3.0)), 1.6) * 2.2 - 0.6
+		_:
+			var k: float = {"myr": 0.55, "stein": 1.15, "furu": 1.1}.get(b.d.biome, 0.9)
+			if b.d.id == "umaloya": k = 0.6
+			out += smoothstep(0.10, 0.34, a) * 2.7 * k            # knauser med bratt kant
+			out -= smoothstep(0.12, 0.40, -a) * 1.5 * k           # søkk
+			out += c * 2.4 * k
+	return maxf(lerpf(h, out, m), minf(h, 1.5))
+
+static func _ledig(flats: Array, x: float, z: float, extra: float) -> bool:
+	for f in flats:
+		if Vector2(x - f[0], z - f[1]).length() < f[2] * 1.6 + extra: return false
+	return true
+
+const BEKKER := {"vardholmen": 2, "skjelvoya": 2, "klokkaroya": 3, "taravaeret": 1, "umaloya": 1}
+const DAMMER := {"vardholmen": 5, "skjelvoya": 4, "klokkaroya": 4, "taravaeret": 14, "villskjera": 5, "umaloya": 2, "hvalgrava": 1}
+
+## Bekker fra høyden og ned til sjøen. Gir cellene som er våte: 1 er midt i bekken, 2 er kanten.
+static func _bekker(b: Dictionary, hs: PackedFloat32Array, flats: Array) -> Dictionary:
+	var wet := {}
+	var n: int = b.n
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(b.d.seed) + 61
+	var want: int = BEKKER.get(b.d.id, 0)
+	var top: float = b.d.height * 0.8
+	for tries in 1500:
+		if want <= 0: break
+		top *= 0.998
+		var c := Vector2i(rng.randi_range(2, n - 3), rng.randi_range(2, n - 3))
+		var h := hs[c.y * n + c.x]
+		if h < maxf(top * 0.35, 3.5) or not _ledig(flats, b.ox + c.x * CELL, b.oz + c.y * CELL, 10.0): continue
+		var path := [c]
+		var ys := [h - 0.8]
+		var seen := {c: true}
+		var ok := false
+		while path.size() < 200:
+			var best := Vector2i.ZERO
+			var bh := 1e9
+			for o in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var e: Vector2i = c + o
+				if seen.has(e) or e.x < 2 or e.y < 2 or e.x > n - 3 or e.y > n - 3: continue
+				var eh := hs[e.y * n + e.x] + rng.randf() * 0.25
+				if not _ledig(flats, b.ox + e.x * CELL, b.oz + e.y * CELL, 6.0): eh += 1000.0
+				if wet.has(e.y * n + e.x): eh += 50.0
+				if eh < bh:
+					bh = eh
+					best = e
+			if bh > 40.0 + h: break
+			var y := minf(ys[-1] - 0.03, hs[best.y * n + best.x] - 0.8)
+			if hs[best.y * n + best.x] - y > 3.4: break      # for djup kløft
+			c = best
+			seen[c] = true
+			path.append(c)
+			ys.append(maxf(y, 0.15))
+			if hs[c.y * n + c.x] < 0.7:
+				ok = true
+				break
+		if not ok or path.size() < 14: continue
+		want -= 1
+		var pts := []
+		for i in path.size():
+			var e: Vector2i = path[i]
+			for dj in range(-1, 2):
+				for di in range(-1, 2):
+					var k := (e.y + dj) * n + e.x + di
+					if di == 0 and dj == 0: continue
+					hs[k] = minf(hs[k], ys[i] + (0.32 if di == 0 or dj == 0 else 0.7))
+					if not wet.has(k): wet[k] = 2
+			pts.append(Vector3(b.ox + e.x * CELL, ys[i] + 0.26, b.oz + e.y * CELL))
+		for i in path.size():
+			var k: int = path[i].y * n + path[i].x
+			hs[k] = ys[i]
+			wet[k] = 1
+		b.vann.bekker.append(pts)
+	return wet
+
+## Hvor mange celler det er til nærmeste sti, opp til 8.
+static func _stiavstand(b: Dictionary) -> PackedInt32Array:
+	var n: int = b.n
+	var d := PackedInt32Array()
+	d.resize(n * n)
+	d.fill(99)
+	var front := []
+	for k in n * n:
+		if b.trail[k] > 0.5:
+			d[k] = 0
+			front.append(k)
+	for step in range(1, 9):
+		var next := []
+		for k in front:
+			for o in [1, -1, n, -n, n + 1, n - 1, -n + 1, -n - 1]:
+				var e: int = k + o
+				if e >= 0 and e < n * n and d[e] == 99:
+					d[e] = step
+					next.append(e)
+		front = next
+	return d
+
+## Kanter langs stien: her og der går den i en hulveg, med bakke som skjuler det som kommer.
+static func _kanter(b: Dictionary, hs: PackedFloat32Array, flats: Array, wet: Dictionary) -> void:
+	if b.d.id in ["nullholmen", "passergrunnen"]: return
+	var n: int = b.n
+	var d := _stiavstand(b)
+	var up: float = {"myr": 0.8, "gress": 1.7}.get(b.d.biome, 2.1)
+	for k in n * n:
+		if d[k] < 2 or d[k] > 4 or hs[k] < 1.6 or wet.has(k): continue
+		var x: float = b.ox + (k % n) * CELL
+		var z: float = b.oz + (k / n) * CELL
+		if not _ledig(flats, x, z, 5.0): continue
+		var q := smoothstep(0.02, 0.35, b.noise.get_noise_2d(x * 2.6 - 7000.0, z * 2.6))
+		hs[k] += q * up * [0.0, 0.0, 0.55, 1.0, 0.5][d[k]]
+
+## Tjern og myrhull ved stiene.
+static func _dammer(b: Dictionary, hs: PackedFloat32Array, flats: Array, wet: Dictionary) -> void:
+	var n: int = b.n
+	var d := _stiavstand(b)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(b.d.seed) + 62
+	var want: int = DAMMER.get(b.d.id, 0)
+	for tries in 12000:
+		if want <= 0: return
+		var c := Vector2i(rng.randi_range(6, n - 7), rng.randi_range(6, n - 7))
+		var r := rng.randf_range(4.0, 7.5) if b.d.biome == "myr" else rng.randf_range(5.0, 10.0)
+		var w := ceili((r + 6.0) / CELL)
+		if d[c.y * n + c.x] < w or d[c.y * n + c.x] > w + 3: continue
+		var x: float = b.ox + c.x * CELL
+		var z: float = b.oz + c.y * CELL
+		if not _ledig(flats, x, z, r + 6.0): continue
+		var lo := 1e9
+		var hi := -1e9
+		var bad := false
+		for j in range(-w, w + 1):
+			for i in range(-w, w + 1):
+				if Vector2(i, j).length() * CELL > r + 5.0: continue
+				var k := (c.y + j) * n + c.x + i
+				lo = minf(lo, hs[k])
+				hi = maxf(hi, hs[k])
+				if wet.has(k) or b.trail[k] > 0.5: bad = true
+		if bad or lo < 2.0 or hi - lo > (3.2 if b.d.biome == "myr" else 7.5) or b.vann.dammer.any(func(q): return Vector2(q[0] - x, q[2] - z).length() < q[3] + r + 9.0): continue
+		var y := lerpf(lo, hi, 0.3)
+		var ph := rng.randf() * TAU
+		for j in range(-w - 1, w + 2):
+			for i in range(-w - 1, w + 2):
+				var q := Vector2(i, j).length() * CELL / (1.0 + 0.2 * sin(Vector2(i, j).angle() * 2.0 + ph))
+				var k := (c.y + j) * n + c.x + i
+				if q < r: hs[k] = y - 0.25 - 0.6 * (1.0 - q / r)
+				elif q < r + 6.5: hs[k] = clampf(hs[k], y + 0.3, y + 0.3 + (q - r) * 0.65)
+		b.vann.dammer.append([x, y, z, r + 3.5])
+		want -= 1
+
+## Vann oppe på øya. Null der det er tørt.
+static func vann(id: String, x: float, z: float) -> bool:
+	for q in isl[id].vann.dammer:
+		if Vector2(q[0] - x, q[2] - z).length() < q[3]: return true
+	for s in isl[id].vann.bekker:
+		for p in s:
+			if absf(p.x - x) < 3.6 and absf(p.z - z) < 3.6: return true
+	return false
 
 ## Alt som står i veien på øya: [x, z, radius].
 static func footprints(b: Dictionary) -> Array:
@@ -364,6 +590,16 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 			var r := minf(34.0, b.d.radius * 0.24)
 			yards.append(_flat(b, hb.angle, 1.0 - r * 0.95 / b.d.radius, r, Landmarks.harbor(hb.id).get("yard_k", 1.0)))
 			if Landmarks.harbor(hb.id).has("yard"): dirt = Color(Landmarks.harbor(hb.id).yard).srgb_to_linear()
+	var worn := dirt.lerp(Color("8f7c5c").srgb_to_linear(), 0.6)      # stien er lysere enn tunet, så den leder blikket
+	var mud := Color("2e2a22").srgb_to_linear()
+	var damp := {}
+	for q in b.vann.dammer:
+		var w := ceili(q[3] / CELL)
+		for j in range(-w, w + 1):
+			for i in range(-w, w + 1):
+				if Vector2(i, j).length() * CELL < q[3] + 1.0: damp[(roundi((q[2] - b.oz) / CELL) + j) * n + roundi((q[0] - b.ox) / CELL) + i] = true
+	for s in b.vann.bekker:
+		for p in s: damp[roundi((p.z - b.oz) / CELL) * n + roundi((p.x - b.ox) / CELL)] = true
 	var m := (n - 1) / step + 1
 	var idx := PackedInt32Array()
 	idx.resize(m * m)
@@ -393,7 +629,8 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 			for y2 in yards:
 				var q = Vector2(wx - y2[0], wz - y2[1]).length() / y2[2]
 				c = c.lerp(dirt, smoothstep(0.75, 0.3, q / y2[3] + (k - 0.5) * 0.5) * 0.85)
-			if b.trail[gj * n + gi] > 0.5: c = c.lerp(dirt, 0.75)
+			if b.trail[gj * n + gi] > 0.5: c = c.lerp(worn, 0.85)
+			if damp.has(gj * n + gi): c = c.lerp(mud, 0.7)
 			c.a = 0.0 if b.trail[gj * n + gi] > 0.5 else 1.0
 			idx[j * m + i] = vs.size()
 			vs.append(Vector3(wx, y, wz))

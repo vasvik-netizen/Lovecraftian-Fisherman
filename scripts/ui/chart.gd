@@ -12,9 +12,9 @@ static func mark(p: Vector3) -> void:
 	var e: Dictionary = Game.S.explored
 	var i := int((p.x / Terrain.WORLD + 0.5) * N)
 	var j := int((p.z / Terrain.WORLD + 0.5) * N)
-	for dj in range(-1, 2):
-		for di in range(-1, 2):
-			if absi(di) + absi(dj) == 2: continue
+	for dj in range(-2, 3):
+		for di in range(-2, 3):
+			if di * di + dj * dj > 5: continue
 			var k := "%d,%d" % [i + di, j + dj]
 			var v := 2 if di == 0 and dj == 0 else 1
 			if int(e.get(k, 0)) < v: e[k] = v

@@ -14,8 +14,8 @@ void fragment() {
 	float rings = smoothstep(0.55, 0.8, sin(r * 20.0 - t * 2.4 + n * 3.0) * 0.5 + 0.5) * (1.0 - swirl);
 	float lines = smoothstep(0.55, 0.72, n) * swirl;
 	float edge = 1.0 - smoothstep(0.55, 1.0, r);
-	float k = (rings * 0.45 + lines * 0.6) * edge * smoothstep(0.0, 0.3, r + 0.1);
-	float d = (1.0 - smoothstep(0.1, 0.9, r)) * (0.35 + swirl * 0.5);
+	float k = (rings * 0.22 + lines * 0.5) * edge * smoothstep(0.0, 0.3, r + 0.1);
+	float d = (1.0 - smoothstep(0.1, 0.9, r)) * (0.30 + swirl * 0.55);
 	ALBEDO = mix(dark, col * light, clamp(k * 2.0, 0.0, 1.0));
 	ALPHA = clamp(max(k, d), 0.0, 0.92);
 }

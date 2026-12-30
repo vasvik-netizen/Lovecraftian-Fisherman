@@ -12,6 +12,7 @@ var parts := {}
 var lantern := OmniLight3D.new()
 var lamp_on := false
 var on_ground := true
+var dry := Vector3.ZERO    # siste trygge sted
 
 func _ready() -> void:
 	motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
@@ -58,9 +59,16 @@ func _physics_process(d: float) -> void:
 	if want.length() > 0.1:
 		var ahead := position + want.normalized() * 0.7
 		var ha := Terrain.height(ahead.x, ahead.z)
-		if position.y < h + 0.3:
-			if ha - h > 1.05: want = _slide(want)
-		if ha < -0.7 and position.y < 0.6: want = Vector3.ZERO
+		if position.y < h + 0.3 and ha - h > 1.05: want = _slide(want)
+		# Ikke gå på sjøen: prøv å følge kanten i stedet.
+		if not _footing(want):
+			var ok := Vector3.ZERO
+			for a in [0.5, -0.5, 1.0, -1.0, 1.45, -1.45]:
+				var alt := want.rotated(Vector3.UP, a) * 0.8
+				if _footing(alt):
+					ok = alt
+					break
+			want = ok
 	var hv := Vector3(velocity.x, 0, velocity.z).lerp(want, 1.0 - exp(-d * 9.0))
 	velocity = Vector3(hv.x, velocity.y - 20.0 * d, hv.z)
 	if on_ground and velocity.y < 0.0: velocity.y = -1.0
@@ -71,7 +79,11 @@ func _physics_process(d: float) -> void:
 		position.y = lerpf(position.y, h, 0.6) if absf(position.y - h) < 0.4 else h
 		velocity.y = 0.0
 		on_ground = true
-	if position.y < -1.2: position.y = maxf(h, -1.2)
+	if h > 0.0 or (on_ground and position.y > 0.6): dry = position
+	elif position.y < -0.8:
+		Sfx.play("splash")
+		position = dry + Vector3(0, 0.3, 0)
+		velocity = Vector3.ZERO
 	for t in world.trunks:
 		var dx: float = position.x - t[0].x
 		var dz: float = position.z - t[0].y
@@ -83,6 +95,14 @@ func _physics_process(d: float) -> void:
 				position.x = t[0].x + v.x
 				position.z = t[0].y + v.y
 	_animate(d, Vector2(velocity.x, velocity.z).length())
+
+## Er det land eller kai et skritt fram?
+func _footing(want: Vector3) -> bool:
+	var p := position + want.normalized() * 0.55
+	if Terrain.height(p.x, p.z) > -0.6: return true
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 1.2, 0), p + Vector3(0, -1.2, 0))
+	q.exclude = [get_rid()]
+	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 func _slide(want: Vector3) -> Vector3:
 	var g := Terrain.slope(position.x, position.z)
@@ -111,6 +131,7 @@ func _animate(d: float, sp: float) -> void:
 
 func place(p: Vector3, yaw: float) -> void:
 	position = p
+	dry = p
 	velocity = Vector3.ZERO
 	model.rotation.y = yaw
 	rig.yaw = yaw

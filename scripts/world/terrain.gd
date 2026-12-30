@@ -96,8 +96,70 @@ static func build(d: Dictionary) -> void:
 					var q := Vector2(x - f[0], z - f[1]).length()
 					if q < f[2] * 2.0: h = lerpf(h, f[3], (1.0 - smoothstep(f[2], f[2] * 2.0, q)) * smoothstep(1.02, 0.94, rr))
 			hs[j * size + i] = maxf(h, sea_floor(x, z))
+	_trails(b, hs)
 	b.h = hs
 	isl[d.id] = b
+
+## Tråkker stier fra havna (eller stranda) til alle folk og funn på øya, så alt kan nås til fots.
+static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
+	var n: int = b.n
+	var mask := PackedFloat32Array()
+	mask.resize(n * n)
+	b.trail = mask
+	var cell := func(p: Array) -> Vector2i: return Vector2i(clampi(roundi((p[0] - b.ox) / CELL), 1, n - 2), clampi(roundi((p[1] - b.oz) / CELL), 1, n - 2))
+	var goals := []
+	for src in [Data.list("npcs"), Data.list("pois")]:
+		for p in src:
+			if p.get("island", "") == b.d.id: goals.append(_flat(b, p.angle, p.dist, 0.0, 0.0))
+	if goals.is_empty(): return
+	var start: Vector2i
+	var found := false
+	for h in Data.list("harbors"):
+		if h.island == b.d.id:
+			start = cell.call(_flat(b, h.angle, 1.0 - minf(34.0, b.d.radius * 0.24) * 0.95 / b.d.radius, 0.0, 0.0))
+			found = true
+	if not found:
+		var q: Vector2 = Vector2(goals[0][0] - b.d.x, goals[0][1] - b.d.z)
+		start = cell.call(_flat(b, rad_to_deg(atan2(q.x, -q.y)), 0.96, 0.0, 0.0))
+	var g := AStarGrid2D.new()
+	g.region = Rect2i(0, 0, n, n)
+	g.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	g.update()
+	for j in range(1, n - 1):
+		for i in range(1, n - 1):
+			var k := j * n + i
+			if hs[k] < 0.5: g.set_point_solid(Vector2i(i, j))
+			else:
+				var s := Vector2(hs[k + 1] - hs[k - 1], hs[k + n] - hs[k - n]).length() / (CELL * 2.0)
+				g.set_point_weight_scale(Vector2i(i, j), 1.0 + s * s * 14.0)
+	for i in n:
+		for e in [Vector2i(i, 0), Vector2i(i, n - 1), Vector2i(0, i), Vector2i(n - 1, i)]: g.set_point_solid(e)
+	g.set_point_solid(start, false)
+	for goal in goals:
+		var to: Vector2i = cell.call(goal)
+		g.set_point_solid(to, false)
+		var path := g.get_id_path(start, to)
+		if path.is_empty(): push_warning("Ingen sti på %s til %s" % [b.d.id, goal])
+		var ys := []
+		for c in path: ys.append(hs[c.y * n + c.x])
+		for it in 12:
+			for i in range(1, ys.size() - 1): ys[i] = (ys[i - 1] + ys[i] * 2.0 + ys[i + 1]) / 4.0
+		for i in path.size():
+			var c: Vector2i = path[i]
+			for dj in range(-1, 2):
+				for di in range(-1, 2):
+					var k := (c.y + dj) * n + c.x + di
+					if hs[k] < 0.3: continue
+					hs[k] = lerpf(hs[k], ys[i], 0.85 if di == 0 and dj == 0 else 0.45)
+			mask[c.y * n + c.x] = 1.0
+			g.set_point_weight_scale(c, 0.5)
+	b.trail = mask
+
+static func on_trail(id: String, x: float, z: float) -> bool:
+	var b: Dictionary = isl[id]
+	var i := roundi((x - b.ox) / CELL)
+	var j := roundi((z - b.oz) / CELL)
+	return i >= 0 and j >= 0 and i < b.n and j < b.n and b.trail[j * b.n + i] > 0.5
 
 static func _flat(b: Dictionary, angle: float, dist: float, r: float, h: float) -> Array:
 	var v := dir(angle)
@@ -174,6 +236,12 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 	var n: int = b.n
 	var h: PackedFloat32Array = b.h
 	var pal: Array = PAL[b.d.biome].map(func(c): return c.srgb_to_linear())
+	var dirt := Color("6e6048").srgb_to_linear()
+	var yards := []
+	for hb in Data.list("harbors"):
+		if hb.island == id:
+			var r := minf(34.0, b.d.radius * 0.24)
+			yards.append(_flat(b, hb.angle, 1.0 - r * 0.95 / b.d.radius, r, 0.0))
 	var m := (n - 1) / step + 1
 	var idx := PackedInt32Array()
 	idx.resize(m * m)
@@ -199,6 +267,11 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 			var c: Color = pal[0].lerp(pal[1], smoothstep(0.35, 0.65, k))
 			c = c.lerp(pal[2], smoothstep(0.88, 0.76, nn.y))
 			c = c.lerp(pal[3], smoothstep(2.4, 1.2, y))
+			# Tråkket jord midt på plassen i havna.
+			for y2 in yards:
+				var q = Vector2(wx - y2[0], wz - y2[1]).length() / y2[2]
+				c = c.lerp(dirt, smoothstep(0.75, 0.3, q + (k - 0.5) * 0.5) * 0.85)
+			if b.trail[gj * n + gi] > 0.5: c = c.lerp(dirt, 0.75)
 			idx[j * m + i] = vs.size()
 			vs.append(Vector3(wx, y, wz))
 			ns.append(nn)

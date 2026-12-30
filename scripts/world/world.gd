@@ -58,6 +58,7 @@ func _island(id: String) -> void:
 	for n in Data.list("npcs"):
 		if n.get("island", "") == id:
 			add_npc(n, Terrain.place(id, n.angle, n.dist), deg_to_rad(-n.angle) + PI, isl.near)
+	isl.finish()
 
 ## Øya som ikke er på kartet dukker opp midt i spillet.
 func reveal(id: String) -> void:

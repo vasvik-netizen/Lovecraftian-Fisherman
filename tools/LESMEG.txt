@@ -1,0 +1,13 @@
+MARBAKKEN, versjon 0.1
+
+Raspberry Pi 500: pakk ut, åpne mappa og kjør ./start.sh
+Linux-PC:         pakk ut og kjør ./marbakken.x86_64
+Windows:          pakk ut og kjør Marbakken.exe (Windows kan advare om ukjent utgiver)
+
+STYRING
+I båten:  W/S maskin, A/D ror, X stopp, F lykt, H tåkelur
+Til fots: W/A/S/D gå, Shift løp, F lykt
+E bruk/snakk/fisk/legg til, V første/tredje person, J dagbok, M kart, I last, Esc pause
+Fiske:    trykk mellomrom når det napper, hold inne for å dra, slipp når snøret er stramt
+
+Går det tregt, velg lavere grafikk eller oppløsning under Innstillinger.

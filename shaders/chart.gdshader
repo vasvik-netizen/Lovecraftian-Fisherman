@@ -10,9 +10,9 @@ float line(float h, float lvl, float w) {
 }
 void fragment() {
 	vec2 uv = view.xy + UV * view.zw;
-	float n = texture(noise, UV * vec2(2.2, 2.2)).r;
+	float n = texture(noise, UV * 0.7).r;
 	float n2 = texture(noise, UV * 9.0).r;
-	vec3 paper = mix(vec3(0.74, 0.67, 0.52), vec3(0.86, 0.81, 0.67), n) * (0.93 + 0.12 * n2);
+	vec3 paper = mix(vec3(0.79, 0.72, 0.56), vec3(0.86, 0.80, 0.65), n) * (0.93 + 0.12 * n2);
 	float ed = min(min(UV.x, 1.0 - UV.x), min(UV.y, 1.0 - UV.y));
 	paper *= mix(0.62, 1.0, smoothstep(0.0, 0.07, ed + (n - 0.5) * 0.05));
 	vec2 wob = (vec2(n2, n) - 0.5) * 0.0025;

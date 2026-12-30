@@ -23,13 +23,14 @@ func _process(d: float) -> void:
 	_s -= d
 	if _s <= 0.0 and boat:
 		_s = 0.18
+		if depths[-1] == 0.0: depths.fill(-Terrain.height(boat.position.x, boat.position.z))
 		depths.append(-Terrain.height(boat.position.x, boat.position.z))
 		depths.pop_front()
 	queue_redraw()
 
 func txt(p: Vector2, s: String, size := 24, col := Style.BONE, font: Font = null, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
 	var f := font if font else Style.body
-	draw_string_outline(f, p, s, align, w, size, 6, Color(0, 0, 0, 0.55))
+	draw_string_outline(f, p, s, align, w, size, 4, Color(0, 0, 0, 0.45))
 	draw_string(f, p, s, align, w, size, col)
 
 func panel(r: Rect2) -> void:
@@ -129,7 +130,7 @@ func _quest(p: Vector2) -> void:
 	if id == "" or Game.S.quests.get(id, "done") == "done": return
 	txt(p, Data.one("quests", id).title, 30, Style.BONE, Style.caps, HORIZONTAL_ALIGNMENT_RIGHT, 434)
 	var s: String = Game.stage(id).get("text", "")
-	draw_multiline_string_outline(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 4, 6, Color(0, 0, 0, 0.55))
+	draw_multiline_string_outline(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 4, 4, Color(0, 0, 0, 0.45))
 	draw_multiline_string(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 4, Color("cfc8b2"))
 
 func _telegraph(p: Vector2) -> void:

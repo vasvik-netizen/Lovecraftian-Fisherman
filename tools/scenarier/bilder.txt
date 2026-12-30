@@ -1,0 +1,43 @@
+do m.play(1,true)
+wait 3
+do m.ui.close_all()
+do G.S.flags.set("terna_faatt",true)
+do G.S.set("hour",22.6)
+do m._board()
+do m.world.sky.snap()
+do m.boat.place(Vector3(560,0,-260), 0.4)
+do m.rig.set_mode("boat3")
+do seti(m.rig,"zoom",15.0)
+do m.boat.set("lamp_on",true)
+do m.boat._gear(2)
+wait 3
+do m.world.threats._spawn("tentacle")
+wait 6
+shot tentakler
+do m.world.threats.clear()
+do m.world.threats._spawn("leviathan")
+wait 13
+do seti(m.rig,"yaw",-0.35)
+wait 0.2
+shot leviathan
+do m.world.threats.clear()
+do G.S.set("hour",16.0)
+do m.world.sky.snap()
+do m.boat.place(Vector3(-600,0,-430), 1.2)
+do m.rig.set_mode("boat3")
+do seti(m.rig,"zoom",13.0)
+do m.boat._gear(4)
+wait 5
+shot klokkaroya
+do m.boat._gear(1)
+do m.boat.place(Vector3(m.world.spots.spots[2].p.x+5,0,m.world.spots.spots[2].p.y), 1.0)
+do m.rig.set_mode("boat3")
+wait 2
+do m._fish(m.world.spots.spots[2])
+wait 1
+do seti(m.ui.fishing,"state","fight")
+do seti(m.ui.fishing,"length",9.0)
+hold reel
+wait 0.8
+shot fiske
+release reel

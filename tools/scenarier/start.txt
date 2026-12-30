@@ -1,0 +1,47 @@
+do m.play(0,true)
+wait 3
+talkthrough
+wait 1
+goto 0 812 5
+npc magda
+wait 1
+expect m.ui.stack.size() > 0
+talkthrough
+expect G.S.quests["m01"] == "s2"
+do G.S.quests
+shot magda
+npc jorn
+wait 1
+talkthrough
+expect G.S.flags.has("terna_faatt")
+goto 0 812 5
+goto 0 822 3
+goto 0 846 6
+press use
+wait 1
+expect m.boat.active
+do m.boat.position
+goto 60 960 10
+do m.boat.position
+expect G.S.hull == 100.0
+do G.S.fuel
+do G.give("sei",2)
+wait 1
+expect G.S.quests["m01"] == "s4"
+goto 0 862 6
+expect m._find_use().get("label").call().begins_with("Legg")
+press use
+wait 3
+goto 0 812 5
+npc magda
+wait 1
+talkthrough
+wait 1
+expect G.S.quests["m01"] == "done"
+do G.S.quests
+npc halvard
+wait 1
+do m.walker.position
+talkthrough
+do G.S.quests
+shot fyrvokter

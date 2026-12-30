@@ -200,16 +200,15 @@ func talk(did: String, npc: Dictionary) -> void:
 	sh.set_meta("locked", true)
 	sh.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var p := PanelContainer.new()
-	p.anchor_left = 0.5
-	p.anchor_right = 0.5
-	p.anchor_top = 1.0
-	p.anchor_bottom = 1.0
-	p.offset_left = -640
-	p.offset_right = 640
-	p.offset_top = -120
-	p.offset_bottom = -44
-	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	sh.add_child(p)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	p.custom_minimum_size.x = 1280
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_bottom = -44
+	col.alignment = BoxContainer.ALIGNMENT_END
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sh.add_child(col)
+	col.add_child(p)
 	open(sh)
 	Sfx.play("ui_open")
 	_node(dlg, node, npc, sh, p)
@@ -270,7 +269,6 @@ func _page(dlg: Dictionary, n: Dictionary, texts: Array, i: int, who: Dictionary
 		b.custom_minimum_size.x = 1230
 		v.add_child(b)
 		if first == null: first = b
-	p.reset_size()
 	first.grab_focus.call_deferred()
 
 # --- Tjenester i havna ------------------------------------------------------------

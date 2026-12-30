@@ -3,7 +3,7 @@ extends RefCounted
 ## Farger, fonter og felles byggeklosser for skjermbildene.
 
 const BONE := Color("e4dbc3")
-const DIM := Color("9c9a86")
+const DIM := Color("bdb9a2")
 const RUST := Color("c8713d")
 const SEA := Color("6fa39b")
 const INK := Color("241f1c")
@@ -76,9 +76,14 @@ static func button(t: String, cb: Callable, size := 26) -> Button:
 		cb.call())
 	return b
 
+static var _icons := {}
+
+## Bildene må holdes i live her, ellers er de borte før _draw er ferdig.
 static func icon(id: String) -> Texture2D:
+	if _icons.has(id): return _icons[id]
 	var p := "res://assets/icons/%s.png" % id
-	return load(p) if ResourceLoader.exists(p) else null
+	_icons[id] = load(p) if ResourceLoader.exists(p) else null
+	return _icons[id]
 
 static func scroll(content: Control) -> ScrollContainer:
 	var s := ScrollContainer.new()

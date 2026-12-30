@@ -78,7 +78,7 @@ func to_menu() -> void:
 	boat.lamp_on = true
 	var h: Dictionary = world.harbors[Data.game.start_harbor]
 	var out: Vector3 = (h.tip - h.center).normalized()
-	boat.place(h.tip + out * 34.0 + Vector3(-out.z, 0, out.x) * -8.0, h.yaw + 2.2)
+	boat.place(h.tip + out * 34.0 + Vector3(-out.z, 0, out.x) * 9.0, h.yaw + 2.4)
 	rig.mode = "menu"
 	rig.global_position = h.tip + out * 50.0 + Vector3(-out.z, 0, out.x) * 6.0 + Vector3(0, 2.4, 0)
 	rig.look_at(h.tip + Vector3(0, 7.5, 0) + Vector3(-out.z, 0, out.x) * 9.0)

@@ -43,7 +43,7 @@ func _ready() -> void:
 	spot.spot_angle = 34.0
 	spot.spot_attenuation = 0.9
 	spot.light_color = Color(1.0, 0.86, 0.62)
-	spot.light_energy = 7.0
+	spot.light_energy = 12.0
 	add_child(spot)
 	omni.position = lp + Vector3(0, 0.3, 0)
 	omni.light_color = Color(1.0, 0.7, 0.4)
@@ -53,7 +53,7 @@ func _ready() -> void:
 
 func _particles() -> void:
 	var q := QuadMesh.new()
-	q.size = Vector2(1.5, 1.5)
+	q.size = Vector2(1.0, 1.0)
 	q.orientation = PlaneMesh.FACE_Y
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -64,7 +64,7 @@ func _particles() -> void:
 	g.fill_from = Vector2(0.5, 0.5)
 	g.fill_to = Vector2(0.5, 0.0)
 	var gr := Gradient.new()
-	gr.set_color(0, Color(1, 1, 1, 0.55))
+	gr.set_color(0, Color(1, 1, 1, 0.3))
 	gr.set_color(1, Color(1, 1, 1, 0))
 	g.gradient = gr
 	g.width = 64
@@ -72,11 +72,11 @@ func _particles() -> void:
 	m.albedo_texture = g
 	q.material = m
 	wake.mesh = q
-	wake.amount = [40, 90, 130][Settings.q()]
+	wake.amount = [70, 150, 220][Settings.q()]
 	wake.lifetime = 5.0
 	wake.local_coords = false
 	wake.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	wake.emission_box_extents = Vector3(0.9, 0.02, 0.4)
+	wake.emission_box_extents = Vector3(1.1, 0.02, 0.8)
 	wake.gravity = Vector3.ZERO
 	wake.spread = 90.0
 	wake.flatness = 1.0
@@ -84,7 +84,7 @@ func _particles() -> void:
 	wake.initial_velocity_max = 0.7
 	var sc := Curve.new()
 	sc.add_point(Vector2(0, 0.5))
-	sc.add_point(Vector2(1, 2.2))
+	sc.add_point(Vector2(1, 2.8))
 	sc.max_value = 3.0
 	wake.scale_amount_curve = sc
 	var ramp := Gradient.new()

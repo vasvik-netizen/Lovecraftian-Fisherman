@@ -12,12 +12,47 @@ var figures := []
 var horn_cd := 0.0
 var pull := 0.0       # noe holder i trålen
 var danger := 0.0     # 0-1, styrer musikk og hjerteslag
+var deep := Deep.new()           # de nye tingene til havs
+var land := Nightfolk.new()      # det som går på øyene om natta
+var powers := Powers.new()       # det spilleren selv har fått låne
+var _last := []                  # så det samme ikke kommer to ganger på rad
 signal scare(power: float)
+
+func _ready() -> void:
+	deep.T = self
+	land.T = self
+	powers.T = self
+	add_child(land)
+	add_child(powers)
+
+## Kraften «Blankt felt»: ingenting vet hvor du er.
+func hidden() -> bool: return powers.on("blankt")
+
+## Det som er ute, blir skrevet ned første gang du møter det.
+func met(id: String) -> void:
+	var nid := "n_b_" + id
+	if Data.ids.notes.has(nid) and not Game.S.notes.has(nid): Game.apply([{"note": nid}])
+
+## Flate på vannet med de samme bølgene som havet. Brukes av sluket og av kreftene.
+func water_mat() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/sluk.gdshader")
+	m.set_shader_parameter("malt", Models.malt)
+	m.set_shader_parameter("noise", Models.noise)
+	for i in 4: m.set_shader_parameter("w%d" % i, Ocean.waves[i])
+	return m
+
+func light_water(m: ShaderMaterial, power: float) -> void:
+	m.set_shader_parameter("t", Ocean.time)
+	m.set_shader_parameter("amp", Ocean.amp)
+	m.set_shader_parameter("light", 0.35 + 0.65 * world.sky.light_level)
+	m.set_shader_parameter("power", power)
 
 func fear() -> float:
 	var f := 0.0
 	if Game.is_night(): f += 0.5
 	f += (100.0 - Game.S.sanity) / 100.0 * 0.6
+	f += powers.measured() / 100.0 * 0.25      # de kjenner deg bedre jo mer målt du er
 	return f
 
 func has(id: String) -> bool:
@@ -29,18 +64,28 @@ func in_harbor(p: Vector3, r := 95.0) -> bool:
 	return false
 
 func clear() -> void:
-	for a in active: a.n.queue_free()
+	for a in active: _free(a)
 	for s in stalkers: s.n.queue_free()
+	land.clear()
+	powers.clear()
 	active.clear()
 	stalkers.clear()
 	danger = 0.0
+
+func _free(a: Dictionary) -> void:
+	if deep.has_method("end_" + a.id): deep.call("end_" + a.id, a)
+	a.n.queue_free()
+
+## Alt som er ute til havs, går ned igjen. Brukes av kreftene.
+func sink_all() -> void:
+	for a in active: a.t = maxf(a.t, a.life - 4.0)
 
 func event(id: String) -> void:
 	if boat == null: return
 	match id:
 		"fog": world.sky.force("skodde", 150.0)
 		"calm": world.sky.force("skodde" if randf() < 0.3 else "klart", 90.0)
-		"leviathan", "ghost_ship", "follower", "tentacle", "eye", "loddsnor", "speilbaat", "passer", "tellere": _spawn(id)
+		"leviathan", "ghost_ship", "follower", "tentacle", "eye", "loddsnor", "speilbaat", "passer", "tellere", "draug", "agn", "sluk", "klynger", "blindhval": _spawn(id)
 		_: push_warning("Ukjent hendelse: " + id)
 
 func _ahead(dist: float, side := 0.0) -> Vector3:
@@ -55,6 +100,11 @@ func _spawn(id: String) -> void:
 	var n: Node3D = Models.make(model, null, id != "speilbaat") if model != "" else Node3D.new()
 	add_child(n)
 	var a := {"id": id, "n": n, "t": 0.0, "hp": 0.0}
+	if id in Deep.IDS:
+		if not deep.call("make_" + id, a):   # ikke plass til den her
+			n.queue_free()
+			return
+		_hush(n.position)
 	match id:
 		"follower":
 			n.position = _ahead(-70.0, randf_range(-30, 30))
@@ -171,6 +221,26 @@ func _spawn(id: String) -> void:
 				n.queue_free()
 				return
 	active.append(a)
+	met(id)
+
+## Fugler og dyr merker det før deg.
+func _hush(p: Vector3) -> void:
+	var life: Variant = world.get("life")
+	if life != null and life.has_method("scare"): life.scare(p, 160.0)
+
+## Av og til er det noen andre som ikke kommer hjem.
+func _take_boat(pos: Vector3) -> bool:
+	var tr: Variant = world.get("traffic")
+	if tr == null or not tr.has_method("take"): return false
+	for i in tr.boats.size():
+		var b: Dictionary = tr.boats[i]
+		var q: float = b.pos.distance_to(pos)
+		if b.gone or not b.lit or q < 90.0 or q > 420.0: continue
+		tr.take(i)
+		Sfx.play("rop", -12.0, 0.95)
+		Sfx.play("growl", -12.0, 0.6)
+		return true
+	return false
 
 func horn() -> void:
 	if horn_cd > 0.0: return
@@ -179,6 +249,8 @@ func horn() -> void:
 	for a in active:
 		if a.id == "follower": a.t = maxf(a.t, a.life - 3.0)
 		if a.id == "eye": a.t = maxf(a.t, a.life - 1.5)
+		if a.id == "klynger": for i in 2: deep.drop_hand(a)
+		if a.id == "agn" and not a.real and a.shut < 0.0: a.t = maxf(a.t, a.life - 4.0)
 	if randf() < 0.12 * fear() and -Terrain.quick(boat.position.x, boat.position.z) > 40.0: _spawn("leviathan")
 
 func _process(dt: float) -> void:
@@ -187,7 +259,7 @@ func _process(dt: float) -> void:
 	var on_boat: bool = boat.active
 	var pos := boat.global_position
 	var d := 0.0
-	if on_boat and not in_harbor(pos):
+	if on_boat and not in_harbor(pos) and not powers.on("stille") and not hidden():
 		wait -= dt * (0.4 + fear())
 		if wait <= 0.0:
 			wait = randf_range(35.0, 80.0)
@@ -196,11 +268,11 @@ func _process(dt: float) -> void:
 		var a: Dictionary = active[i]
 		a.t += dt
 		if a.t > a.life or a.n.position.distance_to(pos) > 700.0:
-			a.n.queue_free()
+			_free(a)
 			active.remove_at(i)
 			continue
-		d = maxf(d, call("_do_" + a.id, a, dt, pos))
-	d = maxf(maxf(d, pull), _stalk(dt))
+		d = maxf(d, deep.call("do_" + a.id, a, dt, pos) if a.id in Deep.IDS else call("_do_" + a.id, a, dt, pos))
+	d = maxf(maxf(d, pull), maxf(_stalk(dt), land.tick(dt)))
 	danger = move_toward(danger, d, dt * 0.5)
 
 func _direct(pos: Vector3) -> void:
@@ -213,7 +285,23 @@ func _direct(pos: Vector3) -> void:
 	if depth > 60.0: pool.append_array(["leviathan", "loddsnor"])
 	if depth < 60.0: pool.append("passer")
 	if f > 0.8: pool.append_array(["speilbaat", "tentacle"])
-	_spawn(pool.pick_random())
+	# De nye venter til du har vært her litt, og dukker bare opp når det er mørkt eller hodet svikter.
+	if f > 0.45:
+		pool.append_array(["draug", "draug"])
+		var busy: bool = boat.fishing or not world.gear.trawl.is_empty()
+		if Game.S.day >= 2:
+			pool.append("klynger")
+			if depth > 16.0: pool.append_array(["agn", "agn"])
+		if Game.S.day >= 3 and not busy:
+			if depth > 25.0: pool.append_array(["blindhval", "blindhval"])
+			if depth > 35.0: pool.append_array(["sluk", "sluk"])
+	if randf() < 0.12 and _take_boat(pos): return
+	pool = pool.filter(func(x): return not _last.has(x) and not has(x))
+	if pool.is_empty(): return
+	var id: String = pool.pick_random()
+	_last.append(id)
+	if _last.size() > 3: _last.pop_front()
+	_spawn(id)
 
 func _y(p: Vector3) -> float: return Ocean.height(p.x, p.z)
 
@@ -223,7 +311,7 @@ func _do_follower(a: Dictionary, dt: float, pos: Vector3) -> float:
 	var to := pos - n.position
 	to.y = 0.0
 	var dist := to.length()
-	var leaving: bool = a.t > a.life - 4.0 or in_harbor(pos) or not boat.active
+	var leaving: bool = a.t > a.life - 4.0 or in_harbor(pos) or not boat.active or hidden()
 	var sp := 7.4 if dist > 12.0 else 9.5
 	if a.hp > 0.0:
 		a.hp -= dt
@@ -355,7 +443,7 @@ func _do_tellere(a: Dictionary, dt: float, pos: Vector3) -> float:
 # --- Til fots om natta: rører seg bare når du ser bort ----------------------------
 func _stalk(dt: float) -> float:
 	var foot: bool = walker != null and walker.active
-	if not foot or not Game.is_night() or in_harbor(walker.global_position, 120.0):
+	if not foot or not Game.is_night() or in_harbor(walker.global_position, 120.0) or not land.allowed():
 		for s in stalkers: s.n.queue_free()
 		stalkers.clear()
 		return 0.0
@@ -380,7 +468,7 @@ func _stalk(dt: float) -> float:
 		var q := to.length()
 		var seen := (n.position + Vector3(0, 1, 0) - cam.global_position).normalized().dot(-cam.global_basis.z) > 0.72
 		n.rotation.y = atan2(-to.x, -to.z)
-		if not seen:
+		if not seen and not hidden() and not powers.on("hender"):
 			s.t += dt
 			n.position += to.normalized() * dt * 3.1
 			n.position.y = Terrain.height(n.position.x, n.position.z)

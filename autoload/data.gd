@@ -6,15 +6,16 @@ var lists := {}   # navn -> Array
 var ids := {}     # navn -> {id: Dictionary}
 var places := {}  # særpreg per havn, øy og funnsted (bare utseende)
 
-const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades", "notes", "quests", "endings", "decor"]
+const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades", "notes", "quests", "endings", "decor", "powers"]
 
 func _ready() -> void:
 	game = read_json("res://data/game.json", {})
 	# sjo.json har redskap, oppgraderinger og funn som hører til arbeidet på sjøen, samlet i én fil.
-	var sea: Dictionary = read_json("res://data/sjo.json", {})
+	# krefter.json har merkesteinene, kreftene og det som står om det som går der ute.
+	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {})]
 	for n in LISTS:
 		var arr: Array = read_json("res://data/%s.json" % n, [])
-		arr.append_array(sea.get(n, []))
+		for x in more: arr.append_array(x.get(n, []))
 		lists[n] = arr
 		var m := {}
 		for o in arr:

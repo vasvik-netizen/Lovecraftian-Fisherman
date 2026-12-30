@@ -436,4 +436,54 @@ def tavern():
     for _ in range(7): c = hit([1450 * r.uniform(.8, 1.3), 2900, 4300], .05, r, .4, .3) if r.random() < .5 else hit([170, 330, 520], .03, r, .3, .3); t = r.uniform(0, L); cput(s[0], c, t, .5); cput(s[1], c, t, .4)   # mugs, chairs
     s = circ_filter(s, lp(2200, 2)); save('tavern', circ_filter(mur + .55 * fire / fire.std() * .8 + .28 * roar + 1.0 * s + .8 * circ_conv(s, room), hp(60)), loud=-25, roll=True)
 
+# ------------------------------------------------------------ djupet og mørket
+def _throat(r, dur, f, e, fm, vow, rough=.2, k=30, tilt=.7):
+    """Strupe: grunntone f(t), styrke e(t) og formanter som glir etter fm(t)."""
+    n = N(dur); y = 0
+    for q in (1, 1.012): y = y + additive(f * q, e * (1 + rough * wander(n, 30, r)).clip(.05), lambda x: 1.0, r, k, .9 * np.ones(n), 6500, tilt=tilt)
+    m = at(fm); y = tvshape(y, lambda x, t: formants(VOW[vow], (110, 140, 220, 320, 420), (0, -4, -10, -16, -24))(x / m(t)), nfft=1024)
+    return y / (np.abs(y).max() + 1e-9)
+@snd
+def draug_skrik():
+    r = rng_for('draug_skrik'); d = 3.0; n = N(d)
+    f = curve([(0, 150), (.25, 330), (.9, 470), (1.6, 430), (2.4, 210), (3, 120)], n, .06) * (1 + .03 * wander(n, 11, r)); e = curve([(0, 0), (.2, .7), (.8, 1), (1.7, .8), (2.7, 0), (3, 0)], n, .04)
+    y = _throat(r, d, f, e, curve([(0, .7), (.8, 1.25), (2, 1.0), (3, .7)], n, .1), 'o', .5) + .6 * _throat(r, d, f * .5, e, curve([(0, .7), (3, .8)], n), 'u', .6)
+    g = filt(noise(n, r), bp(700, .8)) * e; w = np.zeros(n)          # gurgler: munnen er full av vann
+    for _ in range(46): put(w, bubble(r.uniform(180, 620), r.uniform(.02, .07), 1.5), r.uniform(.1, 2.6), r.uniform(.2, .8))
+    save('draug_skrik', verb(np.tanh(1.5 * (y + .25 * g / np.abs(g).max() + .25 * w * e)), .4, 3.0, size=2.2))
+@snd
+def hvalsang():
+    r = rng_for('hvalsang'); d = 7.0; n = N(d)
+    f = curve([(0, 92), (1.2, 140), (2.0, 118), (3.4, 205), (4.4, 88), (7, 61)], n, .22) * (1 + .008 * wander(n, 5, r)); e = curve([(0, 0), (.9, .8), (2.2, .5), (3.3, 1), (4.6, .7), (6.5, 0), (7, 0)], n, .14)
+    y = _throat(r, d, f, e, curve([(0, .8), (3.4, 1.3), (7, .7)], n, .3), 'u', .1, 14, 1.1) + .5 * np.sin(TAU * np.cumsum(f * .25) / SR) * e
+    save('hvalsang', fades(verb(y, .6, 5.0, extra=1.6, size=3, pre=.08, low=1.4), .02, 1.0))
+@snd
+def rop():
+    """Noen som roper om hjelp. Begge gangene er helt like."""
+    r = rng_for('rop'); d = 1.15; n = N(d); f = curve([(0, 190), (.18, 300), (.55, 285), (1.0, 170), (1.15, 150)], n, .03) * (1 + .012 * wander(n, 7, r)); e = curve([(0, 0), (.08, 1), (.5, .9), (.95, 0), (1.15, 0)], n, .02)
+    one = _throat(r, d, f, e, curve([(0, .95), (.5, 1.08), (1.15, .9)], n, .05), 'e', .12, 24); y = np.zeros(N(3.4)); put(y, one, .02); put(y, one, 1.72)
+    save('rop', verb(filt(y, mul(hp(180), lp(2600, 2))), .45, 2.6, size=2))
+@snd
+def sluk_loop():
+    r = rng_for('sluk_loop'); L = 8; w = per(L, r, .5)
+    y = np.stack([cn(L, lambda f, t: (band(f, 120, 1.1) + .5 * band(f, 420, .8) * (1 + .4 * w(t)) + .10 * band(f, 1700, 1)), r) for _ in range(2)]); y /= y.std()
+    n = N(L); ph = np.arange(n) / n; g = np.sin(TAU * (34 * L) * ph + 2.0 * np.sin(TAU * 4 * ph)) * (.6 + .4 * np.sin(TAU * 4 * ph)); save('sluk_loop', circ_filter(y + .9 * g, mul(hp(26), lp(3500, 1))), loud=-21, roll=True)
+@snd
+def maaler_klikk():
+    r = rng_for('maaler_klikk'); y = np.zeros(N(1.6))
+    for t, g in ((.02, 1), (.16, .6), (.30, .8), (.62, .5)): put(y, hit([1650, 2740, 4100, 5300], .025, r, .25, .35, 700, 7000), t, g)
+    put(y, creak_(r, .7, 24, 40, [420, 910, 1500], .2), .55, .35); save('maaler_klikk', verb(y, .25, 1.4))
+@snd
+def gast_skrik():
+    r = rng_for('gast_skrik'); d = 3.2; n = N(d); f = curve([(0, 520), (.5, 760), (1.4, 910), (2.2, 640), (3.2, 380)], n, .1) * (1 + .02 * np.sin(TAU * 5.5 * np.arange(n) / SR)) * (1 + .01 * wander(n, 9, r)); e = curve([(0, 0), (.4, .6), (1.3, 1), (2.6, .2), (3.2, 0)], n, .08)
+    y = _throat(r, d, f, e, curve([(0, .9), (1.4, 1.2), (3.2, .9)], n, .2), 'a', .25, 12, 1.2); b = filt(noise(n, r), bp(1500, 1.0)) * e
+    save('gast_skrik', verb(y + .5 * b / np.abs(b).max(), .55, 3.6, size=2.4))
+@snd
+def kraft():
+    """En kraft blir brukt: et lodd som treffer bunnen, og noe som svarer."""
+    r = rng_for('kraft'); y = np.zeros(N(4.2)); put(y, drum(38, r, 2.4, .6, 1.0, .3), .02, 1.0); f = hz(midi('D2')); n = N(2.6); t = np.arange(n) / SR
+    sw = additive(f * (1 + .02 * np.sin(TAU * .7 * t)), curve([(0, 0), (.9, 1), (2.6, 0)], n, .1), formants((260, 640, 1500, 2400, 3200)), r, 30, tilt=.8); put(y, sw / np.abs(sw).max(), .05, .55)
+    for m, q, g in (('D4', .10, .3), ('Eb4', .22, .25), ('A4', .5, .18)): put(y, bell(hz(midi(m)), 3, r, 3.0, .05, bright=.5), q, g)
+    w = nz(1.6, lambda x, tt: band(x, 900, .9), r); put(y, w[::-1] / np.abs(w).max(), .0, .22); save('kraft', verb(y, .4, 3.2, size=2.2))
+
 if __name__ == '__main__': run(D, sys.argv[1:])

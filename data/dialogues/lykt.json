@@ -48,6 +48,16 @@
      "goto": "ferdig"
     },
     {
+     "text": "Hva vil steinene ha igjen?",
+     "if": {
+      "quest": [
+       "k01",
+       "s2"
+      ]
+     },
+     "goto": "steinene"
+    },
+    {
      "text": "Kan jeg få varme meg litt?",
      "do": [
       {
@@ -106,6 +116,85 @@
   "hvem": {
    "text": [
     "Jeg tente et lys i vinduet for noen som var ute på sjøen. Så ett til. Det er alt jeg er, tror jeg. Resten har brent opp."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "steinene": {
+   "text": [
+    "Vis meg hånda di. Ja. Der står det jo, alt sammen, nedover hver finger.",
+    "Du har lånt, og du har betalt med deg selv, litt om gangen. Det er slik det blir kjent med folk. Det mener det godt.",
+    "Jeg kan brenne vekk halve regninga. Eller jeg kan brenne alt, men da går kreftene samme vei."
+   ],
+   "choices": [
+    {
+     "text": "Brenn halvparten. Jeg vil beholde kreftene.",
+     "do": [
+      {
+       "set": "k_behold"
+      }
+     ],
+     "goto": "steinene_behold"
+    },
+    {
+     "text": "Brenn alt. Jeg vil ikke være i boka deres.",
+     "do": [
+      {
+       "set": "k_slipp"
+      },
+      {
+       "clear": "kraft_lodd"
+      },
+      {
+       "clear": "kraft_hender"
+      },
+      {
+       "clear": "kraft_stille"
+      },
+      {
+       "clear": "kraft_kall"
+      },
+      {
+       "clear": "kraft_blankt"
+      },
+      {
+       "clear": "kraft_navn"
+      },
+      {
+       "clear": "kraft_noen"
+      },
+      {
+       "sanity": 40
+      }
+     ],
+     "goto": "steinene_slipp"
+    },
+    {
+     "text": "Jeg må tenke på det.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "steinene_behold": {
+   "text": [
+    "Hun holder hånda di over ei flamme til du ikke lenger kjenner hvor flamma slutter.",
+    "Slik. Nå skriver de deg opp med blyant."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "steinene_slipp": {
+   "text": [
+    "Det gjør ikke vondt. Det blir bare stille, slik det er i et rom når ei klokke har stanset.",
+    "Du kommer til å sove bedre på sjøen. Mørket kjenner deg ikke igjen lenger."
    ],
    "choices": [
     {

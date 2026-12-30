@@ -44,5 +44,5 @@ sun(3.2, (math.radians(50), 0, math.radians(-40)), (1, .95, .87)); sun(.8, (math
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.30, .35, .40, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .8
 sc.render.engine = 'CYCLES'; sc.cycles.samples = a.spp; sc.cycles.max_bounces = 1; sc.cycles.use_denoising = False
 sc.view_settings.view_transform = 'Standard'; sc.render.threads_mode = 'FIXED'; sc.render.threads = 3
-sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.filepath = f'/home/user/tools/renders_creatures/{a.sheet}.png'
+sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.filepath = f'/tmp/r/{a.sheet}.png'
 bpy.ops.render.render(write_still=True)

@@ -53,5 +53,15 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 
 Driveren har fire kommandoer for å se på dette: `view <havn|øy|funnsted> x y z tx ty tz` (fritt kamera), `pois <øy>` (bilde av hvert funnsted fra stien) og `tour <havn>` (går til alle folk, tjenester og funnsteder til fots) og `dock <havn>` (legger båten til kai). `tools/scenarier/turer.txt` går alle sju havnene.
 
+## Monstre, nattfarer og krefter
+
+- `scripts/world/deep.gd` (`Deep`): draugen, agnet, sluket, klyngerne og blindhvalen. `Threats` velger hva som kommer, og fra hvilken dag.
+- `scripts/world/nightfolk.gd` (`Nightfolk`): landmåleren, gasten og jordhendene, bare til fots i mørket. Taraværet og Umaløya er trygge, og det er alltid trygt innendørs.
+- `scripts/world/powers.gd` (`Powers`) og `scripts/ui/powers_hud.gd`: seks krefter fra merkesteinene. Hver bruk koster forstand og gjør spilleren mer «oppmålt» (0 til 100). Ved 100 kommer oppgjøret. Målet synker for hver dag, og raskt på Taraværet.
+- `data/krefter.json`: kreftene, merkesteinene, notatene og sideoppdraget `k01`. `Data` fletter den inn i det andre innholdet.
+- Modellene lages av `tools/blender/cr_dypet.py`, lydene av `tools/audio/sfx.py`.
+
+Prøvene er `tools/scenarier/skrekk_*.txt`. Nye steder på øyene endrer stiene, så `assets/baked/terreng.bin` må bakes på nytt etter fletting med annet som flytter steder.
+
 ## Utseendet
 Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har penselstrøk, fargekurve og lys i trinn, og brukes av `prop`, `plant` og `terrain`. `tools/malt.py` lager penselteksturen, `tools/ui_flater.py` menyflatene og `tools/blender/pr_stil.py` klipper, utstyrsklynger og gress. `scripts/ui/brush.gd` er penselfilteret over bildet, og er av på kvalitet Lav. `Island._cliffs` setter ut klippene; `cliffs` i `data/places.json` skrur mengden per øy, og `heaps` per havn velger klyngene.

@@ -124,6 +124,12 @@ func _do(l: String) -> void:
 			sj.main = main
 			add_child(sj)
 			await sj.call(a)
+		"skrekk":
+			var sk: Node = load("res://scripts/dev/skrekk_test.gd").new()
+			sk.dv = self
+			sk.main = main
+			add_child(sk)
+			await sk.call(a)
 		"tour": await _tour(a)
 		"dock":
 			# Seiler inn til kaia fra 90 m ute og sjekker at skroget er helt og at du kan legge til.
@@ -245,7 +251,7 @@ func _sweep() -> void:
 		for i in range(1, 12):
 			var p2: Vector3 = h.tip + o * i * 10.0
 			if Terrain.height(p2.x, p2.z) > -1.5: print("FAIL sperret innseiling ", h.d.id, " ", i * 10)
-	for ev in ["fog", "calm", "leviathan", "ghost_ship", "follower", "tentacle", "eye", "loddsnor", "speilbaat", "passer", "tellere"]:
+	for ev in ["fog", "calm", "leviathan", "ghost_ship", "follower", "tentacle", "eye", "loddsnor", "speilbaat", "passer", "tellere", "draug", "agn", "sluk", "klynger", "blindhval"]:
 		main.world.threats.event(ev)
 		for i in 90: await get_tree().process_frame
 	print("OK   hendelser")

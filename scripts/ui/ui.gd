@@ -636,6 +636,7 @@ func controls() -> void:
 		"Fiske: Trykk mellomrom når det napper. Hold inne for å dra, slipp når snøret er for stramt.",
 		"Redskap: G åpner redskapskassa. Der setter du teiner, slipper trålen og kaster dreggen. E trekker teina ved blåsa, tar inn trålen og skraper vrak.",
 		"Trål: Hold farten i det grønne feltet, og løft med mellomrom over stein. Setter den seg fast, slår du bakk.",
+		"Krefter: Q åpner det du har fått låne av merkesteinene. Alt koster forstand, og du blir litt bedre målt for hver gang.",
 		"J er dagboka, M er kartet, I er lasterommet og Esc er pause. Håndkontroll virker også."])
 
 func settings() -> void:

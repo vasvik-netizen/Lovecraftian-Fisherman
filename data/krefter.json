@@ -1,0 +1,481 @@
+{
+ "powers": [
+  {
+   "id": "lodd",
+   "name": "Loddet svarer",
+   "sanity": 6,
+   "measure": 4,
+   "cool": 30,
+   "secs": 45,
+   "desc": "Du spør, og bunnen svarer. Fisk, vrak, uoppdagede steder og alt som følger etter deg, viser seg på kompasset en stund."
+  },
+  {
+   "id": "hender",
+   "name": "Mange hender",
+   "sanity": 10,
+   "measure": 6,
+   "cool": 40,
+   "secs": 14,
+   "desc": "De som ligger under, skyver. Båten går mye fortere enn maskinen klarer. På land tar de tak i det som jager deg."
+  },
+  {
+   "id": "stille",
+   "name": "Havstille",
+   "sanity": 14,
+   "measure": 8,
+   "cool": 100,
+   "secs": 80,
+   "desc": "Sjøen legger seg flat, og det som er oppe, synker. Ingenting nytt kommer så lenge stillheten varer."
+  },
+  {
+   "id": "kall",
+   "name": "Kallet",
+   "sanity": 8,
+   "measure": 6,
+   "cool": 70,
+   "secs": 0,
+   "desc": "Fisken kommer til båten, enten den vil eller ikke. Mye av den er rettet på. Virker bare på sjøen."
+  },
+  {
+   "id": "blankt",
+   "name": "Blankt felt",
+   "sanity": 12,
+   "measure": 8,
+   "cool": 60,
+   "secs": 18,
+   "desc": "Du er ikke ført opp noe sted. Ingenting finner deg, ikke kompasset ditt heller."
+  },
+  {
+   "id": "navn",
+   "name": "Det rette tallet",
+   "sanity": 20,
+   "measure": 14,
+   "cool": 120,
+   "secs": 0,
+   "desc": "Du sier høyt hvor djupt det er. Alt som er i nærheten, må ned og kontrollere."
+  }
+ ],
+ "pois": [
+  {
+   "id": "merke_vard",
+   "type": "stone",
+   "name": "Merkesteinen på nordsida",
+   "island": "vardholmen",
+   "angle": 325,
+   "dist": 0.72,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Steinen er kledd med bly. Midt på plata er det et avtrykk av ei hånd. Det er litt for stort til å være din.",
+    "Du legger hånda i. Avtrykket blir mindre til det passer.",
+    "Langt ute, og langt nede, treffer noe bunnen med et dunk. Du kjenner i håndflata hvor djupt det var. Du kjenner også hva som lå ved siden av."
+   ],
+   "after": [
+    "Avtrykket passer hånda di. Fingeren du brakk som barn, er med."
+   ],
+   "do": [
+    {
+     "set": "kraft_lodd"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Loddet svarer. Trykk Q for å bruke den."
+    }
+   ]
+  },
+  {
+   "id": "merke_hval",
+   "type": "stone",
+   "name": "Merkesteinen i Hvalgrava",
+   "island": "hvalgrava",
+   "angle": 205,
+   "dist": 0.62,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Det er mange avtrykk på denne, over og under hverandre, som på et vindu noen har villet ut av.",
+    "Du legger din blant dem. En etter en flytter de seg, til de ligger under hånda di og skyver oppover.",
+    "Det gjør ikke vondt. Det er mer som å bli løftet av folk som ikke er enige om hvor du skal."
+   ],
+   "after": [
+    "Avtrykkene ligger stille nå. Ett av dem vinker."
+   ],
+   "do": [
+    {
+     "set": "kraft_hender"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Mange hender. Trykk Q for å bruke den."
+    }
+   ]
+  },
+  {
+   "id": "merke_passer",
+   "type": "stone",
+   "name": "Merkesteinen på Passergrunnen",
+   "island": "passergrunnen",
+   "angle": 20,
+   "dist": 0.5,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Her er steinen boret tvers igjennom. Et loddtau går ned i hullet, stramt, som om noe holder i den andre enden.",
+    "Du legger hånda på plata. Tauet slakner. Rundt skjæret flater sjøen ut, helt til den ligner et ark.",
+    "Noe venter på at du skal skrive på det. Du lar være, og det er åpenbart også et svar."
+   ],
+   "after": [
+    "Tauet er stramt igjen. Du drar ikke i det."
+   ],
+   "do": [
+    {
+     "set": "kraft_stille"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Havstille. Trykk Q for å bruke den."
+    }
+   ]
+  },
+  {
+   "id": "merke_skjelv",
+   "type": "stone",
+   "name": "Merkesteinen i ura",
+   "island": "skjelvoya",
+   "angle": 35,
+   "dist": 0.68,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Noen fra hermetikkfabrikken har prøvd å flytte denne. Tre brukne spett ligger igjen, og fire par votter.",
+    "Når hånda di ligger i avtrykket, åpner og lukker munnen din seg et par ganger. Det kommer ingen lyd.",
+    "Nede i fjæra begynner fisk å hoppe på land."
+   ],
+   "after": [
+    "Det ligger fiskeskjell i håndavtrykket. De peker alle samme vei, mot deg."
+   ],
+   "do": [
+    {
+     "set": "kraft_kall"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Kallet. Trykk Q for å bruke den."
+    }
+   ]
+  },
+  {
+   "id": "merke_vill",
+   "type": "stone",
+   "name": "Merkesteinen uten merke",
+   "island": "villskjera",
+   "angle": 335,
+   "dist": 0.58,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Plata er blank. Du leter etter avtrykket med fingrene og finner bare kant.",
+    "Så ser du at det er omvendt. Hele plata er hånd. Bare omrisset av deg mangler.",
+    "Et øyeblikk husker du ikke hva du heter. Det er det letteste øyeblikket du har hatt på mange år."
+   ],
+   "after": [
+    "Du finner ikke steinen igjen med det samme, selv om du står foran den."
+   ],
+   "do": [
+    {
+     "set": "kraft_blankt"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Blankt felt. Trykk Q for å bruke den."
+    }
+   ]
+  },
+  {
+   "id": "merke_klokk",
+   "type": "stone",
+   "name": "Merkesteinen bak kirka",
+   "island": "klokkaroya",
+   "angle": 215,
+   "dist": 0.72,
+   "model": "merkestein",
+   "flat": 6,
+   "r": 4.2,
+   "text": [
+    "Presten har hengt et laken over. Under lakenet står det tall, fra toppen og helt ned i jorda.",
+    "Med hånda i avtrykket vet du hvordan det siste tallet skal uttales. Det har en lyd som ei dør nederst i et hus.",
+    "Du hvisker det for å prøve. Alt i nærheten holder pusten, også ting som ikke har pustet på lenge."
+   ],
+   "after": [
+    "Lakenet er hengt på plass igjen. Noen har brettet det pent i hjørnene."
+   ],
+   "do": [
+    {
+     "set": "kraft_navn"
+    },
+    {
+     "set": "kraft_noen"
+    },
+    {
+     "sanity": -5
+    },
+    {
+     "note": "n_krefter"
+    },
+    {
+     "quest": [
+      "k01",
+      "s1"
+     ]
+    },
+    {
+     "sound": "kraft"
+    },
+    {
+     "message": "Ny kraft: Det rette tallet. Trykk Q for å bruke den."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_krefter",
+   "title": "Det du har fått låne",
+   "author": "Din egen hånd, tror du",
+   "text": [
+    "Steinene gir deg noe hver gang. Det koster forstand å bruke det, og hver gang blir du også litt bedre målt.",
+    "Jo mer målt du er, jo lettere finner de deg. Blir målet fullt, kommer det noen og gjør opp regnskapet.",
+    "Målet går ned av seg selv for hver dag som går. På Taraværet teller de ikke. Der slipper det taket mye fortere."
+   ]
+  },
+  {
+   "id": "n_b_draug",
+   "title": "Den som ror i halv båt",
+   "author": "Fra Halvards fyrjournal",
+   "text": [
+    "Ror han mot deg, så tenn lykta. Han holder seg i kanten av lyset så lenge det brenner.",
+    "Han er ikke ute etter deg. Han vil ha noe av fangsten, for han har ikke fått sitt oppgjør.",
+    "Ikke spør hvor den andre halvparten av båten er. Han vet det ikke, og han leter fortsatt."
+   ]
+  },
+  {
+   "id": "n_b_agn",
+   "title": "Den som roper",
+   "author": "Rissa inn i et dollbord",
+   "text": [
+    "Noen roper om hjelp på sjøen. Hør etter. Et menneske roper aldri likt to ganger.",
+    "Vinker han i takt, og roper han likt hver gang, så hold deg unna. Det er ikke han som roper, det er det han henger fast i."
+   ]
+  },
+  {
+   "id": "n_b_sluk",
+   "title": "Når sjøen får et hull",
+   "author": "Iver, dykker",
+   "text": [
+    "Styr ut av det tidlig, for fullt. Kommer du for langt inn, holder ikke maskinen.",
+    "Den spytter ut igjen båter. Bare båter. Heng deg fast i noe som er skrudd fast."
+   ]
+  },
+  {
+   "id": "n_b_klynger",
+   "title": "Hendene på rekka",
+   "author": "Tuva, muntlig",
+   "text": [
+    "Banker det i skroget uten at du har gått på noe, så se langs rekka.",
+    "Sving hardt, så mister de taket. Tåkeluren hjelper også. De har ikke ører, men de er høflige."
+   ]
+  },
+  {
+   "id": "n_b_blindhval",
+   "title": "Den hvite",
+   "author": "Telegram, uten avsender",
+   "text": [
+    "DEN SER IKKE STOPP DEN HØRER STOPP STANS MASKINEN STOPP IKKE BLÅS I LUREN STOPP LA DEN GÅ FORBI STOPP",
+    "NOEN HAR FØRT REGNSKAP PÅ SIDEN AV DEN STOPP DET STEMMER STOPP"
+   ]
+  },
+  {
+   "id": "n_b_landmaaler",
+   "title": "Landmåleren",
+   "author": "Petra Lund, i margen på en arbeidsplan",
+   "text": [
+    "Vi bygde tre. Det går fire der ute om natta.",
+    "Den ser det som lyser. Slukk lykta og stå stille når strålen kommer mot deg. Løp hvis den har sett deg, for den går fortere enn du går, men ikke fortere enn du løper.",
+    "Den skader ingen. Den måler. Det er etterpå du merker det."
+   ]
+  },
+  {
+   "id": "n_b_gast",
+   "title": "Gasten",
+   "author": "Berit Solhaug",
+   "text": [
+    "Den kommer til den som går i mørket. Ha lys, så holder den avstand.",
+    "Min svigermor gikk ut uten lykt for å hente vann. Vi fant bøtta. Den var full, og vannet var varmt."
+   ]
+  },
+  {
+   "id": "n_b_hender",
+   "title": "Løs jord",
+   "author": "Gudruns tavle",
+   "text": [
+    "IKKE LØP DER JORDA ER LØS. DE LIGGER GRUNT.",
+    "HVIS DE HAR TATT DEG: GÅ. IKKE STÅ. DE VIL BARE HOLDE I NOEN."
+   ]
+  },
+  {
+   "id": "n_oppgjor",
+   "title": "Oppgjøret",
+   "author": "Limt på innsida av styrhusdøra",
+   "text": [
+    "Mottatt: ett menneske, målt. Avvik: ubetydelig.",
+    "Trukket: noe av fangsten, noe av pengene, noe du ikke vil savne før i kveld.",
+    "Vi takker for nøyaktigheten."
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "k01",
+   "title": "Merkesteinene",
+   "type": "side",
+   "giver": "",
+   "summary": "Det står steiner på øyene med et avtrykk av hånda di i. Du har aldri lagt den der før.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Finn alle de seks merkesteinene. Det står ingen på Taraværet, sier folk der, og de sier det fort.",
+     "done_if": {
+      "flags": [
+       6,
+       [
+        "kraft_lodd",
+        "kraft_hender",
+        "kraft_stille",
+        "kraft_kall",
+        "kraft_blankt",
+        "kraft_navn"
+       ]
+      ]
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "Lyktekona på Hvalgrava er ikke redd for det som ligger der nede. Spør henne hva steinene vil ha igjen.",
+     "done_if": {
+      "any": [
+       {
+        "flag": "k_behold"
+       },
+       {
+        "flag": "k_slipp"
+       }
+      ]
+     },
+     "next": null,
+     "marker": {
+      "npc": "lykt"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "give": [
+      "dypblyet",
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

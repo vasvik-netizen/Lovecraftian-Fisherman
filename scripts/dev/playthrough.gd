@@ -61,6 +61,9 @@ func run(args: String) -> void:
 	if opt.has("kamp"):
 		await fights()
 		return
+	if opt.has("gang"):
+		await reach()
+		return
 	if opt.has("soner"):
 		var c := {}
 		for d in 12:
@@ -563,6 +566,26 @@ func cast_at(zones: Array) -> bool:
 		if opt.has("v"): say("FANGST", "%s i %s" % [c, best.zone])
 	await clear_ui()
 	return not aborted
+
+## Går fra kaia til alle folk, tjenester og funn i hver havn, slik at ingenting er sperret av hus eller pynt.
+func reach() -> void:
+	main.world.reveal("umaloya")
+	var bad := 0
+	var n := 0
+	for id in main.world.harbors:
+		if opt.gang != "1" and not id in opt.gang.split(","): continue
+		var h: Dictionary = main.world.harbors[id]
+		var d: Dictionary = Terrain.isl[h.island].d
+		for u in main.world.uses:
+			if not u.foot or v2(u.pos).distance_to(Vector2(d.x, d.z)) > d.radius * 1.6: continue
+			n += 1
+			Game.S.hour = 12.0
+			Game.S.sanity = 100.0
+			main._foot(h.deck + Vector3(0, 0.1, 0), h.yaw + PI)
+			await frames(5)
+			for rec in main.world.npcs: rec.node.visible = true
+			if not await walk(u.pos, 1.6, u.label.call()): bad += 1
+	print("OK   " if bad == 0 else "FAIL ", "gangveger: %d av %d nås" % [n - bad, n])
 
 ## Prøver fiskekampen alene: andel vunnet og sekunder per kamp.
 func fights() -> void:
@@ -1080,7 +1103,8 @@ func walk(to: Vector3, near: float, label: String) -> bool:
 	fail("kom ikke fram til fots: %s, står i %s, skulle til %s" % [label, pos(), v2(to)])
 	return false
 
-func hits_label(label: String, to: Vector3, near: float) -> bool:
+func hits_label(label: String, to: Vector3, _near: float) -> bool:
+	if opt.has("gang") and pos().distance_to(v2(to)) < 2.4: return true
 	return not main.use.is_empty() and main.use.label.call().begins_with(label)
 
 # --- Taster og knapper --------------------------------------------------------------

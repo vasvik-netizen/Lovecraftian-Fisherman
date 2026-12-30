@@ -359,6 +359,7 @@ func _tour(id: String) -> void:
 	var isl: Dictionary = Data.one("islands", h.island)
 	for u in main.world.uses:
 		if not u.foot or Vector2(u.pos.x - isl.x, u.pos.z - isl.z).length() > isl.radius * 1.3: continue
+		if u.pos.y > Terrain.height(u.pos.x, u.pos.z) + 5.0: continue    # oppe i fyret, prøves av «rom»
 		main._foot(h.deck, h.yaw + PI)
 		await get_tree().physics_frame
 		await _goto(Vector2(h.center.x, h.center.z), 3.0, 60.0)

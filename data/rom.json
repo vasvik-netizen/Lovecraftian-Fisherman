@@ -15,7 +15,7 @@
    {"id": "hestesko", "at": [0, 2.2, -0.2], "r": 1.0, "dy": 3, "navn": "Hesteskoen over døra", "tekst": ["Den henger med åpninga ned. Alt hellet har rent ut på dørstokken, og der er treet nesten hvitt.", "«Ta den med,» sier noen. «Den gjør mer nytte på en båt.»"], "etter": ["Bare to spikerhull igjen."], "do": [{"give": ["pynt_hestesko", 1]}, {"sanity": 4}], "sist": true},
    {"id": "stubb", "at": [0.3, 0.8, -4.7], "r": 1.2, "navn": "Kortene på bordet", "stubb": true, "tekst": ["Et kortspill noen har gått fra. Hånda har fire like, og det femte kortet er tegnet med blyant.", "Blyanten ligger under stokken. Bare en stubb, med tannmerker. Signe tygde alltid på blyantene sine."]}
   ],
-  "folk": [{"npc": "birger", "at": [1.35, -2.72, 180], "ned": 0.36, "fra": 19, "til": 23}, {"npc": "cornelia", "at": [2.98, -4.2, -90], "ned": 0.42, "fra": 19, "til": 23}],
+  "folk": [{"npc": "birger", "at": [1.35, -2.72, 180], "ned": 0.36, "fra": 19.5, "til": 23}, {"npc": "cornelia", "at": [2.98, -4.2, -90], "ned": 0.42, "fra": 19.5, "til": 23}],
   "gjester": [
    {"modell": "npc_iver", "tint": "39443c", "at": [2.1, -1.3, 0], "ned": 0.42, "fra": 11, "til": 2, "sier": ["«Fint vær. Var det i hvert fall.»", "«Du er i slekt med hun Signe. Sett deg der det er plass.»", "«Fyret blinket fire i natt. Så jeg sov godt.»"]},
    {"modell": "npc_knut", "tint": "4a3a34", "at": [4.38, -4.7, 90], "ned": 0.42, "fra": 14, "til": 3, "sier": ["«Jeg fisker ikke på onsdager. Det er ikke fisk det som biter da.»", "«Hører du noe ovenfra, så er det rørene.»", "«Vi har ikke rør.»"]},

@@ -92,6 +92,40 @@ func _do(l: String) -> void:
 			main.world.marks._slow = 0.0
 			await get_tree().process_frame
 			main.world.sky.snap()
+		"oyeblikk":
+			# oyeblikk <id>: starter ett øyeblikk nå. Uten id prøves alle.
+			for id in ([a] if a != "" else Moments.FINT + Moments.GALT):
+				main.moments.begin(id)
+				var full: float = Moments.LIFE[id] if a == "" else 0.0
+				var t0 := 0.0
+				while t0 < full + 0.5 and not (a == "" and main.moments.now.is_empty()):
+					await get_tree().process_frame
+					t0 += get_process_delta_time()
+				if a == "": print("OK   " if main.moments.now.is_empty() else "FAIL ", "øyeblikk ", id)
+		"opptak":
+			# opptak <navn> <sekunder>: tar opp alt som høres til en wav-fil, i virkelig tid. Kjør uten --fixed-fps.
+			var ms := AudioServer.get_bus_index("Master")
+			var rec := AudioEffectRecord.new()
+			AudioServer.add_bus_effect(ms, rec)
+			rec.set_recording_active(true)
+			var end := Time.get_ticks_msec() + int(float(a.get_slice(" ", 1)) * 1000.0)
+			while Time.get_ticks_msec() < end: await get_tree().process_frame
+			rec.set_recording_active(false)
+			rec.get_recording().save_to_wav("%s/%s.wav" % [out, a.get_slice(" ", 0)])
+			AudioServer.remove_bus_effect(ms, AudioServer.get_bus_effect_count(ms) - 1)
+			var pl := []
+			for id in Sfx.loops:
+				if Sfx.loops[id].now > 0.01: pl.append("%s %.2f" % [id, Sfx.loops[id].now])
+			print("LYD %s musikk=%s uro=%.2f [%s]" % [a.get_slice(" ", 0), Sfx.music_id, main.mood.unease(), ", ".join(pl)])
+		"scene":
+			# scene aapning | ankomst <havn> | sov <time>: viser scenen selv om dette er en prøve.
+			main.scener.force = true
+			match a.get_slice(" ", 0):
+				"aapning": main.scener.opening()
+				"ankomst": main.scener.arrival(a.get_slice(" ", 1))
+				"drom": main.scener.dream()
+				"morgen": main.scener.wake(6.0)
+			await get_tree().process_frame
 		"quality":
 			Settings.v.quality = int(a)
 			Settings.apply()

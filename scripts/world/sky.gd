@@ -358,13 +358,6 @@ func _process(d: float) -> void:
 	if cam:
 		dome.global_position = cam.global_position
 		_layers(cam, horizon, lit, fl, night)
-	# Lyden går i trinn. Når styrken endres hvert bilde, kan lydtråden i Godot 4.6 krasje (se Sfx._vol).
-	var st := func(x: float) -> float: return snappedf(x, 0.06)
-	Sfx.loop("rain", st.call(clampf(now.rain * 0.95, 0.0, 0.9)))
-	Sfx.loop("sea_calm", st.call(clampf(1.1 - now.amp, 0.12, 0.8) * 0.7))
-	Sfx.loop("sea_rough", st.call(clampf(now.amp - 0.45, 0.0, 1.0) * 0.85))
-	Sfx.loop("wind", maxf(0.05, st.call(clampf(now.wind * 0.62 * (1.0 + gust * 0.35), 0.05, 1.0))))
-	Sfx.loop("night", st.call(night * 0.55 * (1.0 - now.rain * 0.8)))
 	_news(hour)
 
 static func _g(n: String, v: Variant) -> void:

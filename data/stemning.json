@@ -1,0 +1,49 @@
+{
+ "_om": "Stemning: hvilken musikk havnene har, hva som høres der, drømmer og tekst til øyeblikkene. Leses av Mood, Moments og Scener.",
+ "havner": {
+  "vardhamna": {"dag": "harbor", "natt": "havn_natt"},
+  "skjelvika": {"dag": "havn_skjelvika", "natt": "havn_skjelvika", "sloyfe": "fabrikk"},
+  "klokkarhamna": {"dag": "havn_klokkar", "natt": "havn_klokkar"},
+  "flatehamna": {"dag": "havn_flate", "natt": "havn_flate", "sloyfe": "tare"},
+  "kroghs_vrak": {"dag": "havn_krogh", "natt": "havn_krogh"},
+  "nullkaia": {"dag": "havn_null", "natt": "havn_null"},
+  "umalhamna": {"dag": "havn_umal", "natt": "havn_umal"}
+ },
+ "aapning": {"tittel": "Nattværet", "under": "Oktober 1926"},
+ "drommer": {
+  "rolig": [
+   "Du drømmer om kjøkkenet hjemme. Signe står med ryggen til og nynner.",
+   "Du drømmer at det er sommer, og at du kan se bunnen.",
+   "Du drømmer om en båt uten navn. Den ligger helt stille.",
+   "Du drømmer om regn på et tak du kjenner.",
+   "Du drømmer ingenting. Det er lenge siden sist."
+  ],
+  "urolig": [
+   "Du drømmer at noen måler senga mens du sover.",
+   "Du drømmer at Signe ringer på. Hun bruker feil hånd.",
+   "Du drømmer om en trapp. Den går ned i sjøen, og den er slitt på midten.",
+   "Du drømmer at du teller sauer. En av dem teller tilbake.",
+   "Du drømmer om brevet. Det er du som skriver det."
+  ],
+  "skrekk": [
+   "Du sover ikke. Du ligger stille så det ikke skal høre at du er våken.",
+   "Du drømmer at du har kjøl.",
+   "Du drømmer det samme som sist, men denne gangen blir du sett."
+  ]
+ },
+ "oyeblikk": {
+  "morild": "Morild. Sjøen lyser der båten har vært.",
+  "morild_lykt": "Det gløder i kjølvannet. Slukk lykta, så ser du det bedre.",
+  "gjess": "Gjess på vei sørover.",
+  "stjerner": "Et stjerneskudd.",
+  "regnbue": "Regnbue over sjøen.",
+  "sild": "Silda koker i overflata.",
+  "sang": "Noen synger inne på Taraværet.",
+  "stille": "Noe banket på, nedenfra.",
+  "aarer": "Årene ligger inne i båten. De er tørre.",
+  "lys": "Noe lyste under deg. Det var lenger enn båten.",
+  "klokke": "Klokka ringer. Lyden kommer nedenfra.",
+  "ark": "Brevpapir driver forbi. Håndskriften er din.",
+  "lykt": "Lykta på stranda sluknet da du så på den."
+ }
+}

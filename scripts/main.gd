@@ -14,6 +14,9 @@ var _ashore_harbor := ""
 var _t := 0.0
 var _saved_t := 0.0
 var decor: BoatDecor
+var mood := Mood.new()          # musikk og lydbilde
+var moments := Moments.new()    # små øyeblikk på reisen
+var scener := Scener.new()      # åpning, ankomst og søvn
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -62,6 +65,9 @@ func _ready() -> void:
 	ui.hud.rig = rig
 	add_child(inne)
 	inne.setup(self)
+	for n in [mood, moments, scener]:
+		n.main = self
+		add_child(n)
 	world.act_poi.connect(_poi)
 	world.act_npc.connect(func(n):
 		for r in world.npcs:
@@ -130,7 +136,7 @@ func play(slot: int, fresh: bool) -> void:
 	world.sky.snap()
 	get_tree().paused = false
 	Pad.cursor()
-	if fresh: ui.read(Data.game.title, Data.game.intro, func(): ui.title("Vardhamna", "Oktober 1926"))
+	if fresh: ui.read(Data.game.title, Data.game.intro, scener.opening)
 	ui.black(0.0, 1.5)
 	save_now()
 
@@ -177,6 +183,10 @@ func _process(d: float) -> void:
 	if rig.mode == "menu":
 		rig.global_position.y = 2.4 + sin(_t * 0.4) * 0.25
 		return
+	if scener.on:
+		use = {}
+		ui.hud.prompt = ""
+		return
 	if rig.mode == "talk" and not _locked(): rig.end_talk()
 	if not Game.playing or get_tree().paused:
 		ui.hud.prompt = ""
@@ -221,10 +231,7 @@ func _music() -> void:
 		inne.loops_now()
 		return
 	var p := boat.position if boat.active else walker.position
-	if world.threats.danger > 0.6: Sfx.music("chase")
-	elif world.threats.in_harbor(p, 110.0): Sfx.music("harbor")
-	elif walker.active: Sfx.music("island")
-	else: Sfx.music("sail_night" if Game.is_night() else "sail_day")
+	mood.music(p)
 	var tav := 0.0
 	if walker.active:
 		for h in world.harbors.values():
@@ -306,15 +313,17 @@ func _dock(id: String) -> void:
 	boat.lamp_on = false
 	world.threats.clear()
 	_foot(h.deck, h.yaw + PI)
-	Sfx.play("anchor", -8.0)
+	Sfx.play("tau_kast", -3.0)
 	Game.update_quests()
 	save_now()
+	if first: await scener.arrival(id)
 	await ui.black(0.0, 0.5)
 	var ashore := Game.unload()
 	if ashore != "": Game.message.emit("Båret i land: " + ashore)
-	if first: ui.title(h.d.name, h.d.desc, 5.0)
+	if first and not scener.shown: ui.title(h.d.name, h.d.desc, 5.0)
 
 func _unhandled_input(e: InputEvent) -> void:
+	if scener.on: return
 	if not Game.playing: 
 		if (e.is_action_pressed("pause") or e.is_action_pressed("ui_cancel")) and ui.stack.size() > 1: ui.back()
 		return
@@ -441,6 +450,7 @@ func _request(kind: String, a: Variant) -> void:
 
 func _blackout(reason: String) -> void:
 	boat.active = false
+	Sfx.play("druknet", -2.0)
 	if ui.fishing.state != "off": ui.fishing.stop(false)
 	if ui.hauling.on: ui.hauling.stop(false)
 	if ui.salvage.on: ui.salvage.stop(false)

@@ -1,0 +1,51 @@
+# Musikkvalg, alle øyeblikk og alle scener. Kjør med --headless --fixed-fps 60.
+do m.play(1,true)
+wait 3
+do m.ui.close_all()
+do seti(m.world.threats,"wait",9000.0)
+expect m.mood.choose(m.world.harbors["vardhamna"].tip) == "harbor"
+expect m.mood.choose(m.world.harbors["skjelvika"].tip) == "havn_skjelvika"
+expect m.mood.choose(m.world.harbors["nullkaia"].tip) == "havn_null"
+do m._sail()
+do m.boat.place(m.world.harbors["vardhamna"].tip + (m.world.harbors["vardhamna"].tip-m.world.harbors["vardhamna"].center).normalized()*300, 2.4)
+do m.world.sky.force("klart", 9000.0)
+wait 1
+expect m.mood.choose(m.boat.position) == "sjo_morgen"
+do setd(G.S,"hour",5.5)
+expect m.mood.choose(m.boat.position) == ""
+do setd(G.S,"hour",13.0)
+expect m.mood.choose(m.boat.position) == "sail_day"
+do setd(G.S,"hour",18.0)
+expect m.mood.choose(m.boat.position) == "sjo_kveld"
+do setd(G.S,"hour",23.0)
+expect m.mood.choose(m.boat.position) == "sail_night"
+do m.world.sky.force("skodde", 9000.0)
+wait 0.2
+expect m.mood.choose(m.boat.position) == "sjo_skodde"
+do m.world.sky.force("storm", 9000.0)
+wait 0.2
+expect m.mood.choose(m.boat.position) == "sjo_storm"
+do m.world.sky.force("klart", 9000.0)
+oyeblikk
+do m._foot(m.world.harbors["vardhamna"].deck, 0.0)
+wait 1
+scene aapning
+wait 24
+expect not m.scener.on and m.rig.mode == "walk3" and m.walker.is_physics_processing()
+do m.ui.black(1.0, 0.1)
+wait 0.3
+scene ankomst flatehamna
+wait 10
+expect not m.scener.on and m.rig.mode == "walk3"
+scene drom
+wait 10
+expect not m.scener.on
+scene morgen
+wait 10
+expect not m.scener.on and m.rig.mode == "walk3"
+# hopper over med et trykk
+scene ankomst flatehamna
+wait 1
+pad a
+wait 1.2
+expect not m.scener.on and m.rig.mode == "walk3"

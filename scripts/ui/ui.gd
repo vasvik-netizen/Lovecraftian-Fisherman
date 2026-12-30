@@ -480,12 +480,15 @@ func _sleep(sh: Control, to: float) -> void:
 	await black(1.0, 0.8)
 	var h := fposmod(to - Game.S.hour, 24.0)
 	if h < 0.5: h += 24.0
+	main.set_meta("sov_med", Game.S.sanity)
 	Game.pass_time(h)
 	Game.S.sanity = minf(100.0, Game.S.sanity + h * 7.0)
+	await main.scener.dream()
 	close(sh)
 	main.world.sky.snap()
 	Game.update_quests()
 	main.save_now()
+	await main.scener.wake(to)
 	await black(0.0, 1.2)
 	title("Dag %d" % Game.S.day, main.world.sky.weather.capitalize())
 

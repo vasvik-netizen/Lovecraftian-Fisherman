@@ -113,3 +113,12 @@ Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har
 - Materialnummeret ligger i alfa i hjørnefargen: `(nr * 8 + 4) / 255`. Nye flater legges sist, så numrene ikke flyttes.
 - `Models._flater` bytter lag etter kvalitet. Lav bruker 512-lagene uten relieff, altså like mange teksturoppslag som før (to). Lagene er globale shaderparametre, så kopier av materialene trenger ingenting.
 - `planter.py` maler plantearket (`assets/textures/planter.webp`) og lager plantemodellene av kryssende kort. De tegnes av `plant.gdshader`, står i `Models.KORT` og slås ikke sammen med andre modeller. `EKSTRA` i `island.gd` er bregne og kjeks.
+
+## Musikk, lydbilde og øyeblikk
+Tekst, havnemusikk og drømmer står i `data/stemning.json`.
+- `autoload/sfx.gd`: `music(id, sekunder)` toner over og husker hvor stykket slapp, `sting(id)` spiller et kort motiv mens musikken viker, `far(id, punkt)` er lyd fra et sted i verden, `duck`, `hush` (alt blir stille), `muffle(hz)` (det som høres utenfra dempes) og `room(true)` (klang på effektene). Nye sløyfer må stå i `LOOPS`, og i `UTE` hvis de høres utenfra. `TRIM` er fast styrke på sløyfer som ellers overdøver resten.
+- `scripts/world/mood.gd` (`main.mood`): `choose` velger musikk etter fare, havn, vær og klokkeslett, og `music` legger inn pauser. `unease` styrer uro-laget. `_scape` er lydbildet: sjø, vind, brenning, kai, skog, skrog og rigg etter hvor du står. Lyden av vær og sjø settes her og ikke i `sky.gd`.
+- `scripts/world/moments.gd` (`main.moments`): tolv små øyeblikk. Et nytt får `ok_<id>`, `make_<id>`, eventuelt `do_<id>`, et tall i `LIFE` og tekst i `stemning.json`. De kommer høyst én gang i døgnet hver, og aldri mens noe farlig er ute.
+- `scripts/world/scener.gd` (`main.scener`): åpning, første ankomst til en havn, drøm og morgen. Et trykk hopper over. Mens `scener.on` er sann, står spillet og tida stille.
+- Lydene lages av `tools/audio/stemning.py` (`--alle` kjører fire om gangen, omtrent to minutter). `tools/audio/check.py` måler dem.
+- I prøver (`--run=`) er scener og tilfeldige øyeblikk av. `scene aapning|ankomst <havn>|drom|morgen` og `oyeblikk [id]` viser dem, og `--oyeblikk` slår på de tilfeldige. `opptak <navn> <sekunder>` tar opp hele lydmiksen til wav (uten `--fixed-fps`). Test: `tools/scenarier/stemning.txt`.

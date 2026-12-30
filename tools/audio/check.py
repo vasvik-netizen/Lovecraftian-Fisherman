@@ -2,7 +2,7 @@
 import sys, glob, json
 from dsp import *
 from PIL import Image, ImageDraw
-LOOPS = 'reel_loop heartbeat sea_calm sea_rough wind night rain underwater engine tavern theme sail_day sail_night harbor island chase'.split()
+LOOPS = 'reel_loop heartbeat sea_calm sea_rough wind night rain underwater engine tavern theme sail_day sail_night harbor island chase havn_natt havn_skjelvika havn_klokkar havn_flate havn_krogh havn_null havn_umal sjo_morgen sjo_kveld sjo_skodde sjo_storm uro kai brenning furu lyng skrog rigg fabrikk tare'.split()
 def load(p):
     ch = int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
     b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-'], capture_output=True).stdout

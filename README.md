@@ -97,3 +97,10 @@ Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har
 - `scripts/world/details.gd`: pynt i havnene (`havnepynt`), fortøyde båter (`fortoyd`), varder og steingjerder. Pynten slås sammen med øya og koster ingen tegnekall.
 - `scripts/player/boat_detail.gd`: synlige oppgraderinger, fangst og bulker, instrumentene i styrhuset, hendene, stanga og figuren om bord. Delene heter `<plass>_<trinn>` i `baatdeler.glb`.
 - Modellene lages med `tools/blender/pr_liv.py`, lydene med `tools/audio/liv.py`. Test: `tools/scenarier/liv.txt`.
+
+## Teksturer
+30 flislagte, malte flater lages av `tools/teksturer` (numpy, scipy, pillow). `materialer.py` beskriver hver flate, `pensel.py` er verktøyene.
+- `python3 tools/teksturer/lag.py [navn]` lager farge, normal, ruhet, høyde og AO i `/tmp/teksturer`. `pakk.py` setter dem sammen til `assets/textures/flater*.webp` og `relieff*.webp` (ett lag per flate).
+- `python3 tools/teksturer/merk.py` gir modellene teksturkoordinater og materiale. **Kjør den hver gang modeller er laget på nytt** (`build.sh` gjør det selv). Den kan kjøres om igjen uten skade. Gruppene øverst i fila sier hva slags modell det er, `velg()` velger materiale etter farge og form. Umerkede modeller får det gamle utseendet.
+- Materialnummeret ligger i alfa i hjørnefargen: `(nr * 8 + 4) / 255`. Nye flater legges sist, så numrene ikke flyttes.
+- `Models._flater` bytter lag etter kvalitet. Lav bruker 512-lagene uten relieff, altså like mange teksturoppslag som før (to). Lagene er globale shaderparametre, så kopier av materialene trenger ingenting.

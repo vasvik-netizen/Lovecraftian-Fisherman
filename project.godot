@@ -43,3 +43,17 @@ textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=2048
 lights_and_shadows/directional_shadow/size.mobile=1024
 environment/defaults/default_clear_color=Color(0.02, 0.03, 0.04, 1)
+
+[shader_globals]
+flater={
+"type": "sampler2DArray",
+"value": "res://assets/textures/flater_lav.webp"
+}
+relieff={
+"type": "sampler2DArray",
+"value": "res://assets/textures/relieff_lav.webp"
+}
+detalj={
+"type": "float",
+"value": 0.0
+}

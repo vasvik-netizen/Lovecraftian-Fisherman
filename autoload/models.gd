@@ -10,6 +10,8 @@ var malt: Texture2D        # penselstrøk, se design/stil.md
 var plant_live: ShaderMaterial   # plantene på Umåløya
 var head: ShaderMaterial   # ansikter: finere strøk og ingen rust
 var _tints := {}
+var _hi := -1
+var _lag := []   # holder de to teksturlagene i minnet
 
 func _ready() -> void:
 	noise = load("res://assets/textures/noise.png")
@@ -22,9 +24,21 @@ func _ready() -> void:
 	plant_live = _mat("res://shaders/plant.gdshader")
 	plant_live.set_shader_parameter("autumn", 0.0)
 	for m in [body, head, plant, plant_live]: m.set_shader_parameter("malt", malt)
+	Settings.changed.connect(_flater)
+	_flater()
 	glow = _mat("res://shaders/glow.gdshader")
 	glow_fx = _mat("res://shaders/glow.gdshader")
 	glow_fx.set_shader_parameter("energy", 1.8)
+
+## Store teksturer og relieff på Middels og Høy, de små på Lav. Lagene er globale, så kopier av materialene følger med.
+func _flater() -> void:
+	var hi := Settings.q() > 0
+	if _hi == int(hi): return
+	_hi = int(hi)
+	_lag = [load("res://assets/textures/flater%s.webp" % ("" if hi else "_lav")), load("res://assets/textures/relieff%s.webp" % ("" if hi else "_lav"))]
+	RenderingServer.global_shader_parameter_set("flater", _lag[0])
+	RenderingServer.global_shader_parameter_set("relieff", _lag[1])
+	RenderingServer.global_shader_parameter_set("detalj", 1.0 if hi else 0.0)
 
 ## Været styrer bare «plant» og «body». De to variantene følger etter.
 func _process(_d: float) -> void:

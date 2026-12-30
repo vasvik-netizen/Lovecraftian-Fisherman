@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 rm -rf build; mkdir -p build/linux build/pi build/windows; touch build/.gdignore
+python3 tools/teksturer/merk.py   # nye modeller får teksturkoordinater og materiale
 godot --headless --import >/dev/null 2>&1
 godot --headless --path . res://tools/bake_terrain.tscn 2>&1 | grep terreng
 for p in "PC Linux" "Raspberry Pi" "Windows"; do godot --headless --export-release "$p" 2>&1 | grep -E 'ERROR|WARNING' || true; done

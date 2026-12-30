@@ -19,6 +19,7 @@ void vertex() {
 void fragment() {
 	vec4 a = texture(malt, vec2(wp.x + wp.z, wp.y * 1.6) * 0.33);
 	brush = a.r * 1.6 - 0.8;
+	glans = 0.0;
 	vec3 c = dusk(COLOR.rgb);
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
 	// Høstfarger: rust, oker og mosebrunt i flekker, som i Dredge.

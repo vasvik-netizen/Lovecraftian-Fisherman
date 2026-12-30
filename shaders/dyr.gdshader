@@ -59,6 +59,7 @@ void fragment() {
 	vec3 c = COLOR.rgb;
 	vec4 a = texture(malt, plane_uv(lp, normalize(ln)) * 0.9 + who);
 	brush = a.r + a.a - 1.0;
+	glans = 0.0;
 	if (kind == 4 && up > 0.75 && up < 1.46 && c.r < 0.10) c = mix(c, vec3(0.09, 0.035, 0.028), step(0.6, who) * 0.8);
 	c = dusk(c) * 1.45 * (0.78 + 0.44 * who);
 	c *= 0.80 + 0.28 * step(0.42, a.r) + 0.20 * step(0.66, a.r);

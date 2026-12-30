@@ -17,5 +17,6 @@ void vertex() {
 void fragment() {
 	vec4 a = texture(malt, plane_uv(lp, normalize(ln)) * 1.7);
 	brush = a.r + a.a - 1.0;
+	glans = 0.0;
 	ALBEDO = dusk(COLOR.rgb) * 1.5 * (0.85 + 0.3 * step(0.5, a.r));
 }

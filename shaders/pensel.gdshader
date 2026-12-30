@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Penselfilter over hele 3D-bildet (Kuwahara): glatter innenfor hver flate, men holder kantene skarpe.
 // Bare for kvalitet Middels og Høy. Ligger under menyene, så tekst aldri blir berørt.
 uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_nearest;
-uniform int radius = 3;
+uniform int radius = 2;
 void fragment() {
 	vec2 px = SCREEN_PIXEL_SIZE;
 	vec3 best = vec3(0.0);
@@ -24,7 +24,7 @@ void fragment() {
 		float e = v.r + v.g + v.b;
 		if (e < low) { low = e; best = m; }
 	}
-	vec3 c = mix(best, texture(screen, SCREEN_UV).rgb, 0.18);
+	vec3 c = mix(best, texture(screen, SCREEN_UV).rgb, 0.40);
 	// Delt toning: blåsvarte skygger, okergule lys.
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
 	c *= mix(vec3(0.90, 0.98, 1.10), vec3(1.05, 1.0, 0.92), smoothstep(0.05, 0.6, l));

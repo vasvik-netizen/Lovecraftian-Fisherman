@@ -1,6 +1,28 @@
 // Felles malerstil: penselstrøk, lys i trinn med oppflisset kant, varm lysside og kald skygge.
 uniform sampler2D malt : repeat_enable, filter_linear_mipmap;
 varying float brush;   // strøkverdien i punktet, -1 til 1, brukes av lyset
+varying float glans;   // blankt metall, vått skinn og våt stein. 0 er helt matt
+// Teksturlagene fra tools/teksturer: ett lag per materiale. Models bytter til de store på Middels og Høy.
+global uniform sampler2DArray flater : repeat_enable, filter_linear_mipmap_anisotropic;
+global uniform sampler2DArray relieff : repeat_enable, filter_linear_mipmap;
+global uniform float detalj;   // 0 på Lav: ingen relieff, så Raspberry Pi slipper ett oppslag
+
+// Fargen til ei flate: t.rgb er lys/mørk rundt 0,5, eller en egen farge (rust, mose, bart tre) der t.a er 1.
+vec3 flate(vec3 c, vec4 t) {
+	vec3 o = t.rgb * t.rgb * (0.50 + 0.40 * t.rgb);
+	o = mix(vec3(dot(o, vec3(0.3, 0.59, 0.11))), o, 0.78);
+	return mix(c * pow(t.rgb * 2.0, vec3(1.55)), o, t.a * 0.92);
+}
+// Vipper normalen etter relieffet. Retningene finnes fra naboene på skjermen, så modellene trenger ikke tangenter.
+vec3 vipp(vec3 n, vec3 r, vec3 dp1, vec3 dp2, vec2 du1, vec2 du2, float k) {
+	vec3 a = cross(dp2, n);
+	vec3 b = cross(n, dp1);
+	vec3 tu = a * du1.x + b * du2.x;
+	vec3 tv = a * du1.y + b * du2.y;
+	float m = sign(dot(cross(dp1, dp2), n)) * inversesqrt(max(max(dot(tu, tu), dot(tv, tv)), 1e-14));
+	vec2 q = (r.xy * 2.0 - 1.0) * k * m;
+	return normalize(n + tu * q.x - tv * q.y);
+}
 
 // Flat koordinat på ei flate uansett hvilken vei den står. y er alltid opp på vegger, så renn går nedover.
 vec2 plane_uv(vec3 p, vec3 n) {
@@ -23,4 +45,8 @@ void light() {
 	float nl = dot(NORMAL, LIGHT);
 	float k = steps(nl + brush * 0.20) * step(-0.12, nl);
 	DIFFUSE_LIGHT += k * ATTENUATION * LIGHT_COLOR * 0.3183;
+	if (glans > 0.02) {
+		float h = max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0);
+		SPECULAR_LIGHT += smoothstep(0.35, 0.60, pow(h, 26.0)) * max(glans - 0.12, 0.0) * 0.045 * step(0.0, nl) * ATTENUATION * LIGHT_COLOR;
+	}
 }

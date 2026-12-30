@@ -17,4 +17,4 @@ func _ready() -> void:
 
 func _quality() -> void:
 	visible = Settings.q() > 0
-	(rect.material as ShaderMaterial).set_shader_parameter("radius", 3 if Settings.q() == 2 else 2)
+	(rect.material as ShaderMaterial).set_shader_parameter("radius", 2 if Settings.q() == 2 else 1)

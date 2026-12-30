@@ -1,0 +1,114 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Hei, hei. Tråkk bare på. Den flyter så lenge du ikke lurer på det."
+   ],
+   "choices": [
+    {
+     "text": "Hvordan bygger du uten å måle?",
+     "goto": "bygger"
+    },
+    {
+     "text": "Hva er kappa di laget av?",
+     "goto": "kappe"
+    },
+    {
+     "text": "Har du te?",
+     "if": {
+      "not_flag": "f_knut_te"
+     },
+     "do": [
+      {
+       "set": "f_knut_te"
+      },
+      {
+       "give": [
+        "tarete",
+        2
+       ]
+      }
+     ],
+     "goto": "te"
+    },
+    {
+     "text": "Hva er taremennene?",
+     "goto": "menn"
+    },
+    {
+     "text": "Så du Signe her?",
+     "goto": "signe"
+    },
+    {
+     "text": "Ha det, Knut.",
+     "goto": null
+    }
+   ]
+  },
+  "bygger": {
+   "text": [
+    "Jeg legger en stokk. Så legger jeg en til som liker den første. Når jeg har lyst på middag, er flåten ferdig.",
+    "Det kom en ingeniør en gang og regnet ut at den ikke kunne bære. Da sank den. Vi måtte be ham dra før vi fikk den opp igjen."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "kappe": {
+   "text": [
+    "Sukkertare. Den holder deg våt i regnet og tørr i sjøen. Man venner seg til det.",
+    "Og nedenfra ser man ut som bunn. Det er greit å se ut som noe det ikke er verdt å telle."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "te": {
+   "text": [
+    "Ta med. Den smaker som å bli tilgitt av en fjøs."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "menn": {
+   "text": [
+    "Pynt.",
+    "Han klør seg lenge i skjegget.",
+    "«Vi setter dem ut når noen er borte. Da er det alltid noen hjemme, hvis det skulle komme en og se etter.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "Hun hjalp meg med en fortøyning. Fin knute. Den sitter ennå.",
+    "Hun lo så høyt at terna lettet. Det har jeg ikke hørt fra noen som måler, verken før eller siden."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

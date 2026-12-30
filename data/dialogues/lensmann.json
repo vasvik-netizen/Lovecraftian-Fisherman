@@ -1,0 +1,175 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest": [
+     "m12",
+     "s1"
+    ]
+   },
+   "node": "savnet"
+  },
+  {
+   "if": {
+    "quest": [
+     "m12",
+     "s2"
+    ]
+   },
+   "node": "savnet"
+  },
+  {
+   "if": {
+    "flag": "nils_feil"
+   },
+   "node": "gutten"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Aune. Lensmann. Er det en anmeldelse, så ta den muntlig. Papiret blir vått."
+   ],
+   "choices": [
+    {
+     "text": "Hva står i boka di?",
+     "goto": "boka"
+    },
+    {
+     "text": "Hvor mange er savnet her?",
+     "goto": "savnede"
+    },
+    {
+     "text": "Har du sett søsteren min?",
+     "goto": "signe"
+    },
+    {
+     "text": "Mannen med de pene skoene, hva vet du om ham?",
+     "if": [
+      {
+       "quest_done": "m02"
+      },
+      {
+       "quest_not": "m17"
+      }
+     ],
+     "goto": "agent"
+    },
+    {
+     "text": "Det står en våt mann ved kaia om natta.",
+     "if": {
+      "flag": "f_vaat_sett"
+     },
+     "goto": "vaat"
+    },
+    {
+     "text": "God vakt.",
+     "goto": null
+    }
+   ]
+  },
+  "boka": {
+   "text": [
+    "Ingenting. Det er med vilje.",
+    "Den forrige lensmannen skrev alt ned. Klokkeslett, høyde, hvilken veg de gikk. Han oppklarte hver eneste sak. Folk kom hjem i ukevis.",
+    "Etterpå ba kona hans meg om å brenne arkivet. Jeg brant det. Jeg beholdt boka, for den er god å holde i."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "savnede": {
+   "text": [
+    "Noen.",
+    "Du ville ha et tall. Det ville han fra Bergen også. Han fikk «noen», han skrev «ca. 30», og neste morgen lå det ei lue til på kaia."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "En gang. Høsten 1911. Hun spurte om det var ulovlig å melde seg selv savnet på forhånd.",
+    "Jeg sa at jeg ikke fant noe om det. Jeg har lett siden."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "agent": {
+   "text": [
+    "Han har alle papirer i orden. Det er det jeg har på ham.",
+    "Folk har ikke alle papirer i orden. Jeg mangler selv fødselsattest."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vaat": {
+   "text": [
+    "Han, ja. Jeg har spurt om navn og adresse. Han svarte «her» på begge.",
+    "Det er ikke forbudt å stå på ei kai. Bare ikke svar ham når han spør om det er djupt. Gi ham noe varmt og se en annen veg."
+   ],
+   "do": [
+    {
+     "set": "f_vaat_raad"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "savnet": {
+   "text": [
+    "Jeg har gått hver sti på holmen med lykt. Gutten er ikke på land.",
+    "Alle spør om jeg har en beskrivelse. Jeg har det. Magda ga meg den. Jeg spiste den opp."
+   ],
+   "choices": [
+    {
+     "text": "Spiste?",
+     "goto": "spiste"
+    },
+    {
+     "text": "Jeg finner ham.",
+     "goto": null
+    }
+   ]
+  },
+  "spiste": {
+   "text": [
+    "Hvis noen skulle finne den, mener jeg. Noen andre enn meg.",
+    "Finn ham sånn som han er. Ikke sånn som hun husker ham."
+   ]
+  },
+  "gutten": {
+   "text": [
+    "Nils er kommet hjem, sier du. Fint. Saken er lukket.",
+    "Han hilste på meg i dag. Han sa «god dag, lensmann Aune, 104 kilo». Det stemmer. Jeg har ikke fortalt det til noen."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

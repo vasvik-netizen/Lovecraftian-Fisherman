@@ -174,7 +174,12 @@ func _harbor(h: Dictionary) -> void:
 		if npc.get("harbor", "") != h.id: continue
 		var np: Vector3
 		var face: Vector3
-		if npc.get("building") != null and int(npc.building) < doors.size():
+		if npc.has("at"):
+			# Fast plass: [x langs land, z mot sjøen, vending], eller ["kai", meter fra enden, vending]. 0 grader ser mot sjøen.
+			var sp: Array = npc.at
+			np = tip - o3 * float(sp[1]) - side * 1.15 if sp[0] is String else Landmarks.at(c, o3, sp[0], sp[1])
+			face = o3.rotated(Vector3.UP, deg_to_rad(float(sp[2])))
+		elif npc.get("building") != null and int(npc.building) < doors.size():
 			var dr: Dictionary = doors[int(npc.building)]
 			var cnt: int = used.get(int(npc.building), 0)
 			used[int(npc.building)] = cnt + 1
@@ -184,7 +189,7 @@ func _harbor(h: Dictionary) -> void:
 			np = c + side * (5.0 - loose * 9.0) + o3 * (6.0 + loose * 2.0)
 			face = -o3 if loose % 2 else side
 			loose += 1
-		np.y = Terrain.height(np.x, np.z)
+		np.y = 1.2 if npc.get("at", [0])[0] is String else Terrain.height(np.x, np.z)
 		world.add_npc(npc, np, atan2(-face.x, -face.z), near)
 	var where := {"market": ["shop", 0], "store": ["shop", 0], "shipyard": ["boathouse", 1], "bed": ["tavern", -1]}
 	var stack := {}

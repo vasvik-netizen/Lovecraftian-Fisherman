@@ -1,0 +1,172 @@
+{
+ "start": [
+  {
+   "if": {
+    "flag": "f_birger_kaffe",
+    "time": "natt"
+   },
+   "node": "natt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Hei der! Kom nærmere. Nei, på den andre sida. Det øyet er bare til pynt."
+   ],
+   "choices": [
+    {
+     "text": "Hva skjedde med beinet?",
+     "goto": "beinet"
+    },
+    {
+     "text": "Og hånda?",
+     "if": {
+      "flag": "f_birger_bein"
+     },
+     "goto": "haanda"
+    },
+    {
+     "text": "Hvor er det fisk i dag?",
+     "goto": "fisk"
+    },
+    {
+     "text": "Du ser kald ut. Ta en kaffe.",
+     "if": [
+      {
+       "has": [
+        "kaffe",
+        1
+       ]
+      },
+      {
+       "not_flag": "f_birger_kaffe"
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "kaffe",
+        1
+       ]
+      },
+      {
+       "set": "f_birger_kaffe"
+      },
+      {
+       "give": [
+        "tinnknapp",
+        1
+       ]
+      },
+      {
+       "sanity": 4
+      }
+     ],
+     "goto": "kaffe"
+    },
+    {
+     "text": "Ha det, Birger.",
+     "goto": null
+    }
+   ]
+  },
+  "beinet": {
+   "text": [
+    "Håkjerring! Nei, vent. I går var det en vinsj. Hva sa jeg til deg sist?",
+    "Jeg passer på å fortelle det forskjellig. Beinet mitt ligger der ute, skjønner du. Det er noen som gjerne vil vite hvem det passer til."
+   ],
+   "do": [
+    {
+     "set": "f_birger_bein"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "haanda": {
+   "text": [
+    "Den ga jeg bort. Det er sant, det der. Ikke skriv det ned.",
+    "Et menneske nede i vannet strakte opp ei hånd, og jeg tok den. Den holdt fast i ei hånd. Den ville ikke ha resten."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fisk": {
+   "text": [
+    "Der måkene krangler. Der de sitter stille på rekke og ser samme veg, der skal du ikke være.",
+    "Og får du to som er helt like, så kast den ene. Ikke den du tror."
+   ],
+   "choices": [
+    {
+     "text": "Hvilken da?",
+     "goto": "hvilken"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hvilken": {
+   "text": [
+    "Den som ser på deg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "kaffe": {
+   "text": [
+    "Åh. Varm. Se her, ta denne knappen. Den satt på jakka til han som holdt i hånda mi.",
+    "Jeg har spart på den i tilfelle han kommer og spør. Nå kan han spørre deg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "natt": {
+   "text": [
+    "Hysj. Hør på planken der ute. Tre skritt og et dunk.",
+    "Det er min gange, det. Jeg sitter jo her."
+   ],
+   "choices": [
+    {
+     "text": "Skal vi gå inn?",
+     "goto": "inn"
+    },
+    {
+     "text": "Jeg hører ingenting.",
+     "goto": null
+    }
+   ]
+  },
+  "inn": {
+   "text": [
+    "Nei da. Den går aldri lenger enn til enden av kaia. Den har bare det ene beinet å øve med."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Rask heter jeg, og rask er jeg. Er du fra tollen? Nei. Tollen har bedre støvler."
+   ],
+   "choices": [
+    {
+     "text": "Hva har du å selge?",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Hvor kommer varene fra?",
+     "goto": "varer"
+    },
+    {
+     "text": "Hvordan seiler du her om natta?",
+     "goto": "natta"
+    },
+    {
+     "text": "Er kista på Vardholmen din?",
+     "if": {
+      "visited": "jarnkista"
+     },
+     "goto": "kista"
+    },
+    {
+     "text": "Hvorfor holder du til hos Krogh?",
+     "goto": "krogh"
+    },
+    {
+     "text": "Vi har ikke snakket sammen.",
+     "goto": "ikke"
+    }
+   ]
+  },
+  "varer": {
+   "text": [
+    "Holland, Skottland, og et sted som ikke er noe av delene.",
+    "Der betaler de godt for vanlige ting. En kam. Ei brukt skje. De vil bare vite hvordan man bruker dem."
+   ],
+   "choices": [
+    {
+     "text": "Hvem er «de»?",
+     "goto": "de"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "de": {
+   "text": [
+    "Pene folk. Våte ermer. Jeg spør ikke, og jeg snur meg ikke når jeg ror derfra."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "natta": {
+   "text": [
+    "Uten lys, uten lodd og med ei flaske under tofta. Den er ikke til meg.",
+    "Når båten stanser og det ikke er vind, heller jeg en skvett over ripa og sier «skål, gamle ven». Så slipper den. Den har aldri prøvd å drikke igjen. Det er mer enn jeg kan si om Krogh."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "kista": {
+   "text": [
+    "Kiste? Hvilken kiste? Var det noe igjen i den?",
+    "Magda tar halvparten, Halvard ser en annen veg, og fyret blinker akkurat når det skal. Det kaller jeg et samfunn."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "krogh": {
+   "text": [
+    "Han snakker så mye at ingen legger merke til meg. Og vraket hans står på høykant, så ingen vet hvilken dør som er ut."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ikke": {
+   "text": [
+    "Hvem?"
+   ],
+   "do": [
+    {
+     "sanity": 1
+    }
+   ]
+  }
+ }
+}

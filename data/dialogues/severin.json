@@ -1,0 +1,128 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_active": "m19"
+   },
+   "node": "slutt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Vent. Ikke si noe. Ulljakke, tjære, dårlig søvn. Du må være Aarvik."
+   ],
+   "choices": [
+    {
+     "text": "Hvordan tegner du når du ikke ser?",
+     "goto": "tegner"
+    },
+    {
+     "text": "Hvorfor er du strøket av lista?",
+     "goto": "lista"
+    },
+    {
+     "text": "Er det du som har støpt kartet i bly?",
+     "goto": "bly"
+    },
+    {
+     "text": "Kan jeg kjenne på det?",
+     "if": {
+      "not_flag": "f_severin"
+     },
+     "do": [
+      {
+       "set": "f_severin"
+      },
+      {
+       "give": [
+        "dypblyet",
+        1
+       ]
+      },
+      {
+       "sanity": -3
+      }
+     ],
+     "goto": "kjenne"
+    },
+    {
+     "text": "Ha det, Lie.",
+     "goto": null
+    }
+   ]
+  },
+  "tegner": {
+   "text": [
+    "Med fingrene. Bly er mykt og husker godt. Litt for godt.",
+    "Jeg var ikke blind da jeg begynte. Jeg så på det ferdige kartet i en hel natt. Om morgenen var det mørkt, og kartet hadde fått to små groper som ikke var der før."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lista": {
+   "text": [
+    "Kapteinen sier at de er to her, og så numrene. Jeg har spist middag med ham hver søndag i elleve år.",
+    "Han strøk meg da jeg sluttet å se. Det var kanskje det snilleste han har gjort. Den kan ikke finne meg nå. Det kan ikke han heller, og det er litt ensomt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "bly": {
+   "text": [
+    "Ja. Hver stein. Jeg er stolt av det, og jeg skulle ønske at jeg hadde blitt baker."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "kjenne": {
+   "text": [
+    "Gi meg fingeren. Der er Vardholmen. Der er Halvards trapp, og der er du.",
+    "Under fingertuppen din er det en liten klump. Den er varm, og den flytter seg når du puster.",
+    "«Ta denne biten. Den falt av i natt. Jeg vet ikke hvor den hører hjemme, og det har aldri skjedd før.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "slutt": {
+   "text": [
+    "Blyet er blitt varmt i dag. Hele kartet. Det bøyer seg på midten, som når noen reiser seg opp under et teppe.",
+    "Hva du enn gjør der ute, så gjør det litt unøyaktig. For min skyld."
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal prøve.",
+     "do": [
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

@@ -42,7 +42,7 @@ func talk(n: Dictionary) -> void:
 	if _back == "": _back = mode
 	mode = "talk"
 	speaker = n
-	var head: Vector3 = n.pos + Vector3(0, 1.0 if n.d.model == "child" else 1.42, 0)
+	var head: Vector3 = n.pos + Vector3(0, _head_y(n.node), 0)
 	var v = walker.global_position - n.pos
 	v.y = 0.0
 	v = v.normalized() if v.length() > 0.1 else Vector3.FORWARD
@@ -54,10 +54,18 @@ func talk(n: Dictionary) -> void:
 	if hit: want = head + (hit.position - head) * 0.85
 	want.y = maxf(want.y, Terrain.height(want.x, want.z) + 0.5)
 	global_position = want
-	look_at(head + Vector3(0, -0.24, 0) + (want - head).normalized().cross(Vector3.UP) * 0.0, Vector3.UP)
+	look_at(head + Vector3(0, -0.24, 0), Vector3.UP)
+	# Portrettet viser den som snakker. Da skal ikke figuren stå bak som en dobbeltgjenger.
+	if Portrait.has(n.d): n.node.visible = false
+
+func _head_y(n: Node3D) -> float:
+	var h: Node3D = n.find_child("Head", true, false)
+	return h.position.y + 0.05 if h else 1.42
 
 func end_talk() -> void:
-	if _back != "": mode = _back
+	if _back != "":
+		mode = _back
+		if speaker.has("d"): speaker.node.visible = Game.check(speaker.d.get("if"))
 	_back = ""
 
 func toggle() -> void:

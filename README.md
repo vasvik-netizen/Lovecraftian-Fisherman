@@ -14,6 +14,12 @@
 `godot --path . --fixed-fps 60 -- --windowed --run=<scenario.txt> --out=<mappe>`
 Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenarier/`: `start.txt` spiller første oppdrag, `innhold.txt` går gjennom alle samtaler, steder, stier, monstre og skjermbilder.
 
+## Folk og portretter
+- `tools/folk/navn.py` beskriver hver person fra hode til støvler. Samme form gir både spillmodellen (`assets/models/npc_<id>.glb`) og det malte portrettet (`assets/portretter/<id>.webp`).
+- `python3 tools/folk/lag.py modell <id>`, `... portrett <id>` og til slutt `... pakk`. `sdf.py` er formene, `kropp.py` hoder, hender og klær, `mal.py` penselstrøkene.
+- `npcs.json`: `model` er `npc_<id>`, uten `tint`. `at: [x, z, vending]` gir fast plass i ei havn, og `at: ["kai", meter fra enden, vending]` plass på kaia. `still: true` er for folk som ikke rører hodet. `twin_model` er modellen til den andre i et par.
+- `Portrait` (`scripts/ui/portrait.gd`) viser portrettet. `oyne.json` sier hvor øynene er, så de kan bli borte når forstanden svikter.
+
 ## Arbeid på sjøen
 - Redskap, oppgraderinger, notater, sted og oppdrag ligger samlet i `data/sjo.json` og legges til de andre listene av `Data`.
 - `scripts/ui/`: `Hauling` (trekke teine), `TrawlPanel`, `Salvage` (skrape vrak), `SeaUI` (vinduene).

@@ -200,6 +200,8 @@ func read(ttl: String, paras: Array, cb := Callable(), author := "") -> void:
 	Sfx.play("page")
 	open(sh)
 
+const TALK_W := 940.0
+
 # --- Samtaler -------------------------------------------------------------------
 func talk(did: String, npc: Dictionary) -> void:
 	var dlg := Data.dialogue(did)
@@ -213,16 +215,28 @@ func talk(did: String, npc: Dictionary) -> void:
 	var sh := Control.new()
 	sh.set_meta("locked", true)
 	sh.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var back := ColorRect.new()
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bm := ShaderMaterial.new()
+	bm.shader = load("res://shaders/samtale.gdshader")
+	bm.set_shader_parameter("noise", Models.noise)
+	back.material = bm
+	sh.add_child(back)
+	var pic := Portrait.new()
+	sh.add_child(pic)
+	sh.set_meta("pic", pic)
 	var p := PanelContainer.new()
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	p.custom_minimum_size.x = 1280
+	p.custom_minimum_size.x = TALK_W
 	var col := VBoxContainer.new()
-	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_bottom = -44
+	col.position = Vector2(1920 - TALK_W - 70, 0)
+	col.size = Vector2(TALK_W, 1080 - 64)
 	col.alignment = BoxContainer.ALIGNMENT_END
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sh.add_child(col)
 	col.add_child(p)
+	sh.modulate.a = 0.0
+	sh.create_tween().tween_property(sh, "modulate:a", 1.0, 0.25)
 	open(sh)
 	Sfx.play("ui_open")
 	_node(dlg, node, npc, sh, p)
@@ -244,18 +258,21 @@ func _page(dlg: Dictionary, n: Dictionary, texts: Array, i: int, who: Dictionary
 	for c in p.get_children():
 		p.remove_child(c)
 		c.queue_free()
+	var pic: Portrait = sh.get_meta("pic")
+	pic.show_who(who)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	p.add_child(v)
 	if not who.is_empty():
 		var h := HBoxContainer.new()
-		h.add_child(Style.label(who.name, 38, Style.BONE, Style.caps))
+		h.add_child(Style.label(who.name, 42, Style.BONE, Style.caps))
 		var tt := Style.label(who.get("title", ""), 23, Style.DIM, Style.ital)
 		tt.size_flags_vertical = Control.SIZE_SHRINK_END
 		h.add_child(tt)
 		v.add_child(h)
+		v.add_child(HSeparator.new())
 	var l := Style.para(texts[i], 30, Style.BONE if not who.is_empty() else Color("b9c7c0"), null if not who.is_empty() else Style.ital)
-	l.custom_minimum_size.x = 1230
+	l.custom_minimum_size.x = TALK_W - 50
 	v.add_child(l)
 	l.visible_ratio = 0.0
 	var tw := l.create_tween()
@@ -280,7 +297,7 @@ func _page(dlg: Dictionary, n: Dictionary, texts: Array, i: int, who: Dictionary
 				l.visible_ratio = 1.0
 			else: o[1].call(), 27)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size.x = 1230
+		b.custom_minimum_size.x = TALK_W - 50
 		v.add_child(b)
 		if first == null: first = b
 	first.grab_focus.call_deferred()

@@ -1,0 +1,149 @@
+{
+ "start": [
+  {
+   "if": {
+    "flag": "f_vaat_sett"
+   },
+   "node": "igjen"
+  },
+  {
+   "node": "forste"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Ytterst på kaia står det en mann. Det drypper av ham, men planken under ham er tørr.",
+    "«Er det djupt her?»"
+   ],
+   "do": [
+    {
+     "set": "f_vaat_sett"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Si at det er nok.",
+     "do": [
+      {
+       "sanity": 3
+      }
+     ],
+     "goto": "nok"
+    },
+    {
+     "text": "Si et tall.",
+     "do": [
+      {
+       "sanity": -10
+      }
+     ],
+     "goto": "tall"
+    },
+    {
+     "text": "Gi ham kokekaffe.",
+     "if": {
+      "has": [
+       "kaffe",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "kaffe",
+        1
+       ]
+      }
+     ],
+     "goto": "kaffe"
+    },
+    {
+     "text": "Gå baklengs mot land.",
+     "do": [
+      {
+       "sanity": -2
+      }
+     ],
+     "goto": null
+    }
+   ]
+  },
+  "igjen": {
+   "text": [
+    "Han har stått der siden sist. Hatten er like våt.",
+    "«Er det djupt her?»"
+   ],
+   "choices": [
+    {
+     "text": "Si at det er nok.",
+     "goto": "nok"
+    },
+    {
+     "text": "Si et tall.",
+     "do": [
+      {
+       "sanity": -10
+      }
+     ],
+     "goto": "tall"
+    },
+    {
+     "text": "Gi ham kokekaffe.",
+     "if": {
+      "has": [
+       "kaffe",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "kaffe",
+        1
+       ]
+      }
+     ],
+     "goto": "kaffe"
+    },
+    {
+     "text": "Gå.",
+     "goto": null
+    }
+   ]
+  },
+  "nok": {
+   "text": [
+    "«Nok,» sier han. Han smaker på ordet. Han virker nesten lettet.",
+    "«De andre sa det samme.»"
+   ]
+  },
+  "tall": {
+   "text": [
+    "Han nikker og flytter munnen etter tallet, uten lyd, flere ganger.",
+    "Under kaia svarer noe med det samme tallet. Så med ett høyere."
+   ]
+  },
+  "kaffe": {
+   "text": [
+    "Han holder koppen med begge hender. Det slutter å dryppe.",
+    "«Var den alltid så varm?» spør han. «Det hadde ingen skrevet opp.»",
+    "Neste gang du ser etter, står koppen igjen på kaikanten, tom og skylt."
+   ],
+   "do": [
+    {
+     "set": "f_vaat_borte"
+    },
+    {
+     "sanity": 10
+    },
+    {
+     "give": [
+      "lommeur",
+      1
+     ]
+    }
+   ]
+  }
+ }
+}

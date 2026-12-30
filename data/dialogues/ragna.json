@@ -1,0 +1,119 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Slettvoll. Jeg skjøt hval til det ikke var mer hval. Hva skjøt du?"
+   ],
+   "choices": [
+    {
+     "text": "Hva jakter du på nå?",
+     "goto": "naa"
+    },
+    {
+     "text": "Hva er det med folkene på fabrikken?",
+     "goto": "fabrikk"
+    },
+    {
+     "text": "Kan man skade det som er der ute?",
+     "goto": "skade"
+    },
+    {
+     "text": "Hvordan fikk du arrene?",
+     "goto": "arr"
+    },
+    {
+     "text": "Jeg har fanget ei håkjerring.",
+     "if": [
+      {
+       "caught": "haakjerring"
+      },
+      {
+       "not_flag": "f_ragna_hai"
+      }
+     ],
+     "do": [
+      {
+       "set": "f_ragna_hai"
+      },
+      {
+       "give": [
+        "hvalbein",
+        2
+       ]
+      }
+     ],
+     "goto": "haakjerring"
+    },
+    {
+     "text": "Ha det.",
+     "goto": null
+    }
+   ]
+  },
+  "naa": {
+   "text": [
+    "Ingenting. Jeg står her med harpunen fordi folk blir rolige av det.",
+    "Selv blir jeg rolig av at linja sitter fast i kaia, og ikke i meg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fabrikk": {
+   "text": [
+    "Jeg seilte med to av dem på «Solglimt». Isak og en til. Isak skyldte meg elleve kroner.",
+    "Nå går han forbi meg hver morgen, og jeg spurte om pengene. Han betalte. Isak ville aldri ha betalt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "skade": {
+   "text": [
+    "Alt kan skades. Det er ikke det det kommer an på.",
+    "Jeg satte jern i noe vest for Hvalgrava i 1922. Det gikk rett inn, som i smør, og så begynte det å dra. Ikke bort. Det dro meg inntil seg. Det trodde jeg ville ha tak i det.",
+    "Jeg kappet lina. Jeg har dårlig samvittighet for det ennå. Er ikke det merkelig?"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "arr": {
+   "text": [
+    "Lina røk. To ganger. Ansiktet mitt er det eneste stedet på denne øya der noe ikke er symmetrisk, og jeg har tenkt å beholde det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "haakjerring": {
+   "text": [
+    "Alene? I den båten?",
+    "Ta disse. Bein fra den siste jeg tok. Jeg har ikke fått meg til å selge dem."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

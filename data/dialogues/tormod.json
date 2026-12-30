@@ -1,0 +1,151 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "s11"
+   },
+   "node": "fylt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Mannen er så stor at han må bøye seg for å se under sin egen hatt.",
+    "«Mm,» sier han. «Skal du ha ei grav?»"
+   ],
+   "choices": [
+    {
+     "text": "Hvorfor er gravene så korte?",
+     "goto": "korte"
+    },
+    {
+     "text": "Hvem grov den lange?",
+     "if": {
+      "visited": "lang_grav"
+     },
+     "goto": "lang"
+    },
+    {
+     "text": "Er det tungt arbeid?",
+     "goto": "tungt"
+    },
+    {
+     "text": "Hva heter jentene i kirkegården?",
+     "goto": "blomst"
+    },
+    {
+     "text": "Ikke i dag.",
+     "goto": null
+    }
+   ]
+  },
+  "korte": {
+   "text": [
+    "Havet gir tilbake støvler. Og litt til. Jeg graver etter det som er. Det er dumt å grave for mye.",
+    "Mor sa alltid det. Grav ikke mer hull enn du har noe å legge i."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lang": {
+   "text": [
+    "Jeg. I tre netter. Presten holdt lykta.",
+    "Da jeg kom opp og så på den, var den elleve meter. Jeg hadde bare gravd ti. Jeg er ikke flink med tall, men jeg er flink med hull."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tungt": {
+   "text": [
+    "Nei. Jord er snill. Den vil fylle hullet igjen med en gang. Det er vannet som ikke vil."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "blomst": {
+   "text": [
+    "Lyng. Røsslyng, klokkelyng. Jeg kaller den ene Ingrid. Du må ikke si det til noen."
+   ],
+   "choices": [
+    {
+     "text": "Jeg lover.",
+     "if": {
+      "not_flag": "f_tormod"
+     },
+     "do": [
+      {
+       "set": "f_tormod"
+      },
+      {
+       "give": [
+        "lefse",
+        1
+       ]
+      },
+      {
+       "sanity": 3
+      }
+     ],
+     "goto": "lover"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lover": {
+   "text": [
+    "Han ser på deg lenge. Så tar han ei lefse ut av hatten og gir deg halvparten. Det er den største halvparten."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fylt": {
+   "text": [
+    "Den er full nå, den lange. Den passet. Jeg burde være glad for det.",
+    "Om natta er det som om noen snur seg der nede. Veldig forsiktig, så de ikke skal vekke meg."
+   ],
+   "choices": [
+    {
+     "text": "Går det bra, Tormod?",
+     "goto": "bra"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "bra": {
+   "text": [
+    "Ja da. Jeg synger litt for den. Da ligger den stille. Den er nok bare ikke vant til å ha sengetid."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

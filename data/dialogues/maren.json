@@ -1,0 +1,163 @@
+{
+ "start": [
+  {
+   "if": [
+    {
+     "quest_done": "m13"
+    },
+    {
+     "not_flag": "f_maren_nils"
+    }
+   ],
+   "node": "nils"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Se! Denne heter Odd. Han går sidelengs fordi han er sjenert."
+   ],
+   "choices": [
+    {
+     "text": "Hvor gammel er du?",
+     "goto": "gammel"
+    },
+    {
+     "text": "Hei, Odd.",
+     "if": {
+      "not_flag": "f_odd"
+     },
+     "do": [
+      {
+       "set": "f_odd"
+      },
+      {
+       "sanity": 6
+      }
+     ],
+     "goto": "odd"
+    },
+    {
+     "text": "Hvem leker du med her?",
+     "goto": "leker"
+    },
+    {
+     "text": "Hvem har laget krona di?",
+     "goto": "krone"
+    },
+    {
+     "text": "Ha det, dere to.",
+     "goto": null
+    }
+   ]
+  },
+  "gammel": {
+   "text": [
+    "Større enn i fjor og mindre enn Knut.",
+    "Du spør rart. Er du fra land?"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "odd": {
+   "text": [
+    "Krabba løfter ei klo. Det kan være en hilsen.",
+    "«Han liker deg! Han liker nesten ingen. Han likte ikke den andre som så ut som deg.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvilken andre?",
+     "goto": "andre"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "andre": {
+   "text": [
+    "Den i den grønne båten. Den vinket, men den gjorde det med feil hånd først."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "leker": {
+   "text": [
+    "Gjemsel. Med den under flåten. Den er kjempeflink til å lete, men den finner oss aldri, for vi sier ikke hvor mange vi er.",
+    "Den blir lei seg da. Så synger Sanna for den, og så går det over."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "krone": {
+   "text": [
+    "Jeg. Den er av tang. Når den tørker, må jeg være vanlig igjen."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nils": {
+   "text": [
+    "Er det sant at det var to Nils på skjæret? Og du måtte velge?",
+    "Jeg ville ha tatt med begge. Så kunne de ha lekt sammen."
+   ],
+   "do": [
+    {
+     "set": "f_maren_nils"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Det var ikke plass i båten.",
+     "goto": "plass"
+    },
+    {
+     "text": "Den ene var ikke Nils.",
+     "goto": "ikke"
+    }
+   ]
+  },
+  "plass": {
+   "text": [
+    "Det er det voksne alltid sier."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ikke": {
+   "text": [
+    "Nei. Men den ville jo så gjerne."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

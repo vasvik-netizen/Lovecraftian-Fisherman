@@ -5,8 +5,7 @@
   "title": "Landhandler",
   "harbor": "vardhamna",
   "building": 0,
-  "model": "woman_b",
-  "tint": "#7a3b2e",
+  "model": "npc_magda",
   "dialogue": "magda"
  },
  {
@@ -15,8 +14,7 @@
   "title": "Båtbygger",
   "harbor": "vardhamna",
   "building": 1,
-  "model": "man_b",
-  "tint": "#4f5b45",
+  "model": "npc_jorn",
   "dialogue": "jorn"
  },
  {
@@ -25,8 +23,7 @@
   "title": "Postfører",
   "harbor": "vardhamna",
   "building": 3,
-  "model": "woman_a",
-  "tint": "#2f4a66",
+  "model": "npc_ellen",
   "dialogue": "ellen"
  },
  {
@@ -35,8 +32,7 @@
   "title": "Magdas barnebarn",
   "harbor": "vardhamna",
   "building": null,
-  "model": "child",
-  "tint": "#b5893c",
+  "model": "npc_nils",
   "dialogue": "nils",
   "if": {
    "any": [
@@ -53,8 +49,7 @@
   "id": "halvard",
   "name": "Halvard Brekke",
   "title": "Fyrvokter",
-  "model": "elder",
-  "tint": "#3a4450",
+  "model": "npc_halvard",
   "dialogue": "halvard",
   "island": "vardholmen",
   "angle": 330,
@@ -66,8 +61,7 @@
   "title": "Distriktslege",
   "harbor": "skjelvika",
   "building": 1,
-  "model": "woman_a",
-  "tint": "#8a8f8c",
+  "model": "npc_alma",
   "dialogue": "alma"
  },
  {
@@ -76,8 +70,7 @@
   "title": "Enke, inntil nylig",
   "harbor": "skjelvika",
   "building": 2,
-  "model": "woman_b",
-  "tint": "#a08a4a",
+  "model": "npc_berit",
   "dialogue": "berit"
  },
  {
@@ -86,12 +79,12 @@
   "title": "Kom igjen",
   "harbor": "skjelvika",
   "building": 4,
-  "model": "man_a",
-  "tint": "#5f6b6e",
+  "model": "npc_anton",
   "dialogue": "anton",
   "if": {
    "not_flag": "anton_borte"
-  }
+  },
+  "still": true
  },
  {
   "id": "rustad",
@@ -99,8 +92,7 @@
   "title": "Rustad Canning",
   "harbor": "skjelvika",
   "building": 0,
-  "model": "man_b",
-  "tint": "#4a3f36",
+  "model": "npc_rustad",
   "dialogue": "rustad"
  },
  {
@@ -109,8 +101,7 @@
   "title": "Sokneprest",
   "harbor": "klokkarhamna",
   "building": 0,
-  "model": "priest",
-  "tint": "#1d1d22",
+  "model": "npc_elias",
   "dialogue": "elias"
  },
  {
@@ -119,8 +110,7 @@
   "title": "Klokker",
   "harbor": "klokkarhamna",
   "building": 1,
-  "model": "woman_b",
-  "tint": "#56634f",
+  "model": "npc_gudrun",
   "dialogue": "gudrun"
  },
  {
@@ -129,8 +119,7 @@
   "title": "Eldst på Taraværet",
   "harbor": "flatehamna",
   "building": 0,
-  "model": "elder_woman",
-  "tint": "#8c6a2f",
+  "model": "npc_aase",
   "dialogue": "aase"
  },
  {
@@ -139,8 +128,7 @@
   "title": "Dykker",
   "harbor": "flatehamna",
   "building": 1,
-  "model": "man_a",
-  "tint": "#3f6b5c",
+  "model": "npc_iver",
   "dialogue": "iver"
  },
  {
@@ -149,8 +137,7 @@
   "title": "Visesanger",
   "harbor": "flatehamna",
   "building": 3,
-  "model": "woman_a",
-  "tint": "#a4552f",
+  "model": "npc_sanna",
   "dialogue": "sanna"
  },
  {
@@ -159,20 +146,19 @@
   "title": "Vrakplukker",
   "harbor": "kroghs_vrak",
   "building": 0,
-  "model": "man_b",
-  "tint": "#6e4a30",
+  "model": "npc_krogh",
   "dialogue": "krogh"
  },
  {
   "id": "olsen",
   "name": "Telegrafist Olsen",
   "title": "På lufta siden 1911",
-  "model": "robed",
-  "tint": "#26343a",
+  "model": "npc_olsen",
   "dialogue": "olsen",
   "island": "villskjera",
   "angle": 300,
-  "dist": 0.6
+  "dist": 0.6,
+  "still": true
  },
  {
   "id": "falck",
@@ -180,8 +166,7 @@
   "title": "Dybdekompaniet",
   "harbor": "nullkaia",
   "building": 1,
-  "model": "man_a",
-  "tint": "#23303f",
+  "model": "npc_falck",
   "dialogue": "falck"
  },
  {
@@ -190,8 +175,7 @@
   "title": "Dybdekompaniet",
   "harbor": "nullkaia",
   "building": 0,
-  "model": "woman_a",
-  "tint": "#66727a",
+  "model": "npc_petra",
   "dialogue": "petra"
  },
  {
@@ -200,9 +184,9 @@
   "title": "Målemann",
   "harbor": "nullkaia",
   "building": null,
-  "model": "man_a",
-  "tint": "#c9ccc6",
-  "dialogue": "nummer_ni"
+  "model": "npc_nummer_ni",
+  "dialogue": "nummer_ni",
+  "still": true
  },
  {
   "id": "agent",
@@ -210,8 +194,7 @@
   "title": "Dybdekompaniet",
   "harbor": "vardhamna",
   "building": null,
-  "model": "man_a",
-  "tint": "#23303f",
+  "model": "npc_agent",
   "dialogue": "agent",
   "if": [
    {
@@ -226,8 +209,7 @@
   "id": "lykt",
   "name": "Lyktekona",
   "title": "Handler om natta",
-  "model": "lykt",
-  "tint": "#c9a24a",
+  "model": "npc_lyktekona",
   "dialogue": "lykt",
   "island": "hvalgrava",
   "angle": 90,
@@ -240,8 +222,7 @@
   "id": "to_nilser",
   "name": "To like gutter",
   "title": "Nils og Nils",
-  "model": "child",
-  "tint": "#b5893c",
+  "model": "npc_nils",
   "dialogue": "to_nilser",
   "island": "passergrunnen",
   "angle": 200,
@@ -260,7 +241,8 @@
     "not_flag": "nils_feil"
    }
   ],
-  "twin": true
+  "twin": true,
+  "twin_model": "npc_nils_feil"
  },
  {
   "id": "signe",
@@ -268,11 +250,230 @@
   "title": "Søsteren din",
   "harbor": "umalhamna",
   "building": 0,
-  "model": "woman_a",
-  "tint": "#7f97a3",
+  "model": "npc_signe",
   "dialogue": "signe",
   "if": {
    "flag": "alle_vers"
   }
+ },
+ {
+  "id": "lensmann",
+  "name": "Lensmann Jens Aune",
+  "title": "Politi, uten arrest",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   10,
+   3,
+   25
+  ],
+  "model": "npc_lensmann",
+  "dialogue": "lensmann"
+ },
+ {
+  "id": "birger",
+  "name": "Trebein-Birger",
+  "title": "Pensjonert, på en måte",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   "kai",
+   15,
+   200
+  ],
+  "model": "npc_birger",
+  "dialogue": "birger"
+ },
+ {
+  "id": "cornelia",
+  "name": "Cornelia Bang",
+  "title": "Fotograf fra Bergen",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   -9.5,
+   10,
+   -30
+  ],
+  "model": "npc_cornelia",
+  "dialogue": "cornelia"
+ },
+ {
+  "id": "vaat",
+  "name": "Den våte mannen",
+  "title": "Venter",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   "kai",
+   1.5,
+   0
+  ],
+  "model": "npc_vaat",
+  "dialogue": "vaat",
+  "if": [
+   {
+    "time": "natt"
+   },
+   {
+    "quest_done": "m02"
+   },
+   {
+    "not_flag": "f_vaat_borte"
+   }
+  ],
+  "still": true
+ },
+ {
+  "id": "ragna",
+  "name": "Ragna Slettvoll",
+  "title": "Harpunér",
+  "harbor": "skjelvika",
+  "building": null,
+  "at": [
+   11,
+   14,
+   20
+  ],
+  "model": "npc_ragna",
+  "dialogue": "ragna"
+ },
+ {
+  "id": "skift",
+  "name": "Nummer Sytten",
+  "title": "Skiftet fra «Solglimt»",
+  "harbor": "skjelvika",
+  "building": null,
+  "at": [
+   -8,
+   15,
+   0
+  ],
+  "model": "npc_skift",
+  "dialogue": "skift",
+  "still": true
+ },
+ {
+  "id": "oline",
+  "name": "Oline Krok",
+  "title": "Likkone",
+  "harbor": "klokkarhamna",
+  "building": null,
+  "at": [
+   -11,
+   6,
+   -30
+  ],
+  "model": "npc_oline",
+  "dialogue": "oline"
+ },
+ {
+  "id": "tormod",
+  "name": "Tormod Hauge",
+  "title": "Graver",
+  "harbor": "klokkarhamna",
+  "building": null,
+  "at": [
+   9,
+   2,
+   25
+  ],
+  "model": "npc_tormod",
+  "dialogue": "tormod"
+ },
+ {
+  "id": "maren",
+  "name": "Maren",
+  "title": "Barn, mye på flåten",
+  "harbor": "flatehamna",
+  "building": null,
+  "at": [
+   -5,
+   12,
+   -20
+  ],
+  "model": "npc_maren",
+  "dialogue": "maren"
+ },
+ {
+  "id": "knut",
+  "name": "Knut Floa",
+  "title": "Tangskjærer og flåtebygger",
+  "harbor": "flatehamna",
+  "building": null,
+  "at": [
+   10,
+   7,
+   30
+  ],
+  "model": "npc_knut",
+  "dialogue": "knut"
+ },
+ {
+  "id": "tuva",
+  "name": "Tuva Rask",
+  "title": "Importør",
+  "harbor": "kroghs_vrak",
+  "building": null,
+  "at": [
+   8,
+   9,
+   20
+  ],
+  "model": "npc_tuva",
+  "dialogue": "tuva"
+ },
+ {
+  "id": "aslak",
+  "name": "Aslak",
+  "title": "Fyrbøter på D/S «Fremad»",
+  "harbor": "kroghs_vrak",
+  "building": null,
+  "at": [
+   -9,
+   6,
+   -20
+  ],
+  "model": "npc_aslak",
+  "dialogue": "aslak"
+ },
+ {
+  "id": "nummer_fire",
+  "name": "Nummer Fire",
+  "title": "Målekvinne",
+  "harbor": "nullkaia",
+  "building": null,
+  "at": [
+   -8,
+   8,
+   0
+  ],
+  "model": "npc_nummer_fire",
+  "dialogue": "nummer_fire",
+  "still": true
+ },
+ {
+  "id": "severin",
+  "name": "Severin Lie",
+  "title": "Karttegner, strøket av lista",
+  "harbor": "nullkaia",
+  "building": null,
+  "at": [
+   12,
+   9,
+   25
+  ],
+  "model": "npc_severin",
+  "dialogue": "severin"
+ },
+ {
+  "id": "enok",
+  "name": "Enok",
+  "title": "Bor på Sørskjeret",
+  "island": "sorskjeret",
+  "angle": 30,
+  "dist": 0.45,
+  "model": "npc_enok",
+  "dialogue": "enok"
  }
 ]

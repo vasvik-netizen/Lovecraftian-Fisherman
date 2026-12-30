@@ -1,0 +1,135 @@
+{
+ "start": [
+  {
+   "if": {
+    "flag": "f_isak"
+   },
+   "node": "isak"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "God morgen. Skiftet begynner klokka seks. Skiftet slutter klokka seks."
+   ],
+   "choices": [
+    {
+     "text": "Hva heter du?",
+     "goto": "navn"
+    },
+    {
+     "text": "Hva har du i matboksen?",
+     "goto": "boks"
+    },
+    {
+     "text": "Når har du fri?",
+     "goto": "fri"
+    },
+    {
+     "text": "Ragna sier at Isak skyldte henne elleve kroner.",
+     "do": [
+      {
+       "set": "f_isak"
+      },
+      {
+       "sanity": -3
+      }
+     ],
+     "goto": "ragna"
+    },
+    {
+     "text": "God vakt.",
+     "goto": null
+    }
+   ]
+  },
+  "navn": {
+   "text": [
+    "Sytten.",
+    "Han sier det som om det er et helt vanlig navn. Så venter han, høflig, på at du skal si hva du heter i tall."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "boks": {
+   "text": [
+    "Han åpner den. Den er tom og veldig ren.",
+    "«Middag,» sier han."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fri": {
+   "text": [
+    "Jeg hadde fri 14. mars 1920. Vi skulle på fest.",
+    "Det var pent vær. Det står at det var pent vær."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ragna": {
+   "text": [
+    "Isak betalte. Elleve kroner, 2. mai.",
+    "Han står stille litt for lenge.",
+    "«Isak ville ikke betale,» sier han så. «Hvorfor vet jeg det? Det står ikke på arket.»"
+   ],
+   "choices": [
+    {
+     "text": "Hva mer står ikke på arket?",
+     "goto": "mer"
+    },
+    {
+     "text": "Glem det.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "mer": {
+   "text": [
+    "At det luktet appelsin om bord. Noen hadde kjøpt appelsiner til festen.",
+    "Fløyta går. Han lukker munnen, retter lua og begynner å gå på stedet."
+   ],
+   "do": [
+    {
+     "sanity": 5
+    }
+   ]
+  },
+  "isak": {
+   "text": [
+    "God morgen. Skiftet begynner klokka seks.",
+    "Så lener han seg fram, og for første gang ser han på deg med ett øye litt mer enn det andre. «Appelsin,» hvisker han."
+   ],
+   "choices": [
+    {
+     "text": "Appelsin, Isak.",
+     "do": [
+      {
+       "sanity": 2
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

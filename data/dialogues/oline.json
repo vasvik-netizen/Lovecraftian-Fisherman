@@ -1,0 +1,136 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "m10",
+    "not_flag": "f_oline_natt"
+   },
+   "node": "etter"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Kom nærmere, så jeg får se hendene dine. Gode hender. De kommer til å bli lette å vaske."
+   ],
+   "choices": [
+    {
+     "text": "Hva gjør du her?",
+     "goto": "hva"
+    },
+    {
+     "text": "Vasker du dem som kommer tilbake også?",
+     "goto": "tilbake"
+    },
+    {
+     "text": "Kan du vaske av meg det jeg har sett?",
+     "do": [
+      {
+       "sanity": 12
+      },
+      {
+       "hours": 2
+      }
+     ],
+     "goto": "vask"
+    },
+    {
+     "text": "Hva er i fatet?",
+     "goto": "fat"
+    },
+    {
+     "text": "Ikke ennå, takk.",
+     "goto": null
+    }
+   ]
+  },
+  "hva": {
+   "text": [
+    "Jeg vasker de døde og grer dem i håret. Noen må gjøre det. Det er et stille arbeid, og folk klager aldri.",
+    "Ikke før i 1912. Da var det en som sa at vannet var kaldt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tilbake": {
+   "text": [
+    "En gang. Jeg skulle bare tørke av ham i ansiktet.",
+    "Vannet ble ikke skittent. Skjønner du? Alle mennesker er litt skitne. Bak ørene i hvert fall."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vask": {
+   "text": [
+    "Hun legger ei kald klut over øynene dine og nynner. Vannet i fatet blir mørkere og mørkere, og du blir lettere.",
+    "«Sånn. Dette tømmer jeg på land. Aldri i sjøen, for da leser den det.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fat": {
+   "text": [
+    "Regnvann. Bare regnvann. Det har ikke rukket å ligge noe sted og tenke."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "etter": {
+   "text": [
+    "Du var i kirka i natt. Du lukter røkelse og tang.",
+    "Jeg var der ikke. Jeg sto ute og telte skoene deres. Unnskyld, jeg så på skoene deres. Det var ett par som pekte feil veg."
+   ],
+   "do": [
+    {
+     "set": "f_oline_natt"
+    },
+    {
+     "give": [
+      "talglys",
+      1
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvem sine?",
+     "goto": "sko"
+    },
+    {
+     "text": "Takk for lyset.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sko": {
+   "text": [
+    "De sto under benken din."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

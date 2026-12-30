@@ -1,0 +1,172 @@
+{
+ "start": [
+  {
+   "if": {
+    "flag": "f_bilde",
+    "not_flag": "f_bilde_sett"
+   },
+   "node": "ferdig"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Stå der. Nei, der! Lyset her er helt umulig, og jeg elsker det."
+   ],
+   "choices": [
+    {
+     "text": "Hva fotograferer du?",
+     "goto": "hva"
+    },
+    {
+     "text": "Kan du ta et bilde av meg?",
+     "if": {
+      "not_flag": "f_bilde"
+     },
+     "do": [
+      {
+       "set": "f_bilde"
+      },
+      {
+       "hours": 1
+      }
+     ],
+     "goto": "bilde"
+    },
+    {
+     "text": "Er det trygt å ta bilder av folk her?",
+     "goto": "trygt"
+    },
+    {
+     "text": "Når reiser du hjem?",
+     "goto": "hjem"
+    },
+    {
+     "text": "Lykke til.",
+     "goto": null
+    }
+   ]
+  },
+  "hva": {
+   "text": [
+    "Øyfolk. Et praktverk, sa forleggeren. «Mennesker ved havet.» Åtti plansjer.",
+    "Jeg har tatt bilder i tre uker. Alle ble gode. Det er bare det at det er ei dame bakerst på samtlige, og hun kommer nærmere."
+   ],
+   "choices": [
+    {
+     "text": "Hvem er hun?",
+     "goto": "dame"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "dame": {
+   "text": [
+    "Jeg vet ikke. Hun har kamera."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "trygt": {
+   "text": [
+    "Presten sa nei, legen sa helst ikke, og hun med tavla skrev «NEI» så krittet knakk.",
+    "Et bilde er jo bare en veldig nøyaktig beskrivelse. Hva galt kan komme av det?"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "bilde": {
+   "text": [
+    "Se inn i linsa. Tenk på noe du ikke har fortalt til noen. Sånn.",
+    "Magnesiumet blusser. Et øyeblikk står dere stille alle sammen: du, Cornelia og kaia.",
+    "Kom tilbake når du har vært en tur ute, så har jeg fremkalt det."
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "Her er du. Det er et godt bilde. Du ser ut som deg selv, men litt tidligere.",
+    "Men hånda på skulderen din, hvem sin er den? Du sto jo alene."
+   ],
+   "do": [
+    {
+     "set": "f_bilde_sett"
+    },
+    {
+     "sanity": -4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Brenn plata.",
+     "do": [
+      {
+       "sanity": 8
+      }
+     ],
+     "goto": "brenn"
+    },
+    {
+     "text": "Ta vare på den.",
+     "do": [
+      {
+       "give": [
+        "solvskilling",
+        1
+       ]
+      }
+     ],
+     "goto": "behold"
+    }
+   ]
+  },
+  "brenn": {
+   "text": [
+    "Synd. Ja vel. Hun holder fyrstikken mot kanten, og glasset sprekker med en lyd som ligner et sukk.",
+    "Å! Nå ble det faktisk litt varmere her."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "behold": {
+   "text": [
+    "Da stiller jeg den ut. Her, ta denne. Folk pleier å gi modellen noe.",
+    "Får du en merkelig følelse av å bli holdt fast, er det bare papiret som krymper."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hjem": {
+   "text": [
+    "Med neste postbåt. Jeg har sagt det hver uke. Så kommer det et nytt lys."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

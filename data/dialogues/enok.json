@@ -1,0 +1,225 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "f_enok"
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "time": "natt"
+   },
+   "node": "natt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "En mann reiser seg fra steinen. Du trodde at han var steinen.",
+    "«Er du ekte?» roper han. «Si noe dumt!»"
+   ],
+   "do": [
+    {
+     "set": "f_enok"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg har glemt å ta med niste.",
+     "do": [
+      {
+       "sanity": 4
+      }
+     ],
+     "goto": "dumt"
+    },
+    {
+     "text": "Jeg er helt ekte.",
+     "goto": "ekte"
+    },
+    {
+     "text": "Måse.",
+     "do": [
+      {
+       "sanity": 4
+      }
+     ],
+     "goto": "dumt"
+    }
+   ]
+  },
+  "dumt": {
+   "text": [
+    "Ha! Ja. Sånt finner de ikke på. De er så fornuftige, de andre som kommer hit."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ekte": {
+   "text": [
+    "Det er akkurat det de sier.",
+    "Han ser på deg lenge. Så klyper han deg i armen, og du sier au. Det virker som det holder."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "Sett deg. Det er vått overalt, så du kan sitte hvor du vil."
+   ],
+   "choices": [
+    {
+     "text": "Hvor lenge har du bodd her?",
+     "goto": "lenge"
+    },
+    {
+     "text": "Hvem tenner lykta når den slukner?",
+     "goto": "lykta"
+    },
+    {
+     "text": "Hvem er «de andre»?",
+     "goto": "andre"
+    },
+    {
+     "text": "Jeg har med kokekaffe.",
+     "if": [
+      {
+       "has": [
+        "kaffe",
+        1
+       ]
+      },
+      {
+       "not_flag": "f_enok_kaffe"
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "kaffe",
+        1
+       ]
+      },
+      {
+       "set": "f_enok_kaffe"
+      },
+      {
+       "give": [
+        "glasskule",
+        1
+       ]
+      }
+     ],
+     "goto": "kaffe"
+    },
+    {
+     "text": "Pass på deg selv.",
+     "goto": null
+    }
+   ]
+  },
+  "lenge": {
+   "text": [
+    "Siden jeg gikk i land for å tisse. Så dro båten.",
+    "De trodde de hadde med alle. De telte jo. Tallet stemte. Jeg lurer av og til på hvem det var som ble med hjem til kona mi."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lykta": {
+   "text": [
+    "Ikke jeg. Jeg har min egen. Lar du den store stå slukket, kan du høre hva de sier.",
+    "Halvard sender alltid noen med olje til slutt. Han er snill. Han vet ikke at jeg er her. Ikke si det, for da kommer noen og henter meg, og det er ikke sikkert at det er folk."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "andre": {
+   "text": [
+    "De som øver. De kommer opp på skjæret når det er stille, sitter på rad og prøver ut ansikter.",
+    "En av dem får det til nå. Den øver på deg."
+   ],
+   "do": [
+    {
+     "sanity": -2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "kaffe": {
+   "text": [
+    "Kaffe! Å, du store. Den lukter som en tirsdag.",
+    "Ta kula. Den kom drivende i vår. Det er noe inni som banker, men det er høflig, og bare om kvelden."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "natt": {
+   "text": [
+    "Hysj. Ned med lykta. Ser du dem der ute?",
+    "Først ser du ingenting. Så ser du at bølgene bryter mot noe som står i vannet, på rad, og ser hit."
+   ],
+   "do": [
+    {
+     "sanity": -3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hva vil de?",
+     "goto": "vil"
+    },
+    {
+     "text": "Jeg går tilbake til båten.",
+     "goto": null
+    }
+   ]
+  },
+  "vil": {
+   "text": [
+    "Se hvordan vi sitter. Hvordan vi holder koppen.",
+    "Så jeg sitter litt feil. Hver kveld. Prøv, du også. Hvis nok folk sitter feil, blir det aldri noe av dem."
+   ],
+   "choices": [
+    {
+     "text": "Sitt litt feil.",
+     "do": [
+      {
+       "sanity": 6
+      }
+     ],
+     "goto": null
+    }
+   ]
+  }
+ }
+}

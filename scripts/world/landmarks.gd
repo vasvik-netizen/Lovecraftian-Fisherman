@@ -92,7 +92,7 @@ func _march(m: Dictionary, isl: Island, c: Vector3, o3: Vector3) -> void:
 	for i in path.size(): total += path[i].distance_to(path[(i + 1) % path.size()])
 	var rec := {"nodes": [], "path": path, "len": total, "d": 0.0, "stop": 0.0}
 	for i in int(m.n):
-		var n := Models.make(m.model, Color(m.tint))
+		var n := Models.make(m.model, Color(m.tint) if m.has("tint") else null)
 		isl.near.add_child(n)
 		var parts := {}
 		for k in ["ArmL", "ArmR", "LegL", "LegR"]: parts[k] = n.find_child(k, true, false)

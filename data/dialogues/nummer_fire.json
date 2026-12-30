@@ -1,0 +1,98 @@
+{
+ "start": [
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "God dag. De står 214 centimeter fra meg. Det er 14 for mye til en samtale."
+   ],
+   "choices": [
+    {
+     "text": "Du er veldig høy.",
+     "goto": "hoy"
+    },
+    {
+     "text": "Hva måler du?",
+     "goto": "maaler"
+    },
+    {
+     "text": "Hvem var du før?",
+     "goto": "for"
+    },
+    {
+     "text": "Vet du hva Nummer Ni synger på?",
+     "if": {
+      "quest_done": "s19"
+     },
+     "goto": "ni"
+    },
+    {
+     "text": "Jeg går nå.",
+     "goto": "gaar"
+    }
+   ]
+  },
+  "hoy": {
+   "text": [
+    "Jeg var 168. Det ble skrevet med utydelig skrift.",
+    "De som leste arket, valgte det høyeste tallet. Det er alltid tryggest å ha litt ekstra."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "maaler": {
+   "text": [
+    "Vannstanden ved kaia, 96 ganger i døgnet.",
+    "Den er null. Den skal være null. En gang var den en halv, og da gikk kapteinen ut i strandkanten og snakket med den til den ga seg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "for": {
+   "text": [
+    "Syerske. Det var et målebånd på bildet, og derfor fikk jeg denne stillingen.",
+    "Av og til våkner jeg og har sydd igjen vinduet."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "ni": {
+   "text": [
+    "Ja. Jeg har målt det. Det er 40 cent under tonen.",
+    "Hun strekker ut den lange hånda og retter på kragen din. Det kjennes nesten som omsorg.",
+    "«Ikke si det til ham.»"
+   ],
+   "do": [
+    {
+     "sanity": 4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gaar": {
+   "text": [
+    "Det er 41 skritt til kaia. For Dem. For meg er det 23."
+   ]
+  }
+ }
+}

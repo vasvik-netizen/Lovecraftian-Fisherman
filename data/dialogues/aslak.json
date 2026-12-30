@@ -1,0 +1,151 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "m14"
+   },
+   "node": "sett"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "Endelig noen fra dekk! Si til maskinisten at trykket holder. Jeg har fyrt hele vakta.",
+    "Ovnen han står ved, er ei rusten tønne. Den er kald."
+   ],
+   "choices": [
+    {
+     "text": "Hvilken vakt?",
+     "goto": "vakt"
+    },
+    {
+     "text": "Når går dere til land?",
+     "goto": "land"
+    },
+    {
+     "text": "Vet Krogh at du er her?",
+     "goto": "krogh"
+    },
+    {
+     "text": "Skipet ditt har sunket, Aslak.",
+     "do": [
+      {
+       "sanity": -3
+      }
+     ],
+     "goto": "sunket"
+    },
+    {
+     "text": "Jeg skal hilse.",
+     "goto": null
+    }
+   ]
+  },
+  "vakt": {
+   "text": [
+    "Hundevakta. Den er litt lang i natt.",
+    "Han tørker seg i panna. Sotet blir ikke borte. Det er malt på, helt jevnt."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "land": {
+   "text": [
+    "I Bergen fjortende desember. Mor møter meg på kaia. Hun har grønn kåpe.",
+    "Eller. Det står grønn. Jeg ser den liksom ikke for meg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "krogh": {
+   "text": [
+    "Reidar? Han er lempergutt. Nitten år og full av prat.",
+    "Det kom en gammel mann hit i går og gråt. Han lignet litt på ham."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sunket": {
+   "text": [
+    "Nei.",
+    "Han skuffer litt til, tomt skuffeblad mot tom tønne.",
+    "«Hvis det hadde sunket, ville jeg ha skrevet det ned. Vi skriver ned alt. For sikkerhets skyld.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sett": {
+   "text": [
+    "Du har vært om bord. Jeg så lykta di på dørken.",
+    "Lå det noen i køya mi? Tredje fra skottet?"
+   ],
+   "choices": [
+    {
+     "text": "Nei. Den var redd opp.",
+     "do": [
+      {
+       "sanity": 2
+      }
+     ],
+     "goto": "tom"
+    },
+    {
+     "text": "Ja. Du.",
+     "do": [
+      {
+       "sanity": -5
+      }
+     ],
+     "goto": "du"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tom": {
+   "text": [
+    "Bra. Da er det ledig til neste vakt.",
+    "Han smiler for første gang. Han har kull mellom tennene. Det kan ikke ha stått på noe ark."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "du": {
+   "text": [
+    "Han nikker sakte.",
+    "«Sov jeg godt?»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

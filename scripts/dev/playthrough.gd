@@ -1082,6 +1082,7 @@ func walk(to: Vector3, near: float, label: String) -> bool:
 	var t := 0.0
 	key("run", true)
 	for k in 6:
+		to = where_now(label, to)
 		var path: PackedVector2Array = l.g.get_point_path(foot_node(l), l.g.get_closest_point(v2(to)))
 		if path.is_empty():
 			release()
@@ -1111,7 +1112,7 @@ func walk(to: Vector3, near: float, label: String) -> bool:
 			if not main.ui.stack.is_empty(): await clear_ui()
 			t += 1.0 / 60.0
 			if t - mt > 2.5:
-				stuck = pos().distance_to(mark) < 1.0
+				stuck = pos().distance_to(mark) < 1.0 or v2(where_now(label, to)).distance_to(v2(to)) > 1.5
 				mark = pos()
 				mt = t
 			if t > 260.0: stuck = true
@@ -1126,6 +1127,18 @@ func walk(to: Vector3, near: float, label: String) -> bool:
 	release()
 	fail("kom ikke fram til fots: %s, står i %s, skulle til %s" % [label, pos(), v2(to)])
 	return false
+
+## Folk har dagsrutiner og kan ha gått siden vi la i vei. Finn dem der de er nå.
+func where_now(label: String, to: Vector3) -> Vector3:
+	var best := to
+	var bd := 90.0
+	for u in main.world.uses:
+		if not u.foot or u.label.call() != label: continue
+		var d := v2(u.pos).distance_to(v2(to))
+		if d < bd:
+			bd = d
+			best = u.pos
+	return best
 
 func hits_label(label: String, to: Vector3, _near: float) -> bool:
 	if opt.has("gang") and pos().distance_to(v2(to)) < 2.4: return true

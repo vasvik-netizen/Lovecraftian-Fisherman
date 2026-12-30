@@ -20,7 +20,9 @@ var wheel: Node3D
 var prop: Node3D
 var rod: Node3D
 var cam_first := Vector3(0, 2.35, 1.2)
-var wake := CPUParticles3D.new()
+var wake := MeshInstance3D.new()
+var trail := []          # [punkt, fart, alder]
+var _drop := 0.0
 var smoke := CPUParticles3D.new()
 var tilt := Vector2.ZERO
 var hit_cd := 0.0
@@ -71,27 +73,18 @@ func _particles() -> void:
 	g.height = 64
 	m.albedo_texture = g
 	q.material = m
-	wake.mesh = q
-	wake.amount = [70, 150, 220][Settings.q()]
-	wake.lifetime = 5.0
-	wake.local_coords = false
-	wake.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	wake.emission_box_extents = Vector3(1.1, 0.02, 0.8)
-	wake.gravity = Vector3.ZERO
-	wake.spread = 90.0
-	wake.flatness = 1.0
-	wake.initial_velocity_min = 0.1
-	wake.initial_velocity_max = 0.7
 	var sc := Curve.new()
+	sc.max_value = 3.0
 	sc.add_point(Vector2(0, 0.5))
 	sc.add_point(Vector2(1, 2.8))
-	sc.max_value = 3.0
-	wake.scale_amount_curve = sc
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(0.85, 0.92, 0.9, 0.75))
-	ramp.set_color(1, Color(0.7, 0.8, 0.8, 0.0))
-	wake.color_ramp = ramp
-	wake.position = Vector3(0, 0.22, 4.4)
+	var wm := ShaderMaterial.new()
+	wm.shader = load("res://shaders/wake.gdshader")
+	wm.set_shader_parameter("noise", Models.noise)
+	wake.mesh = ImmediateMesh.new()
+	wake.material_override = wm
+	wake.top_level = true
+	wake.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	wake.custom_aabb = AABB(Vector3(-2000, -20, -2000), Vector3(4000, 40, 4000))
 	add_child(wake)
 	var e: Node3D = model.find_child("Exhaust", true, false)
 	var sq := QuadMesh.new()
@@ -114,7 +107,6 @@ func _particles() -> void:
 	ramp2.set_color(1, Color(0.3, 0.3, 0.32, 0.0))
 	smoke.color_ramp = ramp2
 	smoke.emitting = false
-	wake.emitting = false
 	smoke.position = e.position if e else Vector3(0.5, 3.4, 1.8)
 	add_child(smoke)
 
@@ -123,6 +115,7 @@ func speed() -> float:
 
 func place(p: Vector3, yaw: float) -> void:
 	position = p
+	trail.clear()
 	rotation = Vector3(0, yaw, 0)
 	vel = Vector3.ZERO
 	yaw_rate = 0.0
@@ -186,16 +179,46 @@ func _process(d: float) -> void:
 	if active and not dry and Game.playing: Game.S.fuel = maxf(0.0, Game.S.fuel - absf(power) * d * 0.055 * (top / 6.5) ** 0.5)
 	if wheel: wheel.rotation.z = rudder * 2.2
 	if prop: prop.rotation.z += power * d * 22.0
-	wake.emitting = absf(vf) > 0.9
-	wake.color = Color(1, 1, 1, clampf(absf(vf) / 6.0, 0.2, 1.0)) * (0.3 + 0.7 * world.sky.light_level if world else 1.0)
+	_wake(d, fwd, vf)
 	smoke.emitting = absf(power) > 0.05 and not dry
 	spot.visible = lamp_on
 	omni.visible = lamp_on or (Game.playing and world and world.sky.light_level < 0.6)
-	omni.light_energy = 1.6 if lamp_on else 0.7
+	omni.light_energy = 3.2 if lamp_on else 1.2
 	spot.spot_range = Game.up("light") * 1.25 if Game.playing else 40.0
 	var eng: float = 0.0 if dry else (0.28 + absf(power) * 0.5)
 	Sfx.loop("engine", eng * (1.0 if active else 0.0), 0.75 + absf(power) * 0.75)
 	if randf() < d * 0.035 * (1.0 + Ocean.amp) and active: Sfx.one_of("creak", 3)
+
+## Skumstripa bak båten. Den brer seg ut og blekner.
+func _wake(d: float, fwd: Vector3, vf: float) -> void:
+	_drop -= d
+	if _drop <= 0.0:
+		_drop = 0.22
+		trail.push_front([position - fwd * 4.0, clampf(vf / 7.0, 0.0, 1.0), 0.0])
+		if trail.size() > 34: trail.pop_back()
+	var im: ImmediateMesh = wake.mesh
+	im.clear_surfaces()
+	wake.global_transform = Transform3D.IDENTITY
+	for p in trail: p[2] += d
+	if trail.size() < 3: return
+	(wake.material_override as ShaderMaterial).set_shader_parameter("light", 0.18 + 0.62 * world.sky.light_level if world else 0.8)
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in range(-1, trail.size()):
+		var p: Vector3 = trail[i][0] if i >= 0 else position - fwd * 3.6
+		var next: Vector3 = trail[i + 1][0] if i + 1 < trail.size() else p
+		var v := p - next
+		v.y = 0.0
+		var side := (v.normalized() if v.length() > 0.02 else fwd).cross(Vector3.UP)
+		var age: float = trail[i][2] if i >= 0 else 0.0
+		var w := 1.0 + age * 0.55
+		var a: float = (trail[i][1] if i >= 0 else clampf(vf / 7.0, 0.0, 1.0)) * (1.0 - clampf(age / 7.4, 0.0, 1.0))
+		for s in [-1.0, 1.0]:
+			var q: Vector3 = p + side * w * s
+			q.y = Ocean.height(q.x, q.z) + 0.14 + age * 0.02
+			im.surface_set_color(Color(1, 1, 1, a))
+			im.surface_set_uv(Vector2(s, age))
+			im.surface_add_vertex(q)
+	im.surface_end()
 
 func _float(d: float, fwd: Vector3, right: Vector3, vf: float) -> void:
 	var p := position

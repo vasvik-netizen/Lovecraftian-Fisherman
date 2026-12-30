@@ -45,7 +45,7 @@ void fragment() {
 	base += shallow * 0.35 * clamp(crest * 0.5 + 0.1, 0.0, 1.0);
 	vec3 refl = mix(sky_h, sky_z, clamp(n.y * 0.6 + abs(s.x + s.y) * 0.8 - 0.25, 0.0, 1.0));
 	ALBEDO = mix(base, vec3(0.52, 0.58, 0.57), foam);
-	EMISSION = refl * fr * (1.0 - foam) * 0.85;
+	EMISSION = (refl * fr * 0.85 + base * sky_h * 0.5) * (1.0 - foam);
 	NORMAL = vn;
 	ROUGHNESS = mix(0.16, 0.6, clamp(dist / 300.0 + foam, 0.0, 1.0));
 	SPECULAR = 0.55;

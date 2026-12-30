@@ -15,6 +15,7 @@ var fov_kick := 0.0
 var first_boat := false
 var first_walk := false
 var t := 0.0
+var speaker := {}
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -33,6 +34,31 @@ func set_mode(m: String) -> void:
 	elif m == "boat3":
 		yaw = boat.rotation.y
 		pitch = -0.24
+
+var _back := ""
+
+## Rammer inn den du snakker med.
+func talk(n: Dictionary) -> void:
+	if _back == "": _back = mode
+	mode = "talk"
+	speaker = n
+	var head: Vector3 = n.pos + Vector3(0, 1.0 if n.d.model == "child" else 1.42, 0)
+	var v = walker.global_position - n.pos
+	v.y = 0.0
+	v = v.normalized() if v.length() > 0.1 else Vector3.FORWARD
+	n.node.rotation.y = atan2(-v.x, -v.z)
+	var want = head + v.rotated(Vector3.UP, 0.42) * 1.75 + Vector3(0, 0.12, 0)
+	var q := PhysicsRayQueryParameters3D.create(head + v * 0.5, want)
+	q.exclude = [walker.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit: want = head + (hit.position - head) * 0.85
+	want.y = maxf(want.y, Terrain.height(want.x, want.z) + 0.5)
+	global_position = want
+	look_at(head + Vector3(0, -0.24, 0) + (want - head).normalized().cross(Vector3.UP) * 0.0, Vector3.UP)
+
+func end_talk() -> void:
+	if _back != "": mode = _back
+	_back = ""
 
 func toggle() -> void:
 	if mode.begins_with("boat"):
@@ -83,7 +109,8 @@ func _process(d: float) -> void:
 		"walk1":
 			global_position = walker.global_position + Vector3(0, 1.62 + walker.model.position.y * 0.7, 0)
 			global_basis = Basis.from_euler(Vector3(pitch, yaw, 0))
-	if walker: walker.model.visible = mode != "walk1"
+	if walker: walker.model.visible = mode != "walk1" and mode != "talk"
+	if mode == "talk": walker.world._idle(speaker, t, global_position)
 	cam.fov = lerpf(cam.fov, 62.0 + fov_kick, 1.0 - exp(-d * 4.0))
 	var s := shake if Settings.v.shake else 0.0
 	cam.position = Vector3(sin(t * 43.0), cos(t * 37.0), 0) * s * 0.12

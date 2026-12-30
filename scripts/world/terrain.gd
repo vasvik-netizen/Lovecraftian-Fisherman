@@ -12,7 +12,7 @@ static var map := PackedFloat32Array()
 static var tex: ImageTexture
 static var _n := FastNoiseLite.new()
 
-static func setup() -> void:
+static func prepare() -> void:
 	isl.clear()
 	mounds.clear()
 	_n.seed = 1926
@@ -22,10 +22,68 @@ static func setup() -> void:
 		if p.has("x"):
 			if p.type == "wreck": mounds.append([p.x, p.z, 26.0, -2.4])
 			elif p.type == "lighthouse": mounds.append([p.x, p.z, 22.0, 2.0])
+
+static func setup() -> void:
+	prepare()
+	if not _load_bake():
+		bake_all()
 	for i in Data.list("islands"):
 		if Game.check(i.get("if")) and (i.id != "umaloya" or Game.S.get("flags", {}).has("umaloya_synlig")):
-			build(i)
-	bake_map()
+			_use(i)
+	_make_tex()
+
+const BAKE := "res://assets/baked/terreng.bin"
+static var _baked := {}
+
+## Nøkkelen endrer seg når øyer, havner, folk eller steder endres. Da regnes alt ut på nytt.
+static func bake_key() -> int:
+	var s := "4"
+	for n in ["islands", "harbors", "decor"]: s += JSON.stringify(Data.list(n))
+	for n in ["npcs", "pois"]:
+		for o in Data.list(n): s += str([o.get("island"), o.get("angle"), o.get("dist"), o.get("x"), o.get("z"), o.get("type"), o.get("model")])
+	return s.hash()
+
+static func _load_bake() -> bool:
+	for path in [BAKE, "user://terreng.bin"]:
+		if not FileAccess.file_exists(path): continue
+		var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+		if f == null: continue
+		var d: Variant = f.get_var()
+		if d is Dictionary and d.get("key") == bake_key():
+			_baked = d
+			map = d.map
+			return true
+	return false
+
+## Regner ut alle øyer og dybdekartet, og lagrer det til neste gang.
+static func bake_all(path := "user://terreng.bin") -> void:
+	_baked = {"key": bake_key(), "isl": {}}
+	for i in Data.list("islands"):
+		if i.id == "umaloya": continue
+		build(i)
+	bake_map(Rect2i(0, 0, MAP_N, MAP_N))
+	_baked.map = map
+	build(Data.one("islands", "umaloya"))
+	for id in isl: _baked.isl[id] = {"h": isl[id].h, "trail": isl[id].trail}
+	isl.clear()
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var f := FileAccess.open_compressed(path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	if f: f.store_var(_baked)
+
+static func _use(d: Dictionary) -> void:
+	var b := _frame(d)
+	b.h = _baked.isl[d.id].h
+	b.trail = _baked.isl[d.id].trail
+	isl[d.id] = b
+
+## Øya som dukker opp senere i spillet.
+static func reveal(d: Dictionary) -> void:
+	_use(d)
+	var r: float = d.radius * 1.9
+	var a := Vector2i(int(((d.x - r) / WORLD + 0.5) * MAP_N), int(((d.z - r) / WORLD + 0.5) * MAP_N))
+	var w := int(r * 2.0 / WORLD * MAP_N) + 1
+	bake_map(Rect2i(a, Vector2i(w, w)).intersection(Rect2i(0, 0, MAP_N, MAP_N)))
+	_make_tex()
 
 static func sea_floor(x: float, z: float) -> float:
 	var d := 36.0 + _n.get_noise_2d(x, z) * 26.0
@@ -60,18 +118,22 @@ static func place(id: String, angle: float, dist: float) -> Vector3:
 	var z: float = b.d.z + v.y * r
 	return Vector3(x, height(x, z), z)
 
-static func build(d: Dictionary) -> void:
+static func _frame(d: Dictionary) -> Dictionary:
 	var n := FastNoiseLite.new()
 	n.seed = int(d.seed)
 	n.frequency = 0.011
 	n.fractal_octaves = 3
+	var size := ceili(d.radius * 1.75 / CELL) * 2 + 1
+	return {"d": d, "noise": n, "n": size, "ox": d.x - (size - 1) * CELL * 0.5, "oz": d.z - (size - 1) * CELL * 0.5}
+
+static func build(d: Dictionary) -> void:
 	var rid := FastNoiseLite.new()
 	rid.seed = int(d.seed) + 5
 	rid.frequency = 0.02
 	rid.fractal_type = FastNoiseLite.FRACTAL_RIDGED
 	rid.fractal_octaves = 3
-	var size := ceili(d.radius * 1.75 / CELL) * 2 + 1
-	var b := {"d": d, "noise": n, "n": size, "ox": d.x - (size - 1) * CELL * 0.5, "oz": d.z - (size - 1) * CELL * 0.5}
+	var b := _frame(d)
+	var size: int = b.n
 	# Flate plasser: havner, folk og funnsteder.
 	var flats := []
 	for h in Data.list("harbors"):
@@ -213,11 +275,13 @@ static func quick(x: float, z: float) -> float:
 static func slope(x: float, z: float) -> Vector2:
 	return Vector2(height(x + 1.0, z) - height(x - 1.0, z), height(x, z + 1.0) - height(x, z - 1.0)) * 0.5
 
-static func bake_map() -> void:
+static func bake_map(r: Rect2i) -> void:
 	map.resize(MAP_N * MAP_N)
-	for j in MAP_N:
-		for i in MAP_N:
+	for j in range(r.position.y, r.end.y):
+		for i in range(r.position.x, r.end.x):
 			map[j * MAP_N + i] = height(((i + 0.5) / MAP_N - 0.5) * WORLD, ((j + 0.5) / MAP_N - 0.5) * WORLD)
+
+static func _make_tex() -> void:
 	var img := Image.create_from_data(MAP_N, MAP_N, false, Image.FORMAT_RF, map.to_byte_array())
 	img.convert(Image.FORMAT_RH)
 	if tex: tex.update(img)

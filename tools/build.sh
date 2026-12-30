@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")/.."
 rm -rf build; mkdir -p build/linux build/pi build/windows; touch build/.gdignore
 godot --headless --import >/dev/null 2>&1
+godot --headless --path . res://tools/bake_terrain.tscn 2>&1 | grep terreng
 for p in "PC Linux" "Raspberry Pi" "Windows"; do godot --headless --export-release "$p" 2>&1 | grep -E 'ERROR|WARNING' || true; done
 cp tools/start_pi.sh build/pi/start.sh; chmod +x build/pi/start.sh build/pi/marbakken.arm64 build/linux/marbakken.x86_64
 cp tools/LESMEG.txt build/pi/; cp tools/LESMEG.txt build/linux/; cp tools/LESMEG.txt build/windows/

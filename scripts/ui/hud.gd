@@ -42,6 +42,8 @@ func _draw() -> void:
 	var S := Game.S
 	var W := 1920.0
 	var H := 1080.0
+	_soft(Rect2(0, 0, 420, 150))
+	if Game.S.tracked != "": _soft(Rect2(W - 500, 0, 500, 150), true)
 	# Klokke og penger
 	var hh := int(S.hour)
 	var mm := int((S.hour - hh) * 6.0) * 10
@@ -65,6 +67,16 @@ func _draw() -> void:
 		draw_string(Style.body, r.position + Vector2(60, 37), prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Style.BONE)
 	if hint != "": txt(Vector2(0, H - 40), hint, 22, Style.DIM, null, HORIZONTAL_ALIGNMENT_CENTER, W)
 	if Settings.v.fps: txt(Vector2(W - 110, H - 14), "%d fps" % Engine.get_frames_per_second(), 20)
+
+## Mørk skygge som tones ut, så teksten kan leses mot lys himmel.
+func _soft(r: Rect2, flip := false) -> void:
+	var a := Color(0.02, 0.03, 0.035, 0.62)
+	var b := Color(0.02, 0.03, 0.035, 0.0)
+	var c := [a, b, b, a] if not flip else [b, a, a, b]
+	c[2] = b
+	c[3] = b
+	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray(c))
+	draw_rect(Rect2(r.position + Vector2(18, 12), r.size - Vector2(36, 24)), Color(0.02, 0.03, 0.035, 0.30))
 
 func _candle(p: Vector2, k: float) -> void:
 	# Forstanden er et lys som brenner ned.

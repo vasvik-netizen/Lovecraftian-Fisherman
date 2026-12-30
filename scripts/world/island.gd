@@ -70,7 +70,7 @@ func _block(p: Vector3, r: float) -> void:
 func update(cam: Vector3) -> void:
 	var q: float = Vector2(cam.x - d.x, cam.z - d.z).length() - d.radius
 	var s: float = [0.7, 1.0, 1.4][Settings.q()]
-	high.visible = q < 260.0 * s
+	high.visible = q < [90.0, 200.0, 360.0][Settings.q()]
 	low.visible = not high.visible
 	near.visible = q < 110.0 * s
 	mid.visible = q < 750.0 * s

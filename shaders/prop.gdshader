@@ -10,6 +10,7 @@ void fragment() {
 	float g = texture(grunge, lp.xz * 0.21 + lp.yy * vec2(0.17, 0.23)).r;
 	c *= 0.62 + 0.76 * g;
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
+	c = mix(vec3(l), c, 0.86);
 	c = mix(c, tint * (0.15 + l * 3.0), tint_amt);
 	ALBEDO = c;
 }

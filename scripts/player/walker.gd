@@ -12,6 +12,8 @@ var parts := {}
 var lantern := OmniLight3D.new()
 var lamp_on := false
 var on_ground := true
+var _near := []
+var _near_at := Vector3.INF
 var dry := Vector3.ZERO    # siste trygge sted
 
 func _ready() -> void:
@@ -84,7 +86,11 @@ func _physics_process(d: float) -> void:
 		Sfx.play("splash")
 		position = dry + Vector3(0, 0.3, 0)
 		velocity = Vector3.ZERO
-	for t in world.trunks:
+	if _near_at.distance_to(position) > 8.0:
+		_near_at = position
+		var me := Vector2(position.x, position.z)
+		_near = world.trunks.filter(func(t): return t[0].distance_squared_to(me) < 196.0)
+	for t in _near:
 		var dx: float = position.x - t[0].x
 		var dz: float = position.z - t[0].y
 		var rr: float = t[1] + 0.3

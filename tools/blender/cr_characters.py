@@ -3,7 +3,7 @@ T = Matrix.Translation
 def RX(d): return Matrix.Rotation(math.radians(d), 4, 'X')
 def RY(d): return Matrix.Rotation(math.radians(d), 4, 'Y')
 def RZ(d): return Matrix.Rotation(math.radians(d), 4, 'Z')
-SKIN = '#b98a70'; WHITE = '#c9c4b6'
+SKIN = '#d6b7a4'; WHITE = '#c9c4b6'
 
 def parts(sh_y, sh_x, neck, hip=None, hipx=.10, shz=0):
     t = Part('Torso'); d = {'t': t, 'h': Part('Head', neck, 'Torso')}
@@ -25,7 +25,7 @@ def head(p, neck, skin=SKIN, brow='#4a3a2e', s=1.12, tilt=0, jaw=1.0, nose=1.0, 
             for j in (1, 11): r[j].z += .010; c[j] = sh(mix(skin, '#5a4048', .45), .72)
             for j in (2, 10): c[j] = sh(skin, .82)
         if i == 4:
-            for j in (1, 2, 10, 11): c[j] = mix(skin, '#b0594a', .38); r[j] *= 1.0
+            for j in (1, 2, 10, 11): c[j] = mix(skin, '#b0594a', .16); r[j] *= 1.0
             if gaunt or old:
                 for j in (2, 10): r[j].x *= .96
         if i == 3 and (old or gaunt):
@@ -37,7 +37,7 @@ def head(p, neck, skin=SKIN, brow='#4a3a2e', s=1.12, tilt=0, jaw=1.0, nose=1.0, 
     # neck
     p.loft([ringy(-.05, .058, .055, .055, cz=.02, n=8), ringy(.075, .047, .05, .05, cz=.012, n=8)], sh(skin, .72), cap0=False, cap1=False)
     # nose
-    w, l = .021*nose, .040*nose; red = mix(skin, '#a8483c', .45)
+    w, l = .021*nose, .040*nose; red = mix(skin, '#a8483c', .25)
     p.add([(0, .196, -.090), (-w, .120, -.090), (w, .120, -.090), (0, .128, -.094-l), (0, .112, -.092), (0, .165, -.101-l*.45), (-w*.6, .165, -.083), (w*.6, .165, -.083)],
           [(0, 6, 5), (0, 5, 7), (6, 1, 3, 5), (5, 3, 2, 7), (1, 4, 3), (4, 2, 3), (0, 7, 2, 4, 1, 6)], [skin, skin, skin, red, sh(skin, .6), mix(skin, red, .4), sh(skin, .85), sh(skin, .85)], jit=.02)
     for x in (-1, 1):

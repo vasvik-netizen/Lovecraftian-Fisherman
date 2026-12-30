@@ -30,7 +30,9 @@ func _ready() -> void:
 	rig = CameraRig.new()
 	add_child(rig)
 	rig.cam.position = Vector3(0, 40, 0)
+	var t0 := Time.get_ticks_msec()
 	await world.build(func(s: String, k: float):
+		if OS.get_cmdline_user_args().size() > 0: print("LAST %5d ms %s" % [Time.get_ticks_msec() - t0, s])
 		load_l.text = "%s … %d %%" % [s, int(k * 100)]
 		await get_tree().process_frame)
 	boat = Boat.new()
@@ -51,7 +53,10 @@ func _ready() -> void:
 	ui.hud.world = world
 	ui.hud.rig = rig
 	world.act_poi.connect(_poi)
-	world.act_npc.connect(func(n): ui.talk(n.dialogue, n))
+	world.act_npc.connect(func(n):
+		for r in world.npcs:
+			if is_same(r.d, n): rig.talk(r)
+		ui.talk(n.dialogue, n))
 	world.act_service.connect(func(_h, s): ui.service(s))
 	world.threats.scare.connect(func(p):
 		rig.shake = maxf(rig.shake, p)
@@ -144,6 +149,7 @@ func _process(d: float) -> void:
 	if rig.mode == "menu":
 		rig.global_position.y = 2.4 + sin(_t * 0.4) * 0.25
 		return
+	if rig.mode == "talk" and not _locked(): rig.end_talk()
 	if not Game.playing or get_tree().paused:
 		ui.hud.prompt = ""
 		return

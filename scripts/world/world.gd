@@ -63,8 +63,7 @@ func _island(id: String) -> void:
 ## Øya som ikke er på kartet dukker opp midt i spillet.
 func reveal(id: String) -> void:
 	if islands.has(id): return
-	Terrain.build(Data.one("islands", id))
-	Terrain.bake_map()
+	Terrain.reveal(Data.one("islands", id))
 	_island(id)
 
 func _poi_land(p: Dictionary, isl: Island) -> void:
@@ -116,8 +115,12 @@ func _sea() -> void:
 				_float(Models.make("buoy"), pos)
 				obstacles.append([Vector2(p.x, p.z), 1.0])
 		_register_poi(p, pos, r, false)
+	for c in get_children():
+		if c is Island or c is SkyRig or c is Ocean: continue
+		for mi: MeshInstance3D in Models.meshes(c): mi.visibility_range_end = 900.0
 	# Skjær og drangar rundt øyene, aldri i innseilinga.
 	var made := 0
+	var sets := {"sea_stack": [], "skerry": []}
 	for t in 900:
 		if made >= 60: break
 		var i: Dictionary = Data.list("islands")[rng.randi() % Data.list("islands").size()]
@@ -138,12 +141,21 @@ func _sea() -> void:
 		made += 1
 		var stack := rng.randf() < 0.42
 		var s := rng.randf_range(0.6, 1.3)
-		var n := Models.make("sea_stack" if stack else "skerry")
-		add_child(n)
-		n.position = Vector3(q.x, 0, q.y)
-		n.rotation.y = rng.randf() * TAU
-		n.scale = Vector3(s, s * rng.randf_range(0.8, 1.4), s)
+		var yaw := rng.randf() * TAU
+		sets["sea_stack" if stack else "skerry"].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s * rng.randf_range(0.8, 1.4), s)), Vector3(q.x, 0, q.y)))
 		obstacles.append([q, (3.4 if stack else 4.4) * s])
+
+	for kind in sets:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = Models.mesh(kind)
+		mm.instance_count = sets[kind].size()
+		for i in sets[kind].size(): mm.set_instance_transform(i, sets[kind][i])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.material_override = Models.body
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
 
 func _swirl(pos: Vector3, r: float, c: Color, swirl: float) -> MeshInstance3D:
 	var m := MeshInstance3D.new()

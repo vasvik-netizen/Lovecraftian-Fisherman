@@ -71,6 +71,12 @@ func _do(l: String) -> void:
 					if is_instance_valid(b) and b.is_inside_tree() and not b.is_queued_for_deletion(): b.pressed.emit()
 				for i in 4: await get_tree().process_frame
 			if g >= 60: print("FAIL samtale stoppet ikke")
+		"perf":
+			# Snitt over 120 bilder: regnetid i skript, uten selve tegningen.
+			await get_tree().process_frame
+			var a1 := Time.get_ticks_usec()
+			for i in 120: await get_tree().process_frame
+			print("PERF %s %.2f ms per bilde uten tegning" % [a, (Time.get_ticks_usec() - a1) / 120000.0])
 		"sweep": await _sweep()
 		"expect":
 			var ex := Expression.new()

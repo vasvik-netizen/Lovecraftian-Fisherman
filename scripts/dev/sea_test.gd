@@ -303,6 +303,15 @@ func salvage() -> void:
 	var out := Game.unload()
 	ok(out != "" and Game.S.cargo.filter(func(c): return not Game.is_fish(c.id)).is_empty(), "båret i land: " + out)
 
+## Midten av åpningen mellom spantene rundt x, i den høyden dreggen er. Spantene heller.
+func opening(z: Salvage, x: float) -> float:
+	var at_y := func(q: Array, y: float) -> float: return lerpf(q[0].x, q[1].x, clampf((q[0].y - y) / (q[0].y - q[1].y), 0.0, 1.0))
+	var y := z.g.y if not z.held.is_empty() else z.bot - 40.0
+	for k in z.ribs.size() - 1:
+		if x >= at_y.call(z.ribs[k], y) and x < at_y.call(z.ribs[k + 1], y):
+			return (at_y.call(z.ribs[k], z.g.y) + at_y.call(z.ribs[k + 1], z.g.y)) * 0.5
+	return x
+
 func dredge(shot: String) -> void:
 	var z: Salvage = main.ui.salvage
 	if not z.on: return
@@ -313,15 +322,17 @@ func dredge(shot: String) -> void:
 		t += 1.0 / 60.0
 		var up := false
 		var tx := z.g.x
-		if not z.held.is_empty(): up = true
+		var goal := Vector2.INF
+		if not z.held.is_empty():
+			up = true
+			goal = z.g
 		else:
-			var goal := Vector2.INF
 			for x in z.things:
 				if not x.taken and (goal == Vector2.INF or absf(x.p.x - z.g.x) < absf(goal.x - z.g.x)): goal = x.p
-			if goal != Vector2.INF:
-				tx = goal.x
-				# Vent over spantene til dreggen henger rett over tingen.
-				if absf(tx - z.g.x) > 9.0 and z.g.y > z.bot - 250.0: up = true
+		if goal != Vector2.INF:
+			tx = opening(z, goal.x)
+			# Vent over spantene til dreggen henger over åpningen.
+			if not up and absf(tx - z.g.x) > 14.0 and z.g.y > z.bot - 250.0 and z.g.y < z.bot - 90.0: up = true
 		hold("reel", up)
 		hold("right", tx - z.g.x > 8.0 + z.v.x * 0.5)
 		hold("left", tx - z.g.x < -8.0 + z.v.x * 0.5)

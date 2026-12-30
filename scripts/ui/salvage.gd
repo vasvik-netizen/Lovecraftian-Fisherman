@@ -56,7 +56,12 @@ func begin(s: Dictionary, n: int, gear: Gear) -> void:
 		var x := R.position.x + 90 + i * (R.size.x - 180) / (m - 1.0) + rng.randf_range(-14, 14)
 		var hgt := rng.randf_range(70, 175) * (1.0 if absf(i - 3.0) > 0.5 else 1.25)
 		var foot := Vector2(x, ground(x) + 6)
-		ribs.append([foot, foot + Vector2((3 - i) * rng.randf_range(4, 13), -hgt)])
+		var tip := foot + Vector2((3 - i) * rng.randf_range(4, 13), -hgt)
+		# Dreggen med last trenger 44 punkter. Uten dette kunne ting gripes, men ikke heises opp.
+		if i > 0:
+			foot.x = maxf(foot.x, ribs[i - 1][0].x + 68.0)
+			tip.x = maxf(tip.x, ribs[i - 1][1].x + 66.0)
+		ribs.append([foot, tip])
 	var slots := range(m - 1)
 	for i in n:
 		var k: int = slots.pop_at(rng.randi() % slots.size())

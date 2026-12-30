@@ -8,6 +8,7 @@ var sky: SkyRig
 var spots: FishSpots
 var threats: Threats
 var gear: Gear
+var marks: Landmarks
 var islands := {}
 var harbors := {}
 var npcs := []          # {d, node, pos, base_yaw}
@@ -30,6 +31,9 @@ func build(progress: Callable) -> void:
 	terrain_mat.set_shader_parameter("noise", Models.noise)
 	await progress.call("Lodder dybdene", 0.05)
 	Terrain.setup()
+	marks = Landmarks.new()
+	marks.world = self
+	add_child(marks)
 	sky = SkyRig.new()
 	add_child(sky)
 	ocean = Ocean.new()
@@ -72,11 +76,27 @@ func reveal(id: String) -> void:
 
 func _poi_land(p: Dictionary, isl: Island) -> void:
 	var pos := Terrain.place(p.island, p.angle, p.dist)
-	var model: String = {"stone": "standing_stone"}.get(p.type, p.type)
+	var model: String = p.get("model", {"stone": "standing_stone"}.get(p.type, p.type))
 	var to := Vector2(isl.d.x - pos.x, isl.d.z - pos.z)
-	var n := isl.put(model, pos, atan2(to.x, to.y), isl.mid, p.type != "bottle")
+	var yaw := atan2(to.x, to.y)
+	if p.has("model"): yaw = _facing(pos, isl.d.id, yaw)
+	var n := isl.put(model, pos, yaw, isl.mid, p.type != "bottle")
 	if p.type == "lighthouse": add_beam(n)
-	_register_poi(p, pos, 6.0 if p.type in ["cave", "ruin", "wreck", "lighthouse"] else 3.6, true)
+	for w in p.get("with", []):
+		var q := n.to_global(Vector3(w[1], 0, w[2]))
+		q.y = Terrain.height(q.x, q.z)
+		isl.put(w[0], q, n.rotation.y + deg_to_rad(w[3]), isl.mid, true)
+		isl._block(q, 2.5)
+	_register_poi(p, pos, p.get("r", 6.0 if p.type in ["cave", "ruin", "wreck", "lighthouse"] else 3.6), true)
+
+## Vender framsida mot stien, så det første du ser ikke er baksida.
+func _facing(pos: Vector3, id: String, yaw: float) -> float:
+	var sum := Vector2.ZERO
+	for k in 48:
+		var a := TAU * k / 48.0
+		for r in [9.0, 12.0, 15.0]:
+			if Terrain.on_trail(id, pos.x + cos(a) * r, pos.z + sin(a) * r): sum += Vector2(cos(a), sin(a))
+	return atan2(-sum.x, -sum.y) if sum.length() > 0.5 else yaw
 
 func _register_poi(p: Dictionary, pos: Vector3, r: float, foot: bool) -> void:
 	poi_pos[p.id] = pos
@@ -90,6 +110,10 @@ func _sea() -> void:
 		if not p.has("x"): continue
 		var pos := Vector3(p.x, 0, p.z)
 		var r := 16.0
+		var own := marks.sea(p)
+		if own > 0.0:
+			_register_poi(p, pos, own, false)
+			continue
 		match p.type:
 			"wreck":
 				var n := Models.make("ghost_ship" if p.id == "fremad" else "wreck")
@@ -270,6 +294,7 @@ func _process(dt: float) -> void:
 		var dark := 1.0 - sky.light_level
 		b.p = move_toward(b.get("p", 0.0), 1.0 if on else 0.12, dt * 5.0)
 		b.m.set_shader_parameter("power", b.p * (0.02 + 0.34 * dark))
+	marks.tick(dt, t, cp)
 	for l in lamps: l.light_energy = 0.15 + 2.3 * (1.0 - sky.light_level)
 	for n in npcs:
 		if not n.node.is_visible_in_tree(): continue

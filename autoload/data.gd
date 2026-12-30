@@ -4,6 +4,7 @@ extends Node
 var game := {}
 var lists := {}   # navn -> Array
 var ids := {}     # navn -> {id: Dictionary}
+var places := {}  # særpreg per havn, øy og funnsted (bare utseende)
 
 const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades", "notes", "quests", "endings", "decor"]
 
@@ -20,6 +21,10 @@ func _ready() -> void:
 			if o.has("id"):
 				m[o.id] = o
 		ids[n] = m
+	places = read_json("res://data/places.json", {})
+	# Utseendet til funnstedene legges oppå innholdet, så pois.json slipper å vite om modeller.
+	for id in places.get("pois", {}):
+		if ids.pois.has(id): ids.pois[id].merge(places.pois[id])
 
 func read_json(path: String, fallback: Variant) -> Variant:
 	if not FileAccess.file_exists(path):

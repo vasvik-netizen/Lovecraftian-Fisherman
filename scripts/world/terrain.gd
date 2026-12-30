@@ -136,13 +136,22 @@ static func build(d: Dictionary) -> void:
 	var size: int = b.n
 	# Flate plasser: havner, folk og funnsteder.
 	var flats := []
+	var ramps := []
 	for h in Data.list("harbors"):
 		if h.island == d.id:
 			var r := minf(34.0, d.radius * 0.24)
-			flats.append(_flat(b, h.angle, 1.0 - r * 0.95 / d.radius, r, 2.3))
+			var yard := _flat(b, h.angle, 1.0 - r * 0.95 / d.radius, r, 2.3)
+			flats.append(yard)
+			# Noen havner har et hus oppe i bakken, med rett vei opp fra plassen.
+			var hill: Dictionary = Landmarks.harbor(h.id).get("hill", {})
+			if not hill.is_empty():
+				var o := dir(h.angle)
+				flats.append([yard[0] + o.x * hill.z, yard[1] + o.y * hill.z, hill.r, hill.h])
+				ramps.append([Vector2(yard[0], yard[1]), o, hill])
 	for src in [Data.list("npcs"), Data.list("pois"), Data.list("decor")]:
 		for p in src:
-			if p.get("island", "") == d.id: flats.append(_flat(b, p.angle, p.dist, 9.0 if p.get("model") == "lighthouse" else 5.0, -1.0))
+			if p.get("island", "") != d.id or p.get("flat", 5.0) == 0: continue
+			flats.append(_flat(b, p.angle, p.dist, p.get("flat", 9.0 if p.get("model") == "lighthouse" else 5.0), -1.0))
 	var hs := PackedFloat32Array()
 	hs.resize(size * size)
 	for f in flats:
@@ -158,9 +167,27 @@ static func build(d: Dictionary) -> void:
 					var q := Vector2(x - f[0], z - f[1]).length()
 					if q < f[2] * 2.0: h = lerpf(h, f[3], (1.0 - smoothstep(f[2], f[2] * 2.0, q)) * smoothstep(1.02, 0.94, rr))
 			hs[j * size + i] = maxf(h, sea_floor(x, z))
+	for r in ramps: _ramp(b, hs, r, false)
 	_trails(b, hs)
+	for r in ramps: _ramp(b, hs, r, true)
 	b.h = hs
 	isl[d.id] = b
+
+## Rett, jevn bakke fra plassen i havna og opp til huset i høyden.
+static func _ramp(b: Dictionary, hs: PackedFloat32Array, r: Array, mark: bool) -> void:
+	var o: Vector2 = r[1]
+	var z0: float = r[2].from
+	var z1: float = r[2].z + r[2].r * 0.9
+	for j in b.n:
+		for i in b.n:
+			var q := Vector2(b.ox + i * CELL, b.oz + j * CELL) - (r[0] as Vector2)
+			var z := q.dot(o)
+			var x := absf(q.dot(o.orthogonal()))
+			if x > 20.0 or z > z0 + 4.0 or z < z1 - 4.0: continue
+			var k: int = j * b.n + i
+			var h := lerpf(2.3, r[2].h, clampf((z0 - z) / (z0 - z1), 0.0, 1.0))
+			hs[k] = lerpf(hs[k], h, 1.0 - smoothstep(5.0, 20.0, x))
+			if mark and x < 2.9: b.trail[k] = 1.0
 
 ## Tråkker stier fra havna (eller stranda) til alle folk og funn på øya, så alt kan nås til fots.
 static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
@@ -194,6 +221,13 @@ static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
 			else:
 				var s := Vector2(hs[k + 1] - hs[k - 1], hs[k + n] - hs[k - n]).length() / (CELL * 2.0)
 				g.set_point_weight_scale(Vector2i(i, j), 1.0 + s * s * 14.0)
+	# Stien går rundt hus og landemerker, ikke gjennom dem.
+	for f in footprints(b):
+		var m: Vector2i = cell.call(f)
+		var w := ceili(f[2] / CELL)
+		for j in range(maxi(1, m.y - w), mini(n - 1, m.y + w + 1)):
+			for i in range(maxi(1, m.x - w), mini(n - 1, m.x + w + 1)):
+				if Vector2(b.ox + i * CELL - f[0], b.oz + j * CELL - f[1]).length() < f[2]: g.set_point_weight_scale(Vector2i(i, j), 40.0)
 	for i in n:
 		for e in [Vector2i(i, 0), Vector2i(i, n - 1), Vector2i(0, i), Vector2i(n - 1, i)]: g.set_point_solid(e)
 	g.set_point_solid(start, false)
@@ -214,8 +248,27 @@ static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
 					if hs[k] < 0.3: continue
 					hs[k] = lerpf(hs[k], ys[i], 0.85 if di == 0 and dj == 0 else 0.45)
 			mask[c.y * n + c.x] = 1.0
-			g.set_point_weight_scale(c, 0.5)
+			if g.get_point_weight_scale(c) < 40.0: g.set_point_weight_scale(c, 0.5)
 	b.trail = mask
+
+## Alt som står i veien på øya: [x, z, radius].
+static func footprints(b: Dictionary) -> Array:
+	var res := []
+	for h in Data.list("harbors"):
+		if h.island != b.d.id: continue
+		var c := _flat(b, h.angle, 1.0 - minf(34.0, b.d.radius * 0.24) * 0.95 / b.d.radius, 0.0, 0.0)
+		var o := dir(h.angle)
+		var pl := Landmarks.harbor(h.id)
+		for e in pl.get("buildings", []) + pl.get("extras", []):
+			if not e.has("z") or not (e.has("front") or e.has("r")): continue
+			var p := Landmarks.at(Vector3(c[0], 0, c[1]), Vector3(o.x, 0, o.y), e.x, e.z)
+			res.append([p.x, p.z, e.get("r", 8.0)])
+	for src in [Data.list("decor"), Data.list("pois")]:
+		for e in src:
+			if e.get("island", "") != b.d.id: continue
+			if e.has("at"): res.append([b.d.x + e.at[0], b.d.z + e.at[1], e.get("r", 5.0)])
+			else: res.append(_flat(b, e.angle, e.dist, e.get("r", 6.0), 0.0))
+	return res
 
 static func on_trail(id: String, x: float, z: float) -> bool:
 	var b: Dictionary = isl[id]
@@ -299,13 +352,14 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 	var b: Dictionary = isl[id]
 	var n: int = b.n
 	var h: PackedFloat32Array = b.h
-	var pal: Array = PAL[b.d.biome].map(func(c): return c.srgb_to_linear())
+	var pal: Array = Landmarks.island(id).get("pal", PAL[b.d.biome]).map(func(c): return Color(c).srgb_to_linear())
 	var dirt := Color("6e6048").srgb_to_linear()
 	var yards := []
 	for hb in Data.list("harbors"):
 		if hb.island == id:
 			var r := minf(34.0, b.d.radius * 0.24)
-			yards.append(_flat(b, hb.angle, 1.0 - r * 0.95 / b.d.radius, r, 0.0))
+			yards.append(_flat(b, hb.angle, 1.0 - r * 0.95 / b.d.radius, r, Landmarks.harbor(hb.id).get("yard_k", 1.0)))
+			if Landmarks.harbor(hb.id).has("yard"): dirt = Color(Landmarks.harbor(hb.id).yard).srgb_to_linear()
 	var m := (n - 1) / step + 1
 	var idx := PackedInt32Array()
 	idx.resize(m * m)
@@ -334,7 +388,7 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 			# Tråkket jord midt på plassen i havna.
 			for y2 in yards:
 				var q = Vector2(wx - y2[0], wz - y2[1]).length() / y2[2]
-				c = c.lerp(dirt, smoothstep(0.75, 0.3, q + (k - 0.5) * 0.5) * 0.85)
+				c = c.lerp(dirt, smoothstep(0.75, 0.3, q / y2[3] + (k - 0.5) * 0.5) * 0.85)
 			if b.trail[gj * n + gi] > 0.5: c = c.lerp(dirt, 0.75)
 			idx[j * m + i] = vs.size()
 			vs.append(Vector3(wx, y, wz))

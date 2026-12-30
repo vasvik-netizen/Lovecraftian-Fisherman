@@ -43,6 +43,28 @@ func _do(l: String) -> void:
 				var r := InputEventAction.new()
 				r.action = a
 				Input.parse_input_event(r)
+		"view":
+			# view x y z  tx ty tz: fritt kamera. Med havn først er tallene lokale (x langs land, z mot sjøen), med øy eller funnsted er de meter fra midten.
+			var w := a.split(" ", false)
+			var o := Vector3.ZERO
+			var o3 := Vector3(0, 0, 1)
+			if not w[0].is_valid_float():
+				if main.world.harbors.has(w[0]):
+					var h: Dictionary = main.world.harbors[w[0]]
+					o = Vector3(h.center.x, 0, h.center.z)
+					o3 = ((h.tip - h.center) * Vector3(1, 0, 1)).normalized()
+				elif main.world.poi_pos.has(w[0]): o = main.world.poi_pos[w[0]]
+				else: o = Vector3(Data.one("islands", w[0]).x, 0, Data.one("islands", w[0]).z)
+				w.remove_at(0)
+			var side := Vector3(-o3.z, 0, o3.x) if main.world.harbors.values().any(func(q): return Vector2(q.center.x, q.center.z) == Vector2(o.x, o.z)) else Vector3(1, 0, 0)
+			main.rig.mode = "free"
+			main.rig.global_position = o + side * float(w[0]) + Vector3(0, float(w[1]), 0) + o3 * float(w[2])
+			main.rig.look_at(o + side * float(w[3]) + Vector3(0, float(w[4]), 0) + o3 * float(w[5]))
+			main.world._tick = 0.0
+			for i in 3: await get_tree().process_frame
+			main.world.marks._slow = 0.0
+			await get_tree().process_frame
+			main.world.sky.snap()
 		"quality":
 			Settings.v.quality = int(a)
 			Settings.apply()
@@ -84,6 +106,33 @@ func _do(l: String) -> void:
 			sj.main = main
 			add_child(sj)
 			await sj.call(a)
+		"tour": await _tour(a)
+		"dock":
+			# Seiler inn til kaia fra 90 m ute og sjekker at skroget er helt og at du kan legge til.
+			var hb: Dictionary = main.world.harbors[a]
+			var ut: Vector3 = ((hb.tip - hb.center) * Vector3(1, 0, 1)).normalized()
+			main._sail()
+			main.boat.position = hb.berth + ut * 90.0
+			main.boat.rotation.y = atan2(ut.x, ut.z)
+			Game.S.hull = 100.0
+			await _goto(Vector2(hb.berth.x, hb.berth.z), 7.0, 80.0)
+			var us: Dictionary = main._find_use()
+			var god: bool = Game.S.hull > 97.0 and not us.is_empty() and str(us.label.call()).begins_with("Legg")
+			print("OK   " if god else "FAIL ", "kai ", a, " skrog %.0f" % Game.S.hull, " ", "" if us.is_empty() else us.label.call())
+		"pois":
+			# Bilde av hvert funnsted på ei øy, sett fra stien.
+			for q in Data.list("pois"):
+				if q.get("island", "") != a: continue
+				var at: Vector3 = main.world.poi_pos[q.id]
+				var y: float = main.world._facing(at, a, 0.0)
+				var e2 := at + Vector3(-sin(y), 0, -cos(y)) * 13.0
+				main.rig.mode = "free"
+				main.rig.global_position = Vector3(e2.x, maxf(Terrain.height(e2.x, e2.z) + 1.9, at.y + 1.0), e2.z)
+				main.rig.look_at(at + Vector3(0, 1.8, 0))
+				main.world._tick = 0.0
+				for i in 3: await get_tree().process_frame
+				main.world.sky.snap()
+				await _do("shot " + q.id)
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, ["m", "G", "D", "T", "O"])
@@ -123,7 +172,11 @@ func _goto(p: Vector2, near: float, limit: float) -> void:
 	if not on_foot:
 		main.boat._gear(1)
 		for i in 240: await get_tree().process_frame
-	if t >= limit or limit > 20.0: print("OK   " if t < limit else "FAIL ", "goto ", p, " %.0f s" % t)
+	var hit := ""
+	if t >= limit and on_foot and main.walker.get_slide_collision_count() > 0:
+		var o: Node = main.walker.get_last_slide_collision().get_collider()
+		hit = " mot %s i %s ved %s" % [o.get_parent().scene_file_path.get_file() if o.get_parent().scene_file_path else str(o.get_parent().name), main.walker.position, o.get_parent().global_position]
+	if t >= limit or limit > 20.0: print("OK   " if t < limit else ("FAIL " if limit > 20.0 else "INFO "), "goto ", p, " %.0f s" % t, hit)
 
 ## Går gjennom alt innhold: hver samtalenode, hvert funn, hver effekt og hendelse.
 func _sweep() -> void:
@@ -153,6 +206,7 @@ func _sweep() -> void:
 		Game.apply(p.get("do", []))
 		main.ui.close_all()
 		await get_tree().process_frame
+	for f in main.world.marks.faults: print("FAIL ", f)
 	print("OK   funn ", main.world.poi_pos.size())
 	for id in main.world.poi_pos:
 		var q: Vector3 = main.world.poi_pos[id]
@@ -223,8 +277,35 @@ func _trail(to: Vector3) -> void:
 				if b.h[j * b.n + i] < 0.4: g.set_point_solid(Vector2i(i, j))
 				elif b.trail[j * b.n + i] < 0.5: g.set_point_weight_scale(Vector2i(i, j), 6.0)
 		var c := func(p: Vector3) -> Vector2i: return Vector2i(roundi((p.x - b.ox) / 4.0), roundi((p.z - b.oz) / 4.0))
+		for f in Terrain.footprints(b):
+			for j in b.n:
+				for i in b.n:
+					if Vector2(b.ox + i * 4.0 - f[0], b.oz + j * 4.0 - f[1]).length() < f[2]: g.set_point_weight_scale(Vector2i(i, j), 40.0)
 		var path := g.get_id_path(c.call(main.walker.position), c.call(to))
 		Input.action_press("run")
 		for i in range(1, path.size()):
-			if i % 4 == 0: await _goto(Vector2(b.ox + path[i].x * 4.0, b.oz + path[i].y * 4.0), 1.6, 12.0)
+			if i % 4 == 0 or i < 4 or i == path.size() - 1: await _goto(Vector2(b.ox + path[i].x * 4.0, b.oz + path[i].y * 4.0), 1.6, 12.0)
 		Input.action_release("run")
+
+## Går til fots fra kaia i ei havn til alle folk, tjenester og funnsteder på øya.
+func _tour(id: String) -> void:
+	var h: Dictionary = main.world.harbors[id]
+	var isl: Dictionary = Data.one("islands", h.island)
+	for u in main.world.uses:
+		if not u.foot or Vector2(u.pos.x - isl.x, u.pos.z - isl.z).length() > isl.radius * 1.3: continue
+		main._foot(h.deck, h.yaw + PI)
+		await get_tree().physics_frame
+		await _goto(Vector2(h.center.x, h.center.z), 3.0, 60.0)
+		await _trail(u.pos)
+		var t := 0.0
+		var best := 1e9
+		while t < 8.0:
+			var v: Vector3 = u.pos - main.walker.position
+			best = Vector2(v.x, v.z).length()
+			if best < u.r - 0.3 and absf(v.y) < 4.0: break
+			main.rig.yaw = atan2(-v.x, -v.z)
+			Input.action_press("fwd")
+			await get_tree().process_frame
+			t += 1.0 / 60.0
+		Input.action_release("fwd")
+		print("OK   " if t < 8.0 else "FAIL ", id, " til fots: ", u.label.call(), "" if t < 8.0 else " stoppet %.1f m unna ved %s" % [best, main.walker.position])

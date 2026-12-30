@@ -33,6 +33,8 @@ var forced := ""
 var forced_left := 0.0
 var flash := 0.0
 var light_level := 1.0
+var mood := [Color.GRAY, 0.0, 1.0]      # farge, styrke og dis på øya du er ved
+var mood_to := [Color.GRAY, 0.0, 1.0]
 var _t := 0.0
 
 func _ready() -> void:
@@ -111,6 +113,7 @@ func force(w: String, seconds: float) -> void:
 func snap() -> void:
 	weather = pick_weather()
 	now = WEATHER[weather].duplicate()
+	mood = mood_to.duplicate()
 
 func _process(d: float) -> void:
 	_t += d
@@ -134,6 +137,9 @@ func _process(d: float) -> void:
 	var g := Color.from_hsv(0.55, 0.12, horizon.v * 0.86)
 	horizon = horizon.lerp(g, gray)
 	zenith = zenith.lerp(horizon.darkened(0.25), gray)
+	# Øyas egen luft, like lys som himmelen ellers er på denne tida.
+	for m in 3: mood[m] = lerp(mood[m], mood_to[m], 1.0 - exp(-d * 0.7))
+	horizon = horizon.lerp(Color.from_hsv(mood[0].h, mood[0].s, horizon.v * lerpf(1.0, mood[0].v * 1.5, 0.35)), mood[1])
 	flash = move_toward(flash, 0.0, d * 3.0)
 	if weather == "storm" and randf() < d * 0.05: flash = 1.0
 	horizon = horizon.lerp(Color(0.7, 0.8, 0.9), flash * 0.5)
@@ -152,7 +158,7 @@ func _process(d: float) -> void:
 	env.ambient_light_energy = lerpf(a[6], b[6], f) * (1.0 + now.cloud * 0.15) + flash * 0.6
 	env.fog_light_color = horizon
 	env.fog_light_energy = 1.0
-	env.fog_density = now.fog * (1.0 + night * 0.7)
+	env.fog_density = now.fog * (1.0 + night * 0.7) * lerpf(mood[2], 1.0, clampf(now.fog / 0.006, 0.0, 1.0))
 	env.background_color = horizon
 	mat.set_shader_parameter("zenith", zenith)
 	mat.set_shader_parameter("horizon", horizon)

@@ -87,7 +87,8 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 
 func _decor(o: Dictionary) -> void:
 	var p := Terrain.place(d.id, o.angle, o.dist)
-	var n := put(o.model, p, deg_to_rad(-o.angle) + PI, mid, o.get("solid", false) or o.model == "whale_carcass")
+	if o.has("at"): p = Vector3(d.x + o.at[0], Terrain.height(d.x + o.at[0], d.z + o.at[1]), d.z + o.at[1])
+	var n := put(o.model, p, deg_to_rad(o.get("yaw", 0.0) - o.angle) + PI, mid, o.get("solid", false) or o.model == "whale_carcass")
 	_block(p, 7.0)
 	tight.append([Vector2(p.x, p.z), 5.0])
 	if o.get("beam", false): world.add_beam(n)
@@ -102,6 +103,7 @@ func _harbor(h: Dictionary) -> void:
 	var rr := minf(34.0, d.radius * 0.24)
 	var c := Terrain.place(d.id, h.angle, 1.0 - rr * 0.95 / d.radius)
 	_block(c, rr * 1.15)
+	var pl := Landmarks.harbor(h.id)
 	# Finn strandlinja og bygg kaia utover til det er dypt nok.
 	var p := c
 	while Terrain.height(p.x, p.z) > 1.15 and p.distance_to(c) < 120.0: p += o3
@@ -112,39 +114,53 @@ func _harbor(h: Dictionary) -> void:
 	while k < 20:
 		q = start + o3 * (k * 4.0)
 		q.y = 0.0
-		put("pier_section", q, yaw, mid, true)
+		put(pl.get("pier", "pier_section"), q, yaw, mid, true)
 		world.obstacles.append([Vector2(q.x, q.z), 2.0])
 		k += 1
 		var by2 := q + side * 5.7
 		if k > 4 and Terrain.height(q.x, q.z) < -3.6 and Terrain.height(by2.x, by2.z) < -3.0 and Terrain.height(by2.x - o3.x * 4.0, by2.z - o3.z * 4.0) < -2.4: break
 	var tip := q + o3 * 5.0
-	var pe := put("pier_end", tip, yaw, mid, true)
+	var pe := put(pl.get("pier_end", "pier_end"), tip, yaw, mid, true)
 	world.obstacles.append([Vector2(tip.x, tip.z), 3.6])
-	world.add_lamp(pe.to_global(Vector3(1.94, 3.4, -2.64)), Color(1.0, 0.72, 0.42), 16.0, mid)
+	var glow := Color(pl.get("lamp", "ffb86b"))
+	var lamp := pe.find_child("Lamp*", true, false)
+	world.add_lamp(lamp.global_position if lamp else pe.to_global(Vector3(1.94, 3.4, -2.64)), glow, 16.0, mid)
 	var berth := tip - o3 * 5.0 + side * 5.7
 	berth.y = 0.0
 	world.harbors[h.id] = {"d": h, "tip": tip, "berth": berth, "yaw": yaw, "center": c, "deck": Vector3(tip.x, 1.2, tip.z) - o3 * 5.0, "island": d.id}
 	# Hus i bue rundt plassen, med døra mot midten.
 	var n: int = h.buildings.size()
 	var doors := []
+	var houses := []
 	for i in n:
 		var a := 0.0 if n == 1 else lerpf(-1.95, 1.95, i / float(n - 1))
 		var v := (-o3).rotated(Vector3.UP, -a)
 		var r := rr * (0.86 if absf(a) < 1.0 else 0.8)
 		var bp := c + v * r
 		if h.buildings[i] == "lighthouse": bp = c + v * r * 1.15
-		bp.y = Terrain.height(bp.x, bp.z)
 		var to := c - bp
 		var by := atan2(-to.x, -to.z) + rng.randf_range(-0.12, 0.12)
-		var b := put(h.buildings[i], bp, by, mid, true)
+		var front: float = FRONT.get(h.buildings[i], 5.6)
+		var model: String = h.buildings[i]
+		# Eget hus og egen plass, hvis havna har det.
+		var own: Array = pl.get("buildings", [])
+		if i < own.size():
+			model = own[i].model
+			front = own[i].front
+			bp = Landmarks.at(c, o3, own[i].x, own[i].z)
+			by = yaw + deg_to_rad(own[i].yaw)
+		bp.y = Terrain.height(bp.x, bp.z)
+		var b := put(model, bp, by, mid, true, own[i].get("scale", 1.0) if i < own.size() else 1.0)
+		houses.append(b)
 		tight.append([Vector2(bp.x, bp.z), 6.5])
 		var fwd := -b.global_basis.z
-		var door = bp + fwd * FRONT.get(h.buildings[i], 5.6)
+		var door = bp + fwd * front
 		door.y = Terrain.height(door.x, door.z)
 		doors.append({"p": door, "f": fwd, "s": b.global_basis.x})
 		if h.buildings[i] == "lighthouse": world.add_beam(b)
-		if i % 2 == 0: world.add_lamp(door + Vector3(0, 2.6, 0), Color(1.0, 0.66, 0.36), 11.0, mid)
-	_props(h, c, rr, side, o3)
+		if i % 2 == 0: world.add_lamp(door + Vector3(0, 2.6, 0), glow.lerp(Color(1.0, 0.66, 0.36), 0.4), 11.0, mid)
+	world.marks.dress(h, self, c, o3, yaw, houses)
+	_props(h, c, rr, side, o3, doors)
 	# Folk foran husene sine, tjenester ved døra.
 	var used := {}
 	var loose := 0
@@ -170,21 +186,28 @@ func _harbor(h: Dictionary) -> void:
 		var bi: int = h.buildings.find(where[s][0])
 		if bi < 0 and s == "bed": bi = h.buildings.find("house_a")
 		if bi < 0: bi = clampi(where[s][1], 0, n - 1)
+		bi = int(pl.get("service_at", {}).get(s, bi))
 		var cnt2: int = stack.get(bi, 0)
 		stack[bi] = cnt2 + 1
 		var dr2: Dictionary = doors[bi]
 		world.add_service(h, s, dr2.p - dr2.f * 1.4 - dr2.s * (cnt2 * 2.4), near)
 
-func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3) -> void:
-	var kinds := ["crate", "barrel", "net_rack", "fish_rack", "rope_coil", "crab_pot", "cart", "bench", "anchor", "lamp_post", "crate", "barrel", "fish_rack", "crab_pot"]
-	for i in kinds.size() + int(rr * 0.2):
+func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3, doors: Array) -> void:
+	var kinds: Array = ["crate", "barrel", "net_rack", "fish_rack", "rope_coil", "crab_pot", "cart", "bench", "anchor", "lamp_post", "crate", "barrel", "fish_rack", "crab_pot"]
+	kinds = Landmarks.harbor(h.id).get("props", kinds)
+	if kinds.is_empty(): return
+	for i in 14 + int(rr * 0.2):
 		var a := rng.randf() * TAU
 		var r := rr * rng.randf_range(0.42, 0.62)
 		var p := c + Vector3(cos(a) * r, 0, sin(a) * r)
 		# Hold gangveien ned til kaia fri.
 		if absf((p - c).dot(side)) < 3.5: continue
+		if Terrain.on_trail(d.id, p.x, p.z): continue
 		p.y = Terrain.height(p.x, p.z)
 		if p.y < 0.8: continue
+		# Aldri foran ei dør eller oppi noe annet.
+		if doors.any(func(e): return e.p.distance_to(p) < 4.5): continue
+		if blocked.any(func(e): return e[1] < 10.0 and e[0].distance_to(Vector2(p.x, p.z)) < e[1]): continue
 		put(kinds[i % kinds.size()], p, rng.randf() * TAU, near, true)
 
 # --- Planter og stein ----------------------------------------------------------
@@ -199,17 +222,20 @@ const FLORA := {
 func _scatter() -> void:
 	var area: float = pow(d.radius / 200.0, 2.0)
 	var dens: float = [0.35, 0.8, 1.2][Settings.q()]
-	for kind in FLORA[d.biome]:
-		var small: bool = kind in ["grass_tuft", "heather", "reed", "kelp_pile"]
+	var flora: Dictionary = FLORA[d.biome].duplicate()
+	flora.merge(Landmarks.island(d.id).get("flora", {}), true)
+	for kind in flora:
+		var small: bool = kind in ["grass_tuft", "heather", "reed", "kelp_pile", "flower_tuft", "kelp_tall"]
 		var beach: bool = kind in ["driftwood", "kelp_pile", "reed"]
-		var tree: bool = kind.begins_with("pine") or kind == "birch_dead" or kind == "tree_twisted"
-		var want := int(FLORA[d.biome][kind] * area * (dens * 3.5 if small else maxf(dens, 0.7)))
+		var tree: bool = kind.begins_with("pine") or kind.begins_with("birch") or kind == "tree_twisted"
+		var want := int(flora[kind] * area * (dens * 3.5 if small else maxf(dens, 0.7)))
 		var list: Array[Transform3D] = []
 		var tries := 0
 		while list.size() < want and tries < want * 6:
 			tries += 1
 			var a := rng.randf() * 360.0
 			var t := rng.randf_range(0.93, 1.0) if beach else sqrt(rng.randf()) * 0.95
+			if kind == "kelp_tall": t = rng.randf_range(0.78, 0.98)    # tare på feil side av flomålet
 			var p := Terrain.place(d.id, a, t)
 			if p.y < (0.1 if beach else 1.7): continue
 			var sl := Terrain.slope(p.x, p.z).length()
@@ -220,6 +246,7 @@ func _scatter() -> void:
 				if Vector2(p.x, p.z).distance_to(b[0]) < b[1]: bad = true
 			if bad: continue
 			var s := rng.randf_range(0.7, 1.45) * (1.5 if small else 1.0)
+			if kind == "kelp_tall": s *= 0.62
 			var up := Vector3.UP
 			var yaw := rng.randf() * TAU
 			if tree: yaw = rng.randf_range(-0.5, 0.5)    # alle bøyd av samme vind

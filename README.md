@@ -25,3 +25,15 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - Bølgene regnes ut både i `shaders/ocean.gdshader` og `Ocean.height`. Endre begge.
 - Statiske modeller på øyer slås sammen i `Island.finish()`. Ting som skal bevege seg, må ikke lages med `put()`.
 - Glow-materialet følger døgnet. Bruk `fx = true` i `Models.make` for øyne og magi.
+
+## Steder med eget preg
+
+`data/places.json` bestemmer hvordan hver havn, hvert funnsted og hver øy ser ut:
+
+- `harbors`: kai, lyktefarge, bakke, hus (`buildings`, samme rekkefølge som i `harbors.json`), pynt (`extras`), røyk og arbeidsskift. `x` går langs land og `z` mot sjøen, målt i meter fra midten av tunet. `shore` måles fra vannkanten i stedet.
+- `pois`: egen modell for et funnsted og det som hører til rundt det.
+- `islands`: farger i terrenget, planter og stemning (farge, styrke, tåke).
+
+`scripts/world/landmarks.gd` setter alt på plass og styrer det som rører seg. Modellene lages av `tools/blender/pr_harbors.py` og `pr_sites.py`.
+
+Driveren har fire kommandoer for å se på dette: `view <havn|øy|funnsted> x y z tx ty tz` (fritt kamera), `pois <øy>` (bilde av hvert funnsted fra stien) og `tour <havn>` (går til alle folk, tjenester og funnsteder til fots) og `dock <havn>` (legger båten til kai). `tools/scenarier/turer.txt` går alle sju havnene.

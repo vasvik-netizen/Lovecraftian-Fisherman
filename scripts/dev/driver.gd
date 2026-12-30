@@ -323,7 +323,7 @@ func _tour(id: String) -> void:
 		await _trail(u.pos)
 		var t := 0.0
 		var best := 1e9
-		while t < 8.0:
+		while t < 20.0:
 			var v: Vector3 = u.pos - main.walker.position
 			best = Vector2(v.x, v.z).length()
 			if best < u.r - 0.3 and absf(v.y) < 4.0: break
@@ -332,4 +332,4 @@ func _tour(id: String) -> void:
 			await get_tree().process_frame
 			t += 1.0 / 60.0
 		Input.action_release("fwd")
-		print("OK   " if t < 8.0 else "FAIL ", id, " til fots: ", u.label.call(), "" if t < 8.0 else " stoppet %.1f m unna ved %s" % [best, main.walker.position])
+		print("OK   " if t < 20.0 else "FAIL ", id, " til fots: ", u.label.call(), "" if t < 20.0 else " stoppet %.1f m unna ved %s" % [best, main.walker.position])

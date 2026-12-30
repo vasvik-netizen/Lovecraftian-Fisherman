@@ -48,5 +48,5 @@ void fragment() {
 	EMISSION = (refl * fr * 0.85 + base * sky_h * 0.5) * (1.0 - foam);
 	NORMAL = vn;
 	ROUGHNESS = mix(0.16, 0.6, clamp(dist / 300.0 + foam, 0.0, 1.0));
-	SPECULAR = 0.55;
+	SPECULAR = mix(0.06, 0.46, smoothstep(0.42, 0.68, fn2)); // brutt glitter, ikke en hvit flate
 }

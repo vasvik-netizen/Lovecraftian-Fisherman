@@ -8,6 +8,11 @@ var sky: SkyRig
 var spots: FishSpots
 var threats: Threats
 var gear: Gear
+var life: Wildlife
+var traffic: Traffic
+var routines: Routines
+var rocks := {}          # sjøstein: modell -> [Transform3D]
+var indoors := false
 var marks: Landmarks
 var islands := {}
 var harbors := {}
@@ -56,6 +61,15 @@ func build(progress: Callable) -> void:
 	gear = Gear.new()
 	gear.world = self
 	add_child(gear)
+	traffic = Traffic.new()
+	traffic.world = self
+	add_child(traffic)
+	life = Wildlife.new()
+	life.world = self
+	add_child(life)
+	routines = Routines.new()
+	routines.world = self
+	add_child(routines)
 
 func _island(id: String) -> void:
 	var isl := Island.new()
@@ -67,6 +81,7 @@ func _island(id: String) -> void:
 	for n in Data.list("npcs"):
 		if n.get("island", "") == id:
 			add_npc(n, Terrain.place(id, n.angle, n.dist), deg_to_rad(-n.angle) + PI, isl.near)
+	Details.dress(isl, self)
 	isl.finish()
 
 ## Øya som ikke er på kartet dukker opp midt i spillet.
@@ -74,6 +89,7 @@ func reveal(id: String) -> void:
 	if islands.has(id): return
 	Terrain.reveal(Data.one("islands", id))
 	_island(id)
+	life._island(id)
 
 func _poi_land(p: Dictionary, isl: Island) -> void:
 	var pos := Terrain.place(p.island, p.angle, p.dist)
@@ -174,6 +190,7 @@ func _sea() -> void:
 		sets["sea_stack" if stack else "skerry"].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s * rng.randf_range(0.8, 1.4), s)), Vector3(q.x, 0, q.y)))
 		obstacles.append([q, (3.4 if stack else 4.4) * s])
 
+	rocks = sets
 	for kind in sets:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -224,8 +241,9 @@ func add_npc(d: Dictionary, pos: Vector3, yaw: float, parent: Node3D) -> void:
 		to.position = Vector3(-0.72, 0, 0.05)
 	var rec := {"d": d, "node": n, "pos": pos, "yaw": yaw, "ph": randf() * 9.0}
 	npcs.append(rec)
-	uses.append({"pos": pos, "r": 3.0, "foot": true, "label": func(): return "Snakk med " + d.name,
-		"act": func(): act_npc.emit(d), "ok": func(): return n.visible, "prio": 1})
+	rec.use = {"pos": pos, "r": 3.0, "foot": true, "label": func(): return "Snakk med " + d.name,
+		"act": func(): act_npc.emit(d), "ok": func(): return n.visible, "prio": 1}
+	uses.append(rec.use)
 
 const SERVICE := {"market": "Fiskemottak", "shipyard": "Slipp og verksted", "store": "Landhandel", "bed": "Leie seng"}
 
@@ -317,7 +335,7 @@ func _idle(n: Dictionary, t: float, cp: Vector3) -> void:
 	var node: Node3D = n.node
 	var to = cp - n.pos
 	var want: float = n.yaw
-	if Vector2(to.x, to.z).length() < 6.0: want = atan2(-to.x, -to.z)
+	if Vector2(to.x, to.z).length() < 6.0 and (not n.get("walk", false) or n.held): want = atan2(-to.x, -to.z)
 	node.rotation.y = lerp_angle(node.rotation.y, want, 0.04)
 	node.scale.y = 1.0 + sin(t * 1.6 + n.ph) * 0.006
 	var head := node.find_child("Head", true, false)

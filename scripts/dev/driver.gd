@@ -117,6 +117,7 @@ func _do(l: String) -> void:
 			for i in 25: await RenderingServer.frame_post_draw
 			print("TEGN %s %.1f ms" % [a, (Time.get_ticks_usec() - b1) / 25000.0])
 			RenderingServer.render_loop_enabled = false
+		"liv": await LivTest.run(main)
 		"sweep": await _sweep()
 		"sjo":
 			var sj: Node = load("res://scripts/dev/sea_test.gd").new()

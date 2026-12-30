@@ -1,0 +1,1008 @@
+{
+ "_om": "Liv i verden: andre båter, dagsrutiner, folk uten navn og pynt ute. Leses av Details.data(). Folk i Nattværet teller ikke på sjøen og sier aldri hvor djupt det er, så ingen replikker her gjør det.",
+ "boats": [
+  {
+   "id": "magna",
+   "name": "Magna",
+   "kind": "ruteskip",
+   "who": "Styrmannen på «Magna»",
+   "from": 0.06,
+   "route": [
+    "vardhamna",
+    [
+     -420,
+     900
+    ],
+    "skjelvika",
+    [
+     -1180,
+     -120
+    ],
+    "klokkarhamna",
+    [
+     -420,
+     -900
+    ],
+    "nullkaia",
+    [
+     520,
+     -300
+    ],
+    "flatehamna",
+    [
+     480,
+     820
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Vi går i rute. Det er det eneste vi er sikre på."
+    },
+    {
+     "text": "Vi stopper ikke lenger nord enn Nullkaia. Ikke spør kapteinen hvorfor."
+    },
+    {
+     "text": "Post til Klokkarøya, hermetikk fra Skjelvika og en kiste ingen har bedt om."
+    },
+    {
+     "text": "Det sto en mann på kaia i går og ventet på noen. Han var gjennomvåt.",
+     "if": {
+      "time": "dag"
+     }
+    },
+    {
+     "text": "Slå av lykta hvis fyret blinker feil. Vi gjør det.",
+     "if": {
+      "time": "natt"
+     }
+    },
+    {
+     "text": "Fraktkunden på Nullkaia betaler godt. Vi får bare ikke se i kassene.",
+     "if": {
+      "quest_done": "m03"
+     }
+    }
+   ]
+  },
+  {
+   "id": "havbris",
+   "name": "Havbris",
+   "kind": "skoyte",
+   "who": "Karene på «Havbris»",
+   "from": 0.3,
+   "route": [
+    "vardhamna",
+    [
+     330,
+     1080
+    ],
+    [
+     640,
+     980
+    ],
+    [
+     420,
+     300
+    ],
+    [
+     230,
+     420
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Fin torsk i dag. De fleste var bare torsk."
+    },
+    {
+     "text": "Kast ut igjen den som ser på deg. Det er folkeskikk."
+    },
+    {
+     "text": "Er det Signes båt? Hun låner deg ut, altså."
+    },
+    {
+     "text": "Vi hørte noe slå mot skroget i natt. Det banket på, liksom."
+    },
+    {
+     "text": "Hold deg nær lyset vårt til det lysner.",
+     "if": {
+      "time": "natt"
+     }
+    },
+    {
+     "text": "Magda bød halv pris for den siste. Den hadde tall på skinnet.",
+     "if": {
+      "caught": "talltorsk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kvitungen",
+   "name": "Kvitungen",
+   "kind": "skoyte",
+   "who": "Skipperen på «Kvitungen»",
+   "from": 0.55,
+   "route": [
+    "flatehamna",
+    [
+     1080,
+     860
+    ],
+    [
+     1330,
+     420
+    ],
+    [
+     640,
+     60
+    ],
+    [
+     560,
+     330
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Ved Taraværet seiler vi etter vise, ikke etter kart. Kartet lyver mer og mer."
+    },
+    {
+     "text": "Tauet kom opp kortere enn det gikk ned. Så da tok vi kvelden."
+    },
+    {
+     "text": "Har du sett Iver? Han dykker enda, sier de."
+    },
+    {
+     "text": "Hører du sang fra vannet, så syng med. Bare ikke tell takten.",
+     "if": {
+      "time": "natt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fem_sostre",
+   "name": "Fem Søstre",
+   "kind": "jekt",
+   "day": true,
+   "who": "Gamle-Lars på «Fem Søstre»",
+   "from": 0.4,
+   "route": [
+    "klokkarhamna",
+    [
+     -560,
+     -260
+    ],
+    [
+     -420,
+     300
+    ],
+    "vardhamna",
+    [
+     -330,
+     420
+    ],
+    [
+     -500,
+     -180
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Det er malt fem søstre på hekken. Jeg husker bare de fire."
+    },
+    {
+     "text": "Ingen maskin om bord. Den der nede liker ikke dunkinga."
+    },
+    {
+     "text": "Ved til presten. Han brenner mye om dagen."
+    },
+    {
+     "text": "Vinden dreier når noen lyver om djupet. Merk deg det."
+    }
+   ]
+  },
+  {
+   "id": "lill",
+   "name": "Lill",
+   "kind": "sjark",
+   "day": true,
+   "who": "Kona i «Lill»",
+   "from": 0.1,
+   "route": [
+    "vardhamna",
+    [
+     90,
+     1000
+    ],
+    [
+     260,
+     880
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Jeg trekker garna til mannen min. Han sa han skulle bli med i morgen."
+    },
+    {
+     "text": "Hils Ellen på posten. Si at brevet kom fram, men til feil år."
+    },
+    {
+     "text": "Fjæra er grei. Det er lenger ute det begynner å svare."
+    }
+   ]
+  },
+  {
+   "id": "solrenning",
+   "name": "Solrenning",
+   "kind": "sjark",
+   "day": true,
+   "who": "Gutten i «Solrenning»",
+   "from": 0.6,
+   "route": [
+    "skjelvika",
+    [
+     -640,
+     560
+    ],
+    [
+     -700,
+     330
+    ]
+   ],
+   "lines": [
+    {
+     "text": "Far jobber på hermetikken. Boksene er alltid like mange, sier han, og så gråter han litt."
+    },
+    {
+     "text": "Jeg så en hval. Den så meg også."
+    },
+    {
+     "text": "Du må ikke si det, men jeg fisker uten lov inne ved hvalplanet."
+    }
+   ]
+  }
+ ],
+ "sea_lines": [
+  {
+   "text": "Hold deg inne når skodda kommer."
+  },
+  {
+   "text": "Godt å se en som ror sin egen båt."
+  },
+  {
+   "text": "Så du noe der ute? Nei, ikke svar."
+  },
+  {
+   "text": "Det er noen som følger etter deg. Nei. Nå er det borte.",
+   "if": {
+    "sanity_below": 50
+   }
+  },
+  {
+   "text": "Har båten din vært grønn hele tida?",
+   "if": {
+    "quest_done": "m14"
+   }
+  }
+ ],
+ "replikker": [
+  {
+   "text": "God dag. Fin kledning på henne, Terna."
+  },
+  {
+   "text": "Du ligner. Du ligner veldig."
+  },
+  {
+   "text": "Ikke gå ut i kveld. Eller gå, men ikke tell."
+  },
+  {
+   "text": "Fisken er dyr og ordene billige."
+  },
+  {
+   "text": "Vi hilser ikke på folk som er våte. Bare så du vet det."
+  },
+  {
+   "text": "Måkene var stille i natt. Alle på en gang."
+  },
+  {
+   "text": "Det er stormen som kommer. Eller han som kommer etter den."
+  },
+  {
+   "text": "Hunden sitter på kaia om natta. Vi har slutta å hente den.",
+   "if": {
+    "day": 2
+   },
+   "h": "vardhamna"
+  }
+ ],
+ "folk": {
+  "vardhamna": 4,
+  "skjelvika": 2,
+  "klokkarhamna": 2,
+  "flatehamna": 3,
+  "kroghs_vrak": 2
+ },
+ "steingjerder": {
+  "vardholmen": 4,
+  "skjelvoya": 3,
+  "klokkaroya": 3,
+  "taravaeret": 1,
+  "umaloya": 2
+ },
+ "rutiner": {
+  "magda": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    20.5,
+    [
+     12,
+     6,
+     0
+    ]
+   ],
+   [
+    22.5,
+    "hjem"
+   ]
+  ],
+  "jorn": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     6,
+     10,
+     0
+    ]
+   ],
+   [
+    13,
+    "hjem"
+   ],
+   [
+    18,
+    [
+     3,
+     13,
+     0
+    ]
+   ],
+   [
+    21,
+    "hjem"
+   ]
+  ],
+  "ellen": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    15,
+    [
+     -8,
+     -5,
+     30
+    ]
+   ],
+   [
+    16.5,
+    "hjem"
+   ]
+  ],
+  "nils": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    11,
+    [
+     4,
+     19,
+     0
+    ]
+   ],
+   [
+    14,
+    [
+     -7,
+     3,
+     0
+    ]
+   ],
+   [
+    17,
+    "hjem"
+   ]
+  ],
+  "agent": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    13,
+    [
+     14,
+     6,
+     -90
+    ]
+   ],
+   [
+    15,
+    "hjem"
+   ]
+  ],
+  "lensmann": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    10,
+    [
+     4,
+     24,
+     0
+    ]
+   ],
+   [
+    12,
+    [
+     -14,
+     3,
+     0
+    ]
+   ],
+   [
+    14,
+    "hjem"
+   ],
+   [
+    17,
+    [
+     17,
+     15,
+     0
+    ]
+   ],
+   [
+    19,
+    "hjem"
+   ]
+  ],
+  "birger": [
+   [
+    6,
+    "hjem"
+   ],
+   [
+    18.4,
+    [
+     -13,
+     -11,
+     90
+    ]
+   ],
+   [
+    23,
+    "hjem"
+   ]
+  ],
+  "cornelia": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    18.5,
+    [
+     -12,
+     -13.5,
+     90
+    ]
+   ],
+   [
+    23,
+    "hjem"
+   ]
+  ],
+  "alma": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    11,
+    [
+     -10,
+     4,
+     0
+    ]
+   ],
+   [
+    13,
+    "hjem"
+   ]
+  ],
+  "berit": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    14,
+    [
+     -10,
+     -10,
+     -90
+    ]
+   ],
+   [
+    16,
+    "hjem"
+   ]
+  ],
+  "anton": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    9,
+    [
+     -8,
+     7,
+     0
+    ]
+   ],
+   [
+    17,
+    "hjem"
+   ]
+  ],
+  "rustad": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    18,
+    [
+     3,
+     4,
+     0
+    ]
+   ],
+   [
+    20.5,
+    "hjem"
+   ]
+  ],
+  "ragna": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     5,
+     20,
+     0
+    ]
+   ],
+   [
+    15,
+    "hjem"
+   ]
+  ],
+  "gudrun": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     -14,
+     4,
+     0
+    ]
+   ],
+   [
+    14,
+    "hjem"
+   ]
+  ],
+  "oline": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    16,
+    [
+     -4,
+     12,
+     0
+    ]
+   ],
+   [
+    18,
+    "hjem"
+   ]
+  ],
+  "tormod": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    17,
+    [
+     5,
+     16,
+     0
+    ]
+   ],
+   [
+    20,
+    "hjem"
+   ]
+  ],
+  "aase": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    13,
+    [
+     -8,
+     -2,
+     0
+    ]
+   ],
+   [
+    15,
+    "hjem"
+   ]
+  ],
+  "iver": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    11,
+    [
+     -4,
+     20,
+     0
+    ]
+   ],
+   [
+    14,
+    "hjem"
+   ]
+  ],
+  "sanna": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    15,
+    [
+     5,
+     -6,
+     0
+    ]
+   ],
+   [
+    17,
+    "hjem"
+   ]
+  ],
+  "knut": [
+   [
+    7,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     6,
+     14,
+     0
+    ]
+   ],
+   [
+    14,
+    "hjem"
+   ]
+  ],
+  "tuva": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    13,
+    [
+     3,
+     18,
+     0
+    ]
+   ],
+   [
+    15,
+    "hjem"
+   ]
+  ],
+  "aslak": [
+   [
+    8,
+    "hjem"
+   ],
+   [
+    17,
+    [
+     -3,
+     10,
+     0
+    ]
+   ],
+   [
+    20,
+    "hjem"
+   ]
+  ],
+  "nummer_ni": [
+   [
+    0,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     -8,
+     8,
+     0
+    ]
+   ]
+  ],
+  "nummer_fire": [
+   [
+    0,
+    "hjem"
+   ],
+   [
+    12,
+    [
+     5,
+     6,
+     0
+    ]
+   ]
+  ]
+ },
+ "havnepynt": {
+  "vardhamna": [
+   [
+    "garnkasser",
+    7,
+    24,
+    20
+   ],
+   [
+    "klessnor",
+    -4,
+    -16,
+    0
+   ],
+   [
+    "klessnor",
+    22,
+    20,
+    30
+   ],
+   [
+    "vedstabel",
+    -20,
+    -22,
+    90
+   ],
+   [
+    "utedo",
+    -14,
+    -28,
+    0
+   ],
+   [
+    "honsehus",
+    18,
+    -20,
+    40
+   ]
+  ],
+  "skjelvika": [
+   [
+    "klessnor",
+    -8,
+    -6,
+    10
+   ],
+   [
+    "utedo",
+    20,
+    -20,
+    0
+   ],
+   [
+    "garnkasser",
+    5,
+    30,
+    0
+   ],
+   [
+    "honsehus",
+    18,
+    -14,
+    20
+   ],
+   [
+    "vedstabel",
+    -10,
+    -14,
+    90
+   ]
+  ],
+  "klokkarhamna": [
+   [
+    "klessnor",
+    -6,
+    -10,
+    0
+   ],
+   [
+    "vedstabel",
+    14,
+    -12,
+    0
+   ],
+   [
+    "utedo",
+    -26,
+    -14,
+    0
+   ],
+   [
+    "honsehus",
+    14,
+    12,
+    0
+   ],
+   [
+    "garnkasser",
+    4,
+    28,
+    0
+   ]
+  ],
+  "flatehamna": [
+   [
+    "klessnor",
+    10,
+    0,
+    15
+   ],
+   [
+    "utedo",
+    16,
+    -20,
+    0
+   ],
+   [
+    "vedstabel",
+    14,
+    -15,
+    0
+   ],
+   [
+    "garnkasser",
+    -4,
+    27,
+    0
+   ],
+   [
+    "honsehus",
+    -14,
+    17,
+    0
+   ]
+  ],
+  "kroghs_vrak": [
+   [
+    "garnkasser",
+    3,
+    24,
+    30
+   ],
+   [
+    "klessnor",
+    -20,
+    -2,
+    0
+   ],
+   [
+    "vedstabel",
+    13,
+    -4,
+    60
+   ]
+  ]
+ },
+ "fortoyd": {
+  "vardhamna": [
+   [
+    "jekt",
+    22,
+    -6,
+    0
+   ],
+   [
+    "rowboat",
+    6,
+    -4,
+    15
+   ]
+  ],
+  "skjelvika": [
+   [
+    "sjark",
+    14,
+    -5.6,
+    0
+   ],
+   [
+    "rowboat",
+    24,
+    -4,
+    -10
+   ]
+  ],
+  "klokkarhamna": [
+   [
+    "sjark",
+    11,
+    -5.6,
+    180
+   ]
+  ],
+  "flatehamna": [
+   [
+    "rowboat",
+    4,
+    -4,
+    10
+   ]
+  ],
+  "kroghs_vrak": [
+   [
+    "sjark",
+    5,
+    -5.6,
+    0
+   ]
+  ]
+ }
+}

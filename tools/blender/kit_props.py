@@ -36,7 +36,7 @@ class Part:
     def __init__(s, name, pivot=(0, 0, 0), parent=None):
         s.name, s.pivot, s.parent = name, V(pivot), parent
         s.v, s.f, s.c, s.m, s.j, s.ao = [], [], [], [], [], []
-        s.M = Matrix.Identity(4)
+        s.M = Matrix.Identity(4); s.dm = 0      # dm: materialet flatene får når ikke annet er sagt (2 og opp er egne navn i build)
     def tris(s): return sum(len(f)-2 for f in s.f)
     def add(s, vs, fs, c, mat=0, jit=.05, fix=True, ao=True, out=None):
         """fix: recalc normals of a closed solid; out: explicit outward vector / function(face centre)"""
@@ -62,7 +62,7 @@ class Part:
             fs = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free()
         vs = [s.M @ p for p in vs]; o = len(s.v); s.v += vs; s.c += cs
         for f in fs:
-            s.f.append(tuple(i+o for i in f)); s.m.append(mat); s.j.append(1+rnd(-jit, jit)); s.ao.append(ao and mat == 0)
+            s.f.append(tuple(i+o for i in f)); s.m.append(mat or s.dm); s.j.append(1+rnd(-jit, jit)); s.ao.append(ao and mat != 1)
     def warp(s, fn, a=0):
         for i in range(a, len(s.v)): s.v[i] = V(fn(s.v[i]))
     def quad(s, pts, n, c, both=False, tri=False, **k):
@@ -373,7 +373,7 @@ def _bake(parts, dist, lo, rays, ground):
     """per-face-corner AO against the real geometry"""
     vs, fs = [], []
     for p in parts:
-        o = len(vs); vs += p.v; fs += [tuple(i+o for i in f) for f, m in zip(p.f, p.m) if m == 0]
+        o = len(vs); vs += p.v; fs += [tuple(i+o for i in f) for f, m in zip(p.f, p.m) if m != 1]
     if ground is not None:
         o = len(vs); R = 200; vs += [V((-R, ground, -R)), V((R, ground, -R)), V((R, ground, R)), V((-R, ground, R))]; fs.append((o+3, o+2, o+1, o))
     t = BVHTree.FromPolygons(vs, fs); dirs = []
@@ -412,11 +412,11 @@ def _material(name):
     return m
 
 REPORT = []
-def build(name, parts, empties=(), ao=.6, lo=.36, rays=30, ground=None, var=.10, vs=2.0, sat=.92, grade=None, budget=None):
+def build(name, parts, empties=(), ao=.6, lo=.36, rays=30, ground=None, var=.10, vs=2.0, sat=.92, grade=None, budget=None, own=()):
     """bake AO + noise + grade(p, n, c)->c, create objects, export the GLB. empties: (name, pos, parent)"""
     parts = parts if isinstance(parts, list) else [parts]
     bpy.ops.wm.read_factory_settings(use_empty=True); _bake(parts, ao, lo, rays, ground)
-    mats = [_material('Body'), _material('Glow')]; obs = {}; tris = 0
+    mats = [_material(n) for n in ('Body', 'Glow')+tuple(own)]; obs = {}; tris = 0
     for p in parts:
         me = bpy.data.meshes.new(p.name); used = sorted(set(p.m)); loc = [q-p.pivot for q in p.v]
         me.from_pydata([(q.x, -q.z, q.y) for q in loc], [], p.f)
@@ -427,7 +427,7 @@ def build(name, parts, empties=(), ao=.6, lo=.36, rays=30, ground=None, var=.10,
             pol.material_index = used.index(m); pol.use_smooth = False
             for li, a in zip(pol.loop_indices, aov):
                 q = p.v[me.loops[li].vertex_index]; c = p.c[me.loops[li].vertex_index]
-                if m == 0:
+                if m != 1:
                     if grade: c = grade(q, n, c)
                     k = a*j*(1+var*nz(q, vs, 5)+var*.8*nz((q.x*4, q.y*.5, q.z*4), 1, 9)); t = (1-a)*.16
                     g = .3*c[0]+.55*c[1]+.15*c[2]; c = tuple(g+(x-g)*sat for x in c); c = (c[0]*k*(1-t), c[1]*k*(1-t*.4), c[2]*k*(1+t*.5))
@@ -444,17 +444,17 @@ def build(name, parts, empties=(), ao=.6, lo=.36, rays=30, ground=None, var=.10,
     bpy.ops.export_scene.gltf(filepath=fp, export_format='GLB', export_yup=True, export_texcoords=False, export_normals=True,
         export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False, export_skins=False, export_morph=False)
     allv = [q for p in parts for q in p.v]; mn = [min(q[i] for q in allv) for i in range(3)]; mx = [max(q[i] for q in allv) for i in range(3)]
-    n = check(fp); assert n == tris, (n, tris)
+    n = check(fp, own); assert n == tris, (n, tris)
     fl = '  <-- OVER' if budget and tris > budget else ''
     print(f"##{name}: {tris}/{budget}{fl} size {mx[0]-mn[0]:.2f}x{mx[1]-mn[1]:.2f}x{mx[2]-mn[2]:.2f} x {mn[0]:.2f}..{mx[0]:.2f} y {mn[1]:.2f}..{mx[1]:.2f} z {mn[2]:.2f}..{mx[2]:.2f} | " +
           ' '.join(f"{p.name}@{tuple(round(x, 2) for x in p.pivot)}" for p in parts[1:])+' '+' '.join(f"{a}@{tuple(round(x, 2) for x in b)}<{c or parts[0].name}" for a, b, c in empties), flush=True)
 
-def check(fp):
+def check(fp, own=()):
     d = open(fp, 'rb').read(); j = json.loads(d[20:20+struct.unpack('<I', d[12:16])[0]]); n = 0
-    assert {m['name'] for m in j['materials']} <= {'Body', 'Glow'}, fp
+    assert {m['name'] for m in j['materials']} <= {'Body', 'Glow', *own}, fp
     assert not j.get('images') and not j.get('skins')
     for m in j['meshes']:
-        assert len(m['primitives']) <= 2
+        assert len(m['primitives']) <= 2+len(own)
         for p in m['primitives']:
             a = p['attributes']; assert 'COLOR_0' in a and 'COLOR_1' not in a and 'TEXCOORD_0' not in a, (fp, a); n += j['accessors'][p['indices']]['count']//3
     for x in j['nodes']: assert 'rotation' not in x and 'scale' not in x, x

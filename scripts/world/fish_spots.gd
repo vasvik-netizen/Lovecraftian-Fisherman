@@ -1,13 +1,13 @@
 class_name FishSpots
 extends Node3D
-## Fiskeplasser: ringer i vannet, hoppende fisk og måker over de beste.
+## Fiskeplasser: ringer i vannet og hoppende fisk. Måkene over dem styres av Wildlife.
 
 const N := 80
 ## Høyst så mange plasser per sone, ellers tar sokkelen nesten alle.
 const QUOTA := {"fjaere": 11, "kyst": 19, "myr": 6, "sokkel": 24, "djup": 12, "avgrunn": 10}
 var world: World
 var spots := []
-var gulls := []
+var best := {}       # nærmeste plass, brukes av måkene i Wildlife
 var jumper: Node3D
 var jump := {"t": 0.0, "wait": 3.0, "pos": Vector3.ZERO, "dir": 0.0}
 var mm := MultiMesh.new()
@@ -32,10 +32,6 @@ func _ready() -> void:
 	jumper.scale = Vector3.ONE * 0.9
 	jumper.visible = false
 	add_child(jumper)
-	for i in 9:
-		var g := Models.make("gull")
-		add_child(g)
-		gulls.append({"n": g, "a": randf() * TAU, "r": randf_range(3, 9), "h": randf_range(6, 13), "s": randf_range(0.5, 0.9)})
 	respawn()
 
 func respawn() -> void:
@@ -142,7 +138,7 @@ func _process(dt: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
 	var cp := Vector2(cam.global_position.x, cam.global_position.z)
-	var best: Dictionary = {}
+	best = {}
 	var bd := 1e9
 	for i in N:
 		var tr := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3(0, -50, 0))
@@ -155,20 +151,6 @@ func _process(dt: float) -> void:
 					bd = q
 					best = s
 		mm.set_instance_transform(i, tr)
-	var show_gulls: bool = not best.is_empty() and world.sky.light_level > 0.4
-	for g in gulls:
-		g.n.visible = show_gulls
-		if not show_gulls: continue
-		g.a += dt * g.s
-		var c := Vector3(best.p.x, 0, best.p.y) + Vector3(cos(g.a) * g.r, g.h + sin(t + g.a) * 1.5, sin(g.a) * g.r)
-		g.n.position = g.n.position.lerp(c, 1.0 if g.n.position.distance_to(c) > 200.0 else 0.03)
-		g.n.rotation = Vector3(0, -g.a + PI, 0.35)
-		var fl := sin(t * 7.0 + g.r * 5.0) * 0.5
-		var wl: Node3D = g.n.find_child("WingL", true, false)
-		var wr: Node3D = g.n.find_child("WingR", true, false)
-		if wl: wl.rotation.z = fl
-		if wr: wr.rotation.z = -fl
-	if show_gulls and randf() < dt * 0.12 and bd < 150.0: Sfx.at("gull%d" % randi_range(1, 3), gulls[0].n, 0.0, 60.0)
 	jump.wait -= dt
 	if jump.wait <= 0.0 and bd < 90.0 and jump.t <= 0.0:
 		jump.t = 1.0

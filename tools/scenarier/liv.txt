@@ -1,0 +1,4 @@
+do m.play(1,true)
+wait 1
+do m.ui.close_all()
+liv

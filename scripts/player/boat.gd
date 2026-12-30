@@ -30,6 +30,7 @@ var aground := false
 var _warned := false
 var tow_k := 1.0             # trålen bremser
 var tow := Vector3.ZERO     # det som drar i vaieren
+var detail := BoatDetail.new()   # oppgraderinger, styrhus, hender og figuren om bord
 signal bumped(power: float)
 
 func _ready() -> void:
@@ -54,6 +55,8 @@ func _ready() -> void:
 	omni.omni_range = 11.0
 	add_child(omni)
 	_particles()
+	detail.boat = self
+	add_child(detail)
 
 func _particles() -> void:
 	var q := QuadMesh.new()

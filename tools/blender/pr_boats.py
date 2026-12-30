@@ -12,21 +12,24 @@ def hulltext(P, H, s, t0, v0, dt, dv, c, off=.045):
                 a, b = (i*3+int(st[0]), int(st[1])), (i*3+int(st[2]), int(st[3])); L = math.hypot(b[0]-a[0], b[1]-a[1]); d = ((b[0]-a[0])/L*.3, (b[1]-a[1])/L*.3); r = (-d[1], d[0])
                 P.quad([q(a[0]-d[0]-r[0], a[1]-d[1]-r[1]), q(b[0]+d[0]-r[0], b[1]+d[1]-r[1]), q(b[0]+d[0]+r[0], b[1]+d[1]+r[1]), q(a[0]-d[0]+r[0], a[1]-d[1]+r[1])], (sd, .1, 0), c, ao=False, jit=.1)
 
-def boat():
-    P = Part('Boat'); TS = [0, .035, .09, .17, .27, .38, .5, .62, .74, .87, 1]
-    H = Hull(9, [(0, .05), (.035, .34), (.09, .68), (.17, 1.0), (.27, 1.24), (.38, 1.40), (.5, 1.47), (.62, 1.47), (.74, 1.41), (.87, 1.24), (1, .92)],
+PAINT = ('Paint_Skrog', 'Paint_List', 'Paint_Hus', 'Paint_Navn')     # flater spilleren kan male om, materiale 2 til 5
+def terna_hull():
+    return Hull(9, [(0, .05), (.035, .34), (.09, .68), (.17, 1.0), (.27, 1.24), (.38, 1.40), (.5, 1.47), (.62, 1.47), (.74, 1.41), (.87, 1.24), (1, .92)],
              [(0, 1.72), (.09, 1.54), (.17, 1.42), (.27, 1.31), (.38, 1.22), (.5, 1.17), (.62, 1.16), (.74, 1.19), (.87, 1.26), (1, 1.36)],
              [(0, -.45), (.09, -.62), (.27, -.80), (.74, -.85), (.87, -.7), (1, -.30)], [(0, 0), (.17, .22), (.5, .8), (.8, .7), (1, .55)], [(0, 1.0), (.17, .45), (.3, 0), (.75, 0), (1, -.75)])
+def boat():
+    P = Part('Boat'); TS = [0, .035, .09, .17, .27, .38, .5, .62, .74, .87, 1]; H = terna_hull()
     VS = [0, .30, .48, .57, .66, .75, .84, .92, 1]
     def hc(j, t, sd):
         if j < 1: return paint(FOUL, .3, '#4d4a3c')
         if j < 3: return paint(TAR, .3, '#54483b')
         if j == 7: return paint(TAR, .25, '#6a5b48')
         return paint(CREAM, .45)
-    H.strakes(P, TS, VS, hc, lip0=3)
+    cream = lambda j: j >= 3 and j != 7
+    H.strakes(P, TS, VS, hc, lip0=3, skip=lambda i, j, s: cream(j)); P.dm = 2; H.strakes(P, TS, VS, hc, lip0=3, skip=lambda i, j, s: not cream(j)); P.dm = 0
     # transom, planked across
     for j, (a, b) in enumerate(zip(VS, VS[1:])):
-        q = [H.pt(1, a, -1, .022), H.pt(1, a, 1, .022), H.pt(1, b, 1, .022), H.pt(1, b, -1, .022)]; P.quad(q, (0, 0, 1), hc(j, 1, 1))
+        q = [H.pt(1, a, -1, .022), H.pt(1, a, 1, .022), H.pt(1, b, 1, .022), H.pt(1, b, -1, .022)]; P.dm = 2*cream(j); P.quad(q, (0, 0, 1), hc(j, 1, 1)); P.dm = 0
     H.stem(P, 0, [0, .25, .5, .75, 1.0, 1.10], .13, .09, sh(TAR, 1.15)); H.stem(P, 1, [0, .35, .7], .12, .06, TAR, fwd=1)
     H.keel(P, TS, .13, .20, [sh(TAR, rnd(.8, 1.1)) for _ in TS])
     P.box((0, -.40, 4.52), (.06, 1.05, .40), sh(FOUL, .8)); P.box((0, .15, 4.45), (.07, .5, .10), TAR)      # rudder
@@ -49,9 +52,9 @@ def boat():
     P.quad([e0+V((0, 0, -.05)), e1+V((0, 0, -.05)), V((.9, y, 4.45)), V((-.9, y, 4.45))], (0, 0, -1), paint('#7f8f7e', .5))
     # green gunwale + rubbing strake
     for sd in (-1, 1):
-        cs = [sh(GREEN, rnd(.85, 1.15)) for _ in TS]; H.strip(P, TS, 1, .06, .11, .085, cs, sd, .03); H.strip(P, TS, .80, .055, .01, .05, [sh(MAN, rnd(.6, .9)) for _ in TS], sd)
-    P.box((0, 1.39, 4.47), (1.98, .085, .17), GREEN); hulltext(P, H, 'TERNA', .075, .60, .0105, .058, '#23211f')
-    text(P, 'TERNA', (0, 1.02, 4.515), (1, 0, 0), .17, '#23211f', (0, 0, 1), w=.17)
+        cs = [sh(GREEN, rnd(.85, 1.15)) for _ in TS]; P.dm = 3; H.strip(P, TS, 1, .06, .11, .085, cs, sd, .03); P.dm = 0; H.strip(P, TS, .80, .055, .01, .05, [sh(MAN, rnd(.6, .9)) for _ in TS], sd)
+    P.dm = 3; P.box((0, 1.39, 4.47), (1.98, .085, .17), GREEN); P.dm = 5; hulltext(P, H, 'TERNA', .075, .60, .0105, .058, '#23211f')
+    text(P, 'TERNA', (0, 1.02, 4.515), (1, 0, 0), .17, '#23211f', (0, 0, 1), w=.17); P.dm = 0
     # bow pulpit rail, aft quarter rail
     for sd in (-1, 1):
         top = []
@@ -135,7 +138,7 @@ def boat():
     for y_, r_ in ((3.13, .22), (3.19, .21), (3.25, .19)): P.torus((.62, y_, 1.55), r_, .035, sh('#9a8557', rnd(.75, 1.1)), axis='y', n=9, m=3)
     for z_ in (1.7, 2.0, 2.3): P.tube([(-.30, 3.05, z_), (-.28, 3.40, z_), (0, 3.52, z_), (.24, 3.40, z_), (.26, 3.05, z_)], .02, '#6d5a3f', n=3, cap0=False, cap1=False)
     for x_, y_ in ((-.28, 3.36), (0, 3.52), (.24, 3.36), (-.30, 3.2), (.26, 3.2)): P.bar((x_, y_, 1.66), (x_, y_, 2.34), .025, .025, '#6d5a3f')
-    build('boat', [P, W, Q, R], [('CamFirst', (0, 2.35, 1.2), None), ('Lamp', lamp, None), ('RodTip', tip, 'Rod'), ('Exhaust', (-.62, 3.95, 1.95), None)], ao=.45, lo=.46, grade=grade, budget=5000)
+    build('boat', [P, W, Q, R], [('CamFirst', (0, 2.35, 1.2), None), ('Lamp', lamp, None), ('RodTip', tip, 'Rod'), ('Exhaust', (-.62, 3.95, 1.95), None)], ao=.45, lo=.46, grade=grade, budget=5600, own=PAINT)
     print('  boat main', P.tris(), 'rod', R.tris(), 'wheel', W.tris())
 
 def wheelhouse(P):
@@ -144,7 +147,7 @@ def wheelhouse(P):
         a, b, n = V((a[0], 0, a[1])), V((b[0], 0, b[1])), V(n); u = (b-a).normalized()
         for i in range(k):
             p, q = a.lerp(b, i/k), a.lerp(b, (i+1)/k); kc = paint(WC, .55)
-            P.quad([p+UP*ya, q+UP*ya, q+UP*yb, p+UP*yb], n, [sh(kc, .8 if ya < 1 else 1)]*2+[kc]*2)
+            P.dm = 4; P.quad([p+UP*ya, q+UP*ya, q+UP*yb, p+UP*yb], n, [sh(kc, .8 if ya < 1 else 1)]*2+[kc]*2); P.dm = 0
         k = max(1, k//2)
         for i in range(k): p, q = a.lerp(b, i/k)-n*th, a.lerp(b, (i+1)/k)-n*th; P.quad([p+UP*ya, q+UP*ya, q+UP*yb, p+UP*yb], -n, sh(IN, rnd(.8, 1.1)))
         P.quad([a+UP*yb, b+UP*yb, b-n*th+UP*yb, a-n*th+UP*yb], UP, TR); P.quad([a+UP*ya, b+UP*ya, b-n*th+UP*ya, a-n*th+UP*ya], -UP, TR)

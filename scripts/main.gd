@@ -49,6 +49,9 @@ func _ready() -> void:
 	world.threats.boat = boat
 	world.threats.walker = walker
 	world.gear.boat = boat
+	for n in [world.life, world.traffic, world.routines]:
+		n.boat = boat
+		n.walker = walker
 	world.gear.ui = ui
 	ui.trawl_panel.gear = world.gear
 	ui.hud.boat = boat

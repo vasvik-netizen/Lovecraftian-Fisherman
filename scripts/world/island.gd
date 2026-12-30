@@ -165,6 +165,7 @@ func _harbor(h: Dictionary) -> void:
 		doors.append({"p": door, "f": fwd, "s": b.global_basis.x})
 		if h.buildings[i] == "lighthouse": world.add_beam(b)
 		if i % 2 == 0: world.add_lamp(door + Vector3(0, 2.6, 0), glow.lerp(Color(1.0, 0.66, 0.36), 0.4), 11.0, mid)
+	world.harbors[h.id].doors = doors
 	world.marks.dress(h, self, c, o3, yaw, houses)
 	_props(h, c, rr, side, o3, doors)
 	# Folk foran husene sine, tjenester ved døra.

@@ -6,9 +6,18 @@ uniform float tint_amt = 0.0;
 uniform float fine = 1.0;      // større tall gir mindre strøk (hoder)
 uniform float wear = 1.0;      // slitasje, rust og renn
 uniform float wet = 0.0;
+uniform float gait = 0.0;      // folk som går: fase og skrittlengde, se Routines
+uniform float stride = 0.0;
 varying vec3 lp;
 varying vec3 ln;
-void vertex() { lp = VERTEX; ln = NORMAL; }
+void vertex() {
+	lp = VERTEX;
+	ln = NORMAL;
+	if (stride > 0.0 && VERTEX.y < 0.82) {
+		float s = sin(gait + (VERTEX.x > 0.0 ? 3.1416 : 0.0)) * smoothstep(0.0, 0.04, abs(VERTEX.x));
+		VERTEX.z += s * stride * (0.82 - VERTEX.y);
+	}
+}
 void fragment() {
 	vec3 c = COLOR.rgb;
 	vec2 uv = plane_uv(lp, normalize(ln));

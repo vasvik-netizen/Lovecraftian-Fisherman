@@ -65,3 +65,12 @@ Prøvene er `tools/scenarier/skrekk_*.txt`. Nye steder på øyene endrer stiene,
 
 ## Utseendet
 Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har penselstrøk, fargekurve og lys i trinn, og brukes av `prop`, `plant` og `terrain`. `tools/malt.py` lager penselteksturen, `tools/ui_flater.py` menyflatene og `tools/blender/pr_stil.py` klipper, utstyrsklynger og gress. `scripts/ui/brush.gd` er penselfilteret over bildet, og er av på kvalitet Lav. `Island._cliffs` setter ut klippene; `cliffs` i `data/places.json` skrur mengden per øy, og `heaps` per havn velger klyngene.
+
+## Liv i verden
+
+- `scripts/world/wildlife.gd`: måker, kråker, skarv, ærfugl, sel, sau, høns, katt, hund, niser og hval. Hvert slag tegnes i ett kall (MultiMesh), og `shaders/dyr.gdshader` beveger bein, vinger og hode. `world.life.scare(punkt, radius)` skremmer dem og gjør det stille ei stund. En MultiMesh med `use_custom_data` må også ha `use_colors`, ellers blir modellen svart i GL ES.
+- `scripts/world/traffic.gd`: rutebåten Magna, sjarker, skøyte og jekt som går faste ruter på dypt vann, og sjømerker. Båtene står i `data/liv.json` (`boats`). De viker, svarer på hornet og kan preies. `world.traffic.take(i)` lar en båt forsvinne.
+- `scripts/world/routines.gd`: dagsrutinene. `rutiner` i `data/liv.json` er `{person: [[time, plass]]}`, der plass er `"hjem"` eller `[x langs land, z mot sjøen, vending]` fra midten av havna. Folk stanser når du kommer nær. `rec.inne` hører til rommene inne og røres ikke her. `folk` er antall uten navn i hver havn, `replikker` er det de sier.
+- `scripts/world/details.gd`: pynt i havnene (`havnepynt`), fortøyde båter (`fortoyd`), varder og steingjerder. Pynten slås sammen med øya og koster ingen tegnekall.
+- `scripts/player/boat_detail.gd`: synlige oppgraderinger, fangst og bulker, instrumentene i styrhuset, hendene, stanga og figuren om bord. Delene heter `<plass>_<trinn>` i `baatdeler.glb`.
+- Modellene lages med `tools/blender/pr_liv.py`, lydene med `tools/audio/liv.py`. Test: `tools/scenarier/liv.txt`.

@@ -83,6 +83,11 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 	n.rotation.y = yaw
 	n.scale = Vector3.ONE * scale
 	if solid: Models.collider(n)
+	# Planter svaier etter høyden over sin egen fot, så de kan ikke slås sammen med resten.
+	if model in Models.KORT:
+		if d.id == "umaloya":
+			for mi: MeshInstance3D in Models.meshes(n): mi.set_surface_override_material(0, Models.plant_live)
+		return n
 	statics.append(n)
 	return n
 
@@ -259,18 +264,31 @@ const FLORA := {
 	"aske": {"birch_dead": 14, "tree_twisted": 8, "rock_a": 40, "rock_b": 34, "rock_c": 24, "grass_tuft": 90, "driftwood": 20, "kelp_pile": 8},
 }
 
+# Kommer etter alt det andre og låner tilfeldighetene, så ingenting annet flytter seg.
+const EKSTRA := {
+	"gress": {"bregne": 160, "kjeks": 170},
+	"furu": {"bregne": 420, "kjeks": 60},
+	"stein": {"bregne": 70, "kjeks": 60},
+	"myr": {"bregne": 120, "kjeks": 200},
+	"aske": {},
+}
+
 func _scatter() -> void:
 	var area: float = pow(d.radius / 200.0, 2.0)
 	var dens: float = [0.35, 0.8, 1.2][Settings.q()]
 	var flora: Dictionary = FLORA[d.biome].duplicate()
 	flora.merge(Landmarks.island(d.id).get("flora", {}), true)
+	var state := 0
+	if d.id != "umaloya":
+		for k in EKSTRA[d.biome]: flora[k] = EKSTRA[d.biome][k]
 	for kind in flora:
-		var small: bool = kind in ["grass_tuft", "heather", "reed", "kelp_pile", "flower_tuft", "kelp_tall"]
+		if state == 0 and kind in ["bregne", "kjeks"]: state = rng.state
+		var small: bool = kind in ["bregne", "kjeks", "grass_tuft", "heather", "reed", "kelp_pile", "flower_tuft", "kelp_tall"]
 		var beach: bool = kind in ["driftwood", "kelp_pile", "reed"]
 		var tree: bool = kind.begins_with("pine") or kind.begins_with("birch") or kind == "tree_twisted"
 		var want := int(flora[kind] * area * (dens * 3.5 if small else maxf(dens, 0.7)))
 		# De nye tustene er tettere enn de gamle, så lav kvalitet trenger færre av dem.
-		if Settings.q() == 0 and kind in ["grass_tuft", "heather"]: want = int(want * 0.4)
+		if Settings.q() == 0 and kind in ["grass_tuft", "heather", "bregne", "kjeks"]: want = int(want * 0.4)
 		var list: Array[Transform3D] = []
 		var tries := 0
 		while list.size() < want and tries < want * 6:
@@ -296,6 +314,7 @@ func _scatter() -> void:
 			if tree and d.radius < 400: world.trunks.append([Vector2(p.x, p.z), 0.35 * s])
 			elif kind.begins_with("rock") and s > 0.9: world.trunks.append([Vector2(p.x, p.z), 0.85 * s])
 		_multi(kind, list, near if small or beach else mid, (Models.plant_live if d.id == "umaloya" else Models.plant) if small or tree else Models.body)
+	if state != 0: rng.state = state
 
 ## Kantete klipper langs vannkanten og i de bratte bakkene. De gir øya mørk silhuett og bryter opp det myke terrenget.
 func _cliffs() -> void:

@@ -9,6 +9,8 @@ var noise: Texture2D
 var malt: Texture2D        # penselstrøk, se design/stil.md
 var plant_live: ShaderMaterial   # plantene på Umåløya
 var head: ShaderMaterial   # ansikter: finere strøk og ingen rust
+## Planter av malte kort. De må ha plantematerialet, også når de står som pynt.
+const KORT := ["grass_tuft", "heather", "reed", "flower_tuft", "kelp_tall", "kelp_pile", "pine_a", "pine_b", "birch_leaf", "bregne", "kjeks"]
 var _tints := {}
 var _hi := -1
 var _lag := []   # holder de to teksturlagene i minnet
@@ -26,6 +28,7 @@ func _ready() -> void:
 	for m in [body, head, plant, plant_live]: m.set_shader_parameter("malt", malt)
 	Settings.changed.connect(_flater)
 	_flater()
+	for m in [plant, plant_live]: m.set_shader_parameter("planter", load("res://assets/textures/planter.webp"))
 	glow = _mat("res://shaders/glow.gdshader")
 	glow_fx = _mat("res://shaders/glow.gdshader")
 	glow_fx.set_shader_parameter("energy", 1.8)
@@ -64,6 +67,8 @@ func make(n: String, tint: Variant = null, fx := false) -> Node3D:
 		return b
 	var s: Node3D = load("res://assets/models/%s.glb" % n).instantiate()
 	paint(s, tint, fx)
+	if n in KORT:
+		for mi: MeshInstance3D in meshes(s): mi.set_surface_override_material(0, plant)
 	return s
 
 func paint(n: Node, tint: Variant, fx: bool) -> void:

@@ -27,6 +27,7 @@ for g, l in dict(
     bein='rib_ring rib_row it_hvalbein hvalkjeve', messing='instruments it_kompass_syd it_linse it_lommeur it_messing it_sekstant it_skipsklokke it_kobbertraad divider_leg',
     tre='pine_a pine_b tree_twisted', dyr='aerfugl hone hund hval katt kraake maake nise sau sel skarv gull', bjork='birch_dead birch_leaf ribbon_birch', tau='rope_coil', seil='it_seilduk', folk='fisher hands').items():
     for m in w(l): G[m] = g
+KORT = set('grass_tuft heather reed flower_tuft kelp_tall kelp_pile pine_a pine_b birch_leaf bregne kjeks'.split())   # lages av planter.py, som setter alt selv
 HOPP = ('fish_t', 'fish_s', 'fish_a', 'fish_b', 'fish_d', 'fish_f', 'fish_h', 'fish_k', 'fish_rokke')   # fisk har egen shader
 
 def hsv(c):
@@ -50,7 +51,8 @@ def velg(g, navn, d, hoy):
     if g == 'berg': return 'berg' if d['areal'] > .5 or graa else ('treverk' if lang else 'berg')
     if g == 'hogd': return 'treverk' if lang and 20 < h < 50 and s > .25 else 'berg'
     if g == 'tre': return 'bark' if h < 60 or graa else None
-    if g in ('bjork', 'dyr'): return None
+    if g == 'bjork': return 'malt_flate' if s < .2 else None
+    if g == 'dyr': return None
     if g == 'rom' and not lang and d['areal'] > 2.5 and d['T'] < .6:
         if abs(d['stor'][1]) > .7: return 'dekk'
         return 'puss' if graa and v > .4 else 'panel'
@@ -196,6 +198,7 @@ def modell(f):
     return navn, g, dict(tell.most_common())
 if __name__ == '__main__':
     v = [a for a in sys.argv[1:] if not a.startswith('-')]; F = [f for f in sorted(glob.glob(ROT+'/*.glb')) if (os.path.basename(f)[:-4] in v if v else not os.path.basename(f).startswith(HOPP) or 'fish_post' in f or 'fish_rack' in f)]
+    F = [f for f in F if os.path.basename(f)[:-4] not in KORT]
     with Pool() as p:
         for q in p.imap(modell, F): print(*q) if '--tall' in sys.argv or v else None
     print('merket', len(F), 'modeller')

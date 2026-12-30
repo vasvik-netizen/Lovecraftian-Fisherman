@@ -1,0 +1,270 @@
+{
+"aase": {
+"bundet": true,
+"folger": true,
+"nk": 1.17
+},
+"agent": {
+"bundet": false,
+"folger": false,
+"nk": 1.46
+},
+"alma": {
+"bundet": false,
+"folger": false,
+"nk": 1.41
+},
+"anton": {
+"bundet": false,
+"folger": false,
+"nk": 1.43
+},
+"aslak": {
+"bundet": false,
+"folger": false,
+"nk": 1.42
+},
+"berit": {
+"bundet": true,
+"folger": false,
+"nk": 1.35
+},
+"birger": {
+"bundet": false,
+"folger": true,
+"nk": 1.33
+},
+"cornelia": {
+"bundet": false,
+"folger": false,
+"nk": 1.41
+},
+"elias": {
+"bundet": true,
+"folger": false,
+"nk": 1.53
+},
+"ellen": {
+"bundet": false,
+"folger": false,
+"nk": 1.375
+},
+"enok": {
+"bundet": false,
+"folger": false,
+"nk": 1.25
+},
+"falck": {
+"bundet": false,
+"folger": false,
+"nk": 1.52
+},
+"fisher": {
+"bundet": false,
+"folger": false,
+"nk": 1.43
+},
+"folk_a": {
+"bundet": true,
+"folger": false,
+"nk": 1.4
+},
+"folk_b": {
+"bundet": true,
+"folger": false,
+"nk": 1.335
+},
+"folk_c": {
+"bundet": false,
+"folger": false,
+"nk": 1.37
+},
+"folk_d": {
+"bundet": false,
+"folger": false,
+"nk": 1.34
+},
+"gudrun": {
+"bundet": true,
+"folger": false,
+"nk": 1.35
+},
+"halvard": {
+"bundet": false,
+"folger": false,
+"nk": 1.36
+},
+"iver": {
+"bundet": false,
+"folger": false,
+"nk": 1.45
+},
+"jorn": {
+"bundet": false,
+"folger": false,
+"nk": 1.4
+},
+"knut": {
+"bundet": false,
+"folger": true,
+"nk": 1.44
+},
+"krabbe": {
+"bundet": false,
+"folger": false,
+"nk": 1.22,
+"sitter": false
+},
+"krogh": {
+"bundet": false,
+"folger": false,
+"nk": 1.37
+},
+"lensmann": {
+"bundet": false,
+"folger": false,
+"nk": 1.43
+},
+"lyktekona": {
+"bundet": false,
+"folger": false,
+"nk": 1.44
+},
+"magda": {
+"bundet": true,
+"folger": false,
+"nk": 1.385
+},
+"maren": {
+"bundet": true,
+"folger": false,
+"nk": 0.86
+},
+"marmael": {
+"bundet": false,
+"folger": false,
+"nk": 0.86,
+"sitter": true
+},
+"nils": {
+"bundet": false,
+"folger": false,
+"nk": 0.905
+},
+"nils_feil": {
+"bundet": false,
+"folger": false,
+"nk": 0.905
+},
+"nisse": {
+"bundet": true,
+"folger": false,
+"nk": 0.64,
+"sitter": false
+},
+"nokk": {
+"bundet": true,
+"folger": false,
+"nk": 1.62,
+"sitter": false
+},
+"nummer_fire": {
+"bundet": false,
+"folger": false,
+"nk": 1.64
+},
+"nummer_ni": {
+"bundet": true,
+"folger": false,
+"nk": 1.44
+},
+"oline": {
+"bundet": true,
+"folger": false,
+"nk": 1.42
+},
+"olsen": {
+"bundet": false,
+"folger": false,
+"nk": 1.4
+},
+"petra": {
+"bundet": false,
+"folger": false,
+"nk": 1.4
+},
+"ragna": {
+"bundet": false,
+"folger": true,
+"nk": 1.5
+},
+"rustad": {
+"bundet": true,
+"folger": false,
+"nk": 1.39
+},
+"sanna": {
+"bundet": false,
+"folger": false,
+"nk": 1.37
+},
+"selkone": {
+"bundet": true,
+"folger": false,
+"nk": 1.33,
+"sitter": false
+},
+"severin": {
+"bundet": true,
+"folger": false,
+"nk": 1.34
+},
+"signe": {
+"bundet": false,
+"folger": false,
+"nk": 1.4
+},
+"skarv": {
+"bundet": false,
+"folger": false,
+"nk": 1.36,
+"sitter": false
+},
+"skift": {
+"bundet": false,
+"folger": false,
+"nk": 1.41
+},
+"skift_gang": {
+"bundet": false,
+"folger": false,
+"nk": 1.41
+},
+"steinkall": {
+"bundet": false,
+"folger": false,
+"nk": 1.62,
+"sitter": false
+},
+"tormod": {
+"bundet": false,
+"folger": true,
+"nk": 1.53
+},
+"torsk": {
+"bundet": false,
+"folger": true,
+"nk": 1.4,
+"sitter": false
+},
+"tuva": {
+"bundet": false,
+"folger": false,
+"nk": 1.43
+},
+"vaat": {
+"bundet": false,
+"folger": false,
+"nk": 1.5
+}
+}

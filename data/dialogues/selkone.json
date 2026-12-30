@@ -1,0 +1,196 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "v_runa"
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "time": "natt"
+   },
+   "node": "natt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "En kvinne i rødt sjal står og ser mot sjøen. Hun snur seg. Hun har værhår og store svarte øyne, og over armen bærer hun et skinn.",
+    "«Du kan godt se. Alle ser. Jeg heter Runa.»"
+   ],
+   "do": [
+    {
+     "set": "v_runa"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Er du en sel?",
+     "goto": "sel"
+    },
+    {
+     "text": "God dag, Runa.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Sett deg i lyngen. Det er tørrere enn det ser ut til. Det er alt her.»"
+   ],
+   "choices": [
+    {
+     "text": "Er det ditt skinn?",
+     "goto": "skinn"
+    },
+    {
+     "text": "Hvorfor drar du ikke hjem?",
+     "goto": "hjem"
+    },
+    {
+     "text": "Hva synes de andre om deg?",
+     "goto": "andre"
+    },
+    {
+     "text": "Hva gjør de på hermetikkfabrikken?",
+     "goto": "fabrikk"
+    },
+    {
+     "text": "Farvel, Runa.",
+     "goto": null
+    }
+   ]
+  },
+  "sel": {
+   "text": [
+    "«På hverdagene er jeg kona til Peder. I helgene er jeg sel.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "skinn": {
+   "text": [
+    "«Peder gjemte det i naustet den sommeren vi møttes. Det er slik det går i historiene, ikke sant? Mannen gjemmer skinnet, og kona må bli.»",
+    "«Jeg fant det samme kveld. Han er elendig til å gjemme ting. Han skammet seg så fælt at jeg lot være å si det før vi hadde to barn.»"
+   ],
+   "do": [
+    {
+     "sanity": 4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hjem": {
+   "text": [
+    "«Jeg gjør det. Jeg svømmer ut, og så kommer jeg inn igjen. Det er det som er forskjellen på et hjem og ei øy.»",
+    "Hun stryker over skinnet.",
+    "«Men jeg svømmer ikke så langt som før. Søstrene mine har begynt å dukke samtidig.»"
+   ],
+   "choices": [
+    {
+     "text": "Samtidig?",
+     "goto": "samtidig"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "samtidig": {
+   "text": [
+    "«Alle hodene opp, alle hodene ned. De puster i takt. De kjenner meg ikke, men de vet hvor lang jeg er.»"
+   ],
+   "do": [
+    {
+     "sanity": -3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "andre": {
+   "text": [
+    "«Berit låner bort strikkeoppskrifter. Doktoren spurte om hun fikk lytte på hjertet mitt, og hun ba om lov først. Rustad ville vite hva jeg veide.»",
+    "«Man blir fort kjent med folk her ute.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fabrikk": {
+   "text": [
+    "«Der legger de fisk i esker som er like store. Så ble fisken like stor. Så ble de som la den i eskene, like store.»",
+    "«Jeg sa det til Peder allerede da de satte opp skiltet: Ikke stå i kø foran noe som har esker.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "natt": {
+   "text": [
+    "Hun har skinnet over skuldrene nå. Månen skinner i det.",
+    "«Jeg skal bare en tur ut. Peder har lampa tent. Han later som han leser.»"
+   ],
+   "choices": [
+    {
+     "text": "Er det trygt der ute?",
+     "goto": "trygt"
+    },
+    {
+     "text": "Kan jeg spørre om noe?",
+     "goto": "hub"
+    },
+    {
+     "text": "God tur, Runa.",
+     "do": [
+      {
+       "sanity": 2
+      }
+     ],
+     "goto": null
+    }
+   ]
+  },
+  "trygt": {
+   "text": [
+    "«Nei. Men jeg er ikke så lett å skrive ned. Hver gang noen prøver, er jeg noe annet.»",
+    "«Du burde også ha et skinn å bytte med. Bare et lite.»"
+   ],
+   "do": [
+    {
+     "sanity": 3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

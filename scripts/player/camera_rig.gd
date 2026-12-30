@@ -59,6 +59,7 @@ func talk(n: Dictionary) -> void:
 	if Portrait.has(n.d): n.node.visible = false
 
 func _head_y(n: Node3D) -> float:
+	if n is Figur: return n.neck_y() + 0.05
 	var h: Node3D = n.find_child("Head", true, false)
 	return h.position.y + 0.05 if h else 1.42
 

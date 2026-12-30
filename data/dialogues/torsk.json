@@ -1,0 +1,201 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "s41"
+   },
+   "node": "ferdig"
+  },
+  {
+   "if": {
+    "quest": [
+     "s41",
+     "s1"
+    ]
+   },
+   "node": "venter"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "hub": {
+   "text": [
+    "En velkledd herre med flosshatt letter på hatten. Under den er det et torskehode.",
+    "«Gadus. Konsul. Jeg representerer torsken. Ja, all torsken. Det er mye reising.»"
+   ],
+   "choices": [
+    {
+     "text": "Spiser du fisk?",
+     "goto": "spiser"
+    },
+    {
+     "text": "Er du ikke sint på oss fiskere?",
+     "goto": "sint"
+    },
+    {
+     "text": "Hva gjør en konsul her?",
+     "goto": "gjor"
+    },
+    {
+     "text": "Kan jeg hjelpe deg med noe?",
+     "if": {
+      "quest_not": "s41"
+     },
+     "goto": "sak"
+    },
+    {
+     "text": "God dag, herr konsul.",
+     "goto": null
+    }
+   ]
+  },
+  "spiser": {
+   "text": [
+    "«Selvsagt. Har du møtt fisk? Vi er ikke sentimentale.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sint": {
+   "text": [
+    "«Overhodet ikke. Dere kommer med en krok, og vi kan ta den eller la være. Det kaller jeg diplomati.»",
+    "«Det er de andre jeg har klaget på. De som ikke bruker krok. De som bare vet hvor vi er.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gjor": {
+   "text": [
+    "«Jeg leverer noter. Hver mandag leverer jeg en note til disponent Rustad. Han svarer at den er mottatt, og så setter han den i en perm.»",
+    "«I forrige uke fant jeg permen. Den var full av noter jeg ennå ikke har skrevet.»"
+   ],
+   "do": [
+    {
+     "sanity": -2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "sak": {
+   "text": [
+    "Han tar av monokkelen og pusser den lenge.",
+    "«En av mine er blitt borte. Nei, verre: Han er blitt funnet. Noen har satt tall på skinnet hans, og nå svarer han bare med tallene.»",
+    "«Skaff meg ham. Jeg vil gi ham navnet tilbake. Det er alt en konsul kan gjøre for noen.»"
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal finne ham.",
+     "do": [
+      {
+       "quest": [
+        "s41",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "takk"
+    },
+    {
+     "text": "Ikke nå.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "takk": {
+   "text": [
+    "«Han går blant de andre og prøver å oppføre seg som dem. Se på sida hans. Du kjenner ham igjen.»",
+    "«Og vær snill. Ikke les tallene høyt.»"
+   ]
+  },
+  "venter": {
+   "text": [
+    "«Har du ham med?»"
+   ],
+   "choices": [
+    {
+     "text": "Her er han.",
+     "if": {
+      "has": [
+       "talltorsk",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "talltorsk",
+        1
+       ]
+      },
+      {
+       "set": "s41_ferdig"
+      }
+     ],
+     "goto": "navn"
+    },
+    {
+     "text": "Jeg leter ennå.",
+     "goto": "leter"
+    }
+   ]
+  },
+  "leter": {
+   "text": [
+    "«Naturligvis. Ingen hast. Eller jo. Men man sier jo ikke det.»"
+   ]
+  },
+  "navn": {
+   "text": [
+    "Konsulen legger fisken på kanten av kaia. Han tar av hatten og hvisker et ord med mye vann i.",
+    "Tallene på skinnet renner av som blekk i regn. Fisken slår en gang med halen og er borte.",
+    "«Han het Bjarne,» sier konsulen. Så må han pusse monokkelen igjen."
+   ],
+   "do": [
+    {
+     "sanity": 6
+    }
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "«Kjære venn av torsken.» Han letter på hatten, lenger enn sist.",
+    "«Bjarne hilser. Han har vært innom og kranglet om en reke. Han er helt seg selv.»"
+   ],
+   "choices": [
+    {
+     "text": "Hva gjør du nå?",
+     "goto": "naa"
+    },
+    {
+     "text": "Hils ham.",
+     "do": [
+      {
+       "sanity": 1
+      }
+     ],
+     "goto": null
+    }
+   ]
+  },
+  "naa": {
+   "text": [
+    "«Jeg lærer navn. Alle sammen. Det er mange, men jeg har begynt i den ene enden, og jeg nekter å si hvor mange som er igjen.»"
+   ]
+  }
+ }
+}

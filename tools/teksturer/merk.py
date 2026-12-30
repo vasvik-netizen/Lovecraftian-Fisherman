@@ -153,7 +153,9 @@ def folk(C, hode, y, navn):
     h, s, v = hsv(C); hud = (h > 6) & (h < 34) & (s > .2) & (s < .62) & (v > .55); m = np.full(len(C), ID['ull' if hode else 'vadmel']); m[(y < .32) & (v < .4)] = ID['laer']; m[(h > 34) & (h < 62) & (s > .42)] = ID['laer']; m[hud] = ID['menneskehud']; return m
 
 def modell(f):
-    navn = os.path.basename(f)[:-4]; b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20+n]); bn = b[28+n:]; r = np.random.default_rng(sum(map(ord, navn)))
+    navn = os.path.basename(f)[:-4]; b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20+n]); 
+    if j.get('skins'): return   # figurene har egen tekstur, se tools/folk/spill.py
+    bn = b[28+n:]; r = np.random.default_rng(sum(map(ord, navn)))
     def les(i):
         A = j['accessors'][i]; V = j['bufferViews'][A['bufferView']]; t = TYP[A['componentType']]; k = ANT[A['type']]; o = V.get('byteOffset', 0)+A.get('byteOffset', 0); st = V.get('byteStride') or np.dtype(t).itemsize*k
         return np.ndarray((A['count'], k), t, bn, o, (st, np.dtype(t).itemsize)).copy()

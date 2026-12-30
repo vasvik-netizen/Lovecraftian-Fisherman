@@ -1,5 +1,5 @@
-"""Lager spillmodell (glb) og malt portrett av hver person i folk.py.
-python3 lag.py modell|portrett [id ...], så python3 lag.py pakk.  Krever: bpy numpy scipy scikit-image fast-simplification opencv-python-headless"""
+"""Lager malt portrett av hver person i folk.py. Spillfigurene lages av spill.py.
+python3 lag.py portrett [id ...], så python3 lag.py pakk.  Krever: bpy numpy scipy scikit-image fast-simplification opencv-python-headless"""
 import sys, os, json, struct, math, time
 import numpy as np
 import bpy
@@ -19,70 +19,6 @@ def meshes(P, h, clip=None):
         if m is None: print('  tomt lag', P.id, l.part, l.c); continue
         out.append((l, m[0], m[1]))
     return out
-
-# --- spillmodell ---------------------------------------------------------------
-def modell(P, budget=4300, h=.0062):
-    ms = meshes(P, h); parts = {}
-    w = [area(V, F).sum() * l.lod**2 for l, V, F in ms]; tot = sum(w)
-    simp = []
-    for (l, V, F), a in zip(ms, w):
-        n = max(int(budget * a / tot), 24 if l.res > .5 else 40)
-        if len(F) > n: V2, F2 = fs.simplify(V.astype(np.float32), F.astype(np.int32), target_count=n, agg=3)
-        else: V2, F2 = V, F
-        simp.append((l, V2.astype(float), F2))
-    # fjern flater ingen kan se, og regn ut skygge i kroker
-    allV, allF, off = [], [], 0; W = [l.world(V) for l, V, F in simp]
-    for (l, V, F), w_ in zip(simp, W): allV.append(w_); allF.append(F + off); off += len(V)
-    allV = np.vstack(allV); allF = np.vstack(allF); bvh = BVHTree.FromPolygons(allV.tolist(), allF.tolist())
-    rng = np.random.default_rng(4); R = rng.normal(size=(48, 3)); R /= np.linalg.norm(R, axis=1)[:, None]
-    ntri = 0
-    for (l, V, F), w_ in zip(simp, W):
-        C = V[F].mean(1); cw = w_[F].mean(1); N = np.cross(w_[F[:, 1]] - w_[F[:, 0]], w_[F[:, 2]] - w_[F[:, 0]]); ln = np.linalg.norm(N, axis=1); ok = ln > 1e-12; N[ok] /= ln[ok][:, None]
-        ao = np.zeros(len(F))
-        for i in np.nonzero(ok)[0]:
-            d = R * np.sign(R @ N[i])[:, None]; o = Vector(cw[i] + N[i] * .0016); free = 0
-            for q in d:
-                hit = bvh.ray_cast(o, Vector(q), .5)
-                free += 1 if hit[0] is None else min(1, hit[3] / .5) ** 1.5 * .8
-            if cw[i][1] < .4: free += 0
-            ao[i] = free / len(d)
-        see = ok & ((ao > .02) | l.glow); F, N, ao, C = F[see], N[see], ao[see], C[see]
-        # hver flate får én malt farge
-        col = np.mean([l.color(V[F[:, 0]] * .5 + V[F[:, 1]] * .25 + V[F[:, 2]] * .25), l.color(V[F[:, 1]] * .6 + V[F[:, 2]] * .4), l.color(C)], 0)
-        # Folk må løsne fra bakken i det mørke lyset: mørke toner løftes, lyse dempes, fargen beholdes.
-        col = .055 + .945 * col
-        if not l.glow: li = col ** 2.2; lu = li @ np.array([.3, .59, .11]); li = .78 * li + .22 * lu[:, None]; col = np.clip(li * (.70 * lu ** .60 / np.maximum(lu, 1e-4))[:, None], 0, .8) ** (1 / 2.2)
-        k = .48 + .52 * smooth(.05, .62, ao); t = (1 - k)[:, None]
-        col = col * k[:, None] * (1 - t * np.array([.22, .10, -.12]))
-        if len(F) == 0: continue
-        q = parts.setdefault((l.part, l.glow), [[], [], []]); piv = np.array(P.pivots.get(l.part, (0, 0, 0)))
-        q[0].append((w_[F] - piv).reshape(-1, 3)); q[1].append(np.repeat(N, 3, 0)); q[2].append(np.repeat(col, 3, 0)); ntri += len(F)
-    glb(f'{ROOT}/assets/models/' + ('fisher' if P.id == 'fisher' else 'npc_' + P.id) + '.glb', parts, P.pivots); print(P.id, 'trekanter', ntri, 'deler', len(parts), flush=True)
-
-def glb(path, parts, piv):
-    J = dict(asset=dict(version='2.0', generator='folk'), scene=0, scenes=[dict(nodes=[0])], nodes=[], meshes=[], accessors=[], bufferViews=[], materials=[dict(name='Body'), dict(name='Glow')]); B = b''
-    def acc(a, ct, ty, norm=False, tgt=34962):
-        nonlocal B; B += b'\0' * (-len(B) % 4); d = a.tobytes(); J['bufferViews'].append(dict(buffer=0, byteOffset=len(B), byteLength=len(d), target=tgt)); B += d
-        o = dict(bufferView=len(J['bufferViews']) - 1, componentType=ct, count=len(a), type=ty)
-        if norm: o['normalized'] = True
-        elif ty == 'VEC3': o['min'] = a.min(0).tolist(); o['max'] = a.max(0).tolist()
-        J['accessors'].append(o); return len(J['accessors']) - 1
-    names = ['Torso'] + [n for n in dict.fromkeys(p for p, _ in parts) if n != 'Torso']
-    for n in names:
-        pr = []
-        for g in (False, True):
-            if (n, g) not in parts: continue
-            v, no, c = [np.vstack(q).astype(np.float32) for q in parts[(n, g)]]
-            c4 = np.hstack([np.round(lin(c) * 65535), np.full((len(c), 1), 65535)]).astype(np.uint16)
-            # slå sammen like hjørner
-            key = np.hstack([np.round(v * 1e4), np.round(no * 1e3), c4 // 64]).astype(np.int64); _, ix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
-            pr.append(dict(attributes=dict(POSITION=acc(v[ix], 5126, 'VEC3'), NORMAL=acc(no[ix], 5126, 'VEC3'), COLOR_0=acc(c4[ix], 5123, 'VEC4', True)), indices=acc(inv.reshape(-1).astype(np.uint32), 5125, 'SCALAR', tgt=34963), material=int(g)))
-        J['meshes'].append(dict(name=n, primitives=pr)); nd = dict(name=n, mesh=len(J['meshes']) - 1)
-        if n != 'Torso': nd['translation'] = [float(x) for x in piv[n]]
-        J['nodes'].append(nd)
-    J['nodes'][0]['children'] = list(range(1, len(names)))
-    B += b'\0' * (-len(B) % 4); J['buffers'] = [dict(byteLength=len(B))]; j = json.dumps(J, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
-    open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + len(B)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(B), b'BIN\0') + B)
 
 # --- portrett --------------------------------------------------------------------
 W_, H_ = 1000, 1200
@@ -146,9 +82,6 @@ if __name__ == '__main__':
     import folk
     if sys.argv[1] == 'pakk': pakk(os.environ.get('UT', '/tmp/portrett')); sys.exit()
     ids = sys.argv[2:] or list(folk.ALLE)
-    if sys.argv[1] == 'modell':
-        for i in ids: modell(folk.lag(i), **folk.lag(i).lod)
-    else:
-        import mal
-        o = os.environ.get('UT', '/tmp/portrett'); os.makedirs(o, exist_ok=True)
-        for i in ids: portrett(folk.lag(i), o); mal.mal(i, o)
+    import mal
+    o = os.environ.get('UT', '/tmp/portrett'); os.makedirs(o, exist_ok=True)
+    for i in ids: portrett(folk.lag(i), o); mal.mal(i, o)

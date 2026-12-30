@@ -1,47 +1,27 @@
 class_name Routines
 extends Node3D
 ## Folk i havnene har dagsrutiner: de går mellom arbeid, kai og hus etter klokka, men er alltid ute og kan alltid nås.
-## I tillegg går noen uten navn ærend på tunet. De er tre MultiMesh-er for hele verden.
+## I tillegg går noen uten navn ærend på tunet. Fire av hver slag deles av hele verden.
 ## Vegen finner de i et rutenett som måles opp mot husene første gang du kommer nær havna.
 
 const CELL := 0.8
-const FOLK := ["folk_a", "folk_b", "folk_c"]
+const FOLK := ["folk_a", "folk_b", "folk_c", "folk_d"]
+const KLAER := [null, "4a5560", "5a3a30"]      # samme person i andre klær
 var world: World
 var boat: Boat
 var walker: Walker
 var nav := {}            # havn -> {g: AStarGrid2D, y, o: Vector2, n: Vector2i, at: int, ok: bool}
 var crowd := []          # de uten navn
-var _mms := []
+var _pool := {}          # «slag klær» -> ledige figurer
 var _tick := 0.0
 var _said := 20.0
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.seed = 77
-	for k in FOLK:
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true      # uten denne blir fargene svarte i GL ES
-		mm.use_custom_data = true
-		mm.mesh = Models.mesh(k)
-		mm.instance_count = 4
-		for i in mm.instance_count: mm.set_instance_color(i, Color.WHITE)
-		mm.visible_instance_count = 0
-		var mt := ShaderMaterial.new()
-		mt.shader = load("res://shaders/dyr.gdshader")
-		mt.set_shader_parameter("malt", Models.malt)
-		mt.set_shader_parameter("kind", 4)
-		var mi := MultiMeshInstance3D.new()
-		mi.multimesh = mm
-		mi.material_override = mt
-		mi.custom_aabb = AABB(Vector3(-1700, -5, -1700), Vector3(3400, 120, 3400))
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.visible = false
-		add_child(mi)
-		_mms.append(mi)
 	for h in Details.data().get("folk", {}):
 		for i in int(Details.data().folk[h]):
-			crowd.append({"h": h, "k": i % 3, "p": Vector3.ZERO, "yaw": 0.0, "ph": 0.0, "act": 0.0, "path": [], "wait": 0.0, "in": true, "who": _rng.randf(), "s": _rng.randf_range(0.94, 1.05)})
+			crowd.append({"h": h, "k": (i + h.length()) % 4, "kl": (i + h.length()) % 3, "p": Vector3.ZERO, "yaw": 0.0, "ph": 0.0, "act": 0.0, "path": [], "wait": 0.0, "in": true, "who": _rng.randf(), "s": _rng.randf_range(0.94, 1.05)})
 
 func _process(dt: float) -> void:
 	if walker == null: return
@@ -199,11 +179,10 @@ func _npc(r: Dictionary, dt: float, cp: Vector3, plan: bool) -> void:
 	r.use.pos = r.pos
 	r.ph = r.get("ph", 0.0)
 	r.gait = r.get("gait", 0.0) + step * 4.6
-	r.node.global_position = r.pos + Vector3(0, absf(cos(r.gait)) * 0.03 * r.go, 0)
-	_legs(r, r.gait, r.go * 0.42)
-	for s in ["ArmL", "ArmR"]:
-		var a: Node3D = r.node.find_child(s, true, false)
-		if a and not r.d.get("still", false): a.rotation.x = sin(r.gait + (0.0 if s == "ArmL" else PI)) * 0.30 * r.go
+	r.node.global_position = r.pos
+	if r.node is Figur:
+		r.node.gait = r.gait
+		r.node.walk = r.go
 
 func _stand(r: Dictionary, p: Vector3, yaw: float) -> void:
 	r.pos = p
@@ -213,43 +192,49 @@ func _stand(r: Dictionary, p: Vector3, yaw: float) -> void:
 	r.walk = false
 	r.held = false
 	r.path = []
-	if r.has("mat"): _legs(r, 0.0, 0.0)
-
-## Figurene har ikke egne bein. Shaderen svinger det som er under hofta, så kjoler og frakker følger med.
-func _legs(r: Dictionary, phase: float, stride: float) -> void:
-	if not r.has("mat"):
-		var m: ShaderMaterial = Models.body.duplicate()
-		r.mat = m
-		Models._tints["gange_" + r.d.id] = m      # så været gjør dem våte
-		var t: MeshInstance3D = r.node if r.node is MeshInstance3D else r.node.find_child("Torso", true, false)
-		if t:
-			for i in t.mesh.get_surface_count():
-				if t.get_surface_override_material(i) == Models.body: t.set_surface_override_material(i, m)
-	r.mat.set_shader_parameter("gait", phase)
-	r.mat.set_shader_parameter("stride", stride)
+	if r.node is Figur: r.node.walk = 0.0
 
 # --- De uten navn ----------------------------------------------------------------------------------------
 func _folk(dt: float, cp: Vector3) -> void:
 	var q := Settings.q()
-	var n := [0, 0, 0]
 	var day: bool = Game.S.get("hour", 12.0) > 6.0 and Game.S.get("hour", 12.0) < 20.5 and world.sky.weather != "storm"
 	var seen := {}
 	_said -= dt
 	for a in crowd:
-		if not nav.has(a.h) or not nav[a.h].ok: continue
+		var on := false
 		var h: Dictionary = world.harbors.get(a.h, {})
-		if h.is_empty() or h.center.distance_to(cp) > 150.0 or world.islands[h.island].near.visible == false: continue
-		seen[a.h] = seen.get(a.h, 0) + 1
-		if seen[a.h] > [1, 2, 4][q]: continue
-		_stroll(a, h, dt, day)
-		if a["in"] or n[a.k] >= 4: continue
-		var mm: MultiMesh = _mms[a.k].multimesh
-		mm.set_instance_transform(n[a.k], Transform3D(Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * a.s), a.p))
-		mm.set_instance_custom_data(n[a.k], Color(fposmod(a.ph, TAU), a.act, 0.0 if a.k == 2 else 1.0, a.who))
-		n[a.k] += 1
-	for i in 3:
-		_mms[i].multimesh.visible_instance_count = n[i]
-		_mms[i].visible = n[i] > 0
+		if nav.has(a.h) and nav[a.h].ok and not h.is_empty() and h.center.distance_to(cp) < 150.0 and world.islands[h.island].near.visible:
+			seen[a.h] = seen.get(a.h, 0) + 1
+			if seen[a.h] <= [1, 2, 4][q]:
+				_stroll(a, h, dt, day)
+				on = not a["in"]
+		if on and not a.has("n"): _take(a)
+		elif not on and a.has("n"): _give(a)
+		if not on: continue
+		var f: Node3D = a.n
+		f.position = a.p
+		f.rotation.y = a.yaw
+		if f is Figur:
+			f.gait = a.ph
+			f.walk = a.act
+
+## Figurene lages første gang de trengs, og brukes om igjen i neste havn.
+func _take(a: Dictionary) -> void:
+	var k := "%d %d" % [a.k, a.kl]
+	if not _pool.has(k): _pool[k] = []
+	if _pool[k].is_empty():
+		var kl: Variant = KLAER[a.kl]
+		var n := Models.make(FOLK[a.k], Color(kl) if kl != null else null)
+		add_child(n)
+		_pool[k].append(n)
+	a.n = _pool[k].pop_back()
+	a.n.scale = Vector3.ONE * a.s
+	a.n.visible = true
+
+func _give(a: Dictionary) -> void:
+	a.n.visible = false
+	_pool["%d %d" % [a.k, a.kl]].append(a.n)
+	a.erase("n")
 
 func _door(h: Dictionary) -> Vector3:
 	var l: Array = h.get("doors", [])
@@ -286,12 +271,12 @@ func _stroll(a: Dictionary, h: Dictionary, dt: float, day: bool) -> void:
 		var l: Array = Details.data().get("replikker", []).filter(func(x): return Game.check(x.get("if")) and (not x.has("h") or x.h == a.h))
 		if not l.is_empty():
 			_said = 70.0
-			Sfx.play("prat", -8.0, [0.92, 1.45, 1.0][a.k])
+			Sfx.play("prat", -8.0, [0.92, 1.45, 1.05, 0.82][a.k])
 			Game.message.emit("«%s»" % l[_rng.randi() % l.size()].text)
 	if to.length() < maxf(0.1, sp * dt): a.path.remove_at(0)
 	else:
 		a.yaw = lerp_angle(a.yaw, atan2(-to.x, -to.z), 1.0 - exp(-dt * 6.0))
 		a.p.y = lerpf(a.p.y, a.path[0].y, clampf(sp * dt / to.length(), 0.0, 1.0))
 		a.p += to.normalized() * sp * dt
-	a.ph += sp * dt * 4.4
+	a.ph += sp * dt * 4.6
 	a.act = move_toward(a.act, 1.0 if sp > 0.0 else 0.0, dt * 3.0)

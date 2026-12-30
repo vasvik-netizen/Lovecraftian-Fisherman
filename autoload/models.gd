@@ -12,6 +12,7 @@ var head: ShaderMaterial   # ansikter: finere strøk og ingen rust
 ## Planter av malte kort. De må ha plantematerialet, også når de står som pynt.
 const KORT := ["grass_tuft", "heather", "reed", "flower_tuft", "kelp_tall", "kelp_pile", "pine_a", "pine_b", "birch_leaf", "bregne", "kjeks"]
 var _tints := {}
+var _folk := {}   # modell -> materialet, se shaders/folk.gdshader
 var _hi := -1
 var _lag := []   # holder de to teksturlagene i minnet
 
@@ -38,6 +39,7 @@ func _flater() -> void:
 	var hi := Settings.q() > 0
 	if _hi == int(hi): return
 	_hi = int(hi)
+	for k in _folk: _folk_tex(k)
 	_lag = [load("res://assets/textures/flater%s.webp" % ("" if hi else "_lav")), load("res://assets/textures/relieff%s.webp" % ("" if hi else "_lav"))]
 	RenderingServer.global_shader_parameter_set("flater", _lag[0])
 	RenderingServer.global_shader_parameter_set("relieff", _lag[1])
@@ -67,6 +69,15 @@ func make(n: String, tint: Variant = null, fx := false) -> Node3D:
 		return b
 	var s: Node3D = load("res://assets/models/%s.glb" % n).instantiate()
 	paint(s, tint, fx)
+	var id := n.trim_prefix("npc_")
+	if ResourceLoader.exists("res://assets/folk/%s.webp" % id):
+		var f := Figur.new()
+		var mt := _folk_mat(id, tint)
+		for mi: MeshInstance3D in meshes(s):
+			for i in mi.mesh.get_surface_count():
+				if mi.get_surface_override_material(i) != glow: mi.set_surface_override_material(i, mt)
+		f.setup(id, s, mt)
+		return f
 	if n in KORT:
 		for mi: MeshInstance3D in meshes(s): mi.set_surface_override_material(0, plant)
 	return s
@@ -83,6 +94,25 @@ func paint(n: Node, tint: Variant, fx: bool) -> void:
 				mi.set_surface_override_material(i, tinted(tint))
 			else:
 				mi.set_surface_override_material(i, body)
+
+func _folk_mat(id: String, tint: Variant) -> ShaderMaterial:
+	var k := id if tint == null else "%s %s" % [id, tint]
+	if not _folk.has(k):
+		var m := _mat("res://shaders/folk.gdshader")
+		m.set_shader_parameter("malt", malt)
+		if tint != null:
+			m.set_shader_parameter("tint", tint)
+			m.set_shader_parameter("tint_amt", 0.6)
+		_folk[k] = m
+		_tints["folk " + k] = m   # så været gjør dem våte
+		_folk_tex(k)
+	return _folk[k]
+
+func _folk_tex(k: String) -> void:
+	var id := k.get_slice(" ", 0)
+	var hi := Settings.q() > 0
+	_folk[k].set_shader_parameter("farge", load("res://assets/folk/%s%s.webp" % [id, "" if hi else "_lav"]))
+	_folk[k].set_shader_parameter("form", load("res://assets/folk/%s_n.webp" % id) if hi else null)
 
 func tinted(c: Color) -> ShaderMaterial:
 	if not _tints.has(c):

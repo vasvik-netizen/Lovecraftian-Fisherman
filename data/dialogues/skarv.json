@@ -1,0 +1,201 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "v_skarv"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "En skarv sitter på en stein og tørker vingene. Så reiser den seg, knepper jakka og tenner ei pipe.",
+    "«God dag, landsmann. Du har ikke korn i lua? Nei. Da er du ikke på veg til oss.»"
+   ],
+   "do": [
+    {
+     "set": "v_skarv"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Hvem er «oss»?",
+     "goto": "utrost"
+    },
+    {
+     "text": "Er du en fugl?",
+     "goto": "fugl"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Vinden er grei. Det er alt jeg vil si om den. Den hører etter.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvor ligger Utrøst?",
+     "goto": "hvor"
+    },
+    {
+     "text": "Hvem er «oss»?",
+     "goto": "utrost"
+    },
+    {
+     "text": "Er du en fugl?",
+     "goto": "fugl"
+    },
+    {
+     "text": "Kan du lære meg noe om været?",
+     "goto": "vaer"
+    },
+    {
+     "text": "Har du sett søsteren min?",
+     "goto": "signe"
+    },
+    {
+     "text": "Jeg har brennevin.",
+     "if": [
+      {
+       "has": [
+        "brennevin",
+        1
+       ]
+      },
+      {
+       "not_flag": "v_skarv_dram"
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "brennevin",
+        1
+       ]
+      },
+      {
+       "set": "v_skarv_dram"
+      },
+      {
+       "give": [
+        "tarete",
+        2
+       ]
+      },
+      {
+       "sanity": 5
+      }
+     ],
+     "goto": "dram"
+    },
+    {
+     "text": "Ha det, Even.",
+     "goto": null
+    }
+   ]
+  },
+  "fugl": {
+   "text": [
+    "«I dag. Brødrene mine også. Far er for gammel, han er bare en mann i blå klær som røyker for mye.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "utrost": {
+   "text": [
+    "«Utrøst. Der er åkeren gul og kveita stor, og ingen kommer dit uten å være helt ferdig med å lete.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hvor": {
+   "text": [
+    "«Under. Eller bakenfor. Det kommer an på hvor fortvilet du er.»",
+    "«Søsteren til en skipper spurte om posisjonen en gang. Far lo så pipa slukket. Øya vår flyttet seg en mils veg bare av å høre ordet.»"
+   ],
+   "choices": [
+    {
+     "text": "Er den det tomme punktet på kartet?",
+     "if": {
+      "quest_done": "m05"
+     },
+     "goto": "tomt"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tomt": {
+   "text": [
+    "Han slutter å røyke.",
+    "«Nei. Vi er et sted som ikke vil bli funnet. Det der er noe som ikke vet at det er et sted. Bland dem ikke.»"
+   ],
+   "do": [
+    {
+     "sanity": -2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "vaer": {
+   "text": [
+    "«Letter måkene mot vinden, er det vær. Sitter de stille, er det noe annet enn vær.»",
+    "«Og ser du tre skarver på rekke som ser samme veg som deg, så er det familien min. Da er du trygg den kvelden.»"
+   ],
+   "do": [
+    {
+     "sanity": 3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "«Hun i den grønne båten? Bror min fløy over henne den siste kvelden. Hun så opp og vinket.»",
+    "«Han ville vise henne vegen hjem til oss. Men hun så ikke etter en veg hjem. Hun så etter en veg ned.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "dram": {
+   "text": [
+    "Han tar av korken med nebbet og heller den første skvetten i sjøen.",
+    "«Til dem under. Nå vet de at du er i selskap.» Han gir deg en pose tørket tare. «Fra åkeren vår. Kok den når du ikke kjenner deg igjen i speilet.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

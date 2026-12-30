@@ -1,0 +1,240 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "v_marm"
+   },
+   "node": "forste"
+  },
+  {
+   "if": {
+    "time": "natt"
+   },
+   "node": "natt"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "På ei tønne ytterst på kaia sitter en liten kar med hale. Han har tørkle, og han ser fornærmet ut.",
+    "«Ja, jeg er en marmæle. Nei, du skal ikke klappe meg.»"
+   ],
+   "do": [
+    {
+     "set": "v_marm"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Unnskyld. God dag.",
+     "goto": "hub"
+    },
+    {
+     "text": "Hvem har gitt deg tørkle?",
+     "goto": "torkle"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Spør, da. De som fisker opp en marmæle, får spørre. Du fisket meg ikke opp, men du ser ut som du trenger det.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvor er fisken?",
+     "goto": "fisk"
+    },
+    {
+     "text": "Hvorfor sitter du på land?",
+     "goto": "land"
+    },
+    {
+     "text": "Hva er det som er der nede?",
+     "goto": "nede"
+    },
+    {
+     "text": "Kjente du søsteren min?",
+     "goto": "signe"
+    },
+    {
+     "text": "Vil du ha ei lefse?",
+     "if": [
+      {
+       "has": [
+        "lefse",
+        1
+       ]
+      },
+      {
+       "not_flag": "v_marm_lefse"
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "lefse",
+        1
+       ]
+      },
+      {
+       "set": "v_marm_lefse"
+      },
+      {
+       "give": [
+        "solvskilling",
+        1
+       ]
+      },
+      {
+       "sanity": 4
+      }
+     ],
+     "goto": "lefse"
+    },
+    {
+     "text": "Ha det bra.",
+     "goto": null
+    }
+   ]
+  },
+  "torkle": {
+   "text": [
+    "«Magda. Hun sa at jeg så ut som jeg frøs. Jeg er en fisk, sa jeg. Halvveis, sa hun.»",
+    "Han retter på knuten. Den er knyttet omhyggelig."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fisk": {
+   "text": [
+    "«Om dagen går torsken og seien der bunnen brått slipper. Om natta kommer krabben opp for å se hvem som er hjemme.»",
+    "«Og har fisken tall på skinnet, så er det ikke fisken som har skrevet dem.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvem har skrevet dem?",
+     "goto": "tall"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "tall": {
+   "text": [
+    "«En som øver seg. Den er flink, men den har aldri sett en fisk leve. Bare ligge stille.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "land": {
+   "text": [
+    "«Det er blitt så ryddig der nede. Alt står på rad. Muslingene. Steinene. Tanta mi.»",
+    "Han ser utover havna.",
+    "«Her oppe ligger ting der noen har mistet dem. Det er mye koseligere.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nede": {
+   "text": [
+    "«Vi kaller det Naboen. Vi har alltid hatt en nabo. Han var stille av seg, og ingen visste hvor tomta hans sluttet.»",
+    "«Så kom noen og målte tomta. Og nå vil han hilse på alle.»"
+   ],
+   "do": [
+    {
+     "sanity": -2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "signe": {
+   "text": [
+    "«Hun med snora! Den datt i hodet på meg. Et ordentlig lodd, rett i skallen.»",
+    "«Hun rodde tilbake for å si unnskyld. Ut fra båten, med hele overkroppen under vann. Det er det høfligste noen har gjort mot meg.»"
+   ],
+   "do": [
+    {
+     "sanity": 3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "lefse": {
+   "text": [
+    "Han spiser den i to jafs og blir stille.",
+    "«Den er tørr,» sier han med store øyne. «Tenk at noe kan være så tørt.»",
+    "Så hoster han opp en sølvskilling og gir den til deg."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "natt": {
+   "text": [
+    "Han har trukket halen opp på tønna og holder rundt den.",
+    "«Hysj. Naboen er ute og går.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvor går han?",
+     "goto": "gaar"
+    },
+    {
+     "text": "Kan jeg spørre om noe annet?",
+     "goto": "hub"
+    },
+    {
+     "text": "Jeg skal være stille.",
+     "do": [
+      {
+       "sanity": 2
+      }
+     ],
+     "goto": null
+    }
+   ]
+  },
+  "gaar": {
+   "text": [
+    "«Rundt og rundt. Han leter etter kanten sin.»",
+    "«Ikke pek. Da tror han at det er der.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

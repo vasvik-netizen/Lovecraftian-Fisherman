@@ -1,0 +1,277 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "s42"
+   },
+   "node": "ferdig"
+  },
+  {
+   "if": {
+    "quest": [
+     "s42",
+     "s1"
+    ]
+   },
+   "node": "venter"
+  },
+  {
+   "if": {
+    "not_flag": "v_nokk"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Noen spiller ved brønnen. Han er høyere enn døra i kirka. Hodet er en hests, og vannet renner av ham uten å ta slutt.",
+    "Fela er av bein. Han slutter ikke å spille når han ser deg. Det er det som er høflig."
+   ],
+   "do": [
+    {
+     "set": "v_nokk"
+    },
+    {
+     "sanity": -4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Bli stående og hør.",
+     "goto": "hor"
+    },
+    {
+     "text": "Si navnet hans: Nøkk.",
+     "goto": "navn"
+    },
+    {
+     "text": "Gå baklengs.",
+     "goto": null
+    }
+   ]
+  },
+  "hor": {
+   "text": [
+    "Låta handler om et vann du badet i som barn. Du hadde glemt hvor kaldt det var.",
+    "Du har tatt to skritt nærmere. Han løfter buen og stanser deg med den, nesten vennlig.",
+    "«Nok,» sier nøkken. «Ellers blir du med ned.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "navn": {
+   "text": [
+    "Han rykker til. Så ler han, og det bobler.",
+    "«Den virker ikke lenger. Alle vet hva jeg heter. Det er å vite hvor lang jeg er, som er farlig.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Sett deg. Ikke for nær. Jeg er blitt snill, men jeg er ikke blitt en annen.»"
+   ],
+   "choices": [
+    {
+     "text": "Drukner du folk?",
+     "goto": "drukner"
+    },
+    {
+     "text": "Hvorfor er du i en brønn?",
+     "goto": "bronn"
+    },
+    {
+     "text": "Vet presten om deg?",
+     "goto": "presten"
+    },
+    {
+     "text": "Fela di er vakker.",
+     "goto": "fela"
+    },
+    {
+     "text": "Jeg går. Baklengs.",
+     "goto": null
+    }
+   ]
+  },
+  "drukner": {
+   "text": [
+    "«Jeg gjorde det. Én her og én der. Det er slikt vann gjør.»",
+    "«Men så begynte de å komme opp igjen. Pene i håret og helt uten sang. Jeg ville ikke bidra mer.»"
+   ],
+   "do": [
+    {
+     "sanity": -2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "bronn": {
+   "text": [
+    "«Jeg bodde i tjernet på toppen. Så kom det en mann og rodde fram og tilbake og skrev. Da han var ferdig, var tjernet så langt og så bredt og ingenting mer.»",
+    "«Det er ikke plass til en nøkk i noe som er ferdig. Brønnen har de glemt å føre opp.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "presten": {
+   "text": [
+    "«Elias kommer ut om natta og later som han henter vann. Han står akkurat like langt unna som du gjør nå.»",
+    "«Han ba meg en gang om å spille til gudstjenesten. Jeg sa nei. Det var noen på benkene som sang for reint.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "fela": {
+   "text": [
+    "«Den er av en hval som ville det selv. Men buen er slitt, og jeg får ikke fram bunntonen.»",
+    "Han stryker over strengen. Det du ikke hører, kjennes i magen.",
+    "«Finn meg et hvalbein. Så spiller jeg den låta som holder ham der nede i søvn ei stund.»"
+   ],
+   "choices": [
+    {
+     "text": "Det skal du få.",
+     "if": {
+      "quest_not": "s42"
+     },
+     "do": [
+      {
+       "quest": [
+        "s42",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "takk"
+    },
+    {
+     "text": "En annen gang.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "takk": {
+   "text": [
+    "«Kom om natta. Om dagen er jeg bare en brønn.»"
+   ]
+  },
+  "venter": {
+   "text": [
+    "«Har du beinet?»"
+   ],
+   "choices": [
+    {
+     "text": "Her er det.",
+     "if": {
+      "has": [
+       "hvalbein",
+       1
+      ]
+     },
+     "do": [
+      {
+       "take": [
+        "hvalbein",
+        1
+       ]
+      },
+      {
+       "set": "s42_ferdig"
+      }
+     ],
+     "goto": "spiller"
+    },
+    {
+     "text": "Hvor finner jeg et?",
+     "goto": "hvor"
+    },
+    {
+     "text": "Ikke ennå.",
+     "goto": null
+    }
+   ]
+  },
+  "hvor": {
+   "text": [
+    "«Der hvalene gikk opp for å dø. Eller der folk selger det de ikke har drept selv.»"
+   ],
+   "choices": [
+    {
+     "text": "Jeg skal se etter.",
+     "goto": null
+    }
+   ]
+  },
+  "spiller": {
+   "text": [
+    "Han legger beinet mot kinnet og lytter. Så skjærer han en bue av det med tennene.",
+    "Tonen er så djup at gresset legger seg. Langt ute på sjøen er det noe stort som slutter å gå.",
+    "Det er helt stille lenge etterpå. Du merker at du puster som deg selv."
+   ],
+   "do": [
+    {
+     "sanity": 20
+    }
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "«Hør,» sier nøkken og spiller. Det er samme låta, men den slutter et annet sted enn sist."
+   ],
+   "choices": [
+    {
+     "text": "Hvorfor slutter den ikke likt?",
+     "goto": "likt"
+    },
+    {
+     "text": "Bli sittende litt.",
+     "goto": "sitte"
+    },
+    {
+     "text": "Godnatt.",
+     "goto": null
+    }
+   ]
+  },
+  "likt": {
+   "text": [
+    "«Fordi noen hører etter. En låt som alltid er like lang, kan hvem som helst spille.»"
+   ]
+  },
+  "sitte": {
+   "text": [
+    "Du sitter. Han spiller. Presten kommer ut med ei bøtte, setter seg på den og sier ingenting."
+   ],
+   "do": [
+    {
+     "sanity": 8
+    }
+   ]
+  }
+ }
+}

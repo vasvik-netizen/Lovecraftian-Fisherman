@@ -2171,5 +2171,104 @@
     "note": "n_vise"
    }
   ]
+ },
+ {
+  "id": "s41",
+  "title": "Konsulens borger",
+  "type": "side",
+  "giver": "torsk",
+  "summary": "Konsul Gadus vil gi navnet tilbake til en torsk som har fått tall på skinnet.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff konsul Gadus en talltorsk. Den går blant annen torsk på kysten og sokkelen.",
+    "done_if": {
+     "flag": "s41_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "torsk"
+    },
+    "fish": {
+     "talltorsk": 1
+    }
+   }
+  ],
+  "reward": [
+   {
+    "money": 180
+   },
+   {
+    "give": [
+     "lommeur",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s42",
+  "title": "Bunntonen",
+  "type": "side",
+  "giver": "nokk",
+  "summary": "Nøkken i Prestebrønnen trenger en ny bue for å spille den djupeste låta.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff nøkken et hvalbein, og møt ham ved Prestebrønnen på Klokkarøya om natta.",
+    "done_if": {
+     "flag": "s42_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "nokk"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "talglys",
+     2
+    ]
+   },
+   {
+    "give": [
+     "ambra",
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s43",
+  "title": "En planke uten kvist",
+  "type": "side",
+  "giver": "nisse",
+  "summary": "Skipsnissen Tønnes har funnet en planke i Terna som ikke hører til der.",
+  "stages": [
+   {
+    "id": "s1",
+    "text": "Skaff Tønnes en planke og ei lefse, og møt ham på kaia i Vardhamna om natta.",
+    "done_if": {
+     "flag": "s43_ferdig"
+    },
+    "next": null,
+    "marker": {
+     "npc": "nisse"
+    }
+   }
+  ],
+  "reward": [
+   {
+    "give": [
+     "reparasjonssett",
+     2
+    ]
+   },
+   {
+    "sanity": 10
+   }
+  ]
  }
 ]

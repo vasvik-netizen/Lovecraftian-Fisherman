@@ -199,7 +199,10 @@ static func _trails(b: Dictionary, hs: PackedFloat32Array) -> void:
 	var goals := []
 	for src in [Data.list("npcs"), Data.list("pois")]:
 		for p in src:
-			if p.get("island", "") == b.d.id: goals.append(_flat(b, p.angle, p.dist, 0.0, 0.0))
+			if p.get("island", "") == b.d.id and not p.get("sist", false): goals.append(_flat(b, p.angle, p.dist, 0.0, 0.0))
+	# De som er merket «sist», får sti til slutt, så de ikke flytter stiene som finnes fra før.
+	for p in Data.list("npcs"):
+		if p.get("island", "") == b.d.id and p.get("sist", false): goals.append(_flat(b, p.angle, p.dist, 0.0, 0.0))
 	if goals.is_empty(): return
 	var start: Vector2i
 	var found := false

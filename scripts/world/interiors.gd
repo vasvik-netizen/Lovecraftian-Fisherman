@@ -320,6 +320,9 @@ func _person(who: Dictionary, p: Dictionary) -> Dictionary:
 	node.add_child(n)
 	n.position = Vector3(p.at[0], -float(p.get("ned", 0.0)), p.at[1])
 	n.rotation.y = deg_to_rad(p.at[2])
+	if n is Figur and float(p.get("ned", 0.0)) > 0.2:
+		n.sit = true
+		n.position.y += 0.13     # hofta på setet, ikke nedi det
 	var rec := {"node": n, "pos": n.global_position, "yaw": n.rotation.y, "ph": randf() * 9.0, "d": who, "says": p.get("sier", []), "n": 0}
 	_people.append(rec)
 	return rec
@@ -496,13 +499,7 @@ func _evening() -> void:
 				if n.d.id == p.npc: n.inne = _hours(p)
 
 func _idle(p: Dictionary, cp: Vector3) -> void:
-	var head: Node3D = p.node.find_child("Head", true, false)
-	if head == null: return
-	var want := Vector3(sin(_t * 0.7 + p.ph) * 0.05, sin(_t * 0.31 + p.ph) * 0.3, 0)
-	if _hush > 0.0 or p.pos.distance_to(cp) < 2.4:
-		var to: Vector3 = p.node.global_transform.affine_inverse() * cp
-		want = Vector3(0, clampf(atan2(-to.x, -to.z), -1.2, 1.2), 0)
-	head.rotation = head.rotation.lerp(want, 0.06)
+	if p.node is Figur: p.node.look = cp if _hush > 0.0 or p.pos.distance_to(cp) < 2.4 else Vector3.INF
 
 ## Kan spilleren se punktet nå?
 func seen(p: Vector3) -> bool:
@@ -552,11 +549,9 @@ func _tick_kirke(dt: float) -> void:
 				break
 	# Når det er mange, snur de seg. Bare mens du ser bort.
 	for r in _people:
-		var head: Node3D = r.node.find_child("Head", true, false)
 		if _people.size() >= 5 and not seen(r.pos + Vector3(0, 0.9, 0)):
 			var to: Vector3 = r.node.global_transform.affine_inverse() * main.walker.position
-			head.rotation = Vector3(0, clampf(atan2(-to.x, -to.z), -2.4, 2.4), 0)
-		else: r.ph = r.ph
+			if r.node is Figur: r.node.neck = clampf(atan2(-to.x, -to.z), -2.4, 2.4)
 	# Går du bort til en av dem og ser vekk, er plassen tom og våt.
 	for r in _people.duplicate():
 		if r.pos.distance_to(main.walker.position) < 2.2 and not seen(r.pos + Vector3(0, 0.8, 0)):
@@ -627,6 +622,7 @@ func _ice() -> void:
 		node.add_child(n)
 		n.position = Vector3(q[0], 0.09, q[1])
 		n.rotation.y = deg_to_rad(q[3]) + PI
+		if n is Figur: n.still = true
 		if i == 1: _ghost = n
 
 ## Etter at du har lest registeret, er det én mindre i isen og én mer i rommet.

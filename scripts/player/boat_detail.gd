@@ -123,26 +123,16 @@ func _join(names: Array) -> ArrayMesh:
 		out = st.commit(out)
 	return out
 
-## Fiskeren om bord. Armene settes i stilling, og alt slås sammen til én figur.
+## Fiskeren om bord, med armene i fast stilling.
 func _figure(arm_l: float, arm_r: float, lean: float) -> Node3D:
 	var f := Models.make("fisher")
-	for a in [["ArmL", arm_l], ["ArmR", arm_r]]:
-		var n: Node3D = f.find_child(a[0], true, false)
-		if n: n.rotation.x = a[1]
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	add_child(f)
-	for m: MeshInstance3D in Models.meshes(f):
-		for i in m.mesh.get_surface_count():
-			if not _glow(m.mesh, i): st.append_from(m.mesh, i, f.global_transform.affine_inverse() * m.global_transform)
-	var r := MeshInstance3D.new()
-	r.mesh = st.commit()
-	r.material_override = Models.body
-	r.rotation.x = -lean
-	f.free()
-	boat.model.add_child(r)
-	r.visible = false
-	return r
+	if f is Figur:
+		f.arm_l = arm_l
+		f.arm_r = arm_r
+		f.lean = lean
+	boat.model.add_child(f)
+	f.visible = false
+	return f
 
 # --- Oppgraderinger ---------------------------------------------------------------------------
 func refresh() -> void:

@@ -1,0 +1,184 @@
+{
+ "start": [
+  {
+   "if": {
+    "not_flag": "v_taske"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Det du tok for et oppslått telt, er et skall. Under det sitter det en kone med klør og ser på deg med to øyne på stilk.",
+    "«Inn i skyggen med deg, kjære. Du er helt bløt. Har du nettopp skiftet skall?»"
+   ],
+   "do": [
+    {
+     "set": "v_taske"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg har ikke skall.",
+     "goto": "skall"
+    },
+    {
+     "text": "Hva selger du?",
+     "goto": "hub"
+    }
+   ]
+  },
+  "skall": {
+   "text": [
+    "«Stakkar.» Hun mener det."
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Mor Taske har litt av alt. To hender til å ta imot og to til å gi.»"
+   ],
+   "choices": [
+    {
+     "text": "La meg se varene.",
+     "do": [
+      {
+       "open": "store"
+      }
+     ],
+     "goto": null
+    },
+    {
+     "text": "Jeg har skrapjern å bytte.",
+     "if": [
+      {
+       "has": [
+        "skrapjern",
+        1
+       ]
+      },
+      {
+       "not_flag": "v_taske_bytte"
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "skrapjern",
+        1
+       ]
+      },
+      {
+       "give": [
+        "bek",
+        1
+       ]
+      },
+      {
+       "set": "v_taske_bytte"
+      }
+     ],
+     "goto": "bytte"
+    },
+    {
+     "text": "Er du i slekt med krabbene?",
+     "goto": "slekt"
+    },
+    {
+     "text": "Hva gjør dere når noe kommer og teller?",
+     "goto": "teller"
+    },
+    {
+     "text": "Hvordan er det å bytte skall?",
+     "goto": "bytter"
+    },
+    {
+     "text": "Ha det, Mor Taske.",
+     "goto": null
+    }
+   ]
+  },
+  "bytte": {
+   "text": [
+    "Hun knekker jernet i to med den store kloa for å høre lyden.",
+    "«Fint knekk! Her, ta bek. Smør det der det lekker. På båten, altså, ikke på deg.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "slekt": {
+   "text": [
+    "«Med alle. Vi er en stor familie, og vi snakker ikke sammen.»",
+    "«Du kan godt ta dem i teina. De vet hva ei teine er. De går inn for å krangle.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "teller": {
+   "text": [
+    "«Vi går sidelengs. Den som måler, ser rett fram. Når den har kommet dit vi var, er vi ved siden av.»",
+    "«Lær deg det. Når noe følger etter deg på sjøen, så sving. Ikke ro fortere. Sving.»"
+   ],
+   "do": [
+    {
+     "sanity": 3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "bytter": {
+   "text": [
+    "«Først blir det trangt. Så sprekker du i ryggen og går ut av deg selv, og så er du bløt og redd ei uke.»",
+    "«I fjor sto det gamle skallet mitt igjen på stranda. Neste morgen hadde det flyttet seg. Noen hadde krøpet inn og prøvd å gå som meg.»"
+   ],
+   "choices": [
+    {
+     "text": "Hva gjorde du?",
+     "goto": "gjorde"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gjorde": {
+   "text": [
+    "«Kokte det.»"
+   ],
+   "do": [
+    {
+     "sanity": 2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

@@ -1,6 +1,6 @@
 """Alle folk i Nattværet. Hver funksjon beskriver én person fra hode til støvler."""
 from kropp import *
-ALLE = {}; UTEN_PORTRETT = set()
+ALLE = {}; UTEN_PORTRETT = set(); SEN = {}
 class Person:
     def __init__(s, id): s.id = id; s.layers = []; s.view = {}; s.pivots = {}; s.lod = {}
     def add(s, *ls):
@@ -30,7 +30,8 @@ def ut(S, d, y0=None, y1=None):
     S = [(y, a + d, b + d, c + d, *r) for y, a, b, c, *r in S]
     if y0 is None and y1 is None: return S
     A = np.array(S); I = PchipInterpolator(A[:, 0], A[:, 1:], axis=0); y0 = A[0, 0] if y0 is None else y0; y1 = A[-1, 0] if y1 is None else y1
-    return [(y, *I(y)) for y in [y0] + [q for q in A[:, 0] if y0 + .01 < q < y1 - .01] + [y1]]
+    J = lambda y: I(y) if y >= A[0, 0] else A[0, 1:] + np.array([.16, .13, .13] + [0] * (A.shape[1] - 4)) * (A[0, 0] - y)     # under kanten: litt utsving, ikke vinger
+    return [(y, *J(y)) for y in [y0] + [q for q in A[:, 0] if y0 + .01 < q < y1 - .01] + [y1]]
 def zf(S, d=0): L = loft(ut(S, d)); return lambda x, y: surf(L, x, y)
 def ved(S, y):
     A = np.array(S); return PchipInterpolator(A[:, 0], A[:, 1:], axis=0)(y)
@@ -57,6 +58,8 @@ def armer(p, S, c, skin, L='ned', R='ned', sh=None, size=1.0, tyk=1.0, **kw):
         P3 = lambda v: np.array((s * (A[0] + v[0]) + cx, v[1] * n, v[2] * (n / 1.39)**.6 + cz * (1 if v[1] > .6 else .6)))
         sho = np.array((s * sx + cx, .912 * n, cz + .005)); el, wr = P3(e), P3(w); d = np.array((s * d[0], d[1], d[2]), float); pa = np.array((s * pa[0], pa[1], pa[2]), float); d /= np.linalg.norm(d); pa -= d * (pa @ d); pa /= np.linalg.norm(pa)
         pt = 'Arm' + k; p.pivots[pt] = tuple(sho); a = dict(kw); r = np.array(a.pop('r', (.056, .049, .040))) * tyk; ls = sleeve(pt, a.pop('c' + k, c), sho, el, wr, r=r, bare=skin if a.pop('bare', 0) else None, seed=5 + s, **{x: y for x, y in a.items() if x not in ('cL', 'cR')}); p.add(ls)
+        for l in ls if isinstance(ls, list) else [ls]: l.ledd = 'arm'
+        p.albue = {**getattr(p, 'albue', {}), k: (el, wr)}
         if k not in uten: h = hand(pt, wr, d, pa, s, g0.get('glove', skin), size, kr.get(k, cu), **g0); p.add(h)
         g[k] = (wr + (d * .062 + pa * .024) * size, d, pa, np.cross(d, pa) * s); g['w' + k] = wr
     return g
@@ -101,8 +104,12 @@ def lapp(l, S, d, x, y, w, h, c):
     return l
 BEIN = dict(r=.064)
 def bein(p, stovel='#241f1d', bukse='#33312e', H=.36, x=.095, r=.062, anim=False, **kw):
+    n0 = len(p.layers)
     p.add(boots(stovel, p.nk * .60, x, r, H * p.nk / 1.39, legc=bukse, part=('LegL', 'LegR') if anim else 'Torso', **kw))
+    for l in p.layers[n0:]: l.ledd = 'bein'
+    p.kne = (x, H * p.nk / 1.39)
     if anim: p.pivots['LegL'] = (-x * .85, p.nk * .60, 0); p.pivots['LegR'] = (x * .85, p.nk * .60, 0)
 def sko(p, c='#1d1a19', x=.08):
-    for s in (-1, 1): p.add(cloth('Torso', c, k=.01, res=1).add(ell((s * x, .035, -.20), (.045, .04, .10))).keep(half((0, 0, 0), (0, -1, 0))))
+    for s in (-1, 1): p.add(cloth('Torso', c, k=.01, res=1).add(ell((s * x, .035, -.20), (.045, .04, .10))).keep(half((0, 0, 0), (0, -1, 0)))); p.layers[-1].ledd = 'bein'
 import sys as _s; _s.modules.setdefault("folk", _s.modules[__name__]); import navn
+import vesener

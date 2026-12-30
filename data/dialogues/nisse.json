@@ -1,0 +1,231 @@
+{
+ "start": [
+  {
+   "if": {
+    "quest_done": "s43"
+   },
+   "node": "ferdig"
+  },
+  {
+   "if": {
+    "quest": [
+     "s43",
+     "s1"
+    ]
+   },
+   "node": "venter"
+  },
+  {
+   "if": {
+    "not_flag": "v_nisse"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "forste": {
+   "text": [
+    "Noe banker på en stolpe. Det er en skjeggete kar som rekker deg til kneet. Han har fugleføtter og hammer.",
+    "«Endelig! Jeg har banket i båten din siden du kom. Hører du ikke etter?»"
+   ],
+   "do": [
+    {
+     "set": "v_nisse"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Er det du som banker?",
+     "goto": "banker"
+    },
+    {
+     "text": "Hvem er du?",
+     "goto": "hvem"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Tønnes. Skipsnisse. Jeg er den som holder skuta flytende mens du sover og tror at du er flink.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvorfor banker du?",
+     "goto": "banker"
+    },
+    {
+     "text": "Har du bodd på Terna lenge?",
+     "goto": "terna"
+    },
+    {
+     "text": "Hva er galt med båten?",
+     "goto": "galt"
+    },
+    {
+     "text": "Godnatt, Tønnes.",
+     "goto": null
+    }
+   ]
+  },
+  "hvem": {
+   "text": [
+    "«Tønnes. Skipsnisse. Noen sier klabautermann, men de er fra Hamburg.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "banker": {
+   "text": [
+    "«For å høre om planken svarer. God planke sier tunk. Dårlig planke sier tynk.»",
+    "«Og er det noen på utsida, så banker de tilbake. Da slutter jeg, og så bytter vi kai.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "terna": {
+   "text": [
+    "«Fra før hun hadde navn. Jeg bodde i treet.»",
+    "«Søsteren din satte ut grøt. Hun målte ikke opp porsjonen. Bare grøt, i ei skål. Så lenge hun rodde henne, var det ikke en dråpe i kjølen.»"
+   ],
+   "do": [
+    {
+     "sanity": 3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "galt": {
+   "text": [
+    "«Det er en planke som ikke er fra her. Den sitter der den skal, den passer, og den har ikke kvist. Ingen planke er uten kvist.»",
+    "«Skaff meg en ordentlig en, og noe å bite i. Så bytter jeg den før den lærer bort noe til de andre.»"
+   ],
+   "choices": [
+    {
+     "text": "Det skal jeg gjøre.",
+     "if": {
+      "quest_not": "s43"
+     },
+     "do": [
+      {
+       "quest": [
+        "s43",
+        "s1"
+       ]
+      }
+     ],
+     "goto": "takk"
+    },
+    {
+     "text": "En annen gang.",
+     "goto": "hub"
+    }
+   ]
+  },
+  "takk": {
+   "text": [
+    "«Bra. Og ikke spør planken om noe imens.»"
+   ]
+  },
+  "venter": {
+   "text": [
+    "«Har du planken? Og noe å bite i? Jeg jobber ikke på tom mage. Det går ut over spikrene.»"
+   ],
+   "choices": [
+    {
+     "text": "Her er en planke og ei lefse.",
+     "if": [
+      {
+       "has": [
+        "planke",
+        1
+       ]
+      },
+      {
+       "has": [
+        "lefse",
+        1
+       ]
+      }
+     ],
+     "do": [
+      {
+       "take": [
+        "planke",
+        1
+       ]
+      },
+      {
+       "take": [
+        "lefse",
+        1
+       ]
+      },
+      {
+       "hull": 25
+      },
+      {
+       "set": "s43_ferdig"
+      }
+     ],
+     "goto": "bytter"
+    },
+    {
+     "text": "Hva var galt igjen?",
+     "goto": "galt"
+    },
+    {
+     "text": "Ikke ennå.",
+     "goto": null
+    }
+   ]
+  },
+  "bytter": {
+   "text": [
+    "Han forsvinner under kaia. Det banker, det brekker, og noen sier et ord du ikke kan.",
+    "Han kommer opp med en planke under armen. Den er helt glatt. Midt på står det TERNA med håndskriften din.",
+    "«Den skulle til å bli hele båten,» sier Tønnes. Han kaster den på bålet til Jørn."
+   ],
+   "do": [
+    {
+     "sanity": 5
+    }
+   ]
+  },
+  "ferdig": {
+   "text": [
+    "«Tunk,» sier Tønnes fornøyd og banker på stolpen. «Tunk, tunk, tunk. Hører du? Det er en båt som er seg selv.»"
+   ],
+   "choices": [
+    {
+     "text": "Banker det fremdeles på utsida?",
+     "goto": "utsida"
+    },
+    {
+     "text": "Godnatt, Tønnes.",
+     "goto": null
+    }
+   ]
+  },
+  "utsida": {
+   "text": [
+    "«Av og til. Jeg banker tilbake nå, men feil. Da blir den lenge borte og grubler.»"
+   ]
+  }
+ }
+}

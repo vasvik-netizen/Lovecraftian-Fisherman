@@ -16,7 +16,11 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 
 ## Folk og portretter
 - `tools/folk/navn.py` beskriver hver person fra hode til støvler. Samme form gir både spillmodellen (`assets/models/npc_<id>.glb`) og det malte portrettet (`assets/portretter/<id>.webp`).
-- `python3 tools/folk/lag.py modell <id>`, `... portrett <id>` og til slutt `... pakk`. `sdf.py` er formene, `kropp.py` hoder, hender og klær, `mal.py` penselstrøkene.
+- Figurer: `python3 tools/folk/spill.py [id ...]` lager ett nett med skjelett (13 bein) og en malt tekstur per person i `assets/folk/`: `<id>.webp`, `<id>_lav.webp` til Lav og `<id>_n.webp` med helling og blankhet. Skygge i folder, slitte kanter og strøk er malt inn i teksturen. `folk.json` sier hvem som har hendene opptatt.
+- De som ikke er mennesker, ligger i `tools/folk/vesener.py`: marmæle, selkone, skarvemann, torskekonsul, nøkk, skipsnisse, krabbekone og steinkall. `ledd = 'fast'` på et lag følger hofta (haler, tønner). `sist: true` i `npcs.json` gir personen sti etter alle andre, så gamle stier på øya ikke flytter seg.
+- Portretter: `python3 tools/folk/lag.py portrett [id ...]` og til slutt `... pakk`. `sdf.py` er formene, `kropp.py` hoder, hender og klær, `mal.py` penselstrøkene i portrettene. Begge deler bygger på samme form.
+- `Figur` (`scripts/world/figur.gd`) er figuren i spillet. Eieren setter `gait`, `walk`, `look` og `sit`. Pust, vektflytting, blikk og blunk går av seg selv, og regnes sjeldnere på avstand og på Lav. `Models.make` gir en `Figur` når teksturen finnes. Materialet er `shaders/folk.gdshader`.
+- Se på figurer uten resten av spillet: `godot --path . res://scripts/dev/figur_bilde.tscn -- --windowed ut.png gang npc_jorn fisher` (eller `spring`, `snu`, `sitt`, `alle`). I driveren setter `naer <id> [avstand] [høyde] [grader]` kameraet tett på en person.
 - `npcs.json`: `model` er `npc_<id>`, uten `tint`. `at: [x, z, vending]` gir fast plass i ei havn, og `at: ["kai", meter fra enden, vending]` plass på kaia. `still: true` er for folk som ikke rører hodet. `twin_model` er modellen til den andre i et par.
 - `Portrait` (`scripts/ui/portrait.gd`) viser portrettet. `oyne.json` sier hvor øynene er, så de kan bli borte når forstanden svikter.
 

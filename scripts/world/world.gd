@@ -240,6 +240,8 @@ func add_npc(d: Dictionary, pos: Vector3, yaw: float, parent: Node3D) -> void:
 		var to := Models.make(d.get("twin_model", d.model), tint)
 		n.add_child(to)
 		to.position = Vector3(-0.72, 0, 0.05)
+		if to is Figur: to.still = true
+	if n is Figur: n.still = d.get("still", false)
 	var rec := {"d": d, "node": n, "pos": pos, "yaw": yaw, "ph": randf() * 9.0}
 	npcs.append(rec)
 	rec.use = {"pos": pos, "r": 3.0, "foot": true, "label": func(): return "Snakk med " + d.name,
@@ -337,12 +339,15 @@ func _idle(n: Dictionary, t: float, cp: Vector3) -> void:
 	var to = cp - n.pos
 	var want: float = n.yaw
 	if Vector2(to.x, to.z).length() < 6.0 and (not n.get("walk", false) or n.held): want = atan2(-to.x, -to.z)
-	node.rotation.y = lerp_angle(node.rotation.y, want, 0.04)
-	node.scale.y = 1.0 + sin(t * 1.6 + n.ph) * 0.006
-	var head := node.find_child("Head", true, false)
-	# "still": de som er beskrevet, ikke født, rører seg bare når de skal.
-	if n.d.get("still", false): return
-	if head: head.rotation = Vector3(sin(t * 0.7 + n.ph) * 0.05, sin(t * 0.31 + n.ph) * 0.22, 0)
-	for s in ["ArmL", "ArmR"]:
-		var a := node.find_child(s, true, false)
-		if a: a.rotation.x = sin(t * 1.1 + n.ph + (0.0 if s == "ArmL" else 2.0)) * 0.03
+	if not node is Figur:
+		node.rotation.y = lerp_angle(node.rotation.y, want, 0.04)
+		return
+	# Hodet snur seg først. Kroppen følger når nakken ikke rekker, eller når du har stått der litt.
+	var near: bool = Vector2(to.x, to.z).length() < 6.0 and not n.d.get("still", false)
+	node.look = cp if near else Vector3.INF
+	n.wait = n.get("wait", 0.0) + get_process_delta_time() if near else 0.0
+	var off: float = absf(angle_difference(node.rotation.y, want))
+	if off > 0.75 or not near or n.wait > 1.2 or n.get("walk", false):
+		n.turn = move_toward(n.get("turn", 0.0), 1.0, 0.03)
+	else: n.turn = move_toward(n.get("turn", 0.0), 0.0, 0.05)
+	node.rotation.y = lerp_angle(node.rotation.y, want, (0.09 if n.get("walk", false) else 0.045) * n.turn)

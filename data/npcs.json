@@ -475,5 +475,113 @@
   "dist": 0.45,
   "model": "npc_enok",
   "dialogue": "enok"
+ },
+ {
+  "id": "marmael",
+  "name": "Marmælen",
+  "title": "Vet hvor fisken er",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   "kai",
+   13,
+   170
+  ],
+  "model": "npc_marmael",
+  "dialogue": "marmael",
+  "still": true
+ },
+ {
+  "id": "nisse",
+  "name": "Tønnes",
+  "title": "Skipsnisse",
+  "harbor": "vardhamna",
+  "building": null,
+  "at": [
+   "kai",
+   17.5,
+   150
+  ],
+  "model": "npc_nisse",
+  "dialogue": "nisse",
+  "if": {
+   "time": "natt"
+  }
+ },
+ {
+  "id": "selkone",
+  "name": "Runa",
+  "title": "Selkone",
+  "island": "skjelvoya",
+  "angle": 248,
+  "dist": 0.86,
+  "model": "npc_selkone",
+  "dialogue": "selkone",
+  "sist": true
+ },
+ {
+  "id": "torsk",
+  "name": "Konsul Gadus",
+  "title": "Torskens utsending på land",
+  "harbor": "skjelvika",
+  "building": null,
+  "at": [
+   15,
+   8,
+   200
+  ],
+  "model": "npc_torsk",
+  "dialogue": "torsk"
+ },
+ {
+  "id": "skarv",
+  "name": "Skarv-Even",
+  "title": "Sønn på Utrøst",
+  "island": "villskjera",
+  "angle": 60,
+  "dist": 0.62,
+  "model": "npc_skarv",
+  "dialogue": "skarv",
+  "sist": true
+ },
+ {
+  "id": "nokk",
+  "name": "Nøkken",
+  "title": "Spelemann i Prestebrønnen",
+  "island": "klokkaroya",
+  "angle": 163,
+  "dist": 0.52,
+  "model": "npc_nokk",
+  "dialogue": "nokk",
+  "if": {
+   "time": "natt"
+  },
+  "sist": true
+ },
+ {
+  "id": "krabbe",
+  "name": "Mor Taske",
+  "title": "Kjøper, selger og kniper",
+  "harbor": "flatehamna",
+  "building": null,
+  "at": [
+   3,
+   14,
+   10
+  ],
+  "model": "npc_krabbe",
+  "dialogue": "krabbe"
+ },
+ {
+  "id": "steinkall",
+  "name": "Bergkallen",
+  "title": "Var et fjell",
+  "island": "nullholmen",
+  "angle": 300,
+  "dist": 0.6,
+  "model": "npc_steinkall",
+  "dialogue": "steinkall",
+  "still": true,
+  "sist": true
  }
 ]

@@ -1,0 +1,188 @@
+{
+ "start": [
+  {
+   "if": {
+    "time": "dag"
+   },
+   "node": "dag"
+  },
+  {
+   "if": {
+    "not_flag": "v_berg"
+   },
+   "node": "forste"
+  },
+  {
+   "node": "hub"
+  }
+ ],
+ "nodes": {
+  "dag": {
+   "text": [
+    "En stor stein med mose på. Den ligner en gammel mann, slik steiner gjør.",
+    "Det vokser ei lita furu på skulderen. I barken har noen skåret et kryss og et tall. Tallet er skrapt bort igjen."
+   ],
+   "choices": [
+    {
+     "text": "God dag, stein.",
+     "goto": "steinhils"
+    },
+    {
+     "text": "Gå videre.",
+     "goto": null
+    }
+   ]
+  },
+  "steinhils": {
+   "text": [
+    "Ingenting. Men en maur på nesa hans stanser, og så løftes den ganske forsiktig og settes ned igjen."
+   ],
+   "do": [
+    {
+     "sanity": 1
+    }
+   ]
+  },
+  "forste": {
+   "text": [
+    "Steinen puster inn. Det tar lang tid.",
+    "«Ikke... bli redd,» sier steinen. «Jeg... er... treg.»"
+   ],
+   "do": [
+    {
+     "set": "v_berg"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Jeg er ikke redd.",
+     "goto": "hub"
+    },
+    {
+     "text": "Jeg er litt redd.",
+     "goto": "redd"
+    }
+   ]
+  },
+  "redd": {
+   "text": [
+    "«Det... er greit. Det var jeg også. I begynnelsen. Av alt.»"
+   ],
+   "do": [
+    {
+     "sanity": 4
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "hub": {
+   "text": [
+    "«Spør. Jeg har... hele natta. Så kommer sola, og da må jeg være stein. Det er en avtale.»"
+   ],
+   "choices": [
+    {
+     "text": "Hvem er du?",
+     "goto": "hvem"
+    },
+    {
+     "text": "Hva gjorde de med deg her?",
+     "goto": "gjorde"
+    },
+    {
+     "text": "Hva vet du om det som ligger der nede?",
+     "goto": "nede"
+    },
+    {
+     "text": "Jeg vil ikke forstyrre.",
+     "goto": null
+    }
+   ]
+  },
+  "hvem": {
+   "text": [
+    "«Jeg var fjellet her. Hele. Jeg hadde en topp som ingen hadde vært på. Der pleide jeg å ha en tanke.»"
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "gjorde": {
+   "text": [
+    "«De kom med pinner og kikkert. De satte et jernmerke i hodet på meg. Så sa de hvor høyt jeg var.»",
+    "«Og da... var jeg bare det. Resten av meg falt av. Kapteinen bygde hus av den.»"
+   ],
+   "do": [
+    {
+     "sanity": -3
+    }
+   ],
+   "choices": [
+    {
+     "text": "Kan det gjøres om?",
+     "goto": "om"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "om": {
+   "text": [
+    "«Furua vokser. Hvert år er jeg litt høyere enn de sa. De har ikke... kommet tilbake for å se etter.»",
+    "Det rumler. Du skjønner etter hvert at han ler."
+   ],
+   "do": [
+    {
+     "sanity": 6
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "nede": {
+   "text": [
+    "«Han var der før meg. Han er ikke ond. Han er slik jeg var. Uten kant.»",
+    "«Men jeg hadde himmelen. Den tar slutt på ingen steder, og det er trygt å se på. Han har bare mørkt. Så han spør.»"
+   ],
+   "choices": [
+    {
+     "text": "Hva spør han om?",
+     "goto": "spor"
+    },
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  },
+  "spor": {
+   "text": [
+    "«Det samme som alle. Er det noen der.»"
+   ],
+   "do": [
+    {
+     "sanity": 2
+    }
+   ],
+   "choices": [
+    {
+     "text": "Fortsett",
+     "goto": "hub"
+    }
+   ]
+  }
+ }
+}

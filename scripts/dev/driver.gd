@@ -126,6 +126,21 @@ func _do(l: String) -> void:
 				"drom": main.scener.dream()
 				"morgen": main.scener.wake(6.0)
 			await get_tree().process_frame
+		"naer":
+			# naer <id> [avstand] [høyde] [grader]: tett på en person, sett skrått forfra.
+			var dn := float(a.get_slice(" ", 1)) if a.get_slice_count(" ") > 1 else 2.6
+			var hn := float(a.get_slice(" ", 2)) if a.get_slice_count(" ") > 2 else 1.0
+			var gn := deg_to_rad(float(a.get_slice(" ", 3))) if a.get_slice_count(" ") > 3 else 0.35
+			for n in main.world.npcs:
+				if n.d.id != a.get_slice(" ", 0): continue
+				var fr: Vector3 = -Basis(Vector3.UP, n.yaw).z
+				main.rig.mode = "free"
+				main.rig.global_position = n.pos + fr.rotated(Vector3.UP, gn) * dn + Vector3(0, hn + 0.12 * dn, 0)
+				main.rig.look_at(n.pos + Vector3(0, hn, 0))
+				main.world._tick = 0.0
+				for i in 6: await get_tree().process_frame
+				main.world.marks._slow = 0.0
+				for i in 24: await get_tree().process_frame
 		"quality":
 			Settings.v.quality = int(a)
 			Settings.apply()

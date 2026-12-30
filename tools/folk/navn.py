@@ -306,3 +306,35 @@ def enok(p):
 @folk
 def fisher(p):
     sk = '#a8775c'; M = hode(p, 1.43, rot(2, 0, 0), 1.08, skin=sk, w=1.0, jaw=1.1, age=.35, nose=1.05, brow=1.15, lid=.32, mw=1.0, eye='#4a6670', browc='#3a2c20', browt=1.2, stub=.4, red=.7, neck=1.0); p.add(hair_short(M, '#3a2a1e', .050, .010), beard(M, '#3f2e20', .012, .95), knitcap(M, '#274640', None, .03)); S = prof(1.43, .215, .14, .135, .18, .19); genser(p, S, '#8a8068', .002, 1.0, 74); f = frakk(p, S, '#8a5f22', .018, .52, None, apen=lambda y: .045 * smooth(1.15, 1.38, y), a=.009, n=7, spec=.5, rough=.4, wetto=(.5, .9)); z = zf(S, .018); placket(f, z, .56, 1.16); p.add(buttons('#2a221c', [(.03, y, z(.03, y) - .004) for y in (.70, .82, .94, 1.06)], .011), collar('Torso', '#7a5420', 1.41, .082, .05, .55)); armer(p, S, '#8a5f22', sk, 'ned', 'ned', size=1.05, tyk=1.08, cuff='#6a4a1c'); bein(p, '#231e1c', '#33363a', x=.10, r=.064, H=.44, anim=True); p.view = dict(at=(0, 1.28, 0), frame=.95); p.lod = dict(budget=6000)
+
+# === De uten navn, som går ærend i havnene (se scripts/world/routines.gd) ===
+def _navnlos(f): UTEN_PORTRETT.add(f.__name__); return folk(f)
+@_navnlos
+def folk_a(p):   # fisker i oljehyre med kasse
+    sk = '#a87c62'; M = hode(p, 1.40, rot(6, 0, 0), 1.10, skin=sk, w=1.08, jaw=1.12, age=.6, nose=1.2, brow=1.15, lid=.42, smile=-.2, eye='#4f5e62', browc='#5c4a38', browt=1.3, red=.8)
+    p.add(hair_short(M, '#5c4a38', .055, .004), beard(M, '#5c4a38', .03, 1.0), moust(M, '#66523e', 1.1, .5, 1.3), souwester(M, '#4a5146')); S = prof(1.40, .225, .150, .165, .20, .21)
+    genser(p, S, '#5e5a4c', .006); f = frakk(p, S, '#4a5146', .026, .50, None, apen=lambda y: .012 + .05 * smooth(1.12, 1.36, y), a=.008, n=8, spec=.6, rough=.35); z = zf(S, .028); p.add(buttons('#8d7440', [(.03, y, z(.03, y) - .004) for y in (.80, .92, 1.04)], .010))
+    armer(p, S, '#4a5146', sk, ((.05, .70, -.03), (-.045, .66, -.27), (-.25, -.1, -1), (-.5, 1, 0), .8), ((.05, .70, -.03), (-.045, .66, -.27), (-.25, -.1, -1), (-.5, 1, 0), .8), size=1.05, tyk=1.12, hud=dict(age=.6)); k = tre('ArmL', '#7a6444', k=0)
+    c = np.array((0, .945, -.36)); k.add(box(c, (.235, .085, .135), .004)).sub(box(c + [0, .03, 0], (.222, .085, .122), .002))
+    for y in (-.03, .03): k.sub(box(c + [0, y, -.136], (.3, .003, .004), .001), box(c + [0, y, .136], (.3, .003, .004), .001))
+    fi = cloth('ArmL', '#7f8a8c', k=.006, spec=.8, rough=.2)
+    for i in range(7): fi.add(ell(c + [-.17 + i * .056, .055 + .012 * (i % 2), .02 * (-1) ** i], (.024, .020, .105), rot(0, 12 * (-1) ** i)))
+    p.add(k, fi); bein(p, '#26221f', '#34352f', x=.10, r=.070)
+@_navnlos
+def folk_b(p):   # kone med skaut og bøtte
+    sk = '#b78a70'; M = hode(p, 1.335, rot(4, 0, 0), 1.08, skin=sk, w=1.02, jaw=.92, age=.5, nose=.95, lid=.40, sag=.5, smile=-.15, eye='#5a6a5c', browc='#6a5a48', red=.8, neck=.95)
+    p.add(hair_short(M, '#6e5a44', .062, .004), headscarf(M, '#4e5f63', dot='#a9a88e')); S = prof(1.335, .185, .14, .155, .175, .205, .03, .30); frakk(p, S, '#33383f', 0, a=.013, n=11, wetto=(.02, .35)); forkle(p, S, '#7d7564', .020, .22, .74, (.12, .17))
+    p.add(shawl('#54423a', ut(S, .024, .84, None), 1.0, .8, fringe='#7a6350')); g = armer(p, S, '#33383f', sk, 'fold', 'holdned', size=.96, hud=dict(age=.6)); q = g['R'][0]
+    b = tre('ArmR', '#6a5236', k=0); o = q + np.array((0, -.20, -.01)); b.add(cyl(o + [0, -.13, 0], o + [0, .10, 0], .085, .108, .004)).sub(cyl(o + [0, -.10, 0], o + [0, .2, 0], .076, .108)); h = metall('ArmR', '#4a4642'); h.add(torus(o + [0, .05, 0], (0, 1, 0), .105, .004), torus(o + [0, -.08, 0], (0, 1, 0), .092, .004), tube([o + [0, .09, -.10], q + [0, .0, -.05], q + [0, .012, 0], q + [0, .0, .05], o + [0, .09, .10]], .0045))
+    p.add(b, h); sko(p)
+@_navnlos
+def folk_c(p):   # ung mann i lue
+    sk = '#b48868'; M = hode(p, 1.37, rot(2, 0, 0), 1.06, skin=sk, w=.95, jaw=.95, age=.15, nose=1.05, ear=1.25, lid=.30, smile=.1, eye='#4a5a66', browc='#4a3828', red=.7, neck=.9)
+    p.add(hair_short(M, '#5a4430', .050, .010), knitcap(M, '#6a3a2c', band='#a08c68')); S = prof(1.37, .195, .13, .13, .165, .18); genser(p, S, '#4b5a5c', .010, monster='#a39a80'); f = frakk(p, S, '#4b3a2c', .022, .60, None, apen=lambda y: .07 + .03 * smooth(1.0, 1.3, y), a=.008, n=7); lapp(f, S, .022, .13, .74, .035, .04, '#6e5a40')
+    armer(p, S, '#4b3a2c', sk, 'ned', 'ned', cuff='#3c2e24', hud=dict(age=.2)); bein(p, '#2a241f', '#2c3034', x=.09)
+@_navnlos
+def folk_d(p):   # gammel mann med tau over skuldra
+    sk = '#a98068'; M = hode(p, 1.34, rot(12, 0, 0), 1.08, lean=.05, skin=sk, w=1.0, age=1.0, nose=1.25, gaunt=.4, lid=.46, sag=.7, smile=-.3, eye='#6f8088', browc='#a9a294', browt=1.6, red=.8, neck=.95)
+    p.add(hair_rim(M, '#a9a294', .010, .05), flatcap(M, '#3c3a36'), beard(M, '#aaa294', .05, .95)); S = prof(1.34, .20, .14, .15, .18, .19, lean=.05); skjorte(p, S, '#7d7a68'); frakk(p, S, '#3a4038', .020, .54, None, apen=lambda y: .06 + .02 * y, a=.009, n=8, wetto=(.2, .7))
+    t_ = cloth('Torso', '#9a8460', k=.004, res=.8); [t_.add(torus((-.235 - .010 * i, 1.03 - .012 * (i % 2), .01 * (i % 3)), (1, .10 * (i % 2), .12 * (i - 2)), .195 + .008 * (i % 3), .0115)) for i in range(5)]; p.add(t_)
+    armer(p, S, '#3a4038', sk, 'ned', 'ned', cuff='#2c302a', hud=dict(age=1)); bein(p, '#241f1c', '#3c362c', x=.095)

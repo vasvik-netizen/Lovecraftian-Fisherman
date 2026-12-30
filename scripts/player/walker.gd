@@ -8,7 +8,6 @@ var model: Node3D
 var rig: CameraRig
 var phase := 0.0
 var step_acc := 0.0
-var parts := {}
 var lantern := OmniLight3D.new()
 var lamp_on := false
 var on_ground := true
@@ -32,9 +31,6 @@ func _ready() -> void:
 	add_child(cs)
 	model = Models.make("fisher")
 	add_child(model)
-	for k in ["Head", "ArmL", "ArmR", "LegL", "LegR"]:
-		var p: Node3D = model.find_child(k, true, false)
-		if p: parts[k] = p
 	lantern.position = Vector3(0.35, 1.2, -0.4)
 	lantern.light_color = Color(1.0, 0.74, 0.44)
 	lantern.omni_range = 13.0
@@ -121,18 +117,17 @@ func _slide(want: Vector3) -> Vector3:
 func _animate(d: float, sp: float) -> void:
 	if sp > 0.3 and rig.mode != "walk1":
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(-velocity.x, -velocity.z), 1.0 - exp(-d * 10.0))
-	phase += sp * d * 2.3
-	var a := clampf(sp / 3.0, 0.0, 1.0) * 0.42
-	var s := sin(phase)
-	if parts.has("LegL"):
-		parts.LegL.rotation.x = s * a
-		parts.LegR.rotation.x = -s * a
-	if parts.has("ArmL"):
-		parts.ArmL.rotation.x = -s * a * 0.9
-		parts.ArmR.rotation.x = 0.9 if lamp_on else s * a * 0.9
-	model.position.y = absf(cos(phase)) * 0.045 * a * 2.0
+	var run := clampf((sp - 3.2) / 1.8, 0.0, 1.0)
+	var per := lerpf(3.0, 2.3, run)      # fase for hver meter, så føttene ikke glir
+	phase += sp * d * per
+	if model is Figur:
+		model.gait = phase
+		model.walk = move_toward(model.walk, clampf(sp / 2.4, 0.0, 1.0), d * 6.0)
+		model.run = move_toward(model.run, run, d * 4.0)
+		model.stride = lerpf(0.58, 0.82, model.run)
+		model.arm_r = 0.9 if lamp_on else null
 	step_acc += sp * d
-	if step_acc > 1.45 and on_ground:
+	if step_acc > PI / per and on_ground:
 		step_acc = 0.0
 		var wood := not stone if inside else position.y > ground() + 0.12
 		var rock: bool = inside or Terrain.slope(position.x, position.z).length() > 0.5 or position.y < 1.4

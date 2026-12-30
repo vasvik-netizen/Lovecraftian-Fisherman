@@ -94,9 +94,8 @@ func _march(m: Dictionary, isl: Island, c: Vector3, o3: Vector3) -> void:
 	for i in int(m.n):
 		var n := Models.make(m.model, Color(m.tint) if m.has("tint") else null)
 		isl.near.add_child(n)
-		var parts := {}
-		for k in ["ArmL", "ArmR", "LegL", "LegR"]: parts[k] = n.find_child(k, true, false)
-		rec.nodes.append({"n": n, "parts": parts})
+		if n is Figur: n.still = true
+		rec.nodes.append({"n": n})
 	marches.append(rec)
 
 func _along(m: Dictionary, d: float) -> Array:
@@ -312,7 +311,6 @@ func _walk(m: Dictionary, dt: float, cp: Vector3) -> void:
 		if Vector2(r.n.global_position.x - cp.x, r.n.global_position.z - cp.z).length() < 6.5: close = true
 	m.stop = move_toward(m.stop, 1.0 if close else 0.0, dt * 4.0)
 	m.d += dt * 1.15 * (1.0 - m.stop)
-	var s: float = sin(m.d * 2.3) * 0.42 * (1.0 - m.stop)
 	for i in m.nodes.size():
 		var r: Dictionary = m.nodes[i]
 		# Færre mann i skiftet på laveste kvalitet.
@@ -324,8 +322,9 @@ func _walk(m: Dictionary, dt: float, cp: Vector3) -> void:
 		var want := atan2(-w[1].x, -w[1].z)
 		if m.stop > 0.5: want = atan2(p.x - cp.x, p.z - cp.z)
 		r.n.rotation.y = lerp_angle(r.n.rotation.y, want, 1.0 - exp(-dt * 7.0))
-		for k in r.parts:
-			if r.parts[k]: r.parts[k].rotation.x = s if k in ["LegL", "ArmR"] else -s
+		if r.n is Figur:
+			r.n.gait = m.d * 4.6      # alle i samme takt
+			r.n.walk = 1.0 - m.stop
 
 ## Hver øy har sin egen luft: farge på disen og hvor tett den er.
 func _mood(cp: Vector3) -> void:

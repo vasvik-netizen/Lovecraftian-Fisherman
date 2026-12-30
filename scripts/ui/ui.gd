@@ -4,6 +4,10 @@ extends CanvasLayer
 
 var hud: Hud
 var fishing: Fishing
+var hauling: Hauling
+var salvage: Salvage
+var trawl_panel: TrawlPanel
+var sea := SeaUI.new()
 var root := Control.new()
 var stack: Array[Control] = []
 var toasts := VBoxContainer.new()
@@ -34,6 +38,15 @@ func _ready() -> void:
 	fishing = Fishing.new()
 	fishing.process_mode = Node.PROCESS_MODE_PAUSABLE
 	root.add_child(fishing)
+	hauling = Hauling.new()
+	hauling.process_mode = Node.PROCESS_MODE_PAUSABLE
+	root.add_child(hauling)
+	salvage = Salvage.new()
+	salvage.process_mode = Node.PROCESS_MODE_PAUSABLE
+	root.add_child(salvage)
+	trawl_panel = TrawlPanel.new()
+	root.add_child(trawl_panel)
+	sea.ui = self
 	toasts.position = Vector2(36, 250)
 	toasts.custom_minimum_size = Vector2(520, 0)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -342,8 +355,8 @@ func _store() -> void:
 	var list := VBoxContainer.new()
 	v.add_child(Style.scroll(list))
 	for it in Data.list("items"):
-		if not (it.kind == "consumable" or (it.kind == "material" and it.id != "dypblyet")): continue
-		var pr := int(it.price * (1.0 if it.kind == "consumable" else 1.4))
+		if not (it.kind in ["consumable", "gear"] or (it.kind == "material" and it.id != "dypblyet")): continue
+		var pr := int(it.price * (1.4 if it.kind == "material" else 1.0))
 		var b := Style.button("%s    %d kr    (har %d)\n%s" % [it.name, pr, Game.count(it.id), it.desc], func():
 			Game.S.money -= pr
 			Game.give(it.id, 1)
@@ -355,7 +368,7 @@ func _store() -> void:
 	v.add_child(Style.button("Ferdig", func(): close(sh)))
 	open(sh)
 
-const SLOTS := {"engine": "Motor", "hull": "Skrog", "rod": "Snøre", "light": "Lykt", "hold": "Lasterom", "sonar": "Lodd"}
+const SLOTS := {"engine": "Motor", "hull": "Skrog", "rod": "Snøre", "light": "Lykt", "hold": "Lasterom", "sonar": "Lodd", "trawl": "Trål", "dredge": "Dregg", "pots": "Teinespill"}
 
 func _yard() -> void:
 	var w := _window("Slipp og verksted", Vector2(1240, 920))
@@ -382,6 +395,14 @@ func _yard() -> void:
 		_reopen(sh, _yard))
 	fu.disabled = lit <= 1 or Game.S.money <= 0
 	r.add_child(fu)
+	if Game.S.trawl_torn:
+		var bt := Style.button("Bøt trålen, 35 kr", func():
+			Game.S.money -= 35
+			Game.S.trawl_torn = false
+			Sfx.play("repair")
+			_reopen(sh, _yard))
+		bt.disabled = Game.S.money < 35
+		r.add_child(bt)
 	var list := VBoxContainer.new()
 	v.add_child(Style.scroll(list))
 	for s in SLOTS:
@@ -513,12 +534,12 @@ func _tab_hold(v: VBoxContainer, sh: Control) -> void:
 	h.add_child(side)
 	var info := VBoxContainer.new()
 	side.add_child(info)
-	info.add_child(Style.para("Dra fisken dit du vil ha den. R eller høyreklikk snur.", 24, Style.DIM))
+	info.add_child(Style.para("Dra lasta dit du vil ha den. R eller høyreklikk snur. Skrap og funn bæres i land når du legger til kai.", 24, Style.DIM))
 	hv.picked.connect(func(c):
 		for x in info.get_children(): x.queue_free()
-		var f := Data.one("fish", c.id)
+		var f := Data.thing(c.id)
 		info.add_child(Style.label(f.name, 36, Style.BONE, Style.caps))
-		info.add_child(Style.label("%.1f kg    %d kr    %d %% fersk" % [c.kg, Game.fish_price(c), int(Game.freshness(c) * 100)], 25))
+		info.add_child(Style.label("%.1f kg    %d kr    %d %% fersk%s" % [c.kg, Game.fish_price(c), int(Game.freshness(c) * 100), "    klemt i trål" if c.has("q") else ""] if Game.is_fish(c.id) else "%d kr" % Game.fish_price(c), 25))
 		info.add_child(Style.para(f.desc, 24, Color("cfc8b2")))
 		info.add_child(Style.button("Kast på sjøen", func():
 			Game.S.cargo.erase(c)
@@ -595,6 +616,8 @@ func controls() -> void:
 		"E bruker, snakker, fisker, legger til kai og går i land.",
 		"V bytter mellom første og tredje person. Musa ser deg rundt, og hjulet zoomer.",
 		"Fiske: Trykk mellomrom når det napper. Hold inne for å dra, slipp når snøret er for stramt.",
+		"Redskap: G åpner redskapskassa. Der setter du teiner, slipper trålen og kaster dreggen. E trekker teina ved blåsa, tar inn trålen og skraper vrak.",
+		"Trål: Hold farten i det grønne feltet, og løft med mellomrom over stein. Setter den seg fast, slår du bakk.",
 		"J er dagboka, M er kartet, I er lasterommet og Esc er pause. Håndkontroll virker også."])
 
 func settings() -> void:

@@ -17,12 +17,12 @@ const KEYS := {
 	"fwd": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
 	"use": [KEY_E], "view": [KEY_V], "lamp": [KEY_F], "horn": [KEY_H], "run": [KEY_SHIFT],
 	"stop": [KEY_X], "reel": [KEY_SPACE], "journal": [KEY_J, KEY_TAB], "map": [KEY_M], "hold": [KEY_I],
-	"rotate": [KEY_R], "pause": [KEY_ESCAPE],
+	"rotate": [KEY_R], "gear": [KEY_G], "pause": [KEY_ESCAPE],
 }
 const PADS := {
 	"use": JOY_BUTTON_A, "view": JOY_BUTTON_Y, "lamp": JOY_BUTTON_X, "horn": JOY_BUTTON_LEFT_STICK, "run": JOY_BUTTON_LEFT_SHOULDER,
 	"stop": JOY_BUTTON_B, "reel": JOY_BUTTON_RIGHT_SHOULDER, "journal": JOY_BUTTON_BACK, "map": JOY_BUTTON_DPAD_UP,
-	"hold": JOY_BUTTON_DPAD_DOWN, "rotate": JOY_BUTTON_DPAD_LEFT, "pause": JOY_BUTTON_START,
+	"hold": JOY_BUTTON_DPAD_DOWN, "rotate": JOY_BUTTON_DPAD_LEFT, "gear": JOY_BUTTON_DPAD_RIGHT, "pause": JOY_BUTTON_START,
 }
 const AXES := {"fwd": [JOY_AXIS_LEFT_Y, -1.0], "back": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0]}
 

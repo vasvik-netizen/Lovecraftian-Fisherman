@@ -9,8 +9,11 @@ const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades
 
 func _ready() -> void:
 	game = read_json("res://data/game.json", {})
+	# sjo.json har redskap, oppgraderinger og funn som hører til arbeidet på sjøen, samlet i én fil.
+	var sea: Dictionary = read_json("res://data/sjo.json", {})
 	for n in LISTS:
 		var arr: Array = read_json("res://data/%s.json" % n, [])
+		arr.append_array(sea.get(n, []))
 		lists[n] = arr
 		var m := {}
 		for o in arr:
@@ -40,6 +43,10 @@ func thing_name(id: String) -> String:
 	if ids.fish.has(id): return ids.fish[id].name
 	if ids.items.has(id): return ids.items[id].name
 	return id
+
+## Fisk eller gjenstand, for alt som kan ligge i lasterommet.
+func thing(id: String) -> Dictionary:
+	return ids.fish[id] if ids.fish.has(id) else ids.items.get(id, {})
 
 func upgrade(slot: String, tier: int) -> Dictionary:
 	for u in lists.upgrades:

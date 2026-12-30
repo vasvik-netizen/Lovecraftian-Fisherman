@@ -7,6 +7,7 @@ var ocean: Ocean
 var sky: SkyRig
 var spots: FishSpots
 var threats: Threats
+var gear: Gear
 var islands := {}
 var harbors := {}
 var npcs := []          # {d, node, pos, base_yaw}
@@ -47,6 +48,9 @@ func build(progress: Callable) -> void:
 	threats = Threats.new()
 	threats.world = self
 	add_child(threats)
+	gear = Gear.new()
+	gear.world = self
+	add_child(gear)
 
 func _island(id: String) -> void:
 	var isl := Island.new()

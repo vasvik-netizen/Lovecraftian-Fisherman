@@ -4,7 +4,7 @@
 
 - `data/` alt innhold som JSON. Formatet står i `docs_format.md`.
 - `autoload/` `Data` (leser JSON), `Game` (tilstand, vilkår, effekter, oppdrag, last, lagring), `Settings`, `Models` (glb og materialer), `Sfx` (lyd).
-- `scripts/world/` `Terrain` (høydefelt), `Island`, `World` (folk, steder, bruk), `Ocean`, `SkyRig` (døgn og vær), `FishSpots`, `Threats` (monstre).
+- `scripts/world/` `Terrain` (høydefelt), `Island`, `World` (folk, steder, bruk), `Ocean`, `SkyRig` (døgn og vær), `FishSpots`, `Threats` (monstre), `Gear` (teiner, trål, vrak, drivgods).
 - `scripts/player/` `Boat`, `Walker`, `CameraRig`.
 - `scripts/ui/` `UI` (alle skjermbilder), `Hud`, `Fishing`, `HoldView`, `ChartView`, `Style`.
 - `shaders/`, `assets/` (modeller, lyd, fiskebilder, støy, fonter).
@@ -13,6 +13,12 @@
 ## Test og skjermbilder
 `godot --path . --fixed-fps 60 -- --windowed --run=<scenario.txt> --out=<mappe>`
 Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenarier/`: `start.txt` spiller første oppdrag, `innhold.txt` går gjennom alle samtaler, steder, stier, monstre og skjermbilder.
+
+## Arbeid på sjøen
+- Redskap, oppgraderinger, notater, sted og oppdrag ligger samlet i `data/sjo.json` og legges til de andre listene av `Data`.
+- `scripts/ui/`: `Hauling` (trekke teine), `TrawlPanel`, `Salvage` (skrape vrak), `SeaUI` (vinduene).
+- Skrap ligger i lasterommet til man legger til kai (`Game.unload`). Trålt fisk har `q` = 0,55 i lasta.
+- Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
 
 ## Regler
 - Aldri endre id-er i `data/`, for lagrede spill bruker dem.

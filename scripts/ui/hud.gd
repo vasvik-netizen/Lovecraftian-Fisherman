@@ -112,6 +112,11 @@ func _compass(c: Vector2) -> void:
 		if names.has(a): draw_string(Style.caps, Vector2(x - 30, c.y + 9), names[a], HORIZONTAL_ALIGNMENT_CENTER, 60, 26, Color(Style.RUST if a == 0 else Style.BONE, fade))
 		else: draw_line(Vector2(x, c.y - 6), Vector2(x, c.y + 6), Color(Style.DIM, fade), 2)
 	draw_line(Vector2(c.x, c.y - 26), Vector2(c.x, c.y - 16), Style.RUST, 3)
+	if boat.active:
+		for b in world.gear.blips():
+			var bv := Vector2(b[0].x - boat.position.x, b[0].z - boat.position.z)
+			var ba := wrapf(rad_to_deg(atan2(bv.x, -bv.y)) - deg, -180, 180)
+			if absf(ba) < 62.0: draw_circle(Vector2(c.x + ba * 4.0, c.y + 14), 3.5, b[1])
 	var m: Variant = marker()
 	if m != null:
 		var me := walker.position if walker.active else boat.position
@@ -185,5 +190,9 @@ func _sonar(r: Rect2) -> void:
 		for i in 7:
 			var q := Vector2(r.end.x - 60 + sin(t * 0.9 + i * 2.1) * 34, top + hgt * (0.3 + 0.06 * i) + sin(t * 1.3 + i) * 5)
 			draw_arc(q, 7, PI * 1.15, PI * 1.85, 6, Color("d8e6b0"), 2.5)
+	# Vrak viser seg som en kantete ujevnhet på bunnen, hvis loddet når ned.
+	if d <= reach and not world.gear.site_near(boat.position, 24.0).is_empty():
+		var by := top + clampf(d / scale, 0.0, 1.0) * hgt
+		draw_polyline(PackedVector2Array([Vector2(r.end.x - 92, by), Vector2(r.end.x - 84, by - 16), Vector2(r.end.x - 66, by - 12), Vector2(r.end.x - 62, by - 24), Vector2(r.end.x - 48, by - 10), Vector2(r.end.x - 34, by)]), Style.RUST, 3.0)
 	txt(r.position + Vector2(12, 30), "%.0f m" % d if d <= reach else "mer enn %.0f m" % reach, 26, Style.BONE if d > 3.0 else Style.RUST)
 	txt(r.position + Vector2(r.size.x - 172, 29), {"fjaere": "Fjære", "kyst": "Kyst", "sokkel": "Sokkel", "djup": "Djup", "avgrunn": "Marbakken", "myr": "Tareskog"}[FishSpots.zone(boat.position.x, boat.position.z)] if d <= reach else "Ukjent", 22, Style.DIM, null, HORIZONTAL_ALIGNMENT_RIGHT, 160)

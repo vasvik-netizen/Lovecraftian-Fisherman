@@ -28,6 +28,8 @@ var tilt := Vector2.ZERO
 var hit_cd := 0.0
 var aground := false
 var _warned := false
+var tow_k := 1.0             # trålen bremser
+var tow := Vector3.ZERO     # det som drar i vaieren
 signal bumped(power: float)
 
 func _ready() -> void:
@@ -161,6 +163,8 @@ func _process(d: float) -> void:
 			_warned = true
 			Game.message.emit("Tom tank. Du ror videre for årene.")
 	else: _warned = false
+	top *= tow_k
+	vel += tow * d
 	var fwd := Vector3(-sin(rotation.y), 0, -cos(rotation.y))
 	var right := Vector3(cos(rotation.y), 0, -sin(rotation.y))
 	var vf := vel.dot(fwd)

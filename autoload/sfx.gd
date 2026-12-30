@@ -1,7 +1,7 @@
 extends Node
 ## Lyd: korte effekter, sløyfer med mykt volum og musikk med overgang.
 
-const LOOPS := ["reel_loop", "heartbeat", "engine", "sea_calm", "sea_rough", "wind", "night", "rain", "underwater", "tavern",
+const LOOPS := ["reel_loop", "winch", "heartbeat", "engine", "sea_calm", "sea_rough", "wind", "night", "rain", "underwater", "tavern",
 	"theme", "sail_day", "sail_night", "harbor", "island", "chase"]
 const GAIN := {"foghorn": -5.0, "gull1": -14.0, "gull2": -14.0, "gull3": -14.0, "whisper1": -9.0, "whisper2": -9.0, "whisper3": -9.0,
 	"whisper4": -9.0, "growl": -4.0, "ui_click": -14.0, "ui_open": -12.0, "ui_back": -13.0, "page": -8.0, "coin": -8.0, "creak1": -12.0,

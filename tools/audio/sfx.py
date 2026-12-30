@@ -141,6 +141,26 @@ def anchor():
     put(y, splash_(r, 1.6, 1.8), .95, .8); put(y, hit([58, 97, 141], .16, r, .7, .1, 60, 500), 2.35, .5)
     save('anchor', verb(y, .15, 1.0), drive=5)
 
+@snd
+def winch():
+    r = rng_for('winch'); L = 1.6; n = N(L); y = np.zeros(n)                      # slow pawl on iron, wet rope
+    for i in range(8):
+        cput(y, hit([310, 545, 910, 1480], .03, r, .16, .35, 300, 3200), i * L / 8 + .003 * r.normal(), .8 + .2 * (i % 2))
+        cput(y, hit([95, 160], .04, r, .15, .1), (i + .5) * L / 8, .5)
+    cput(y, creak_(r, 1.0, 34, 52, [230, 410, 690, 1100]), .2, .35)
+    wet = tvshape(noise(n, r), lambda f, t: band(f, 700, .8) * (.6 + .4 * np.sin(TAU * 5 * t / L)), True)
+    save('winch', circ_filter(y + .14 * wet, mul(hp(70, 2), lp(5200, 2))), peak=-6, loop=True)
+@snd
+def clank():
+    r = rng_for('clank'); y = np.zeros(N(1.6)); put(y, hit([187, 402, 655, 1130, 1790], .22, r, 1.2, .6, 200, 3000), 0, 1); put(y, hit([240, 530, 890], .10, r, .6, .4, 200, 2500), .11, .45)
+    for i in range(6): put(y, bubble(r.uniform(280, 700), .04, 1.4), .15 + .1 * i + .03 * r.random(), .25)
+    save('clank', verb(filt(y, lp(2600, 2)), .45, 2.0, size=2), drive=4)
+@snd
+def wire():
+    r = rng_for('wire'); y = np.zeros(N(2.4)); n = N(2.2); t = np.arange(n) / SR  # taut wire: rising groan and hum
+    g = additive(58 * (1 + .35 * np.clip(t / 1.8, 0, 1)) + .8 * wander(n, 5, r), np.sin(np.pi * np.clip(t / 2.2, 0, 1)) ** .7, CELLO, r, 40, .5 * np.ones(n)); put(y, g / np.abs(g).max(), 0, .6)
+    put(y, creak_(r, 2.0, 30, 110, [190, 350, 620, 1050, 1700]), .1, .8); save('wire', verb(y, .25, 1.4), drive=4)
+
 # ------------------------------------------------------------ boat, village
 @snd
 def bump():

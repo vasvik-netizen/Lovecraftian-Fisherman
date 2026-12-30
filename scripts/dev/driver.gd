@@ -78,6 +78,12 @@ func _do(l: String) -> void:
 			for i in 120: await get_tree().process_frame
 			print("PERF %s %.2f ms per bilde uten tegning" % [a, (Time.get_ticks_usec() - a1) / 120000.0])
 		"sweep": await _sweep()
+		"sjo":
+			var sj: Node = load("res://scripts/dev/sea_test.gd").new()
+			sj.dv = self
+			sj.main = main
+			add_child(sj)
+			await sj.call(a)
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, ["m", "G", "D", "T", "O"])

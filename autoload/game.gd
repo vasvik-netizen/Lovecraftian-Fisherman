@@ -7,7 +7,7 @@ signal quest_changed(id: String, done: bool)
 signal request(kind: String, arg: Variant)   # open, talk, ending, event, note
 signal blackout(reason: String)
 
-const BASE := {"engine": 6.5, "hull": 100.0, "rod": 3.0, "light": 28.0, "hold": 20.0, "sonar": 25.0}
+const BASE := {"engine": 6.5, "hull": 100.0, "rod": 3.0, "light": 28.0, "hold": 20.0, "sonar": 25.0, "trawl": 0.0, "dredge": 12.0, "pots": 3.0}
 const FUEL_MAX := 100.0
 const HOUR_SECONDS := 50.0   # et døgn = 20 minutter
 const HOLD_W := 8
@@ -23,6 +23,7 @@ func fresh() -> Dictionary:
 		"quests": {}, "tracked": "", "items": {}, "cargo": [], "upgrades": {}, "sanity": 100.0, "hull": 100.0, "fuel": 70.0,
 		"visited": {}, "caught": {}, "notes": [], "harbor": Data.game.get("start_harbor", ""), "explored": {},
 		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "",
+		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 	}
 
 func start_new(s: int) -> void:
@@ -157,8 +158,29 @@ func make_fish(id: String) -> Dictionary:
 	var t := pow(randf(), 1.6)
 	return {"id": id, "kg": snappedf(lerpf(f.kg[0], f.kg[1], t), 0.1), "t": S.day * 24.0 + S.hour, "x": 0, "y": 0, "r": 0}
 
+## Skrap og funn fra sjøen ligger i lasterommet til du legger til kai.
+func make_thing(id: String) -> Dictionary:
+	if is_fish(id): return make_fish(id)
+	return {"id": id, "kg": 0.0, "t": now(), "x": 0, "y": 0, "r": 0}
+
+## Bærer alt som ikke er fisk opp i kista. Gir teksten som skal vises, eller tom tekst.
+func unload() -> String:
+	var got := {}
+	for i in range(S.cargo.size() - 1, -1, -1):
+		var id: String = S.cargo[i].id
+		if is_fish(id): continue
+		got[id] = got.get(id, 0) + 1
+		S.items[id] = int(S.items.get(id, 0)) + 1
+		S.cargo.remove_at(i)
+	var out := []
+	for id in got: out.append("%s%s" % [Data.thing_name(id), " ×%d" % got[id] if got[id] > 1 else ""])
+	return ", ".join(out)
+
+func now() -> float:
+	return S.day * 24.0 + S.hour
+
 func fish_cells(c: Dictionary) -> Vector2i:
-	var s: Array = Data.one("fish", c.id).size
+	var s: Array = Data.thing(c.id).size
 	return Vector2i(int(s[1]), int(s[0])) if int(c.r) == 1 else Vector2i(int(s[0]), int(s[1]))
 
 func fits(c: Dictionary, x: int, y: int) -> bool:
@@ -196,14 +218,18 @@ func repack() -> void:
 			return
 
 func freshness(c: Dictionary) -> float:
+	if not is_fish(c.id): return 1.0
 	var h: float = S.day * 24.0 + S.hour - float(c.t)
 	return clampf(1.0 - maxf(0.0, h - 12.0) / 72.0, 0.25, 1.0)
 
 func fish_price(c: Dictionary) -> int:
+	if not is_fish(c.id):
+		var it := Data.thing(c.id)
+		return int(it.price * (1.0 if it.kind == "relic" else 0.5))
 	var f := Data.one("fish", c.id)
 	var span: float = maxf(0.01, f.kg[1] - f.kg[0])
 	var t: float = clampf((c.kg - f.kg[0]) / span, 0.0, 1.0)
-	return maxi(1, roundi(f.price * lerpf(0.8, 1.6, t) * freshness(c)))
+	return maxi(1, roundi(f.price * lerpf(0.8, 1.6, t) * freshness(c) * float(c.get("q", 1.0))))   # q: trålt fisk er klemt
 
 func caught(c: Dictionary) -> bool:
 	var first: bool = not S.caught.has(c.id)

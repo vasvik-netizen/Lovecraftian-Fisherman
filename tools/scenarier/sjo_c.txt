@@ -1,0 +1,8 @@
+do m.play(1,true)
+wait 3
+do m.ui.close_all()
+do G.S.flags.set("terna_faatt",true)
+do G.S.set("hour",11.0)
+do m._board()
+do m.world.sky.snap()
+sjo trawl

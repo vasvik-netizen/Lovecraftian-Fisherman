@@ -1,0 +1,286 @@
+{
+ "items": [
+  {
+   "id": "teine",
+   "name": "Krabbeteine",
+   "kind": "gear",
+   "price": 45,
+   "size": [
+    2,
+    2
+   ],
+   "desc": "Tre, tau og tålmodighet. Settes fra båten med G, og trekkes et halvt døgn senere."
+  },
+  {
+   "id": "lars_merke",
+   "name": "Merkeskilt av messing",
+   "kind": "quest",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "«L. TEIGEN No 15». Han eide fjorten."
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "traal_1",
+   "name": "Reketrål med lemmer",
+   "slot": "trawl",
+   "tier": 1,
+   "price": 160,
+   "materials": {
+    "seilduk": 2,
+    "planke": 1
+   },
+   "value": 10,
+   "desc": "Ti fisk i posen, bunn ned til 45 m. Den tar alt. Det er både fordelen og ulempen."
+  },
+  {
+   "id": "traal_2",
+   "name": "Bunntrål med ruller",
+   "slot": "trawl",
+   "tier": 2,
+   "price": 460,
+   "materials": {
+    "seilduk": 3,
+    "skrapjern": 3
+   },
+   "value": 16,
+   "desc": "Seksten fisk, bunn ned til 90 m. Rullene går over det meste som ligger stille."
+  },
+  {
+   "id": "traal_3",
+   "name": "Djuptrål",
+   "slot": "trawl",
+   "tier": 3,
+   "price": 1250,
+   "materials": {
+    "seilduk": 4,
+    "messing": 3,
+    "kobbertraad": 2
+   },
+   "value": 24,
+   "desc": "Tjuefire fisk, bunn ned til 180 m. Der nede er det ikke alltid du som sleper."
+  },
+  {
+   "id": "dregg_1",
+   "name": "Dregg på vaier",
+   "slot": "dredge",
+   "tier": 1,
+   "price": 90,
+   "materials": {
+    "skrapjern": 2
+   },
+   "value": 35,
+   "desc": "Skraper vrak ned til 35 m. Fire klør og ingen manerer."
+  },
+  {
+   "id": "dregg_2",
+   "name": "Vrakgrabb",
+   "slot": "dredge",
+   "tier": 2,
+   "price": 380,
+   "materials": {
+    "skrapjern": 4,
+    "messing": 1
+   },
+   "value": 75,
+   "desc": "Skraper ned til 75 m. Lukker seg om ting. Åpner seg som regel igjen."
+  },
+  {
+   "id": "dregg_3",
+   "name": "Kroghs lange arm",
+   "slot": "dredge",
+   "tier": 3,
+   "price": 1050,
+   "materials": {
+    "messing": 3,
+    "hvalbein": 2
+   },
+   "value": 160,
+   "desc": "Skraper ned til 160 m. Krogh solgte den billig og ville ikke ha den tilbake."
+  },
+  {
+   "id": "spill_1",
+   "name": "Håndspill på rekka",
+   "slot": "pots",
+   "tier": 1,
+   "price": 140,
+   "materials": {
+    "skrapjern": 2,
+    "planke": 1
+   },
+   "value": 6,
+   "desc": "Seks teiner ute samtidig, og ryggen din takker."
+  },
+  {
+   "id": "spill_2",
+   "name": "Motorspill",
+   "slot": "pots",
+   "tier": 2,
+   "price": 420,
+   "materials": {
+    "messing": 2,
+    "skrapjern": 2
+   },
+   "value": 10,
+   "desc": "Ti teiner ute samtidig. Hold rede på hvor mange du satte. Bare ikke høyt."
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_teinebok",
+   "title": "Slik setter du teiner",
+   "author": "Trykksak, limt inn i lokket på teina",
+   "text": [
+    "Stans båten og sett teina med G. Grunt vann gir krabbe og hummer, djupere vann gir sjøkreps og trollkrabbe.",
+    "Egn med fisk du ikke får solgt. Fersk fisk er best. Fisk som ser galt ut, tiltrekker seg mer av samme slag.",
+    "La den stå til neste morgen. Etter to døgn er det ikke sikkert at det bare er krabba som har vært innom.",
+    "Skriv ned hvor teinene står. Skriv ikke ned hvor mange."
+   ]
+  },
+  {
+   "id": "n_lars1",
+   "title": "Lapp i ei teine",
+   "author": "Blyant på innpakningspapir",
+   "text": [
+    "«Egna med lefse. Han liker lefse. Alle liker lefse, har jeg sett.»",
+    "«Ikke noe i dag. Prøver større teine.»"
+   ]
+  },
+  {
+   "id": "n_lars2",
+   "title": "Teine-Lars",
+   "author": "Fra Halvards fyrjournal, 1894",
+   "text": [
+    "Lars Teigen satte fjorten teiner på grunnen sør for Skjelvøya, og trakk fjorten, hver dag i tretti år. Den 9. oktober trakk han femten.",
+    "Han fortalte det på kaia og lo av det. Neste dag trakk han seksten. Dagen etter lå båten og drev, med alt på plass, og blåser så langt øyet rakk.",
+    "Vi tok dem opp. Det var krabbe i de fleste. I den største sto det en krakk."
+   ]
+  },
+  {
+   "id": "n_lars3",
+   "title": "Teineboka til Lars Teigen",
+   "author": "Vannskadd på utsida, tørr inni",
+   "text": [
+    "Side etter side med samme håndskrift: hvor de står, hva de er egnet med, hva som gikk i dem.",
+    "Så skifter det. «Kaffe. Sang. Et lys i et vindu.» I kolonnen for fangst står det fornavn.",
+    "På siste side: «Jeg har skjønt feilen. De går inn, men de blir ikke glade. Lars viste meg bare hvordan man setter. Han rakk aldri å vise meg hvordan man slipper ut.»"
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "t01",
+   "title": "Én for mye",
+   "type": "side",
+   "giver": "",
+   "summary": "Noen setter teiner ved siden av dine. De er ikke ment for krabbe.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Det ligger ei blåse for mye ved teinene dine. Trekk den du ikke har satt.",
+     "done_if": {
+      "flag": "ekstra_1"
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "La minst to teiner stå ute over natta, og se om det kommer ei til.",
+     "done_if": {
+      "flag": "ekstra_2"
+     },
+     "next": "s3"
+    },
+    {
+     "id": "s3",
+     "text": "Teinene blir større. La dine stå ute ei natt til.",
+     "done_if": {
+      "flag": "ekstra_3"
+     },
+     "next": "s4"
+    },
+    {
+     "id": "s4",
+     "text": "Ta med ei teine til Larsgrunnen, sør for Skjelvøya, og vis den hvordan man slipper noen ut.",
+     "done_if": {
+      "flag": "lars_fred"
+     },
+     "next": null,
+     "marker": {
+      "poi": "larsgrunnen"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "give": [
+      "teine",
+      2
+     ]
+    },
+    {
+     "message": "Fra nå av ligger det alltid én krabbe mer i teinene dine. Den største."
+    },
+    {
+     "sanity": 15
+    }
+   ]
+  }
+ ],
+ "pois": [
+  {
+   "id": "larsgrunnen",
+   "type": "stone",
+   "name": "Larsgrunnen",
+   "x": -650,
+   "z": 800,
+   "if": {
+    "quest": [
+     "t01",
+     "s4"
+    ],
+    "has": [
+     "teine",
+     1
+    ]
+   },
+   "text": [
+    "Du senker teina uten egn. Så tar du den opp igjen, åpner luka og holder den åpen, lenge, mens vannet renner av.",
+    "Du gjør det én gang til. Du føler deg dum, slik man gjør når man lærer bort noe man aldri har tenkt over.",
+    "Den tredje gangen kjenner du et forsiktig rykk i tauet. To rykk. Forstått.",
+    "Så kommer blåsene opp, den ene etter den andre, helt ut til horisonten. Alle lukene står åpne. Noe går fra borde der nede, mange føtter, uten hast."
+   ],
+   "do": [
+    {
+     "take": [
+      "teine",
+      1
+     ]
+    },
+    {
+     "set": "lars_fred"
+    },
+    {
+     "give": [
+      "lars_merke",
+      1
+     ]
+    },
+    {
+     "sound": "bell"
+    },
+    {
+     "event": "calm"
+    }
+   ],
+   "after": [
+    "Ei eneste blåse ligger her nå. Luka står åpen. Det ligger ei lefse i den, til deg, om du vil."
+   ],
+   "hint": "Fjorten gamle blåsefester i berget. Du teller femten, og lar være å telle igjen."
+  }
+ ]
+}

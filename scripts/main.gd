@@ -48,6 +48,9 @@ func _ready() -> void:
 	rig.walker = walker
 	world.threats.boat = boat
 	world.threats.walker = walker
+	world.gear.boat = boat
+	world.gear.ui = ui
+	ui.trawl_panel.gear = world.gear
 	ui.hud.boat = boat
 	ui.hud.walker = walker
 	ui.hud.world = world
@@ -63,6 +66,8 @@ func _ready() -> void:
 		Sfx.play("sting", -4.0 + p * 2.0))
 	boat.bumped.connect(func(p): rig.shake = maxf(rig.shake, p))
 	ui.fishing.done.connect(_fished)
+	ui.hauling.done.connect(_hauled)
+	ui.salvage.done.connect(_salvaged)
 	Game.request.connect(_request)
 	Game.blackout.connect(_blackout)
 	load_l.queue_free()
@@ -78,6 +83,7 @@ func to_menu() -> void:
 	Game.playing = false
 	Game.S = {"hour": 19.7, "day": 1, "seed": 3, "sanity": 100.0, "flags": {}, "upgrades": {}, "fuel": 100.0}
 	world.threats.clear()
+	world.gear.clear()
 	walker.active = false
 	boat.active = false
 	boat.lamp_on = true
@@ -113,6 +119,7 @@ func play(slot: int, fresh: bool) -> void:
 func _restore() -> void:
 	boat.lamp_on = false
 	boat.fishing = false
+	world.gear.clear()
 	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
 	if Game.S.boat.size() == 3: boat.place(Vector3(Game.S.boat[0], 0, Game.S.boat[1]), Game.S.boat[2])
 	else: boat.place(h.berth, h.yaw)
@@ -200,7 +207,7 @@ func _music() -> void:
 func _hints() -> void:
 	var s := ""
 	if Game.S.played < 420.0:
-		if boat.active: s = "W/S maskin   A/D ror   E bruk   F lykt   V synsvinkel   M kart   J dagbok"
+		if boat.active: s = "W/S maskin   A/D ror   E bruk   G redskap   F lykt   V synsvinkel   M kart   J dagbok"
 		elif Game.S.played < 120.0: s = "WASD gå   Shift løp   E bruk   V synsvinkel   M kart   J dagbok"
 	ui.hud.hint = s
 
@@ -209,6 +216,10 @@ func _find_use() -> Dictionary:
 	var bd := 1e9
 	if boat.active:
 		var p := boat.position
+		var g := world.gear
+		if not g.trawl.is_empty():
+			if g.trawl.state == "inn": return {}
+			return {"label": func(): return "Kapp vaieren" if g.trawl.state in ["hekta", "noe"] else "Ta inn trålen", "act": g.haul_in}
 		if absf(boat.speed()) > 3.2: return {}
 		for id in world.harbors:
 			var h: Dictionary = world.harbors[id]
@@ -221,6 +232,12 @@ func _find_use() -> Dictionary:
 				bd = q
 				best = u
 		if not best.is_empty(): return best
+		var pot := g.pot_near(p)
+		if not pot.is_empty(): return {"label": func(): return "Trekk teina" if not pot.get("ph", false) else "Trekk teina. Den er ikke din.", "act": _haul_pot.bind(pot)}
+		var fl := g.flotsam_near(p)
+		if not fl.is_empty(): return {"label": func(): return "Ta opp drivgodset", "act": g.pick_up.bind(fl)}
+		var st := g.site_near(p)
+		if not st.is_empty() and ui.sea.dredge_block(st) == "": return {"label": func(): return "Skrap bunnen, %.0f m" % st.depth, "act": start_salvage.bind(st)}
 		var s := world.spots.near(p)
 		if not s.is_empty(): return {"label": func(): return "Fisk her", "act": _fish.bind(s)}
 		var l: Variant = boat.landing()
@@ -263,6 +280,8 @@ func _dock(id: String) -> void:
 	Game.update_quests()
 	save_now()
 	await ui.black(0.0, 0.5)
+	var ashore := Game.unload()
+	if ashore != "": Game.message.emit("Båret i land: " + ashore)
 	if first: ui.title(h.d.name, h.d.desc, 5.0)
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -280,6 +299,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 	if get_tree().paused or boat.fishing: return
 	if e.is_action_pressed("view"): rig.toggle()
+	elif e.is_action_pressed("gear") and boat.active and world.gear.trawl.is_empty(): ui.sea.menu()
 	elif e.is_action_pressed("use") and not use.is_empty():
 		var u := use
 		use = {}
@@ -305,6 +325,43 @@ func _fished(c: Dictionary, s: Dictionary) -> void:
 	if f.get("aberration_of") != null: Game.sanity(-4.0)
 	ui.catch_card(c, first, ok)
 	Game.update_quests()
+
+func _haul_pot(p: Dictionary) -> void:
+	boat.fishing = true
+	boat.gear = 1
+	ui.hauling.begin(p, maxf(3.0, -Terrain.quick(p.x, p.z)))
+
+func _hauled(p: Dictionary, ok: bool) -> void:
+	boat.fishing = false
+	if not ok: return
+	var bag := world.gear.pot_catch(p) if not p.get("ph", false) else []
+	var hrs: float = Game.now() - float(p.t)
+	world.gear.lift_pot(p)
+	world.gear.hang("crab_pot")
+	var put_away := func(): world.gear.hang("")
+	if p.get("ph", false):
+		ui.sea.extra_pot(put_away)
+		return
+	Game.S.items["teine"] = Game.count("teine") + 1
+	var sub := "Den har stått i %d timer." % int(hrs)
+	if hrs > 50.0: sub += " Luka er lukket på en annen måte enn du gjorde det."
+	elif bag.is_empty(): sub += " Den er tom. Det tar gjerne et halvt døgn."
+	ui.sea.haul("Teina", sub, bag, put_away, [["Egn og sett den igjen", ui.sea.bait]])
+	save_now()
+
+func start_salvage(s: Dictionary) -> void:
+	boat.fishing = true
+	boat.gear = 1
+	ui.salvage.begin(s, world.gear.left(s), world.gear)
+
+func _salvaged(s: Dictionary, got: Array, lost: bool) -> void:
+	boat.fishing = false
+	world.gear.site_done(s, got.size(), lost)
+	if got.is_empty(): return
+	var bag := []
+	for id in got: bag.append(Game.make_thing(id))
+	world.gear.hang("dregg")
+	ui.sea.haul(Gear.LOOT[s.kind].name, "Det bæres i land når du legger til kai.", bag, func(): world.gear.hang(""))
 
 func _poi(p: Dictionary) -> void:
 	var talks: bool = p.get("do", []).any(func(e): return e.has("talk"))
@@ -338,10 +395,14 @@ func _request(kind: String, a: Variant) -> void:
 
 func _blackout(reason: String) -> void:
 	boat.active = false
-	if boat.fishing: ui.fishing.stop(false)
+	if ui.fishing.state != "off": ui.fishing.stop(false)
+	if ui.hauling.on: ui.hauling.stop(false)
+	if ui.salvage.on: ui.salvage.stop(false)
 	ui.close_all()
 	await ui.black(1.0, 1.2)
 	world.threats.clear()
+	world.gear.clear()
+	Game.unload()
 	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
 	boat.place(h.berth, h.yaw)
 	_ashore_harbor = Game.S.harbor

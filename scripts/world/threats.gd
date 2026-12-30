@@ -10,6 +10,7 @@ var wait := 45.0
 var stalkers := []
 var figures := []
 var horn_cd := 0.0
+var pull := 0.0       # noe holder i trålen
 var danger := 0.0     # 0-1, styrer musikk og hjerteslag
 signal scare(power: float)
 
@@ -199,7 +200,7 @@ func _process(dt: float) -> void:
 			active.remove_at(i)
 			continue
 		d = maxf(d, call("_do_" + a.id, a, dt, pos))
-	d = maxf(d, _stalk(dt))
+	d = maxf(maxf(d, pull), _stalk(dt))
 	danger = move_toward(danger, d, dt * 0.5)
 
 func _direct(pos: Vector3) -> void:

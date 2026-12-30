@@ -76,8 +76,8 @@ func near(pos: Vector3, r := 14.0) -> Dictionary:
 		if s.stock > 0 and s.p.distance_to(Vector2(pos.x, pos.z)) < r: return s
 	return {}
 
-func roll(z: String) -> Dictionary:
-	var rod := Game.up("rod")
+func roll(z: String, rod := -1.0) -> Dictionary:
+	if rod < 0.0: rod = Game.up("rod")
 	var pool := []
 	var sum := 0.0
 	for f in Data.list("fish"):

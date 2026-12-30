@@ -78,6 +78,7 @@ func _ink() -> void:
 			var q3 := to_map(hud.world.poi_pos[id].x, hud.world.poi_pos[id].z)
 			over.draw_line(q3 - Vector2(5, 5), q3 + Vector2(5, 5), ink, 2)
 			over.draw_line(q3 - Vector2(5, -5), q3 + Vector2(5, -5), ink, 2)
+	hud.world.gear.ink(over, to_map)
 	for id in Game.active_quests():
 		var m: Variant = hud.locate(Game.stage(id).get("marker", {}))
 		if m == null: continue

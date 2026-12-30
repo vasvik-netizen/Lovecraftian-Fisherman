@@ -73,9 +73,9 @@ func _draw() -> void:
 
 func _one(c: Dictionary, p: Vector2, a: float) -> void:
 	var sz := Vector2(Game.fish_cells(c)) * C
-	var f := Data.one("fish", c.id)
+	var f := Data.thing(c.id)
 	var fr := Game.freshness(c)
-	draw_rect(Rect2(p + Vector2(3, 3), sz - Vector2(6, 6)), Color(0.12, 0.2, 0.2, 0.75 * a) if f.get("aberration_of") == null else Color(0.24, 0.08, 0.16, 0.85 * a))
+	draw_rect(Rect2(p + Vector2(3, 3), sz - Vector2(6, 6)), Color(0.22, 0.17, 0.11, 0.8 * a) if not Game.is_fish(c.id) else Color(0.12, 0.2, 0.2, 0.75 * a) if f.get("aberration_of") == null else Color(0.24, 0.08, 0.16, 0.85 * a))
 	draw_rect(Rect2(p + Vector2(3, 3), sz - Vector2(6, 6)), Color(Style.SEA if fr > 0.75 else (Style.RUST if fr < 0.5 else Style.DIM), a), false, 2.0)
 	var tex := Style.icon(c.id)
 	if tex == null: return

@@ -515,7 +515,7 @@ func _tab_quests(v: VBoxContainer, sh: Control) -> void:
 	act.sort_custom(func(a, b): return Data.one("quests", a).type < Data.one("quests", b).type)
 	for id in act:
 		var q := Data.one("quests", id)
-		var b := Style.button("%s%s\n%s\n%s" % ["► " if id == Game.S.tracked else "", q.title, q.summary, "– " + Game.stage(id).get("text", "")], func():
+		var b := Style.button("%s%s\n%s\n%s" % ["► " if id == Game.S.tracked else "", q.title, q.summary, "– " + Game.stage_text(id)], func():
 			Game.S.tracked = id
 			_reopen(sh, journal.bind("Oppdrag")), 25)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

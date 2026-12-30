@@ -90,7 +90,7 @@ func _process(d: float) -> void:
 
 func _fight(d: float) -> void:
 	var rod := Game.up("rod")
-	var pull: float = clampf(fish.strength / (rod + 0.5), 0.25, 1.5)
+	var pull: float = clampf(fish.strength / (rod + 0.5) * 1.12, 0.25, 1.7)
 	run_t -= d
 	if run_t <= 0.0:
 		# Fisken veksler mellom å hvile og å stikke av.
@@ -102,13 +102,13 @@ func _fight(d: float) -> void:
 	if h: length -= d * lerpf(3.6, 1.0, clampf(run * pull, 0.0, 1.0)) * (0.8 + rod * 0.05)
 	else: length += d * run * pull * 2.6
 	length = minf(length, start_len * 1.5)
-	bad = clampf(bad + (d * 1.0 if tension > 0.86 else -d * 0.7), 0.0, 1.0)
+	bad = clampf(bad + (d * 1.3 if tension > 0.86 else -d * 0.7), 0.0, 1.0)
 	slack = clampf(slack + (d * 0.42 if tension < 0.13 else -d * 0.8), 0.0, 1.0)
 	x = lerpf(x, sin(t * (1.0 + run * 2.5)) * (30.0 + run * 90.0), d * 3.0)
 	Sfx.loop("reel_loop", 0.5 if h else 0.0, 0.8 + 0.5 * (1.0 - run))
 	if bad >= 1.0:
 		Sfx.play("line_snap")
-		Game.message.emit("Snøret røk.")
+		Game.message.emit("Snøret røk." if fish.strength <= rod else "Snøret røk. Fisken er for sterk for det.")
 		stop(false)
 	elif slack >= 1.0:
 		Game.message.emit("Den slapp taket.")

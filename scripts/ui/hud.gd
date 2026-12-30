@@ -146,9 +146,9 @@ func _quest(p: Vector2) -> void:
 	var id: String = Game.S.tracked
 	if id == "" or Game.S.quests.get(id, "done") == "done": return
 	txt(p, Data.one("quests", id).title, 30, Style.BONE, Style.caps, HORIZONTAL_ALIGNMENT_RIGHT, 434)
-	var s: String = Game.stage(id).get("text", "")
-	draw_multiline_string_outline(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 4, 4, Color(0, 0, 0, 0.45))
-	draw_multiline_string(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 4, Color("cfc8b2"))
+	var s: String = Game.stage_text(id)
+	draw_multiline_string_outline(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 5, 4, Color(0, 0, 0, 0.45))
+	draw_multiline_string(Style.body, p + Vector2(0, 32), s, HORIZONTAL_ALIGNMENT_RIGHT, 434, 22, 5, Color("cfc8b2"))
 
 func _telegraph(p: Vector2) -> void:
 	panel(Rect2(p, Vector2(160, 178)))

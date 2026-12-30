@@ -22,7 +22,7 @@ func fresh() -> Dictionary:
 		"v": 1, "flags": {}, "money": int(Data.game.get("start_money", 60)), "day": 1, "hour": 8.0,
 		"quests": {}, "tracked": "", "items": {}, "cargo": [], "upgrades": {}, "sanity": 100.0, "hull": 100.0, "fuel": 70.0,
 		"visited": {}, "caught": {}, "notes": [], "harbor": Data.game.get("start_harbor", ""), "explored": {},
-		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "",
+		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "", "pity": 0,
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 	}
 
@@ -63,6 +63,7 @@ func _check1(k: String, a: Variant) -> bool:
 	match k:
 		"flag": return S.flags.has(a)
 		"not_flag": return not S.flags.has(a)
+		"flags": return a[1].filter(func(f): return S.flags.has(f)).size() >= int(a[0])
 		"has": return count(a[0]) >= int(a[1])
 		"money": return S.money >= int(a)
 		"quest": return S.quests.get(a[0], "") == a[1]
@@ -253,6 +254,23 @@ func start_quest(id: String, st: String) -> void:
 	if is_new:
 		if S.tracked == "" or Data.one("quests", id).type == "main": S.tracked = id
 		quest_changed.emit(id, false)
+
+## Oppdragsteksten med det som er samlet inn så langt, for steg som trenger fisk.
+func stage_text(qid: String) -> String:
+	var st := stage(qid)
+	var s: String = st.get("text", "")
+	var parts := []
+	for f in st.get("fish", {}): parts.append("%s %d/%d" % [Data.thing_name(f), mini(count(f), int(st.fish[f])), int(st.fish[f])])
+	return s if parts.is_empty() else s + "\n" + ", ".join(parts)
+
+## Fisk som mangler i et pågående oppdrag.
+func quest_fish() -> Array:
+	var out := []
+	for q in active_quests():
+		var need: Dictionary = stage(q).get("fish", {})
+		for f in need:
+			if count(f) < int(need[f]) and not out.has(f): out.append(f)
+	return out
 
 func active_quests() -> Array:
 	return S.quests.keys().filter(func(q): return S.quests[q] != "done")

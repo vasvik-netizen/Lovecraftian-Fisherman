@@ -448,13 +448,18 @@
    },
    {
     "id": "s2",
-    "text": "Rustad vil ha tre fisk fra sokkelen først: ei lange, en brosme og en uer.",
+    "text": "Rustad vil ha tre fisk fra sokkelen først: ei lange, en brosme og en uer. Langa drar hardt, så et bedre snøre fra Jørn hjelper.",
     "done_if": {
      "flag": "m07_levert"
     },
     "next": "s3",
     "marker": {
      "npc": "rustad"
+    },
+    "fish": {
+     "lange": 1,
+     "brosme": 1,
+     "uer": 1
     }
    },
    {
@@ -1281,6 +1286,9 @@
     "next": null,
     "marker": {
      "npc": "magda"
+    },
+    "fish": {
+     "hummer": 2
     }
    }
   ],
@@ -1336,24 +1344,30 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Fang en ulke og vis den til Nils.",
+    "text": "Fang en ulke i fjæra eller på kysten, og vis den til Nils.",
     "done_if": {
      "flag": "s05_ulke"
     },
     "next": "s2",
     "marker": {
      "npc": "nils"
+    },
+    "fish": {
+     "ulke": 1
     }
    },
    {
     "id": "s2",
-    "text": "Nå vil Nils se en knurr, for han har hørt at den kan snakke.",
+    "text": "Nå vil Nils se en knurr, for han har hørt at den kan snakke. Den tas på kysten og sokkelen.",
     "done_if": {
      "flag": "s05_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "nils"
+    },
+    "fish": {
+     "knurr": 1
     }
    }
   ],
@@ -1406,35 +1420,44 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Skaff doktor Winge en gradert sei.",
+    "text": "Skaff doktor Winge en gradert sei. Den går blant annen sei på kysten og sokkelen.",
     "done_if": {
      "flag": "s07_a"
     },
     "next": "s2",
     "marker": {
      "npc": "alma"
+    },
+    "fish": {
+     "gradsei": 1
     }
    },
    {
     "id": "s2",
-    "text": "Skaff doktor Winge en talltorsk.",
+    "text": "Skaff doktor Winge en talltorsk. Den går blant annen torsk på kysten og sokkelen.",
     "done_if": {
      "flag": "s07_b"
     },
     "next": "s3",
     "marker": {
      "npc": "alma"
+    },
+    "fish": {
+     "talltorsk": 1
     }
    },
    {
     "id": "s3",
-    "text": "Skaff doktor Winge ei passerflyndre.",
+    "text": "Skaff doktor Winge ei passerflyndre. Let i fjæra og på kysten om dagen.",
     "done_if": {
      "flag": "s07_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "alma"
+    },
+    "fish": {
+     "passerflyndre": 1
     }
    }
   ],
@@ -1462,24 +1485,30 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Skaff doktor Winge en okularuer.",
+    "text": "Skaff doktor Winge en okularuer fra sokkelen eller djupet.",
     "done_if": {
      "flag": "s08_a"
     },
     "next": "s2",
     "marker": {
      "npc": "alma"
+    },
+    "fish": {
+     "okularuer": 1
     }
    },
    {
     "id": "s2",
-    "text": "Skaff doktor Winge ei kjennemus.",
+    "text": "Skaff doktor Winge ei kjennemus fra djupet.",
     "done_if": {
      "flag": "s08_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "alma"
+    },
+    "fish": {
+     "kjennemus": 1
     }
    }
   ],
@@ -1507,13 +1536,16 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Lever fire brosmer til Rustad.",
+    "text": "Lever fire brosmer fra sokkelen eller djupet til Rustad.",
     "done_if": {
      "flag": "s09_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "rustad"
+    },
+    "fish": {
+     "brosme": 4
     }
    }
   ],
@@ -1580,19 +1612,22 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Fang en sildekonge i avgrunnen om natta, og gi den til Elias. En målebåndskonge duger også.",
+    "text": "Fang en sildekonge om natta der det er aller djupest, og gi den til Elias. En målebåndskonge duger også. Du trenger Djupvinsj eller sterkere snøre.",
     "done_if": {
      "flag": "s11_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "elias"
+    },
+    "fish": {
+     "sildekonge": 1
     }
    }
   ],
   "reward": [
    {
-    "money": 600
+    "money": 700
    },
    {
     "give": [
@@ -1611,19 +1646,22 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Skaff Elias ei håkjerring fra djupet.",
+    "text": "Skaff Elias ei håkjerring fra djupet. Du trenger Djupvinsj eller sterkere snøre.",
     "done_if": {
      "flag": "s12_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "elias"
+    },
+    "fish": {
+     "haakjerring": 1
     }
    }
   ],
   "reward": [
    {
-    "money": 240
+    "money": 320
    },
    {
     "give": [
@@ -1718,24 +1756,31 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Skaff Mor Åse to berggylter.",
+    "text": "Skaff Mor Åse to berggylter. De tas på grunna om dagen.",
     "done_if": {
      "flag": "s15_a"
     },
     "next": "s2",
     "marker": {
      "npc": "aase"
+    },
+    "fish": {
+     "berggylt": 2
     }
    },
    {
     "id": "s2",
-    "text": "Skaff Mor Åse tre kamskjell og to taskekrabber.",
+    "text": "Skaff Mor Åse tre kamskjell og to taskekrabber. Skjellene tas på grunna om dagen, krabbene ved land om natta.",
     "done_if": {
      "flag": "s15_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "aase"
+    },
+    "fish": {
+     "hakskjell": 3,
+     "taskekrabbe": 2
     }
    }
   ],
@@ -2014,6 +2059,9 @@
     "next": null,
     "marker": {
      "npc": "lykt"
+    },
+    "fish": {
+     "lysprikk": 5
     }
    }
   ],
@@ -2038,19 +2086,22 @@
   "stages": [
    {
     "id": "s1",
-    "text": "Fang ei makrellstørje, så Jørn slipper å lyve.",
+    "text": "Fang ei makrellstørje, så Jørn slipper å lyve. Den jager på kysten og sokkelen om dagen, og du trenger Djupvinsj eller sterkere snøre.",
     "done_if": {
      "flag": "s23_ferdig"
     },
     "next": null,
     "marker": {
      "npc": "jorn"
+    },
+    "fish": {
+     "storje": 1
     }
    }
   ],
   "reward": [
    {
-    "money": 400
+    "money": 550
    },
    {
     "give": [

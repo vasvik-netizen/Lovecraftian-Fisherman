@@ -82,7 +82,7 @@ func _physics_process(d: float) -> void:
 		velocity.y = 0.0
 		on_ground = true
 	if h > 0.0 or (on_ground and position.y > 0.6): dry = position
-	elif position.y < -0.8:
+	elif position.y < -0.62:   # dypere enn man kan vade ut av (se _footing)
 		Sfx.play("splash")
 		position = dry + Vector3(0, 0.3, 0)
 		velocity = Vector3.ZERO

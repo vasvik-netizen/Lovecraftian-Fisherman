@@ -3,6 +3,8 @@ extends Node3D
 ## Fiskeplasser: ringer i vannet, hoppende fisk og måker over de beste.
 
 const N := 80
+## Høyst så mange plasser per sone, ellers tar sokkelen nesten alle.
+const QUOTA := {"fjaere": 11, "kyst": 19, "myr": 6, "sokkel": 24, "djup": 12, "avgrunn": 10}
 var world: World
 var spots := []
 var gulls := []
@@ -43,13 +45,20 @@ func respawn() -> void:
 	spots.clear()
 	var home: Array = world.harbors.values()
 	var guard := 0
-	while spots.size() < N and guard < 4000:
+	var used := {}
+	var isles: Array = Terrain.isl.values()
+	while spots.size() < N and guard < 6000:
 		guard += 1
 		var p: Vector2
 		if spots.size() < 8 and home.size() > 0:
 			# Noen plasser alltid i nærheten av den første havna.
 			var h: Dictionary = world.harbors.get(Data.game.get("start_harbor", ""), home[0])
 			p = Vector2(h.tip.x, h.tip.z) + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(35, 190)
+		elif guard % 2 == 0 and used.get("fjaere", 0) + used.get("kyst", 0) + used.get("myr", 0) < 36:
+			# Tett på land, for grunna er små og ville nesten aldri blitt truffet.
+			var i: Dictionary = isles[rng.randi() % isles.size()].d
+			if used.get("myr", 0) < 6 and guard % 8 == 0: i = Data.one("islands", "taravaeret")
+			p = Vector2(i.x, i.z) + Vector2.from_angle(rng.randf() * TAU) * i.radius * rng.randf_range(0.85, 1.6)
 		else: p = Vector2(rng.randf_range(-1450, 1450), rng.randf_range(-1450, 1450))
 		var d := -Terrain.quick(p.x, p.y)
 		if d < 3.0: continue
@@ -58,7 +67,10 @@ func respawn() -> void:
 			if s.p.distance_to(p) < 40.0: ok = false
 		for o in world.obstacles:
 			if o[0].distance_to(p) < o[1] + 12.0: ok = false
-		if ok: spots.append({"p": p, "zone": zone(p.x, p.y), "stock": rng.randi_range(3, 6)})
+		var z := zone(p.x, p.y)
+		if not ok or used.get(z, 0) >= QUOTA[z]: continue
+		used[z] = used.get(z, 0) + 1
+		spots.append({"p": p, "zone": z, "stock": rng.randi_range(3, 6)})
 
 static func zone(x: float, z: float) -> String:
 	var d := -Terrain.quick(x, z)
@@ -77,14 +89,18 @@ func near(pos: Vector3, r := 14.0) -> Dictionary:
 	return {}
 
 func roll(z: String, rod := -1.0) -> Dictionary:
-	if rod < 0.0: rod = Game.up("rod")
+	if rod < 0.0:
+		rod = Game.up("rod")
+		var hunted := _hunted(z, rod)
+		if not hunted.is_empty(): return hunted
 	var pool := []
 	var sum := 0.0
 	for f in Data.list("fish"):
 		if f.get("aberration_of") != null or not f.zone.has(z) or not Game.check(f.get("if")): continue
 		if f.time != "alle" and (f.time == "natt") != Game.is_night(): continue
 		if f.strength > rod + 2.0: continue
-		var w: float = f.rarity * (0.25 if f.strength > rod else 1.0)
+		# Grovt snøre skremmer småfisken, så bedre utstyr gir bedre fangst.
+		var w: float = f.rarity * (0.25 if f.strength > rod else 1.0) * clampf(1.0 - (rod - f.strength - 2.0) * 0.16, 0.2, 1.0)
 		pool.append([f, w])
 		sum += w
 	if pool.is_empty(): return Data.one("fish", "torsk")
@@ -100,6 +116,23 @@ func roll(z: String, rod := -1.0) -> Dictionary:
 		var alt := Data.list("fish").filter(func(f): return f.get("aberration_of") == pick.id and Game.check(f.get("if")))
 		if alt.size() > 0: pick = alt.pick_random()
 	return pick
+
+## Fisk et oppdrag ber om, biter før eller siden når plass, tid og snøre stemmer.
+## Sjansen øker for hvert kast uten hell. Storfisk lar vente lenger på seg.
+func _hunted(z: String, rod: float) -> Dictionary:
+	var pool := []
+	for id in Game.quest_fish():
+		var f := Data.one("fish", id)
+		var b: Dictionary = f if f.get("aberration_of") == null else Data.one("fish", f.aberration_of)
+		if not b.zone.has(z) or (b.time != "alle" and (b.time == "natt") != Game.is_night()): continue
+		if maxf(f.strength, b.strength) <= rod + 2.0: pool.append(f)
+	if pool.is_empty(): return {}
+	var f: Dictionary = pool.pick_random()
+	var step := 0.04 if f.rarity < 0.15 else 0.08
+	Game.S.pity = int(Game.S.get("pity", 0)) + 1
+	if randf() > step * (1.0 + Game.S.pity): return {}
+	Game.S.pity = 0
+	return f
 
 func _process(dt: float) -> void:
 	if Game.playing and int(Game.S.day) != _day: respawn()

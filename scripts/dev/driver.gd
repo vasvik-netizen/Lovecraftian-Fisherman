@@ -133,6 +133,12 @@ func _do(l: String) -> void:
 				for i in 3: await get_tree().process_frame
 				main.world.sky.snap()
 				await _do("shot " + q.id)
+		"playthrough":
+			var pt: Node = load("res://scripts/dev/playthrough.gd").new()
+			pt.main = main
+			add_child(pt)
+			await pt.run(a)
+			pt.queue_free()
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, ["m", "G", "D", "T", "O"])

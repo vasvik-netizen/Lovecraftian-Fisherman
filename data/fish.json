@@ -137,7 +137,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 18,
+  "price": 27,
   "kg": [
    3.0,
    20.0
@@ -368,7 +368,7 @@
    "kyst"
   ],
   "time": "alle",
-  "price": 28,
+  "price": 52,
   "kg": [
    2.0,
    9.0
@@ -394,7 +394,7 @@
    "djup"
   ],
   "time": "dag",
-  "price": 60,
+  "price": 170,
   "kg": [
    15.0,
    150.0
@@ -419,7 +419,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 34,
+  "price": 62,
   "kg": [
    2.0,
    10.0
@@ -445,7 +445,7 @@
    "sokkel"
   ],
   "time": "alle",
-  "price": 20,
+  "price": 28,
   "kg": [
    2.0,
    12.0
@@ -497,7 +497,7 @@
    "djup"
   ],
   "time": "natt",
-  "price": 38,
+  "price": 70,
   "kg": [
    5.0,
    30.0
@@ -678,7 +678,7 @@
    "kyst"
   ],
   "time": "dag",
-  "price": 40,
+  "price": 58,
   "kg": [
    3.0,
    16.0
@@ -730,7 +730,7 @@
    "sokkel"
   ],
   "time": "natt",
-  "price": 26,
+  "price": 42,
   "kg": [
    5.0,
    35.0
@@ -782,7 +782,7 @@
    "avgrunn"
   ],
   "time": "alle",
-  "price": 90,
+  "price": 180,
   "kg": [
    150.0,
    700.0
@@ -808,7 +808,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 42,
+  "price": 95,
   "kg": [
    10.0,
    60.0
@@ -833,7 +833,7 @@
    "kyst"
   ],
   "time": "natt",
-  "price": 19,
+  "price": 34,
   "kg": [
    1.0,
    8.0
@@ -910,7 +910,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 32,
+  "price": 52,
   "kg": [
    0.5,
    3.0
@@ -1194,7 +1194,7 @@
    "djup"
   ],
   "time": "dag",
-  "price": 120,
+  "price": 260,
   "kg": [
    20.0,
    80.0
@@ -1220,7 +1220,7 @@
    "sokkel"
   ],
   "time": "dag",
-  "price": 150,
+  "price": 320,
   "kg": [
    120.0,
    400.0
@@ -1245,7 +1245,7 @@
    "avgrunn"
   ],
   "time": "natt",
-  "price": 200,
+  "price": 340,
   "kg": [
    20.0,
    90.0
@@ -1400,7 +1400,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 58,
+  "price": 70,
   "kg": [
    3.0,
    20.0
@@ -1555,7 +1555,7 @@
    "djup"
   ],
   "time": "dag",
-  "price": 190,
+  "price": 380,
   "kg": [
    15.0,
    150.0
@@ -1580,7 +1580,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 90,
+  "price": 135,
   "kg": [
    2.0,
    10.0
@@ -1658,7 +1658,7 @@
    "djup"
   ],
   "time": "natt",
-  "price": 110,
+  "price": 150,
   "kg": [
    5.0,
    30.0
@@ -1763,7 +1763,7 @@
    "kyst"
   ],
   "time": "dag",
-  "price": 130,
+  "price": 150,
   "kg": [
    3.0,
    16.0
@@ -1841,7 +1841,7 @@
    "avgrunn"
   ],
   "time": "alle",
-  "price": 320,
+  "price": 420,
   "kg": [
    150.0,
    700.0
@@ -1867,7 +1867,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 140,
+  "price": 210,
   "kg": [
    10.0,
    60.0
@@ -1944,7 +1944,7 @@
    "djup"
   ],
   "time": "alle",
-  "price": 88,
+  "price": 110,
   "kg": [
    0.5,
    3.0

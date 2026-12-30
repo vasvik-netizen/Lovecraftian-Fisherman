@@ -15,25 +15,17 @@
      "s24",
      "s1"
     ],
-    "flag": "vers_4",
-    "any": [
-     {
-      "flag": "vers_1"
-     },
-     {
-      "flag": "vers_2"
-     },
-     {
-      "flag": "vers_3"
-     },
-     {
-      "flag": "vers_5"
-     },
-     {
-      "flag": "vers_6"
-     }
-    ],
-    "not_flag": "tre_vers"
+    "flags": [
+     3,
+     [
+      "vers_1",
+      "vers_2",
+      "vers_3",
+      "vers_4",
+      "vers_5",
+      "vers_6"
+     ]
+    ]
    },
    "node": "sjekk"
   },
@@ -128,14 +120,6 @@
    "choices": [
     {
      "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_1"
-      },
-      {
-       "flag": "vers_2"
-      }
-     ],
      "do": [
       {
        "set": "tre_vers"
@@ -145,110 +129,6 @@
       }
      ],
      "goto": "tre"
-    },
-    {
-     "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_1"
-      },
-      {
-       "flag": "vers_3"
-      }
-     ],
-     "do": [
-      {
-       "set": "tre_vers"
-      },
-      {
-       "set": "umaloya_synlig"
-      }
-     ],
-     "goto": "tre"
-    },
-    {
-     "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_2"
-      },
-      {
-       "flag": "vers_3"
-      }
-     ],
-     "do": [
-      {
-       "set": "tre_vers"
-      },
-      {
-       "set": "umaloya_synlig"
-      }
-     ],
-     "goto": "tre"
-    },
-    {
-     "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_1"
-      },
-      {
-       "flag": "vers_5"
-      }
-     ],
-     "do": [
-      {
-       "set": "tre_vers"
-      },
-      {
-       "set": "umaloya_synlig"
-      }
-     ],
-     "goto": "tre"
-    },
-    {
-     "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_2"
-      },
-      {
-       "flag": "vers_5"
-      }
-     ],
-     "do": [
-      {
-       "set": "tre_vers"
-      },
-      {
-       "set": "umaloya_synlig"
-      }
-     ],
-     "goto": "tre"
-    },
-    {
-     "text": "Syng det du har.",
-     "if": [
-      {
-       "flag": "vers_3"
-      },
-      {
-       "flag": "vers_5"
-      }
-     ],
-     "do": [
-      {
-       "set": "tre_vers"
-      },
-      {
-       "set": "umaloya_synlig"
-      }
-     ],
-     "goto": "tre"
-    },
-    {
-     "text": "Jeg har ikke nok ennå.",
-     "goto": "hub"
     }
    ]
   },
@@ -371,7 +251,7 @@
    "text": [
     "Sju. Å! Unnskyld. Vi pleier ikke å si det.",
     "Méd-visa. Folk på øyene har ett vers hver. Halvard, Berit, Gudrun, Åse, Krogh på vraket. Og ei på Nullholmen som later som hun ikke husker det.",
-    "Få Åses vers først, hun sitter rett her borte. Kom til meg når du har tre."
+    "Begynn med Åse, hun sitter rett her borte. Kom til meg når du har tre."
    ],
    "choices": [
     {

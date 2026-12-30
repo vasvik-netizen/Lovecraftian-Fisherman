@@ -42,10 +42,10 @@
   "name": "Kompaniets stille motor",
   "slot": "engine",
   "tier": 4,
-  "price": 1900,
+  "price": 1500,
   "materials": {
    "messing": 5,
-   "dypblyet": 2
+   "dypblyet": 1
   },
   "value": 16,
   "desc": "Lager ingen lyd. Etter en stund savner du lyden."
@@ -93,7 +93,7 @@
   "name": "Spant av hvalbein",
   "slot": "hull",
   "tier": 4,
-  "price": 1700,
+  "price": 1400,
   "materials": {
    "hvalbein": 4,
    "skrapjern": 4
@@ -144,10 +144,10 @@
   "name": "Marbakkesnora",
   "slot": "rod",
   "tier": 4,
-  "price": 1800,
+  "price": 1500,
   "materials": {
    "kobbertraad": 3,
-   "dypblyet": 2
+   "dypblyet": 1
   },
   "value": 10,
   "desc": "Spleiset av Signe. Du vet ikke hvor lang den er. La det være sånn."
@@ -195,7 +195,7 @@
   "name": "Taralykta",
   "slot": "light",
   "tier": 4,
-  "price": 1500,
+  "price": 1250,
   "materials": {
    "linse": 2,
    "kobbertraad": 3
@@ -246,7 +246,7 @@
   "name": "Rommet under rommet",
   "slot": "hold",
   "tier": 4,
-  "price": 1700,
+  "price": 1400,
   "materials": {
    "planke": 6,
    "hvalbein": 2
@@ -297,7 +297,7 @@
   "name": "Lyttelodd",
   "slot": "sonar",
   "tier": 4,
-  "price": 1700,
+  "price": 1400,
   "materials": {
    "kobbertraad": 4,
    "dypblyet": 1

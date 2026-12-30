@@ -46,6 +46,7 @@ En fisk med `aberration_of` er en forvrengt utgave som av og til erstatter origi
 
 ### `quests.json`: liste
 `{"id","title","type":"main|side","giver":"npc_id","summary","stages":[{"id","text","done_if":vilkår,"next":"stage_id"|null,"marker":{"npc"|"poi"|"harbor"|"island":"id"},"do":[effekter]}],"reward":[effekter]}`
+Et steg kan ha `"fish":{"fiske-id":antall}`: fisken biter oftere mens steget er i gang, og antallet vises i oppdragsteksten.
 Et oppdrag startes med effekten `{"quest":["id","stage_id"]}`. Når `done_if` er sann, kjøres `do`, og oppdraget går til `next`. `null` betyr fullført, og `reward` gis.
 
 ### `dialogues/<navn>.json`
@@ -57,7 +58,7 @@ Et oppdrag startes med effekten `{"quest":["id","stage_id"]}`. Når `done_if` er
 Første treff i `start` brukes. Uten `choices` avsluttes samtalen. Tjenester åpnes med effekten `{"open":"market"}`.
 
 ## Vilkår (et objekt = alle må stemme, en liste av objekter = alle må stemme)
-`{"flag":"x"}` `{"not_flag":"x"}` `{"has":["item_eller_fisk",antall]}` `{"money":100}` `{"quest":["id","stage"]}` `{"quest_active":"id"}` `{"quest_done":"id"}` `{"quest_not":"id"}` (ikke startet) `{"time":"natt"|"dag"}` `{"day":3}` (dag 3 eller senere) `{"caught":"fish_id"}` `{"visited":"poi_id"|"harbor_id"}` `{"sanity_below":40}` `{"any":[vilkår,...]}`
+`{"flag":"x"}` `{"not_flag":"x"}` `{"flags":[3,["a","b","c","d"]]}` (minst tre av flaggene) `{"has":["item_eller_fisk",antall]}` `{"money":100}` `{"quest":["id","stage"]}` `{"quest_active":"id"}` `{"quest_done":"id"}` `{"quest_not":"id"}` (ikke startet) `{"time":"natt"|"dag"}` `{"day":3}` (dag 3 eller senere) `{"caught":"fish_id"}` `{"visited":"poi_id"|"harbor_id"}` `{"sanity_below":40}` `{"any":[vilkår,...]}`
 
 ## Effekter (liste, kjøres i rekkefølge)
 `{"set":"flag"}` `{"clear":"flag"}` `{"give":["item",antall]}` `{"take":["item",antall]}` `{"money":±kr}` `{"quest":["id","stage"]}` `{"note":"note_id"}` `{"sanity":±tall}` `{"hull":±tall}` `{"open":"market|shipyard|store|bed"}` `{"sound":"id"}` `{"message":"tekst"}` `{"hours":antall}` `{"ending":"id"}` `{"event":"id"}` (spesialhendelse i motoren: `leviathan`, `fog`, `calm`, `ghost_ship`)

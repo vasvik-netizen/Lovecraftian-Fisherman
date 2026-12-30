@@ -27,6 +27,19 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
 - Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
 
+## Styring og menyer
+- Alle handlinger ligger i `Settings.KEYS` og `Settings.PADS`. `Pad` (`autoload/pad.gd`) vet om spilleren bruker håndkontroll, tegner knappene og rister. Skriv `{action}` i tekst, så setter `Pad.fill` inn riktig tast eller knapp.
+- `PadNav` (`scripts/ui/pad_nav.gd`) gir alle vinduer i `ui.stack` styring med piltaster og kontroller. Et vindu laget med `ui._window` og `Style.button` virker uten mer kode.
+- Metadata på vinduet: `locked` (kan ikke lukkes), `back` (Callable for B og Esc), `tabs` (func(k), LB/RB og PgUp/PgDn), `flip` (func(k), LT/RT), `first` (knappen som velges først), `help` (ekstra hjelp nederst). Knapper med metadata `tab` er faner.
+
+## Fangstbok, mat og båtpynt
+- `FishBook` viser artene fra `fish.json`. Rekorder ligger i `Game.S.caught`: `max`, `min`, `n`, `day`, `at`, `best_day`, `best_at`. Merkene som gir pynt står i `FishBook.GOALS`.
+- Tegningene i `assets/bok/` lages av `tools/bilder_bok.sh` (Godot baker fisken, `tools/bok.py` tegner). Kjør den når det kommer nye arter.
+- `data/mat.json`: råvarer og retter. `gives` er `mot`, `styrke`, `hand`, `nese`, `bein`, `stille`, `nattsyn` eller `feil`. Bare ett måltid virker om gangen. Koden spør med `Game.buff("mot")`. Tjenesten eller innredningen `stove` åpner `Galley`.
+- `data/pynt.json`: farger (`looks`) og pynt. Plassene på båten står i `BoatDecor.SPOT`. Malingen treffer flatene i `boat.glb` med materialene `Paint_Skrog`, `Paint_List`, `Paint_Hus` og `Paint_Navn`. Mangler de, sier Jørn at han er tom for maling.
+- Modellene lages av `tools/blender/pr_mat.py` og `pr_pynt.py`, bildene av `tools/bake_items.tscn`.
+- Test: `tools/scenarier/systemer.txt`. Bilder: `systemer_bilder.txt`. `pad <knapp>` i driveren trykker på kontrolleren.
+
 ## Vær og døgn
 - Alt ligger i `scripts/world/sky.gd`. `KEYS` er fargene gjennom døgnet, `WEATHER` er de fem værtypene. Været skifter hver femte time (`_roll`), og det første døgnet er bestemt.
 - `force("storm", sekunder)` låser været, `strike(retning, avstand)` lager et lyn, `forecast()` er det barometeret viser.

@@ -138,8 +138,8 @@ func hit(dmg: float, push: Vector3) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not active or fishing or get_tree().paused: return
-	if e.is_action_pressed("fwd") and not e.is_echo(): _gear(gear + 1)
-	elif e.is_action_pressed("back") and not e.is_echo(): _gear(gear - 1)
+	if e.is_action_pressed("gear_up") and not e.is_echo(): _gear(gear + 1)
+	elif e.is_action_pressed("gear_down") and not e.is_echo(): _gear(gear - 1)
 	elif e.is_action_pressed("stop"): _gear(1)
 	elif e.is_action_pressed("horn"): world.threats.horn()
 	if e.is_action_pressed("lamp"):

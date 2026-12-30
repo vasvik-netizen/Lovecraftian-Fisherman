@@ -1,0 +1,481 @@
+{
+ "items": [
+  {
+   "id": "potet",
+   "name": "Potet",
+   "kind": "food",
+   "price": 3,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Gulløye, med jord på. Øynene er bare spirer."
+  },
+  {
+   "id": "lok",
+   "name": "Løk",
+   "kind": "food",
+   "price": 3,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Den eneste grunnen til å gråte som ikke krever forklaring."
+  },
+  {
+   "id": "smor",
+   "name": "Smør",
+   "kind": "food",
+   "price": 7,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Saltet. Pakket i papir med noen andres regnskap på."
+  },
+  {
+   "id": "mel",
+   "name": "Byggmel",
+   "kind": "food",
+   "price": 4,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "En pose. Støver litt, også når den ligger stille."
+  }
+ ],
+ "dishes": [
+  {
+   "id": "mat_fiskesuppe",
+   "name": "Fiskesuppe",
+   "needs": [
+    {
+     "fish": "hvit",
+     "label": "Hvit fisk",
+     "n": 1
+    },
+    {
+     "item": "potet",
+     "n": 1
+    }
+   ],
+   "effect": "Du mister mindre forstand",
+   "gives": {
+    "mot": 0.6
+   },
+   "hours": 8,
+   "sanity": 10,
+   "portions": 2,
+   "desc": "Kokt i samme gryte som i går. Det er en del av oppskriften.",
+   "taste": "Den varmer hele veien ned."
+  },
+  {
+   "id": "mat_torsk_potet",
+   "name": "Fisk og potet",
+   "needs": [
+    {
+     "fish": "hvit",
+     "label": "Hvit fisk",
+     "n": 1
+    },
+    {
+     "item": "potet",
+     "n": 2
+    }
+   ],
+   "effect": "Du tåler sterkere fisk",
+   "gives": {
+    "styrke": 1.0
+   },
+   "hours": 8,
+   "sanity": 6,
+   "portions": 2,
+   "desc": "Det kjelleren er bygget for. Ingen har noen gang klaget, og ingen har spurt.",
+   "taste": "Tungt og godt. Armene våkner."
+  },
+  {
+   "id": "mat_fiskekaker",
+   "name": "Fiskekaker",
+   "needs": [
+    {
+     "fish": "hvit",
+     "label": "Hvit fisk",
+     "n": 1
+    },
+    {
+     "item": "mel",
+     "n": 1
+    },
+    {
+     "item": "lok",
+     "n": 1
+    }
+   ],
+   "effect": "Snøret tåler mer",
+   "gives": {
+    "hand": 0.6
+   },
+   "hours": 6,
+   "sanity": 5,
+   "portions": 3,
+   "desc": "Magda sier at hemmeligheten er å ikke telle dem mens de steker.",
+   "taste": "De smaker som et sted du har bodd."
+  },
+  {
+   "id": "mat_stekt_sild",
+   "name": "Stekt sild",
+   "needs": [
+    {
+     "fish": [
+      "sild",
+      "brisling"
+     ],
+     "label": "Sild eller brisling",
+     "n": 2
+    },
+    {
+     "item": "mel",
+     "n": 1
+    }
+   ],
+   "effect": "Du mister mindre forstand",
+   "gives": {
+    "mot": 0.4
+   },
+   "hours": 6,
+   "sanity": 8,
+   "portions": 2,
+   "desc": "Rulles i mel og stekes til den slutter å se på deg.",
+   "taste": "Sprø, fet og ærlig."
+  },
+  {
+   "id": "mat_makrell",
+   "name": "Stekt makrell",
+   "needs": [
+    {
+     "fish": [
+      "makrell"
+     ],
+     "label": "Makrell",
+     "n": 1
+    },
+    {
+     "item": "smor",
+     "n": 1
+    }
+   ],
+   "effect": "Du går fortere",
+   "gives": {
+    "bein": 1.0
+   },
+   "hours": 6,
+   "sanity": 6,
+   "portions": 1,
+   "desc": "Best samme dag. Neste dag er den en annen fisk.",
+   "taste": "Beina vil av gårde."
+  },
+  {
+   "id": "mat_orret",
+   "name": "Smørdampet ørret",
+   "needs": [
+    {
+     "fish": [
+      "sjoorret",
+      "laks"
+     ],
+     "label": "Sjøørret eller laks",
+     "n": 1
+    },
+    {
+     "item": "smor",
+     "n": 1
+    }
+   ],
+   "effect": "Fisken biter fortere og er større",
+   "gives": {
+    "nese": 1.0
+   },
+   "hours": 8,
+   "sanity": 8,
+   "portions": 2,
+   "desc": "Lokket skal ligge på. Du skal ikke lure på hva som banker.",
+   "taste": "Du kjenner lukta av fisk på femti favner."
+  },
+  {
+   "id": "mat_krabbe",
+   "name": "Kokt krabbe",
+   "needs": [
+    {
+     "fish": [
+      "taskekrabbe",
+      "sjokreps"
+     ],
+     "label": "Taskekrabbe eller sjøkreps",
+     "n": 2
+    }
+   ],
+   "effect": "Snøret tåler mer",
+   "gives": {
+    "hand": 0.8
+   },
+   "hours": 7,
+   "sanity": 7,
+   "portions": 2,
+   "desc": "Kokes i sjøvann. Tell bena før og etter.",
+   "taste": "Fingrene blir stø av alt pirket."
+  },
+  {
+   "id": "mat_rokt_aal",
+   "name": "Røkt ål",
+   "needs": [
+    {
+     "fish": [
+      "aal",
+      "haval"
+     ],
+     "label": "Ål eller havål",
+     "n": 1
+    },
+    {
+     "item": "planke",
+     "n": 1
+    }
+   ],
+   "effect": "Det som leter, bruker lengre tid",
+   "gives": {
+    "stille": 0.8
+   },
+   "hours": 10,
+   "sanity": 4,
+   "portions": 3,
+   "desc": "Røykes over eik. Lukta legger seg over alt, også over deg.",
+   "taste": "Du lukter mer av røyk enn av menneske nå."
+  },
+  {
+   "id": "mat_blekksprut",
+   "name": "Blekksprut i eget blekk",
+   "needs": [
+    {
+     "fish": [
+      "akkar",
+      "attearma"
+     ],
+     "label": "Akkar eller åttearma blekksprut",
+     "n": 1
+    },
+    {
+     "item": "lok",
+     "n": 1
+    }
+   ],
+   "effect": "Det som leter, bruker lengre tid",
+   "gives": {
+    "stille": 1.0
+   },
+   "hours": 8,
+   "sanity": 3,
+   "portions": 2,
+   "desc": "Svart gryte, svart mat, svart skje.",
+   "taste": "Tennene dine er svarte. Mørket kjenner deg igjen som sitt."
+  },
+  {
+   "id": "mat_tran",
+   "name": "Tran",
+   "needs": [
+    {
+     "fish": [
+      "havmus",
+      "pigghaa",
+      "svarthaa",
+      "haakjerring"
+     ],
+     "label": "Havmus, pigghå, svarthå eller håkjerring",
+     "n": 1
+    }
+   ],
+   "effect": "Lykta når lenger",
+   "gives": {
+    "nattsyn": 1.0
+   },
+   "hours": 12,
+   "sanity": -2,
+   "portions": 4,
+   "desc": "Leveren står lunt til den gir seg. En skje om dagen, og helst ikke mer.",
+   "taste": "Forferdelig. Men se så langt du ser."
+  },
+  {
+   "id": "mat_hummer",
+   "name": "Hummer med smør",
+   "needs": [
+    {
+     "fish": [
+      "hummer"
+     ],
+     "label": "Hummer",
+     "n": 1
+    },
+    {
+     "item": "smor",
+     "n": 1
+    }
+   ],
+   "effect": "Fisken biter fortere, og snøret tåler mer",
+   "gives": {
+    "nese": 0.7,
+    "hand": 0.7
+   },
+   "hours": 10,
+   "sanity": 14,
+   "portions": 1,
+   "desc": "Spises med duk, sier Cornelia. Et rent seil er godt nok.",
+   "taste": "Et øyeblikk er du en som har det slik til vanlig."
+  },
+  {
+   "id": "mat_kveite",
+   "name": "Kveite i ovn",
+   "needs": [
+    {
+     "fish": [
+      "kveite",
+      "blakveite",
+      "piggvar"
+     ],
+     "label": "Kveite, blåkveite eller piggvar",
+     "n": 1
+    },
+    {
+     "item": "smor",
+     "n": 1
+    },
+    {
+     "item": "lok",
+     "n": 1
+    }
+   ],
+   "effect": "Du tåler sterkere fisk og mister mindre forstand",
+   "gives": {
+    "styrke": 1.0,
+    "mot": 0.7
+   },
+   "hours": 10,
+   "sanity": 12,
+   "portions": 5,
+   "desc": "Helligfisk. Det skal sies takk før noen tar gaffelen. Det holder ikke å tenke det.",
+   "taste": "Du sa takk. Noen svarte vær så god."
+  },
+  {
+   "id": "mat_ulkesuppe",
+   "name": "Ulkesuppe",
+   "needs": [
+    {
+     "fish": [
+      "ulke",
+      "knurr"
+     ],
+     "label": "Ulke eller knurr",
+     "n": 2
+    },
+    {
+     "item": "potet",
+     "n": 1
+    },
+    {
+     "item": "lok",
+     "n": 1
+    }
+   ],
+   "effect": "Du går fortere, og det som leter, bruker lengre tid",
+   "gives": {
+    "bein": 0.7,
+    "stille": 0.5
+   },
+   "hours": 8,
+   "sanity": 2,
+   "portions": 2,
+   "desc": "Fattigmannsmat. Fisken er så stygg at ingen vil spørre hva du spiser.",
+   "taste": "Bedre enn den ser ut. Det er ikke mye sagt."
+  },
+  {
+   "id": "mat_oynesuppe",
+   "name": "Suppe som ser tilbake",
+   "needs": [
+    {
+     "fish": "feil",
+     "label": "En av feilene",
+     "n": 1
+    },
+    {
+     "item": "lok",
+     "n": 1
+    }
+   ],
+   "effect": "Flere feil biter på",
+   "gives": {
+    "feil": 1.0
+   },
+   "hours": 8,
+   "sanity": -10,
+   "portions": 1,
+   "desc": "Den koker uten varme. Rør mot sola. Rører den tilbake, så la den vinne.",
+   "taste": "Du skjønner hva de sier der nede. Bare litt.",
+   "odd": true
+  },
+  {
+   "id": "mat_talltorsk",
+   "name": "Talltorsk, telt",
+   "needs": [
+    {
+     "fish": [
+      "talltorsk",
+      "gradsei"
+     ],
+     "label": "Talltorsk eller gradert sei",
+     "n": 1
+    },
+    {
+     "item": "potet",
+     "n": 2
+    }
+   ],
+   "effect": "Snøret tåler mye mer",
+   "gives": {
+    "hand": 1.4
+   },
+   "hours": 12,
+   "sanity": -6,
+   "portions": 2,
+   "desc": "Det blir alltid ett stykke mer enn du skar. Det siste er ikke ditt.",
+   "taste": "Hånda di er helt stø. Den venter på beskjed.",
+   "odd": true
+  },
+  {
+   "id": "mat_ingenting",
+   "name": "Ingenting, stekt i smør",
+   "needs": [
+    {
+     "fish": [
+      "nulltrollkrabbe",
+      "kjennemus"
+     ],
+     "label": "Tom trollkrabbe eller kjennemus",
+     "n": 1
+    },
+    {
+     "item": "smor",
+     "n": 1
+    }
+   ],
+   "effect": "Det som leter, finner deg nesten ikke",
+   "gives": {
+    "stille": 2.2
+   },
+   "hours": 10,
+   "sanity": -7,
+   "portions": 1,
+   "desc": "Pannen veier mer etterpå enn før.",
+   "taste": "Du er mett. Stolen din er tom.",
+   "odd": true
+  }
+ ]
+}

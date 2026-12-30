@@ -53,7 +53,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Game.message.emit("Du slipper tauet. Teina går til bunns igjen.")
 		stop(false)
 		return
-	if e.is_action_pressed("reel") or e.is_action_pressed("use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+	if Pad.reel_pressed(e):
 		get_viewport().set_input_as_handled()
 		pull()
 
@@ -72,6 +72,7 @@ func pull() -> void:
 		rope = minf(1.0, rope + step * 0.55)
 		speed = maxf(2.4, speed - 0.3)
 		Sfx.play("bump", -14.0, 1.5)
+		Pad.rumble(0.2, 0.5, 0.15)
 	_new_zone()
 
 func _process(d: float) -> void:
@@ -112,7 +113,7 @@ func _draw() -> void:
 	for i in 4: draw_line(Vector2(x - 22 * s + i * 14.6 * s, y), Vector2(x - 22 * s + i * 14.6 * s, y + 24 * s), Color("8a7b60"), 2.0)
 	draw_rect(Rect2(x - 22 * s, y, 44 * s, 24 * s), Color("8a7b60"), false, 2.0)
 	draw_string(Style.body, Vector2(r.position.x + 20, r.end.y - 22), "%.0f m igjen" % (depth * maxf(rope, 0.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Style.BONE)
-	draw_string(Style.body, Vector2(r.position.x, r.end.y - 22), "Mellomrom   X slipper", HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 20, 21, Style.DIM)
+	draw_string(Style.body, Vector2(r.position.x, r.end.y - 22), Pad.fill("{reel}   {stop} slipper"), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 20, 21, Style.DIM)
 
 func _stage() -> int:
 	for i in [1, 2, 3]:

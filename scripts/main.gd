@@ -12,6 +12,7 @@ var _slow := 0.0
 var _ashore_harbor := ""
 var _t := 0.0
 var _saved_t := 0.0
+var decor: BoatDecor
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -66,8 +67,16 @@ func _ready() -> void:
 	world.act_service.connect(func(_h, s): ui.service(s))
 	world.threats.scare.connect(func(p):
 		rig.shake = maxf(rig.shake, p)
+		Pad.rumble(p * 0.5, p, 0.6)
 		Sfx.play("sting", -4.0 + p * 2.0))
-	boat.bumped.connect(func(p): rig.shake = maxf(rig.shake, p))
+	boat.bumped.connect(func(p):
+		rig.shake = maxf(rig.shake, p)
+		Pad.rumble(p * 0.4, p, 0.35))
+	Pad.unplugged.connect(func(): if Game.playing and ui.stack.is_empty() and not boat.fishing: ui.pause())
+	Game.where = place_name
+	decor = BoatDecor.new()
+	decor.boat = boat
+	boat.model.add_child(decor)
 	ui.fishing.done.connect(_fished)
 	ui.hauling.done.connect(_hauled)
 	ui.salvage.done.connect(_salvaged)
@@ -110,11 +119,13 @@ func play(slot: int, fresh: bool) -> void:
 		to_menu()
 		return
 	if Game.S.flags.has("umaloya_synlig"): world.reveal("umaloya")
+	decor.dress()
+	FishBook.reward()
 	world.spots.respawn()
 	_restore()
 	world.sky.snap()
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Pad.cursor()
 	if fresh: ui.read(Data.game.title, Data.game.intro, func(): ui.title("Vardhamna", "Oktober 1926"))
 	ui.black(0.0, 1.5)
 	save_now()
@@ -192,6 +203,8 @@ func _mind(d: float) -> void:
 		if (boat.active and boat.lamp_on) or (walker.active and walker.lamp_on): rate = -0.07
 		if world.sky.weather == "skodde": rate -= 0.05
 	else: rate = 0.04
+	if rate < 0.0: rate *= 1.0 - 0.5 * Game.buff("mot")
+	world.threats.wait += d * 0.4 * Game.buff("stille")   # det som leter, leter lenger
 	Game.S.sanity = clampf(Game.S.sanity + rate * d, 0.0, 100.0)
 	Sfx.loop("heartbeat", clampf(world.threats.danger * 0.9 + (0.4 if Game.S.sanity < 25.0 else 0.0), 0.0, 1.0), 1.0 + world.threats.danger * 0.6)
 
@@ -208,11 +221,11 @@ func _music() -> void:
 	Sfx.loop("tavern", tav)
 
 func _hints() -> void:
-	var s := ""
+	var s := []
 	if Game.S.played < 420.0:
-		if boat.active: s = "W/S maskin   A/D ror   E bruk   G redskap   F lykt   V synsvinkel   M kart   J dagbok"
-		elif Game.S.played < 120.0: s = "WASD gå   Shift løp   E bruk   V synsvinkel   M kart   J dagbok"
-	ui.hud.hint = s
+		if boat.active: s = [[["gear_up", "gear_down"], "maskin"], ["use", "bruk"], ["gear", "redskap"], ["galley", "bysse"], ["lamp", "lykt"], ["view", "synsvinkel"], ["map", "kart"], ["journal", "dagbok"]]
+		elif Game.S.played < 120.0: s = [["run", "løp"], ["use", "bruk"], ["lamp", "lykt"], ["view", "synsvinkel"], ["map", "kart"], ["journal", "dagbok"]]
+	ui.hud.hints = s
 
 func _find_use() -> Dictionary:
 	var best := {}
@@ -289,12 +302,14 @@ func _dock(id: String) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not Game.playing: 
-		if e.is_action_pressed("pause") and ui.stack.size() > 1: ui.close()
+		if (e.is_action_pressed("pause") or e.is_action_pressed("ui_cancel")) and ui.stack.size() > 1: ui.back()
 		return
-	if e.is_action_pressed("pause"):
+	if e.is_action_pressed("pause") or (not ui.stack.is_empty() and e.is_action_pressed("ui_cancel")):
 		if ui.stack.is_empty(): ui.pause()
-		elif not _locked(): ui.close()
+		elif not _locked(): ui.back()
 		return
+	# Styrekrysset flytter valget i menyer. Der skal det ikke åpne kart eller last.
+	if e is InputEventJoypadButton and not ui.stack.is_empty() and not e.is_action_pressed("journal"): return
 	for k in [["journal", "Oppdrag"], ["map", "Kart"], ["hold", "Last"]]:
 		if e.is_action_pressed(k[0]):
 			if ui.stack.is_empty() and not boat.fishing: ui.journal(k[1])
@@ -302,11 +317,25 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 	if get_tree().paused or boat.fishing: return
 	if e.is_action_pressed("view"): rig.toggle()
+	elif e.is_action_pressed("galley"): Galley.open(ui, "byssa" if boat.active else "")
 	elif e.is_action_pressed("gear") and boat.active and world.gear.trawl.is_empty(): ui.sea.menu()
 	elif e.is_action_pressed("use") and not use.is_empty():
 		var u := use
 		use = {}
 		u.act.call()
+
+## Hvor er vi? Til fangstboka.
+func place_name() -> String:
+	var p := boat.position if boat.active else walker.position
+	var best := "på åpent hav"
+	var bd := 260.0
+	for i in Data.list("islands"):
+		if not Terrain.isl.has(i.id): continue
+		var q := Vector2(i.x - p.x, i.z - p.z).length() - float(i.radius)
+		if q < bd:
+			bd = q
+			best = "ved " + i.name
+	return best
 
 ## Samtaler og funn må leses ferdig, så effektene alltid blir gitt.
 func _locked() -> bool:

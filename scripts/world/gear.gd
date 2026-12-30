@@ -274,7 +274,7 @@ func shoot() -> void:
 	for n in _warps + _corks: n.visible = true
 	Sfx.play("anchor", -10.0, 0.9)
 	Sfx.play("splash", -6.0)
-	Game.message.emit("Trålen går ut. Hold rolig fart, og løft med mellomrom over stein.")
+	Game.message.emit(Pad.fill("Trålen går ut. Hold rolig fart, og løft med {reel} over stein."))
 
 ## Steiner på bunnen, like hver gang. Samme svar for skjermen og for trålen.
 static func rock(x: float, z: float) -> bool:

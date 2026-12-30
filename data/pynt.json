@@ -1,0 +1,345 @@
+{
+ "items": [
+  {
+   "id": "pynt_vimpel",
+   "name": "Rød vimpel",
+   "kind": "pynt",
+   "slot": "mast",
+   "price": 45,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Viser vinden. Peker av og til den andre veien, når det er noe der."
+  },
+  {
+   "id": "pynt_verhane",
+   "name": "Værhane",
+   "kind": "pynt",
+   "slot": "mast",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Kobber, grønn av salt. Den galer ikke. Du ville ha hørt det."
+  },
+  {
+   "id": "pynt_gullsild",
+   "name": "Gullsilda",
+   "kind": "pynt",
+   "slot": "mast",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "For den som har ført hele havet inn i boka."
+  },
+  {
+   "id": "pynt_havfrue",
+   "name": "Gallionsfigur",
+   "kind": "pynt",
+   "slot": "baug",
+   "price": 220,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Skåret i eik. Ansiktet er slitt bort, så hun ligner på den du savner."
+  },
+  {
+   "id": "pynt_hvalkjeve",
+   "name": "Hvaltenner",
+   "kind": "pynt",
+   "slot": "baug",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "To rekker bak stevnen. Småbåter holder avstand."
+  },
+  {
+   "id": "pynt_haikjeft",
+   "name": "Haikjeft",
+   "kind": "pynt",
+   "slot": "tak",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Henger over styrhuset. Den er tom, men åpen."
+  },
+  {
+   "id": "pynt_garnkuler",
+   "name": "Garnkuler",
+   "kind": "pynt",
+   "slot": "tak",
+   "price": 80,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Grønt glass i nett. Pusten til en glassblåser i hver av dem."
+  },
+  {
+   "id": "pynt_gevir",
+   "name": "Reinsgevir",
+   "kind": "pynt",
+   "slot": "vegg",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Fra et dyr som gikk ut på isen. Isen gikk først."
+  },
+  {
+   "id": "pynt_hestesko",
+   "name": "Hestesko",
+   "kind": "pynt",
+   "slot": "vegg",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Åpningen skal opp, ellers renner lykken ut. Denne har rent lenge."
+  },
+  {
+   "id": "pynt_madonna",
+   "name": "Liten madonna",
+   "kind": "pynt",
+   "slot": "dash_b",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Hun ser framover når du ser framover."
+  },
+  {
+   "id": "pynt_uggle",
+   "name": "Ugle i tre",
+   "kind": "pynt",
+   "slot": "dash_b",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Den ser alltid på døra."
+  },
+  {
+   "id": "pynt_kopp",
+   "name": "Emaljekopp",
+   "kind": "pynt",
+   "slot": "dash_m",
+   "price": 25,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Alltid lunken. Du kan ikke huske å ha fylt den."
+  },
+  {
+   "id": "pynt_lysestake",
+   "name": "Lysestake",
+   "kind": "pynt",
+   "slot": "dash_m",
+   "price": 40,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Et stumpelys i messing. Brenner jevnt i trekken."
+  },
+  {
+   "id": "pynt_glass",
+   "name": "Glass med noe i",
+   "kind": "pynt",
+   "slot": "dash_m",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Det snur seg når du ser bort."
+  },
+  {
+   "id": "pynt_flagg",
+   "name": "Flagg",
+   "kind": "pynt",
+   "slot": "hekk",
+   "price": 60,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Bleket av tre somre og én vinter."
+  },
+  {
+   "id": "pynt_lanterne",
+   "name": "Hekklanterne",
+   "kind": "pynt",
+   "slot": "hekk",
+   "price": 120,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Så de bak deg ser hvor du er. Tenk over hvem det er."
+  }
+ ],
+ "looks": [
+  {
+   "part": "skrog",
+   "id": "",
+   "name": "Kremhvit",
+   "color": "#c9bd9c",
+   "price": 0
+  },
+  {
+   "part": "skrog",
+   "id": "tjaere",
+   "name": "Tjæresvart",
+   "color": "#332d2b",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "falurod",
+   "name": "Falurød",
+   "color": "#8c3c2a",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "flaske",
+   "name": "Flaskegrønn",
+   "color": "#3b6152",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "sjoblaa",
+   "name": "Sjøblå",
+   "color": "#3f5d72",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "oker",
+   "name": "Oker",
+   "color": "#a57a35",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "graa",
+   "name": "Krigsgrå",
+   "color": "#6f7577",
+   "price": 60
+  },
+  {
+   "part": "skrog",
+   "id": "vin",
+   "name": "Vinrød",
+   "color": "#6a2630",
+   "price": 90
+  },
+  {
+   "part": "hus",
+   "id": "",
+   "name": "Som før",
+   "color": "#b5ab98",
+   "price": 0
+  },
+  {
+   "part": "hus",
+   "id": "falurod",
+   "name": "Falurød",
+   "color": "#8c3c2a",
+   "price": 60
+  },
+  {
+   "part": "hus",
+   "id": "flaske",
+   "name": "Flaskegrønn",
+   "color": "#3b6152",
+   "price": 60
+  },
+  {
+   "part": "hus",
+   "id": "sjoblaa",
+   "name": "Sjøblå",
+   "color": "#3f5d72",
+   "price": 60
+  },
+  {
+   "part": "hus",
+   "id": "oker",
+   "name": "Oker",
+   "color": "#a57a35",
+   "price": 60
+  },
+  {
+   "part": "hus",
+   "id": "tjaere",
+   "name": "Tjæresvart",
+   "color": "#332d2b",
+   "price": 60
+  },
+  {
+   "part": "hus",
+   "id": "brun",
+   "name": "Oljet tre",
+   "color": "#6d4a33",
+   "price": 60
+  },
+  {
+   "part": "list",
+   "id": "",
+   "name": "Grønn",
+   "color": "#2f6b4a",
+   "price": 0
+  },
+  {
+   "part": "list",
+   "id": "rod",
+   "name": "Rød",
+   "color": "#93382a",
+   "price": 35
+  },
+  {
+   "part": "list",
+   "id": "hvit",
+   "name": "Hvit",
+   "color": "#bdb39e",
+   "price": 35
+  },
+  {
+   "part": "list",
+   "id": "svart",
+   "name": "Svart",
+   "color": "#2a2625",
+   "price": 35
+  },
+  {
+   "part": "list",
+   "id": "gul",
+   "name": "Gul",
+   "color": "#b08a3a",
+   "price": 35
+  },
+  {
+   "part": "list",
+   "id": "blaa",
+   "name": "Blå",
+   "color": "#3d607a",
+   "price": 35
+  }
+ ]
+}

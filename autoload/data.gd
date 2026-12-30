@@ -6,13 +6,14 @@ var lists := {}   # navn -> Array
 var ids := {}     # navn -> {id: Dictionary}
 var places := {}  # særpreg per havn, øy og funnsted (bare utseende)
 
-const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades", "notes", "quests", "endings", "decor", "powers"]
+const LISTS := ["islands", "harbors", "npcs", "pois", "fish", "items", "upgrades", "notes", "quests", "endings", "decor", "powers", "dishes", "looks"]
 
 func _ready() -> void:
 	game = read_json("res://data/game.json", {})
 	# sjo.json har redskap, oppgraderinger og funn som hører til arbeidet på sjøen, samlet i én fil.
 	# krefter.json har merkesteinene, kreftene og det som står om det som går der ute.
-	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {})]
+	# mat.json: råvarer, retter og oppskrifter. pynt.json: maling og pynt til båten.
+	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {}), read_json("res://data/mat.json", {}), read_json("res://data/pynt.json", {})]
 	for n in LISTS:
 		var arr: Array = read_json("res://data/%s.json" % n, [])
 		for x in more: arr.append_array(x.get(n, []))
@@ -22,6 +23,11 @@ func _ready() -> void:
 			if o.has("id"):
 				m[o.id] = o
 		ids[n] = m
+	# Ferdige retter ligger i kista som ting en kan spise.
+	for d in lists.dishes:
+		var it := {"id": d.id, "name": d.name, "kind": "consumable", "price": 0, "size": [1, 1], "use": [{"meal": d.id}], "desc": "%s %s i %d timer." % [d.desc, d.effect, int(d.hours)]}
+		lists.items.append(it)
+		ids.items[d.id] = it
 	places = read_json("res://data/places.json", {})
 	# Utseendet til funnstedene legges oppå innholdet, så pois.json slipper å vite om modeller.
 	for id in places.get("pois", {}):

@@ -16,6 +16,7 @@ buses/default_bus_layout=""
 [autoload]
 Data="*res://autoload/data.gd"
 Settings="*res://autoload/settings.gd"
+Pad="*res://autoload/pad.gd"
 Models="*res://autoload/models.gd"
 Sfx="*res://autoload/sfx.gd"
 Game="*res://autoload/game.gd"

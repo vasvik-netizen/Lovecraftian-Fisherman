@@ -23,7 +23,8 @@ func _process(d: float) -> void:
 func _draw() -> void:
 	var o := Vector2(382, 868)
 	draw_style_box(_box, Rect2(o - Vector2(3, 3), Vector2(262, 178)))
-	base_txt(o + Vector2(14, 30), "Q  Lånte krefter", 22, Style.BONE)
+	var gw := Pad.glyph(self, o + Vector2(12, 23), "power", 28.0)
+	base_txt(o + Vector2(20 + gw, 30), "Lånte krefter", 22, Style.BONE)
 	for i in ORDER.size():
 		var c := o + Vector2(38 + (i % 3) * 62, 66 + (i / 3) * 60)
 		_weight(c, ORDER[i])

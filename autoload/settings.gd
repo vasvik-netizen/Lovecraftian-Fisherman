@@ -10,6 +10,7 @@ const RES := [[960, 540], [1280, 720], [1600, 900], [1920, 1080]]
 var v := {
 	"quality": 2, "res": 3, "fullscreen": true, "vol_master": 0.9, "vol_music": 0.6, "vol_sfx": 0.9,
 	"sens": 1.0, "invert_y": false, "shake": true, "flash": true, "fps": false,
+	"pad_sens": 1.0, "rumble": true, "pad_icons": 0,
 }
 var is_pi := false
 
@@ -17,13 +18,17 @@ const KEYS := {
 	"fwd": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
 	"use": [KEY_E], "view": [KEY_V], "lamp": [KEY_F], "horn": [KEY_H], "run": [KEY_SHIFT],
 	"stop": [KEY_X], "reel": [KEY_SPACE], "journal": [KEY_J, KEY_TAB], "map": [KEY_M], "hold": [KEY_I],
-	"rotate": [KEY_R], "gear": [KEY_G], "pause": [KEY_ESCAPE],
+	"rotate": [KEY_R], "gear": [KEY_G], "pause": [KEY_ESCAPE], "galley": [KEY_K], "power": [KEY_Q], "zoom": [KEY_Z],
+	"gear_up": [KEY_W, KEY_UP], "gear_down": [KEY_S, KEY_DOWN], "tab_prev": [KEY_PAGEUP], "tab_next": [KEY_PAGEDOWN],
 }
 const PADS := {
-	"use": JOY_BUTTON_A, "view": JOY_BUTTON_Y, "lamp": JOY_BUTTON_X, "horn": JOY_BUTTON_LEFT_STICK, "run": JOY_BUTTON_LEFT_SHOULDER,
+	"use": JOY_BUTTON_A, "view": JOY_BUTTON_Y, "lamp": JOY_BUTTON_X, "horn": JOY_BUTTON_LEFT_STICK, "run": JOY_BUTTON_LEFT_STICK,
 	"stop": JOY_BUTTON_B, "reel": JOY_BUTTON_RIGHT_SHOULDER, "journal": JOY_BUTTON_BACK, "map": JOY_BUTTON_DPAD_UP,
-	"hold": JOY_BUTTON_DPAD_DOWN, "rotate": JOY_BUTTON_DPAD_LEFT, "gear": JOY_BUTTON_DPAD_RIGHT, "pause": JOY_BUTTON_START,
+	"hold": JOY_BUTTON_DPAD_DOWN, "rotate": JOY_BUTTON_X, "gear": JOY_BUTTON_DPAD_RIGHT, "pause": JOY_BUTTON_START,
+	"galley": JOY_BUTTON_DPAD_LEFT, "power": JOY_BUTTON_LEFT_SHOULDER, "zoom": JOY_BUTTON_RIGHT_STICK,
+	"tab_prev": JOY_BUTTON_LEFT_SHOULDER, "tab_next": JOY_BUTTON_RIGHT_SHOULDER,
 }
+# Avtrekkerne (gear_up, gear_down) leses av Pad, som gjør dem om til ett trykk om gangen.
 const AXES := {"fwd": [JOY_AXIS_LEFT_Y, -1.0], "back": [JOY_AXIS_LEFT_Y, 1.0], "left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0]}
 
 func _ready() -> void:
@@ -38,20 +43,35 @@ func _ready() -> void:
 		for k in saved:
 			if v.has(k): v[k] = saved[k]
 	for a in KEYS:
-		InputMap.add_action(a, 0.3)
+		InputMap.add_action(a, 0.22)
 		for k in KEYS[a]:
 			var e := InputEventKey.new()
 			e.physical_keycode = k
 			InputMap.action_add_event(a, e)
 	for a in PADS:
 		var e := InputEventJoypadButton.new()
+		e.device = -1   # alle håndkontroller
 		e.button_index = PADS[a]
 		InputMap.action_add_event(a, e)
 	for a in AXES:
 		var e := InputEventJoypadMotion.new()
+		e.device = -1
 		e.axis = AXES[a][0]
 		e.axis_value = AXES[a][1]
 		InputMap.action_add_event(a, e)
+	# Menyene: Godot kobler ikke håndkontroll til disse av seg selv.
+	for u in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B], ["ui_up", JOY_BUTTON_DPAD_UP, JOY_AXIS_LEFT_Y, -1.0], ["ui_down", JOY_BUTTON_DPAD_DOWN, JOY_AXIS_LEFT_Y, 1.0],
+		["ui_left", JOY_BUTTON_DPAD_LEFT, JOY_AXIS_LEFT_X, -1.0], ["ui_right", JOY_BUTTON_DPAD_RIGHT, JOY_AXIS_LEFT_X, 1.0]]:
+		var ub := InputEventJoypadButton.new()
+		ub.device = -1
+		ub.button_index = u[1]
+		InputMap.action_add_event(u[0], ub)
+		if u.size() < 4: continue
+		var um := InputEventJoypadMotion.new()
+		um.device = -1
+		um.axis = u[2]
+		um.axis_value = u[3]
+		InputMap.action_add_event(u[0], um)
 	for b in ["Music", "Sfx", "Amb"]:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, b)

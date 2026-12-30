@@ -93,7 +93,7 @@ func _process(d: float) -> void:
 	if not on or get_tree().paused: return
 	t += d
 	hurt = maxf(0.0, hurt - d)
-	var up := Input.is_action_pressed("reel") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var up := Pad.reel_held()
 	var ax := Input.get_axis("left", "right")
 	var heavy := 0.72 if not held.is_empty() else 1.0
 	var tier := int(Game.S.upgrades.get("dredge", 0))
@@ -131,6 +131,7 @@ func _ribs() -> void:
 				hurt = 0.7
 				_wear(clampf(into / 650.0, 0.06, 0.22))
 				Sfx.play("clank", -4.0, randf_range(0.9, 1.15))
+				Pad.rumble(0.3, 0.7, 0.15)
 				if into > 110.0 and not held.is_empty(): _drop("Den glapp.")
 
 func _wear(k: float) -> void:
@@ -276,7 +277,7 @@ func _draw() -> void:
 	draw_string(Style.body, Vector2(R.position.x + 18, bot + 28), "Vaier", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Style.BONE)
 	draw_rect(Rect2(R.position.x + 84, bot + 12, R.size.x - 104, 16), Color(0, 0, 0, 0.7))
 	draw_rect(Rect2(R.position.x + 84, bot + 12, (R.size.x - 104) * clampf(1.0 - wear, 0.0, 1.0), 16), Color("5f7f62") if wear < 0.65 else Color("e0502c"))
-	draw_string(Style.body, Vector2(R.position.x, R.end.y - 14), "A/D styrer   Mellomrom hever   X avslutter", HORIZONTAL_ALIGNMENT_CENTER, R.size.x, 21, Style.DIM)
+	draw_string(Style.body, Vector2(R.position.x, R.end.y - 14), Pad.fill("{styr} styrer   {reel} hever   {stop} avslutter"), HORIZONTAL_ALIGNMENT_CENTER, R.size.x, 21, Style.DIM)
 
 func _disc(c: Vector2, r: float, col: Color) -> void:
 	# Holder skjæret innenfor panelet.

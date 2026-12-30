@@ -52,10 +52,10 @@ func _physics_process(d: float) -> void:
 	if not active: return
 	var inp := Vector2(Input.get_axis("left", "right"), Input.get_axis("back", "fwd"))
 	if inp.length() > 1.0: inp = inp.normalized()
-	var run := Input.is_action_pressed("run")
+	var run := Pad.running(inp)
 	var f := Vector3(-sin(rig.yaw), 0, -cos(rig.yaw))
 	var r := Vector3(cos(rig.yaw), 0, -sin(rig.yaw))
-	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9)
+	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9) * (1.0 + 0.2 * Game.buff("bein"))
 	var h := ground()
 	# Bratt berg og dypt vann stopper deg.
 	if want.length() > 0.1:

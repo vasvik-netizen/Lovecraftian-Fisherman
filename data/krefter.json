@@ -97,7 +97,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Loddet svarer. Trykk Q for å bruke den."
+     "message": "Ny kraft: Loddet svarer. Trykk {power} for å bruke den."
     }
    ]
   },
@@ -142,7 +142,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Mange hender. Trykk Q for å bruke den."
+     "message": "Ny kraft: Mange hender. Trykk {power} for å bruke den."
     }
    ]
   },
@@ -187,7 +187,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Havstille. Trykk Q for å bruke den."
+     "message": "Ny kraft: Havstille. Trykk {power} for å bruke den."
     }
    ]
   },
@@ -232,7 +232,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Kallet. Trykk Q for å bruke den."
+     "message": "Ny kraft: Kallet. Trykk {power} for å bruke den."
     }
    ]
   },
@@ -277,7 +277,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Blankt felt. Trykk Q for å bruke den."
+     "message": "Ny kraft: Blankt felt. Trykk {power} for å bruke den."
     }
    ]
   },
@@ -322,7 +322,7 @@
      "sound": "kraft"
     },
     {
-     "message": "Ny kraft: Det rette tallet. Trykk Q for å bruke den."
+     "message": "Ny kraft: Det rette tallet. Trykk {power} for å bruke den."
     }
    ]
   }

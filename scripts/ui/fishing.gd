@@ -16,6 +16,9 @@ var slack := 0.0
 var t := 0.0
 var x := 0.0
 var spot := {}
+var nose := 0.0      # virkninger av mat
+var calm := 0.0
+var _buzz := 0.0
 signal done(result: Dictionary, spot: Dictionary)   # tomt resultat = mistet
 
 func _ready() -> void:
@@ -29,6 +32,8 @@ func begin(f: Dictionary, s: Dictionary, depth: float) -> void:
 	inst = Game.make_fish(f.id)
 	state = "cast"
 	timer = 1.4
+	nose = Game.buff("nese")
+	calm = Game.buff("hand")
 	start_len = clampf(depth * 0.55, 7.0, 34.0)
 	length = 0.0
 	tension = 0.25
@@ -45,7 +50,7 @@ func stop(ok: bool) -> void:
 	done.emit(inst if ok else {}, spot)
 
 func held() -> bool:
-	return Input.is_action_pressed("reel") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	return Pad.reel_held()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if state == "off": return
@@ -54,7 +59,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Game.message.emit("Du drar inn snøret.")
 		stop(false)
 		return
-	var press: bool = e.is_action_pressed("reel") or e.is_action_pressed("use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)
+	var press: bool = Pad.reel_pressed(e)
 	if not press: return
 	if state == "bite":
 		state = "fight"
@@ -75,12 +80,13 @@ func _process(d: float) -> void:
 			length = move_toward(length, start_len, d * start_len / 1.4)
 			if timer <= 0.0:
 				state = "wait"
-				timer = randf_range(1.6, 4.5)
+				timer = randf_range(1.6, 4.5) * (1.0 - 0.45 * nose)
 		"wait":
 			if timer <= 0.0:
 				state = "bite"
 				timer = 1.3
 				Sfx.play("creak1", 4.0, 1.7)
+				Pad.rumble(0.5, 0.8, 0.35)
 		"bite":
 			if timer <= 0.0:
 				state = "wait"
@@ -102,11 +108,16 @@ func _fight(d: float) -> void:
 	if h: length -= d * lerpf(3.6, 1.0, clampf(run * pull, 0.0, 1.0)) * (0.8 + rod * 0.05)
 	else: length += d * run * pull * 2.6
 	length = minf(length, start_len * 1.5)
-	bad = clampf(bad + (d * 1.3 if tension > 0.86 else -d * 0.7), 0.0, 1.0)
-	slack = clampf(slack + (d * 0.42 if tension < 0.13 else -d * 0.8), 0.0, 1.0)
+	bad = clampf(bad + (d * (1.3 - 0.55 * calm) if tension > 0.86 else -d * 0.7), 0.0, 1.0)
+	slack = clampf(slack + (d * (0.42 - 0.18 * calm) if tension < 0.13 else -d * 0.8), 0.0, 1.0)
 	x = lerpf(x, sin(t * (1.0 + run * 2.5)) * (30.0 + run * 90.0), d * 3.0)
 	Sfx.loop("reel_loop", 0.5 if h else 0.0, 0.8 + 0.5 * (1.0 - run))
+	_buzz -= d
+	if _buzz <= 0.0:   # stanga kjennes i hendene
+		_buzz = 0.1
+		Pad.rumble(clampf(tension * 0.35 + run * 0.15, 0.0, 0.6), bad * 0.9, 0.14)
 	if bad >= 1.0:
+		Pad.rumble(1.0, 1.0, 0.25)
 		Sfx.play("line_snap")
 		Game.message.emit("Snøret røk." if fish.strength <= rod else "Snøret røk. Fisken er for sterk for det.")
 		stop(false)
@@ -135,8 +146,8 @@ func _draw() -> void:
 	match state:
 		"cast": msg = "Snøret synker …"
 		"wait": msg = "Vent på napp"
-		"bite": msg = "NAPP! Trykk mellomrom"
-		"fight": msg = "Hold mellomrom for å dra inn"
+		"bite": msg = Pad.fill("NAPP! Trykk {reel}")
+		"fight": msg = Pad.fill("Hold {reel} for å dra inn")
 	if state == "fight" or state == "bite":
 		# Bare en skygge. Du får se hva det er når den er oppe.
 		var sz: float = 26.0 + 12.0 * sqrt(float(fish.size[0] * fish.size[1]))
@@ -153,7 +164,7 @@ func _draw() -> void:
 	else: draw_circle(Vector2(fx, y), 5, Style.RUST)
 	draw_string(Style.caps, Vector2(r.position.x, r.position.y + 46), msg, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28, Style.RUST if state == "bite" else Style.BONE)
 	if state != "fight":
-		draw_string(Style.body, Vector2(r.position.x, r.end.y - 34), "X avbryter", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, Style.DIM)
+		draw_string(Style.body, Vector2(r.position.x, r.end.y - 34), Pad.fill("{stop} avbryter"), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, Style.DIM)
 		return
 	# Spenningsmåler
 	var g := Rect2(r.end.x - 70, top + 10, 34, bot - top - 20)

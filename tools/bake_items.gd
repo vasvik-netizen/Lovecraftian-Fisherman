@@ -25,7 +25,7 @@ func _ready() -> void:
 	vp.add_child(l)
 	var n := 0
 	for it in Data.list("items"):
-		var mn: String = EXTRA.get(it.id, "it_" + it.id)
+		var mn: String = EXTRA.get(it.id, it.id if it.kind == "pynt" else "it_" + it.id)
 		if not Models.has(mn): continue
 		var m := Models.make(mn)
 		vp.add_child(m)
@@ -37,9 +37,9 @@ func _ready() -> void:
 			box = b if first else box.merge(b)
 			first = false
 		var c := box.get_center()
-		cam.position = c + Vector3(3, 1.0, 0.9)
+		cam.position = c + (Vector3(3, 1.0, 0.9) if not it.get("slot", "").left(3) in ["das", "tak", "bau"] else Vector3(-1.3, 1.0, -3))
 		cam.look_at(c)
-		cam.size = maxf(box.size.y, box.size.z) * 1.35
+		cam.size = maxf(box.size.y, maxf(box.size.x, box.size.z)) * 1.35
 		for i in 3: await RenderingServer.frame_post_draw
 		var img := vp.get_texture().get_image()
 		img = img.get_region(img.get_used_rect())

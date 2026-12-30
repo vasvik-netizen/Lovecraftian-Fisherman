@@ -8,6 +8,7 @@ var hauling: Hauling
 var salvage: Salvage
 var trawl_panel: TrawlPanel
 var sea := SeaUI.new()
+var nav := PadNav.new()
 var root := Control.new()
 var stack: Array[Control] = []
 var toasts := VBoxContainer.new()
@@ -48,6 +49,8 @@ func _ready() -> void:
 	trawl_panel = TrawlPanel.new()
 	root.add_child(trawl_panel)
 	sea.ui = self
+	nav.ui = self
+	root.add_child(nav)
 	toasts.position = Vector2(36, 250)
 	toasts.custom_minimum_size = Vector2(520, 0)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -88,15 +91,21 @@ func _process(d: float) -> void:
 func open(c: Control) -> void:
 	stack.append(c)
 	root.add_child(c)
+	root.move_child(nav, -1)
 	root.move_child(fade, -1)
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Pad.cursor()
 	await get_tree().process_frame
 	if is_instance_valid(c): _focus(c)
 
 func _focus(c: Control) -> void:
-	var f := c.find_next_valid_focus()
-	if f and c.is_ancestor_of(f): f.grab_focus()
+	nav.focus(c)
+
+## B eller Esc: det samme som knappen nederst i vinduet.
+func back() -> void:
+	if stack.is_empty() or stack[-1].has_meta("locked"): return
+	if stack[-1].has_meta("back"): (stack[-1].get_meta("back") as Callable).call()
+	else: close()
 
 func close(c: Control = null) -> void:
 	if stack.is_empty(): return
@@ -105,7 +114,7 @@ func close(c: Control = null) -> void:
 	c.queue_free()
 	if stack.is_empty():
 		get_tree().paused = false
-		if Game.playing: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Game.playing: Pad.cursor()
 		if queue.size() > 0: (queue.pop_front() as Callable).call_deferred()
 	else: _focus(stack[-1])
 
@@ -123,7 +132,7 @@ func toast(s: String) -> void:
 	p.add_theme_stylebox_override("panel", Style.plate("hud", 12, 12))
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	p.add_child(Style.label(s, 24))
+	p.add_child(Style.label(Pad.fill(s), 24))
 	toasts.add_child(p)
 	if toasts.get_child_count() > 6: toasts.get_child(0).queue_free()
 	var tw := p.create_tween()
@@ -192,9 +201,11 @@ func read(ttl: String, paras: Array, cb := Callable(), author := "") -> void:
 	tv.add_theme_constant_override("separation", 18)
 	for t in paras: tv.add_child(Style.para(t, 28, Style.INK))
 	v.add_child(Style.scroll(tv))
-	var b := Style.button("Legg bort", func():
+	var away := func():
 		close(sh)
-		if cb.is_valid(): cb.call())
+		if cb.is_valid(): cb.call()
+	sh.set_meta("back", away)
+	var b := Style.button("Legg bort", away)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(b)
 	Sfx.play("page")
@@ -309,16 +320,20 @@ func service(s: String) -> void:
 		"store": _store()
 		"shipyard": _yard()
 		"bed": _bed()
+		"stove": Galley.open(self, "komfyren")
 
 func _money_row(v: VBoxContainer) -> void:
 	v.add_child(Style.label("Du har %d kr" % Game.S.money, 27, Style.RUST))
 
-func _reopen(sh: Control, f: Callable) -> void:
+func _reopen(sh: Control, f: Callable, stay := true) -> void:
 	var keep := queue
 	queue = []
+	var at := nav.index(sh)
 	close(sh)
 	queue = keep
 	f.call()
+	# Valget blir stående der det var, så en kan selge eller kjøpe flere på rad.
+	if stay and not stack.is_empty(): stack[-1].set_meta("focus_at", at)
 
 func _market() -> void:
 	var w := _window("Fiskemottak", Vector2(1240, 860), "Vekta er justert. Av hvem, står det ikke noe om.")
@@ -373,7 +388,7 @@ func _store() -> void:
 	var list := VBoxContainer.new()
 	v.add_child(Style.scroll(list))
 	for it in Data.list("items"):
-		if not (it.kind in ["consumable", "gear"] or (it.kind == "material" and it.id != "dypblyet")): continue
+		if it.price <= 0 or it.get("unsold", false) or not (it.kind in ["consumable", "gear", "food"] or (it.kind == "material" and it.id != "dypblyet")): continue
 		var pr := int(it.price * (1.4 if it.kind == "material" else 1.0))
 		var b := Style.button("%s    %d kr    (har %d)\n%s" % [it.name, pr, Game.count(it.id), it.desc], func():
 			Game.S.money -= pr
@@ -413,6 +428,9 @@ func _yard() -> void:
 		_reopen(sh, _yard))
 	fu.disabled = lit <= 1 or Game.S.money <= 0
 	r.add_child(fu)
+	r.add_child(Style.button("Maling, navn og pynt", func():
+		close(sh)
+		Paintshop.open(self)))
 	if Game.S.trawl_torn:
 		var bt := Style.button("Bøt trålen, 35 kr", func():
 			Game.S.money -= 35
@@ -479,6 +497,7 @@ func catch_card(c: Dictionary, first: bool, stowed: bool) -> void:
 	var sh: Control = w[0]
 	var v: VBoxContainer = w[1]
 	sh.color = Color(0, 0.01, 0.015, 0.35)
+	if c.has("rec"): v.add_child(Style.label("Ny rekord. Den forrige var %.1f kg" % c.rec, 24, Style.RUST, Style.caps))
 	if first: v.add_child(Style.label("Ny art" if not ab else "Dette er ikke en art", 24, Style.RUST, Style.caps))
 	v.add_child(Style.label(f.name, 48, Style.BONE, Style.caps))
 	v.add_child(Style.label(f.latin, 24, Style.DIM, Style.ital))
@@ -498,20 +517,25 @@ func catch_card(c: Dictionary, first: bool, stowed: bool) -> void:
 # --- Dagbok --------------------------------------------------------------------------
 func journal(tab := "Oppdrag") -> void:
 	var w := _window("", Vector2(1500, 1000))
+	var tabs := ["Oppdrag", "Kart", "Last", "Kiste", "Fisk", "Notater"]
+	w[0].set_meta("tabs", func(k): _reopen(w[0], journal.bind(tabs[posmod(tabs.find(tab) + k, tabs.size())]), false))
 	var sh: Control = w[0]
 	sh.set_meta("journal", true)
 	var v: VBoxContainer = w[1]
 	var r := HBoxContainer.new()
 	v.add_child(r)
-	for t in ["Oppdrag", "Kart", "Last", "Kiste", "Fisk", "Notater"]:
-		var b := Style.button(t, func(): _reopen(sh, journal.bind(t)), 28)
+	for t in tabs:
+		var b := Style.button("Fangstbok" if t == "Fisk" else t, func(): _reopen(sh, journal.bind(t), false), 28)
+		b.set_meta("tab", true)
 		b.add_theme_font_override("font", Style.caps)
 		if t == tab: b.add_theme_color_override("font_color", Style.RUST)
 		r.add_child(b)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.add_child(sp)
-	r.add_child(Style.button("Lukk", func(): close(sh), 28))
+	var shut := Style.button("Lukk", func(): close(sh), 28)
+	shut.set_meta("tab", true)
+	r.add_child(shut)
 	match tab:
 		"Oppdrag": _tab_quests(v, sh)
 		"Kart":
@@ -521,7 +545,7 @@ func journal(tab := "Oppdrag") -> void:
 			v.add_child(c)
 		"Last": _tab_hold(v, sh)
 		"Kiste": _tab_items(v, sh)
-		"Fisk": _tab_fish(v)
+		"Fisk": FishBook.build(self, sh, v)
 		"Notater": _tab_notes(v)
 	Sfx.play("page")
 	open(sh)
@@ -552,7 +576,7 @@ func _tab_hold(v: VBoxContainer, sh: Control) -> void:
 	h.add_child(side)
 	var info := VBoxContainer.new()
 	side.add_child(info)
-	info.add_child(Style.para("Dra lasta dit du vil ha den. R eller høyreklikk snur. Skrap og funn bæres i land når du legger til kai.", 24, Style.DIM))
+	info.add_child(Style.para(Pad.fill("Flytt lasta dit du vil ha den. {rotate} snur.") + " Skrap og funn bæres i land når du legger til kai.", 24, Style.DIM))
 	hv.picked.connect(func(c):
 		for x in info.get_children(): x.queue_free()
 		var f := Data.thing(c.id)
@@ -583,27 +607,6 @@ func _tab_items(v: VBoxContainer, sh: Control) -> void:
 		list.add_child(b)
 	if list.get_child_count() == 0: list.add_child(Style.para("Kista er tom.", 26, Style.DIM))
 
-func _tab_fish(v: VBoxContainer) -> void:
-	var fs := Data.list("fish")
-	v.add_child(Style.label("%d av %d arter ført i boka" % [Game.S.caught.size(), fs.size()], 25, Style.DIM))
-	var g := GridContainer.new()
-	g.columns = 5
-	for f in fs:
-		var box := VBoxContainer.new()
-		box.custom_minimum_size = Vector2(275, 170)
-		var tr := TextureRect.new()
-		tr.texture = Style.icon(f.id)
-		tr.custom_minimum_size = Vector2(260, 95)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var got: bool = Game.S.caught.has(f.id)
-		if not got: tr.modulate = Color(0, 0, 0, 0.75)
-		box.add_child(tr)
-		box.add_child(Style.label(f.name if got else "Ukjent", 23, Style.BONE if got else Style.DIM))
-		if got: box.add_child(Style.label("%d stk, størst %.1f kg" % [Game.S.caught[f.id].n, Game.S.caught[f.id].best], 19, Style.DIM))
-		g.add_child(box)
-	v.add_child(Style.scroll(g))
-
 func _tab_notes(v: VBoxContainer) -> void:
 	var list := VBoxContainer.new()
 	v.add_child(Style.scroll(list))
@@ -628,19 +631,10 @@ func pause() -> void:
 	open(sh)
 
 func controls() -> void:
-	read("Styring", [
-		"I båten: W og S stiller maskintelegrafen. A og D styrer roret. X er stopp. F er lykta. H er tåkeluren, som skremmer noe og vekker annet.",
-		"Til fots: W, A, S og D går. Shift løper. F er lykta.",
-		"E bruker, snakker, fisker, legger til kai og går i land.",
-		"V bytter mellom første og tredje person. Musa ser deg rundt, og hjulet zoomer.",
-		"Fiske: Trykk mellomrom når det napper. Hold inne for å dra, slipp når snøret er for stramt.",
-		"Redskap: G åpner redskapskassa. Der setter du teiner, slipper trålen og kaster dreggen. E trekker teina ved blåsa, tar inn trålen og skraper vrak.",
-		"Trål: Hold farten i det grønne feltet, og løft med mellomrom over stein. Setter den seg fast, slår du bakk.",
-		"Krefter: Q åpner det du har fått låne av merkesteinene. Alt koster forstand, og du blir litt bedre målt for hver gang.",
-		"J er dagboka, M er kartet, I er lasterommet og Esc er pause. Håndkontroll virker også."])
+	ControlsView.open(self)
 
 func settings() -> void:
-	var w := _window("Innstillinger", Vector2(900, 860))
+	var w := _window("Innstillinger", Vector2(900, 940))
 	var sh: Control = w[0]
 	var v: VBoxContainer = w[1]
 	var again := func():
@@ -674,6 +668,7 @@ func settings() -> void:
 			Settings.save())
 		h.add_child(s)
 		v.add_child(h)
+	v.add_child(Style.button("Håndkontroll", func(): ControlsView.settings(self)))
 	v.add_child(Style.button("Ferdig", func(): close(sh)))
 	open(sh)
 

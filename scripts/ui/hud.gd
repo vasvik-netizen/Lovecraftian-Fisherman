@@ -11,6 +11,7 @@ var depths: Array[float] = []
 var _s := 0.0
 var t := 0.0
 var hint := ""
+var hints := []       # [[handling, tekst], ...]
 var _box := Style.plate("hud", 10, 0)
 
 func _ready() -> void:
@@ -60,13 +61,21 @@ func _draw() -> void:
 		_sonar(Rect2(W - 400, H - 210, 360, 170))
 		_fuel(Vector2(214, H - 212))
 	if prompt != "":
-		var w := Style.body.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 84
+		var kw := Pad.glyph_w("use", 36.0)
+		var w := Style.body.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 48 + kw
 		var r := Rect2(W * 0.5 - w * 0.5, H - 190, w, 54)
 		panel(r)
-		draw_rect(Rect2(r.position + Vector2(12, 10), Vector2(34, 34)), Style.BONE)
-		draw_string(Style.body, r.position + Vector2(20, 37), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Style.INK)
-		draw_string(Style.body, r.position + Vector2(60, 37), prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Style.BONE)
+		Pad.glyph(self, r.position + Vector2(12, 27), "use", 36.0)
+		draw_string(Style.body, r.position + Vector2(kw + 26, 37), prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Style.BONE)
 	if hint != "": txt(Vector2(0, H - 40), hint, 22, Style.DIM, null, HORIZONTAL_ALIGNMENT_CENTER, W)
+	if not hints.is_empty():
+		# Har du krefter, ligger loddene til venstre. Da vises bare så mange knapper som får plass ved siden av.
+		var left := 660.0 if Game.S.flags.has("kraft_noen") or Game.S.get("measured", 0.0) > 0.0 else 0.0
+		var h := hints.duplicate()
+		while left > 0.0 and h.size() > 1 and Pad.row(null, Vector2.ZERO, h) > 840.0: h.pop_back()
+		var w := Pad.row(null, Vector2.ZERO, h)
+		Pad.row(self, Vector2(left if left > 0.0 else (W - w) * 0.5, H - 46), h)
+	_meal(Vector2(36, 282))
 	if Settings.v.fps: txt(Vector2(W - 110, H - 14), "%d fps" % Engine.get_frames_per_second(), 20)
 
 ## Mørk skygge som tones ut, så teksten kan leses mot lys himmel.
@@ -78,6 +87,20 @@ func _soft(r: Rect2, flip := false) -> void:
 	c[3] = b
 	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray(c))
 	draw_style_box(_box, Rect2(r.position + Vector2(18, 12), r.size - Vector2(36, 24)))
+
+## Det du sist spiste, med ei stripe som krymper til virkningen er borte.
+func _meal(p: Vector2) -> void:
+	var m: Dictionary = Game.S.get("meal", {})
+	if m.is_empty() or Game.now() >= float(m.until): return
+	var f := Data.one("dishes", m.id)
+	var tex := Style.icon(m.id)
+	panel(Rect2(p - Vector2(12, 14), Vector2(384, 74)))
+	if tex: draw_texture_rect(tex, Rect2(p + Vector2(-4, -8), Vector2(62, 62)), false)
+	txt(p + Vector2(68, 14), f.name, 22)
+	txt(p + Vector2(68, 36), f.effect, 18, Style.DIM)
+	var k := (float(m.until) - Game.now()) / maxf(0.1, float(m.until) - float(m.from))
+	draw_rect(Rect2(p + Vector2(68, 45), Vector2(290, 5)), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(p + Vector2(68, 45), Vector2(290 * k, 5)), Color("a08a4a"))
 
 ## Himmeluret: sol og måne går i bue over horisonten. Ved siden av står været nå og det som er i vente.
 func _sky(c: Vector2) -> void:

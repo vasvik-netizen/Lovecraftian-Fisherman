@@ -4,6 +4,7 @@ extends Node
 var main: Node
 var lines := []
 var out := "user://"
+const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt"]
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -43,6 +44,24 @@ func _do(l: String) -> void:
 				var r := InputEventAction.new()
 				r.action = a
 				Input.parse_input_event(r)
+		"pad":
+			# pad a|b|x|y|lb|rb|l3|r3|start|back|up|down|left|right: ett trykk. pad rt|lt|lx|ly|rx|ry <verdi>: stikke eller avtrekker.
+			var ax: int = ["lx", "ly", "rx", "ry", "lt", "rt"].find(a.get_slice(" ", 0))
+			if ax >= 0:
+				var jm := InputEventJoypadMotion.new()
+				jm.axis = ax
+				jm.axis_value = float(a.get_slice(" ", 1))
+				Input.parse_input_event(jm)
+			else:
+				for on in [true, false]:
+					if not on and a.ends_with(" hold"): break
+					if on and a.ends_with(" slipp"): continue
+					var jb := InputEventJoypadButton.new()
+					jb.button_index = ["a", "b", "x", "y", "back", "", "start", "l3", "r3", "lb", "rb", "up", "down", "left", "right"].find(a.get_slice(" ", 0))
+					jb.pressed = on
+					Input.parse_input_event(jb)
+					for i in 3: await get_tree().process_frame
+			for i in 2: await get_tree().process_frame
 		"view":
 			# view x y z  tx ty tz: fritt kamera. Med havn først er tallene lokale (x langs land, z mot sjøen), med øy eller funnsted er de meter fra midten.
 			var w := a.split(" ", false)
@@ -166,18 +185,28 @@ func _do(l: String) -> void:
 			pt.queue_free()
 		"expect":
 			var ex := Expression.new()
-			ex.parse(a, ["m", "G", "D", "T", "O"])
-			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean], self) else "FAIL ", a)
+			ex.parse(a, NAMES)
+			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self) else "FAIL ", a)
 		"do":
 			# Kjører ett GDScript-uttrykk der m = main, G = Game.
 			var x := Expression.new()
-			if x.parse(a, ["m", "G", "D", "T", "O"]) != OK: print("PARSE ", a, x.get_error_text())
+			if x.parse(a, NAMES) != OK: print("PARSE ", a, x.get_error_text())
 			else:
-				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean], self)
+				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self)
 				if x.has_execute_failed(): print("FAIL ", a, " ", x.get_error_text())
 				elif r != null: print("= ", a, " -> ", r)
 
 func seti(o: Object, k: String, v: Variant) -> void: o.set(k, v)
+## Får de n første artene i fiskelista, så tunge som de blir.
+func catch_many(n: int) -> void:
+	for f in Data.list("fish").slice(0, n): Game.caught({"id": f.id, "kg": f.kg[1]})
+func catch_odd(n: int) -> void:
+	for f in Data.list("fish").filter(FishBook.wrong).slice(0, n): Game.caught(Game.make_fish(f.id))
+func vinkel(a: float) -> void: Paintshop._ang = a
+func bok(id: String) -> void:
+	FishBook.sel = id
+	main.ui.close_all()
+	main.ui.journal("Fisk")
 func setd(o: Dictionary, k: String, v: Variant) -> void: o[k] = v
 
 func _goto(p: Vector2, near: float, limit: float) -> void:

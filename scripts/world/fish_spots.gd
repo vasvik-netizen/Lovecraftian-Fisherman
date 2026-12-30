@@ -108,6 +108,7 @@ func roll(z: String, rod := -1.0) -> Dictionary:
 			pick = p[0]
 			break
 	var bad = world.threats.powers.lure + 0.03 + (0.12 if Game.is_night() else 0.0) + (100.0 - Game.S.sanity) * 0.002
+	bad += 0.3 * Game.buff("feil")
 	if randf() < bad:
 		var alt := Data.list("fish").filter(func(f): return f.get("aberration_of") == pick.id and Game.check(f.get("if")))
 		if alt.size() > 0: pick = alt.pick_random()

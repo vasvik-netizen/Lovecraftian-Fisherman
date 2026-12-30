@@ -37,6 +37,10 @@ En fisk med `aberration_of` er en forvrengt utgave som av og til erstatter origi
 
 ### `items.json`: liste
 `{"id","name","kind":"quest|material|relic|consumable","price","size":[b,h],"desc","use":[effekter]}`. `use` gjelder bare `consumable`.
+Råvarer har `kind: "food"`, pynt til båten `kind: "pynt"` med `slot`. De ligger i `mat.json` og `pynt.json` og legges til listen av `Data`.
+
+### mat.json, `dishes`
+`{"id":"mat_…","name","needs":[{"fish":"gruppe","label","n"}|{"item":"id","n"}],"portions","hours","gives":{"mot":0.6},"sanity","effect":"det spilleren leser","desc","taste","odd"}`
 
 ### `upgrades.json`: liste
 `{"id","name","slot":"engine|hull|rod|light|hold|sonar","tier":1-4,"price","materials":{"item_id":antall},"value":tall,"desc"}`

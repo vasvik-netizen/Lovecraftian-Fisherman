@@ -80,6 +80,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if get_tree().paused: return
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look(-e.relative * 0.0026)
+	elif e.is_action_pressed("zoom"): zoom = 12.0 if zoom < 10.0 else (18.0 if zoom < 15.0 else 8.0)
 	elif e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP: zoom = maxf(6.0, zoom - 1.0)
 		if e.button_index == MOUSE_BUTTON_WHEEL_DOWN: zoom = minf(24.0, zoom + 1.0)
@@ -96,8 +97,8 @@ func _process(d: float) -> void:
 	t += d
 	shake = move_toward(shake, 0.0, d * 1.6)
 	if not get_tree().paused and mode != "menu":
-		var j := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
-		if j.length() > 0.18: _look(-j * d * 2.4)
+		var j := Pad.look()
+		if j != Vector2.ZERO: _look(-j * d * 2.6 * Settings.v.pad_sens / Settings.v.sens)
 	idle += d
 	match mode:
 		"boat3":

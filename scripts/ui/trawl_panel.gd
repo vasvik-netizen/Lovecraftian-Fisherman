@@ -83,8 +83,8 @@ func _draw() -> void:
 	_bar(Vector2(r.position.x + 16, y2), "Pose %d/%d" % [tr.bag.size(), int(Game.up("trawl"))], k, Color("a08a4a"))
 	if bad: _bar(Vector2(r.position.x + 16, y2 + 46), "Vaier", tr.ten, Color("e0502c"))
 	else: _speed(Vector2(r.position.x + 16, y2 + 46))
-	var foot := "Mellomrom løfter over stein"
-	if tr.state == "hekta" or tr.state == "noe": foot = "E kapper vaieren"
+	var foot := Pad.fill("{reel} løfter over stein")
+	if tr.state == "hekta" or tr.state == "noe": foot = Pad.fill("{use} kapper vaieren")
 	elif tr.get("on_spot", false) and tr.ok: foot = "Du går gjennom en stim"
 	draw_string(Style.body, Vector2(r.position.x, r.end.y - 14), foot, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, Style.DIM)
 

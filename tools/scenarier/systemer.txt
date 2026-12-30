@@ -1,0 +1,177 @@
+# Håndkontroll, fangstbok, matlaging og båtpynt. Alt styres med knapper på håndkontrollen der det går.
+do m.play(2,true)
+wait 2
+pad b
+wait 0.5
+expect m.ui.stack.is_empty()
+expect P.on
+do setd(G.S.flags,"terna_faatt",true)
+do m._board()
+do m.boat.place(Vector3(60,0,960), 1.0)
+wait 1
+# Maskintelegrafen: ett hakk per trykk, også når avtrekkeren gir mange verdier
+pad rt 0.6
+pad rt 0.9
+pad rt 1.0
+pad rt 0.0
+expect m.boat.gear == 2
+pad rt 1.0
+pad rt 0.0
+expect m.boat.gear == 3
+pad lt 1.0
+pad lt 0.0
+expect m.boat.gear == 2
+pad b
+expect m.boat.gear == 1
+pad x
+expect m.boat.lamp_on
+# Tastatur: W gir gass, og ledetekstene bytter
+do P._use(false)
+expect P.fill("{use}") == "E"
+press gear_up
+expect m.boat.gear == 2
+press gear_down
+do P._use(true)
+expect P.fill("{use}") == "A"
+# Lasterommet: løft, flytt, snu og angre uten mus
+do G.S.cargo.clear()
+do G.add_fish(G.make_fish("torsk"))
+do G.add_fish(G.make_fish("sild"))
+pad down
+wait 0.3
+expect m.ui.stack.size() == 1
+do m.ui.stack[0].find_children("*","HoldView",true,false)[0].grab_focus()
+pad a
+pad down
+pad x
+pad a
+expect int(G.S.cargo[0].y) == 1 and int(G.S.cargo[0].r) == 1
+pad a
+pad right
+pad b
+expect m.ui.stack.size() == 1
+expect int(G.S.cargo[0].x) == 0
+pad b
+wait 0.2
+expect m.ui.stack.is_empty()
+# Blaing i dagboka og fangstboka
+pad back
+wait 0.2
+pad rb
+pad rb
+pad rb
+pad rb
+wait 0.2
+expect m.ui.stack[0].has_meta("flip")
+pad rt 1.0
+pad rt 0.0
+wait 0.2
+pad a
+wait 0.2
+expect m.ui.stack[0].has_meta("back")
+pad b
+wait 0.2
+expect not m.ui.stack[0].has_meta("back")
+pad b
+wait 0.2
+expect m.ui.stack.is_empty()
+# Fiske med håndkontroll: napp, dra med avtrekkeren
+do m.boat.set("position",Vector3(m.world.spots.spots[2].p.x,0,m.world.spots.spots[2].p.y))
+do m._fish(m.world.spots.spots[2])
+wait 1
+do seti(m.ui.fishing,"state","bite")
+do seti(m.ui.fishing,"timer",5.0)
+pad rt 1.0
+expect m.ui.fishing.state == "fight"
+expect m.ui.fishing.held()
+pad rt 0.0
+expect not m.ui.fishing.held()
+pad b
+expect m.ui.fishing.state == "off"
+# Rekorder og merker
+do setd(G.S,"caught",{"torsk":{"n":3,"best":4.0}})
+do setd(G.S,"book",[])
+do G.caught({"id":"torsk","kg":9.5})
+expect G.S.caught.torsk.best == 9.5 and G.S.caught.torsk.min == 4.0 and G.S.caught.torsk.has("best_at")
+expect G.S.caught.torsk.n == 4
+expect is_equal_approx(Bok.length(D.one("fish","torsk"),10.0), 100.0)
+do catch_many(11)
+expect G.S.book.has("arter10") and G.count("pynt_gevir") == 1
+do Bok.reward()
+expect G.count("pynt_gevir") == 1
+# Matlaging i byssa
+do G.S.cargo.clear()
+do G.add_fish(G.make_fish("sei"))
+do G.S.items.clear()
+do G.give("potet",1)
+expect Kok.missing(D.one("dishes","mat_fiskesuppe")) == ""
+expect Kok.missing(D.one("dishes","mat_torsk_potet")) != ""
+pad left
+wait 0.3
+expect m.ui.stack.size() == 1
+pad a
+wait 0.3
+expect G.count("mat_fiskesuppe") == 2 and G.count("potet") == 0 and G.S.cargo.is_empty()
+pad b
+wait 0.2
+do setd(G.S,"sanity",50.0)
+do G.eat("mat_fiskesuppe")
+expect G.S.sanity >= 59.5
+expect G.buff("mot") > 0.5
+do G.sanity(-10.0)
+expect G.S.sanity > 52.0
+do G.eat("mat_torsk_potet")
+expect G.buff("mot") == 0.0 and G.up("rod") == 4.0
+do G.pass_time(8.5)
+expect G.buff("styrke") == 0.0 and G.up("rod") == 3.0
+do seti(m.world.threats,"wait",20.0)
+do G.eat("mat_ingenting")
+expect G.buff("stille") > 2.0
+# Kiste: spise med vanlig bruk
+do G.apply([{"meal":"mat_makrell"}])
+expect G.buff("bein") == 1.0
+# Farger, navn og pynt
+do setd(G.S,"money",1000)
+do Pynt.open(m.ui)
+wait 0.4
+expect m.rig.mode == "free"
+pad rb
+wait 0.3
+expect Pynt.tab == "Navn"
+pad rb
+wait 0.3
+pad a
+wait 0.3
+expect G.S.money < 1000 and G.S.look.pynt.size() == 1 and m.decor.things.size() == 1
+pad b
+wait 0.3
+expect m.rig.mode == "boat3" and m.ui.stack.is_empty()
+do setd(G.S.look,"navn","Havbris")
+do setd(G.S.look,"skrog","falurod")
+do m.decor.dress()
+expect m.decor.boards.size() == 3
+# Lagre, åpne igjen, og åpne en lagring fra før dette fantes
+do m.save_now()
+do G.load_slot(2)
+expect G.S.look.navn == "Havbris" and G.S.caught.torsk.n >= 4
+do G.S.erase("meal")
+do G.S.erase("cooked")
+do G.S.erase("look")
+do G.S.erase("book")
+do setd(G.S,"caught",{"torsk":{"n":3,"best":4.0}})
+do G.save()
+do m.play(2,false)
+wait 2
+expect G.playing and G.S.meal.is_empty() and G.S.look.is_empty() and G.S.caught.torsk.best == 4.0
+expect m.decor.boards.is_empty() and m.decor.things.is_empty()
+do m.ui.journal("Fisk")
+wait 0.3
+pad b
+# Koblet fra midt i spillet
+wait 0.3
+do P.unplugged.emit()
+wait 0.3
+expect m.ui.stack.size() == 1
+pad b
+wait 0.3
+expect m.ui.stack.is_empty()

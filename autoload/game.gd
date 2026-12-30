@@ -6,6 +6,7 @@ signal message(text: String)
 signal quest_changed(id: String, done: bool)
 signal request(kind: String, arg: Variant)   # open, talk, ending, event, note
 signal blackout(reason: String)
+signal record(c: Dictionary, old: float)   # ny rekord i fangstboka
 
 const BASE := {"engine": 6.5, "hull": 100.0, "rod": 3.0, "light": 28.0, "hold": 20.0, "sonar": 25.0, "trawl": 0.0, "dredge": 12.0, "pots": 3.0}
 const FUEL_MAX := 100.0
@@ -16,6 +17,7 @@ var S := {}
 var playing := false
 var slot := 0
 var _busy_quests := false
+var where: Callable   # gir navnet på stedet spilleren er, til fangstboka
 
 func fresh() -> Dictionary:
 	return {
@@ -24,6 +26,7 @@ func fresh() -> Dictionary:
 		"visited": {}, "caught": {}, "notes": [], "harbor": Data.game.get("start_harbor", ""), "explored": {},
 		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "", "pity": 0,
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
+		"meal": {}, "cooked": {}, "look": {}, "book": [],
 	}
 
 func start_new(s: int) -> void:
@@ -35,9 +38,29 @@ func start_new(s: int) -> void:
 
 # --- Verdier ---------------------------------------------------------------
 func up(slot_name: String) -> float:
+	match slot_name:   # mat i magen
+		"rod": return _up(slot_name) + buff("styrke")
+		"light": return _up(slot_name) * (1.0 + 0.3 * buff("nattsyn"))
+	return _up(slot_name)
+
+func _up(slot_name: String) -> float:
 	var t := int(S.upgrades.get(slot_name, 0))
 	if t == 0: return BASE[slot_name]
 	return float(Data.upgrade(slot_name, t).get("value", BASE[slot_name]))
+
+## Virkningen av det siste måltidet, 0 til 1 (styrke kan være mer). 0 når det er brukt opp.
+func buff(kind: String) -> float:
+	var m: Dictionary = S.get("meal", {})
+	if m.is_empty() or now() >= float(m.until): return 0.0
+	return float(Data.one("dishes", m.id).get("gives", {}).get(kind, 0.0))
+
+func eat(id: String) -> void:
+	var r := Data.one("dishes", id)
+	if r.is_empty(): return
+	S.meal = {"id": id, "from": now(), "until": now() + float(r.hours)}
+	if r.has("sanity"): sanity(float(r.sanity))
+	message.emit("%s. %s" % [r.name, r.taste])
+	Sfx.play("ui_back", -4.0, 0.7)
 
 func is_night() -> bool:
 	return S.hour >= 21.0 or S.hour < 5.0
@@ -112,10 +135,12 @@ func _apply1(k: String, a: Variant) -> void:
 		"open", "talk", "ending", "event": request.emit(k, a)
 		"sound": Sfx.play(a)
 		"message": message.emit(a)
+		"meal": eat(a)
 		"hours": pass_time(float(a))
 		_: push_warning("Ukjent effekt: " + k)
 
 func sanity(d: float) -> void:
+	if d < 0.0: d *= 1.0 - 0.4 * buff("mot")
 	S.sanity = clampf(S.sanity + d, 0.0, 100.0)
 	if d <= -5.0: Sfx.one_of("whisper", 4)
 
@@ -156,7 +181,7 @@ func take(id: String, n: int) -> void:
 
 func make_fish(id: String) -> Dictionary:
 	var f := Data.one("fish", id)
-	var t := pow(randf(), 1.6)
+	var t := pow(randf(), 1.6 - 0.6 * buff("nese"))
 	return {"id": id, "kg": snappedf(lerpf(f.kg[0], f.kg[1], t), 0.1), "t": S.day * 24.0 + S.hour, "x": 0, "y": 0, "r": 0}
 
 ## Skrap og funn fra sjøen ligger i lasterommet til du legger til kai.
@@ -236,8 +261,20 @@ func caught(c: Dictionary) -> bool:
 	var first: bool = not S.caught.has(c.id)
 	var rec: Dictionary = S.caught.get(c.id, {"n": 0, "best": 0.0})
 	rec.n += 1
-	rec.best = maxf(rec.best, c.kg)
+	var old := float(rec.best)
+	if c.kg > old:
+		rec.best = c.kg
+		rec["best_day"] = S.day
+		rec["best_at"] = where.call() if where.is_valid() else ""
+	rec["min"] = minf(rec.get("min", c.kg if first else old), c.kg)
+	if first:
+		rec["day"] = S.day
+		rec["at"] = where.call() if where.is_valid() else ""
 	S.caught[c.id] = rec
+	if not first and c.kg > old:
+		c["rec"] = old
+		record.emit(c, old)
+	FishBook.reward()
 	return first
 
 # --- Oppdrag ---------------------------------------------------------------

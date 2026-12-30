@@ -68,10 +68,9 @@ func loop(id: String, level: float, pitch := 1.0) -> void:
 		var p := _player("Amb")
 		p.stream = stream(id)
 		p.play(randf() * 2.0)
-		loops[id] = {"p": p, "target": 0.0, "now": 0.0}
+		loops[id] = {"p": p, "target": 0.0, "now": 0.0, "pitch": pitch}
 	loops[id].target = level
-	pitch = maxf(0.05, pitch)
-	if absf(loops[id].p.pitch_scale - pitch) > 0.004: loops[id].p.pitch_scale = pitch
+	loops[id].pitch = maxf(0.05, pitch)
 
 func music(id: String) -> void:
 	if id == music_id: return
@@ -80,21 +79,36 @@ func music(id: String) -> void:
 	music_a = music_b
 	music_b = t
 	music_a.stream = stream(id) if id != "" else null
+	_db_b = _db_a
+	_db_a = -50.0
 	music_a.volume_db = -50
 	if music_a.stream: music_a.play()
 
+## Godot 4.6 frigjør gamle lydstyrkedata ett til to bilder etter at de er byttet, selv om lydtråden leser dem.
+## Det krasjer bare når bildene går mye fortere enn lyden (hurtigkjørte prøver, ingen bildesperre). Settings har derfor
+## et tak på bildefrekvensen, og her sendes endringer bare hvert femtiende millisekund, målt i virkelig tid.
+const PUSH_MS := 50
+var _pushed := 0
+var _db_a := -60.0
+var _db_b := -60.0
+
 func _process(d: float) -> void:
+	for id in loops: loops[id].now = move_toward(loops[id].now, loops[id].target, d * 0.8)
+	_db_a = move_toward(_db_a, -4.0, d * 22.0)
+	_db_b = move_toward(_db_b, -60.0, d * 16.0)
+	var ms := Time.get_ticks_msec()
+	if ms - _pushed < PUSH_MS: return
+	_pushed = ms
 	for id in loops:
 		var l: Dictionary = loops[id]
-		l.now = move_toward(l.now, l.target, d * 0.8)
-		_vol(l.p, linear_to_db(maxf(l.now, 0.0001)))
 		var still: bool = l.now <= 0.001 and l.target <= 0.001
 		if l.p.stream_paused != still: l.p.stream_paused = still
-	_vol(music_a, move_toward(music_a.volume_db, -4.0, d * 22.0))
-	_vol(music_b, move_toward(music_b.volume_db, -60.0, d * 16.0))
-	if music_b.volume_db <= -59.0 and music_b.playing: music_b.stop()
+		if still: continue
+		_vol(l.p, linear_to_db(maxf(l.now, 0.0001)))
+		if absf(l.p.pitch_scale - l.pitch) > 0.004: l.p.pitch_scale = l.pitch
+	_vol(music_a, _db_a)
+	_vol(music_b, _db_b)
+	if _db_b <= -59.0 and music_b.playing: music_b.stop()
 
-## Setter styrken bare når den endrer seg. Hver endring lager nye data i lydtråden,
-## og Godot 4.6 kan krasje der hvis det skjer for mange sløyfer hvert eneste bilde.
 func _vol(p: AudioStreamPlayer, db: float) -> void:
-	if p.volume_db != db: p.volume_db = db
+	if absf(p.volume_db - db) > 0.05: p.volume_db = db

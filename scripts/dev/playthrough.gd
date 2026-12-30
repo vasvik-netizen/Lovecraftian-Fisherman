@@ -808,6 +808,7 @@ func go_island(isl: String, target: Vector3) -> void:
 			var q := Vector2(d.x, d.z) + Vector2.from_angle(a) * r
 			if sea.is_point_solid(cell(q)): continue
 			var q2 := centre(cell(q))
+			if not main.world.spots.near(Vector3(q2.x, 0, q2.y), 16.0).is_empty(): continue    # der ville E bety å fiske
 			var near := false
 			for r2 in [8.0, 12.0, 16.0]:
 				for j in 12:
@@ -826,7 +827,7 @@ func go_island(isl: String, target: Vector3) -> void:
 	for i in 40:
 		if await use("Gå i land"): return
 		await wait(0.5)
-	fail("kom ikke i land på " + isl)
+	fail("kom ikke i land på %s, fikk «%s»" % [isl, "" if main.use.is_empty() else main.use.label.call()])
 
 func skip_stage() -> void: aborted = true
 

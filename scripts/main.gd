@@ -264,11 +264,13 @@ func _find_use() -> Dictionary:
 		if not pot.is_empty(): return {"label": func(): return "Trekk teina" if not pot.get("ph", false) else "Trekk teina. Den er ikke din.", "act": _haul_pot.bind(pot)}
 		var fl := g.flotsam_near(p)
 		if not fl.is_empty(): return {"label": func(): return "Ta opp drivgodset", "act": g.pick_up.bind(fl)}
-		var st := g.site_near(p)
-		if not st.is_empty() and ui.sea.dredge_block(st) == "": return {"label": func(): return "Skrap bunnen, %.0f m" % st.depth, "act": start_salvage.bind(st)}
-		var s := world.spots.near(p)
-		if not s.is_empty(): return {"label": func(): return "Fisk her", "act": _fish.bind(s)}
+		# Er land nærmere enn fisken eller vraket, går man i land.
 		var l: Variant = boat.landing()
+		var ld := 1e9 if l == null else Vector2(l.x - p.x, l.z - p.z).length()
+		var st := g.site_near(p)
+		if not st.is_empty() and st.p.distance_to(Vector2(p.x, p.z)) < ld and ui.sea.dredge_block(st) == "": return {"label": func(): return "Skrap bunnen, %.0f m" % st.depth, "act": start_salvage.bind(st)}
+		var s := world.spots.near(p)
+		if not s.is_empty() and s.p.distance_to(Vector2(p.x, p.z)) < ld: return {"label": func(): return "Fisk her", "act": _fish.bind(s)}
 		if l != null: return {"label": func(): return "Gå i land", "act": func(): _foot(l + Vector3(0, 0.1, 0), boat.rotation.y)}
 		return {}
 	var w := walker.position

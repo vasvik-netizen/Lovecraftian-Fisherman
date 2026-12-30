@@ -39,6 +39,7 @@ func build(progress: Callable) -> void:
 	ocean = Ocean.new()
 	add_child(ocean)
 	sky.ocean = ocean
+	sky.ground = terrain_mat
 	var k := 0
 	for id in Terrain.isl.keys():
 		await progress.call("Tegner " + Data.one("islands", id).name, 0.15 + 0.7 * k / Terrain.isl.size())

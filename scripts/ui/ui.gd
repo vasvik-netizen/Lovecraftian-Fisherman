@@ -635,7 +635,7 @@ func settings() -> void:
 	v.add_child(Style.button("Oppløsning: %d × %d" % [rs[0], rs[1]], func():
 		Settings.v.res = (int(Settings.v.res) + 1) % 4
 		again.call()))
-	for o in [["fullscreen", "Fullskjerm"], ["shake", "Kamerarystelser"], ["invert_y", "Omvendt opp og ned"], ["fps", "Vis bilder per sekund"]]:
+	for o in [["fullscreen", "Fullskjerm"], ["shake", "Kamerarystelser"], ["flash", "Sterke lynglimt"], ["invert_y", "Omvendt opp og ned"], ["fps", "Vis bilder per sekund"]]:
 		v.add_child(Style.button("%s: %s" % [o[1], "på" if Settings.v[o[0]] else "av"], func():
 			Settings.v[o[0]] = not Settings.v[o[0]]
 			again.call()))

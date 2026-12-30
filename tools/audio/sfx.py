@@ -351,6 +351,15 @@ def _wind(L, r, base, whistle, spread=.5):
         G = at(np.clip(.5 + .28 * np.roll(g, N(.3 * c)), .05, 1.4)); w1, w2, w3 = per(L, r, .4), per(L, r, .35), per(L, r, 1.5)
         out.append(cn(L, lambda f, t: band(f, base * (.7 + .9 * G(t)), 1.2) * (.25 + G(t) ** 1.5) + whistle * G(t) ** 2.5 * (band(f, 610 * 2 ** (.35 * (G(t) - .5) + .06 * w1(t)), .045) + .6 * band(f, 930 * 2 ** (.4 * (G(t) - .5) + .07 * w2(t)), .04)) + .10 * band(f, 2600, .9) * G(t) ** 2 * (1 + .3 * w3(t)), r, 2048))
     return np.stack(out)
+@variants('thunder', 3)
+def thunder(i):
+    r = rng_for(f'thunder{i}'); L = [6.5, 8.0, 9.5][i - 1]; n = N(L); t = np.arange(n) / SR
+    env = np.zeros(n)                                  # flere drønn etter hverandre, svakere og mørkere
+    for k in range(9): a = r.uniform(0, L * .55) if k else .0; env += np.exp(-r.uniform(.0, .25) * k) * np.clip((t - a) / r.uniform(.02, .16), 0, 1) * np.exp(-np.clip(t - a, 0, None) / r.uniform(.35, 1.2)) * (t >= a)
+    y = np.stack([filt(noise(n, r), lambda f: lp(110, 1.2)(f) * hp(28, 2)(f)) * env * (1 + .5 * wander(n, 7, r)) for _ in range(2)]); y /= np.abs(y).max()
+    mid = np.stack([filt(noise(n, r), bp(420, .7)) for _ in range(2)]) * env ** 1.6 * np.exp(-t / 1.6); y += [.5, .22, .10][i - 1] * mid / np.abs(mid).max()
+    if i == 1: cr = filt(noise(n, r), bp(1900, .5)) * sum(np.exp(-np.clip(t - a, 0, None) / .035) * (t >= a) * r.uniform(.4, 1) for a in (0, .05, .11, .21, .28)); y += .45 * cr / np.abs(cr).max()
+    save(f'thunder{i}', fades(np.stack([verb(c, .3, 3.2)[..., :n] if verb(c, .3, 3.2).ndim == 1 else verb(c, .3, 3.2)[j, :n] for j, c in enumerate(y)]), .001, 1.5), drive=5)
 @snd
 def wind(): save('wind', circ_filter(_wind(34, rng_for('wind'), 230, 1.1), hp(45)), loud=-24, roll=True)
 @snd

@@ -109,6 +109,7 @@ func _process(d: float) -> void:
 		"walk1":
 			global_position = walker.global_position + Vector3(0, 1.62 + walker.model.position.y * 0.7, 0)
 			global_basis = Basis.from_euler(Vector3(pitch, yaw, 0))
+	if boat and boat.world and boat.world.sky: boat.world.sky.inside = mode == "boat1"
 	if walker: walker.model.visible = mode != "walk1" and mode != "talk"
 	if mode == "talk": walker.world._idle(speaker, t, global_position)
 	cam.fov = lerpf(cam.fov, 62.0 + fov_kick, 1.0 - exp(-d * 4.0))

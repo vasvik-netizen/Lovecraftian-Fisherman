@@ -108,6 +108,15 @@ func _do(l: String) -> void:
 			var a1 := Time.get_ticks_usec()
 			for i in 120: await get_tree().process_frame
 			print("PERF %s %.2f ms per bilde uten tegning" % [a, (Time.get_ticks_usec() - a1) / 120000.0])
+		"tegnetid":
+			# Snitt over 25 bilder med tegning. Sier bare noe når to utgaver måles på samme maskin.
+			RenderingServer.render_loop_enabled = true
+			Engine.max_fps = 0
+			for i in 6: await RenderingServer.frame_post_draw
+			var b1 := Time.get_ticks_usec()
+			for i in 25: await RenderingServer.frame_post_draw
+			print("TEGN %s %.1f ms" % [a, (Time.get_ticks_usec() - b1) / 25000.0])
+			RenderingServer.render_loop_enabled = false
 		"sweep": await _sweep()
 		"sjo":
 			var sj: Node = load("res://scripts/dev/sea_test.gd").new()

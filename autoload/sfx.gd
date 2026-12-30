@@ -6,7 +6,8 @@ const LOOPS := ["reel_loop", "winch", "heartbeat", "engine", "sea_calm", "sea_ro
 const GAIN := {"foghorn": -5.0, "gull1": -14.0, "gull2": -14.0, "gull3": -14.0, "whisper1": -9.0, "whisper2": -9.0, "whisper3": -9.0,
 	"whisper4": -9.0, "growl": -4.0, "ui_click": -14.0, "ui_open": -12.0, "ui_back": -13.0, "page": -8.0, "coin": -8.0, "creak1": -12.0,
 	"creak2": -12.0, "creak3": -12.0, "bell": -8.0, "step_grass1": -9.0, "step_grass2": -9.0, "step_grass3": -9.0, "quest": -8.0,
-	"quest_done": -7.0, "catch": -6.0, "catch_wrong": -5.0, "sting": -5.0}
+	"quest_done": -7.0, "catch": -6.0, "catch_wrong": -5.0, "sting": -5.0,
+	"thunder1": 0.0, "thunder2": 0.0, "thunder3": 0.0}
 
 var cache := {}
 var loops := {}     # id -> {p, target}

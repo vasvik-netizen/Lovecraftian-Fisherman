@@ -21,7 +21,15 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
 - Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
 
+## Vær og døgn
+- Alt ligger i `scripts/world/sky.gd`. `KEYS` er fargene gjennom døgnet, `WEATHER` er de fem værtypene. Været skifter hver femte time (`_roll`), og det første døgnet er bestemt.
+- `force("storm", sekunder)` låser været, `strike(retning, avstand)` lager et lyn, `forecast()` er det barometeret viser.
+- Regn, ringer på vannet og skoddebanker (`rain`, `splash`, `mist`) flyttes av shaderen og koster ingen regnetid. `splash.gdshader` bruker de samme bølgene som `ocean.gdshader`.
+- `wet` settes på bakke, hus og planter, `rain` og `storm` på havet. Shadere som ikke har dem, påvirkes ikke.
+- Skyteksturen lages av `tools/textures.py`, torden av `tools/audio/sfx.py`. `tegnetid <navn>` i driveren måler tegnetid.
+
 ## Regler
+- Lydsløyfer må ikke få ny styrke hvert bilde. Rund av til trinn, ellers kan lydtråden i Godot krasje.
 - Aldri endre id-er i `data/`, for lagrede spill bruker dem.
 - Bølgene regnes ut både i `shaders/ocean.gdshader` og `Ocean.height`. Endre begge.
 - Statiske modeller på øyer slås sammen i `Island.finish()`. Ting som skal bevege seg, må ikke lages med `put()`.

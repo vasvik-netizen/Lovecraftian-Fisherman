@@ -30,3 +30,23 @@ D.ellipse((86,60,170,144),fill=(214,205,170)); D.ellipse((112,86,144,118),fill=(
 D.polygon([(50,176),(206,176),(182,206),(76,206)],fill=(36,58,44)); D.line([(128,176),(128,140)],fill=(36,30,24),width=5)
 for i in range(206,256): D.line([(0,i),(256,i)],fill=(6,14+(255-i)//4,18+(255-i)//4))
 im.save(OUT+'/icon.png')
+# Skyer: R = store hauger (rang, så terskel = dekning), G = små hauger, B = slør (cirrus). Går rundt i begge retninger.
+from scipy.spatial import cKDTree
+from scipy.ndimage import map_coordinates
+M=1024; cr=np.random.default_rng(21)
+def rank(a): return np.argsort(np.argsort(a.ravel(),kind='stable'),kind='stable').reshape(a.shape)/(a.size-1)
+def billow(k):
+    p=cr.random((k*k,2)); q=np.concatenate([p+[i,j] for i in(-1,0,1) for j in(-1,0,1)])
+    d,_=cKDTree(q).query(np.stack(np.mgrid[0:M,0:M],-1).reshape(-1,2)/M,k=1,workers=-1)
+    return np.clip(1-(d.reshape(M,M)*k)**2*1.1,0,1)
+def spm(b):
+    f=np.fft.fftfreq(M)*M; r=np.hypot(*np.meshgrid(f,f)); r[0,0]=1
+    s=np.fft.fft2(cr.normal(size=(M,M)))*r**-b; s[0,0]=0; return rank(np.real(np.fft.ifft2(s)))
+big=billow(7)*.5+billow(15)*.28+billow(31)*.15+billow(62)*.07
+wy,wx=spm(2.2)-.5,spm(2.2)-.5; gy_,gx_=np.mgrid[0:M,0:M]
+def warp(a,s): return map_coordinates(a,[gy_+wy*s,gx_+wx*s],order=1,mode='grid-wrap')
+R_=rank(gaussian_filter(warp(big,90)*.62+spm(2.6)*.38,1.0,mode='wrap'))
+G_=rank(warp(billow(24)*.55+billow(50)*.3+billow(96)*.15,40))
+f=np.fft.fftfreq(M)*M; fx,fy=np.meshgrid(f,f); rr=np.hypot(fx*2.2,fy*.42); rr[0,0]=1
+B_=rank(warp(np.real(np.fft.ifft2(np.fft.fft2(cr.normal(size=(M,M)))*rr**-1.9)),70))
+Image.fromarray((np.dstack([R_,G_,B_])*255).astype('uint8')).save(OUT+'/textures/clouds.png')

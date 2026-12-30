@@ -9,7 +9,7 @@ const RES := [[960, 540], [1280, 720], [1600, 900], [1920, 1080]]
 
 var v := {
 	"quality": 2, "res": 3, "fullscreen": true, "vol_master": 0.9, "vol_music": 0.6, "vol_sfx": 0.9,
-	"sens": 1.0, "invert_y": false, "shake": true, "fps": false,
+	"sens": 1.0, "invert_y": false, "shake": true, "flash": true, "fps": false,
 }
 var is_pi := false
 

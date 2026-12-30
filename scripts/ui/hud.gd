@@ -42,7 +42,7 @@ func _draw() -> void:
 	var S := Game.S
 	var W := 1920.0
 	var H := 1080.0
-	_soft(Rect2(0, 0, 420, 150))
+	_soft(Rect2(0, 0, 420, 254))
 	if Game.S.tracked != "": _soft(Rect2(W - 500, 0, 500, 150), true)
 	# Klokke og penger
 	var hh := int(S.hour)
@@ -52,6 +52,7 @@ func _draw() -> void:
 	txt(Vector2(36, 126), "%d kr" % S.money, 26, Style.BONE)
 	_candle(Vector2(196, 122), S.sanity / 100.0)
 	_hullbar(Vector2(250, 60), S.hull / Game.up("hull"))
+	_sky(Vector2(84, 206))
 	_compass(Vector2(W * 0.5, 44))
 	_quest(Vector2(W - 470, 52))
 	if boat.active:
@@ -77,6 +78,58 @@ func _soft(r: Rect2, flip := false) -> void:
 	c[3] = b
 	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), PackedColorArray(c))
 	draw_style_box(_box, Rect2(r.position + Vector2(18, 12), r.size - Vector2(36, 24)))
+
+## Himmeluret: sol og måne går i bue over horisonten. Ved siden av står været nå og det som er i vente.
+func _sky(c: Vector2) -> void:
+	var sky := world.sky
+	var hour: float = Game.S.hour
+	var r := 40.0
+	var night := Game.is_night()
+	var arc := PackedVector2Array()
+	for i in 25: arc.append(c + Vector2(cos(PI + PI * i / 24.0), sin(PI + PI * i / 24.0)) * r)
+	var low := hour < 7.0 or hour > 18.0
+	draw_colored_polygon(arc, Color("0b1420") if night else (Color("6b3a30") if low else Color("3f5563")))
+	draw_polyline(arc, Style.BONE, 2.0)
+	draw_line(c + Vector2(-r - 8, 0), c + Vector2(r + 8, 0), Style.BONE, 2.0)
+	# Natta er fra 21 til 05, dagen er resten.
+	var k := fposmod(hour - 21.0, 24.0) / 8.0 if night else (hour - 5.0) / 16.0
+	var q := c + Vector2(-cos(k * PI), -sin(k * PI)) * (r - 13.0)
+	if night:
+		draw_circle(q, 8.0, Color("d6d8c4"))
+		draw_circle(q + Vector2(4, -2), 7.0, Color("0b1420"))
+	else:
+		draw_circle(q, 13.0, Color(1.0, 0.7, 0.35, 0.22))
+		draw_circle(q, 7.5, Color("f0b35e"))
+	for i in 5:
+		var a := PI + PI * i / 4.0
+		draw_line(c + Vector2(cos(a), sin(a)) * r, c + Vector2(cos(a), sin(a)) * (r + 5.0), Style.DIM, 2.0)
+	_weather_icon(c + Vector2(84, -18), sky.weather)
+	txt(c + Vector2(114, -16), sky.weather.capitalize(), 26, Style.RUST if sky.weather == "storm" else Style.BONE)
+	var nxt := sky.forecast()
+	var s := "Barometeret står støtt"
+	if sky.forced == "" and nxt != sky.weather and sky.hours_left() < 2.5: s = nxt.capitalize() + " i vente"
+	txt(c + Vector2(114, 10), s, 20, Style.RUST if nxt == "storm" and s.ends_with("vente") else Style.DIM)
+
+func _weather_icon(p: Vector2, w: String) -> void:
+	var col := Style.BONE
+	if w == "klart":
+		if Game.is_night():
+			for v in [Vector2(-9, -6), Vector2(6, -10), Vector2(9, 5), Vector2(-4, 7)]:
+				draw_line(p + v - Vector2(4, 0), p + v + Vector2(4, 0), col, 2.0)
+				draw_line(p + v - Vector2(0, 4), p + v + Vector2(0, 4), col, 2.0)
+		else:
+			draw_circle(p, 7.0, Color("f0b35e"))
+			for i in 8: draw_line(p + Vector2.from_angle(i * PI / 4) * 11, p + Vector2.from_angle(i * PI / 4) * 16, Color("f0b35e"), 2.5)
+		return
+	if w == "skodde":
+		for i in 4: draw_line(p + Vector2(-16 + (i % 2) * 6, -9 + i * 7), p + Vector2(10 + (i % 2) * 6, -9 + i * 7), col, 3.0)
+		return
+	var cc := Color("8f9a9c") if w == "storm" else col
+	for b in [[-9, 0, 7], [0, -5, 9], [10, 0, 7]]: draw_circle(p + Vector2(b[0], b[1]), b[2], cc)
+	draw_rect(Rect2(p + Vector2(-9, 0), Vector2(19, 7)), cc)
+	if w == "regn":
+		for i in 3: draw_line(p + Vector2(-7 + i * 8, 11), p + Vector2(-11 + i * 8, 19), Style.SEA, 2.5)
+	if w == "storm": draw_polyline(PackedVector2Array([p + Vector2(3, 6), p + Vector2(-4, 14), p + Vector2(3, 14), p + Vector2(-3, 23)]), Color("ffd27a"), 3.0)
 
 func _candle(p: Vector2, k: float) -> void:
 	# Forstanden er et lys som brenner ned.
@@ -166,7 +219,6 @@ func _fuel(p: Vector2) -> void:
 	draw_rect(Rect2(p + Vector2(14, 84), Vector2(122, 12)), Color(0, 0, 0, 0.6))
 	draw_rect(Rect2(p + Vector2(14, 84), Vector2(122 * k, 12)), Style.RUST if k < 0.2 else Color("a08a4a"))
 	txt(p + Vector2(14, 128), "Lykt " + ("på" if boat.lamp_on else "av"), 20, Color("ffcf7a") if boat.lamp_on else Style.DIM)
-	txt(p + Vector2(14, 156), world.sky.weather.capitalize(), 20, Style.DIM)
 
 func _sonar(r: Rect2) -> void:
 	# Ekkolodd: bunnprofilen under båten, begrenset av loddets rekkevidde.

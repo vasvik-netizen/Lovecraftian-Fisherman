@@ -37,7 +37,8 @@ window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
+
+limits/opengl/max_lights_per_object=12renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=2048
@@ -45,6 +46,39 @@ lights_and_shadows/directional_shadow/size.mobile=1024
 environment/defaults/default_clear_color=Color(0.02, 0.03, 0.04, 1)
 
 [shader_globals]
+
+skyer={
+"type": "sampler2D",
+"value": "res://assets/textures/clouds.png"
+}
+skyskygge={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+skygge_topp={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+skygge_bunn={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+dis_farge={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+dis_sol={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+dis_retning={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
+dis_tetthet={
+"type": "vec4",
+"value": Vector4(0, 0, 10, 0)
+}
 flater={
 "type": "sampler2DArray",
 "value": "res://assets/textures/flater_lav.webp"

@@ -26,12 +26,17 @@ const WEATHER := {
 }
 # De malte flatene (malt.gdshaderinc) sluker mye lys. Dette løfter land, båt og sjø uten å lysne himmelen. [dag, natt]
 const LIFT_AMB := [2.3, 3.0]
-const LIFT_SUN := [1.45, 1.7]
+const LIFT_SUN := [2.9, 2.6]
 const LIFT_SEA := [1.7, 2.2]
+# Lyset i skyggene (fyll) kommer fra himmelen over og gjenskinnet under, se shaders/luft.gdshaderinc. [dag, natt]
+const FILL := [6.0, 8.0]
+const FLAT := 0.42          # hvor mye av det jevne lyset som er igjen
 const NEWS := {
 	"klart": "Det klarner opp.", "skyet": "Skyene samler seg.", "skodde": "Skodda siger inn over sjøen.",
 	"regn": "Det begynner å regne.", "storm": "Stormen er over deg. Søk havn.",
 }
+static var straale := Vector4.ZERO    # lysstråler i penselfilteret: sted på skjermen, styrke, terskel
+static var straalefarge := Color.WHITE
 var env := Environment.new()
 var sun := DirectionalLight3D.new()
 var dome := MeshInstance3D.new()
@@ -63,6 +68,8 @@ var _bolt_wait := 8.0
 var _said := ""          # siste vær spilleren har fått høre om
 var _warned := -1        # tidsbolken barometeret har varslet
 var _hour := -1.0
+var _lykter := []        # lyktene sjøen speiler nå
+var _lykt_wait := 0.0
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -303,8 +310,9 @@ func _process(d: float) -> void:
 	sun.light_color = sc.lerp(Color(0.72, 0.82, 1.0), clampf(fl * 2.0, 0.0, 1.0))
 	sun.light_energy = (col.call(3) as Color).v * lerpf(a[4], b[4], f) * now.sun * (0.35 + 0.65 * absf(night * 2.0 - 1.0)) * lerpf(1.0, 0.8 + 0.3 * full, night) * lerpf(LIFT_SUN[0], LIFT_SUN[1], night) + fl * 2.2
 	env.ambient_light_color = heavy.call(col.call(5), 0.8)
-	env.ambient_light_energy = lerpf(a[6], b[6], f) * lerpf(1.0, 0.8, murk) * lerpf(LIFT_AMB[0], LIFT_AMB[1], night) + fl * 0.5
-	env.fog_light_color = horizon
+	var amb := lerpf(a[6], b[6], f) * lerpf(1.0, 0.8, murk)
+	env.ambient_light_energy = amb * lerpf(LIFT_AMB[0], LIFT_AMB[1], night) * FLAT + fl * 0.5
+	_air(horizon, zenith, sc, ld, amb, night, hour)
 	env.fog_light_energy = 1.0
 	env.fog_density = now.fog * (1.0 + night * 0.6) * lerpf(mood[2], 1.0, clampf(now.fog / 0.006, 0.0, 1.0))
 	env.background_color = horizon
@@ -326,6 +334,7 @@ func _process(d: float) -> void:
 	mat.set_shader_parameter("drift", _drift)
 	mat.set_shader_parameter("aurora", (0.8 if int(Game.S.get("day", 1)) % 2 == 1 else 0.3) * (1.0 - smoothstep(0.35, 0.7, now.cloud)))
 	mat.set_shader_parameter("t", _t)
+	if Lysspill.mat: Lysspill.mat.set_shader_parameter("power", 0.15 + 2.5 * (1.0 - light_level))
 	Models.glow.set_shader_parameter("energy", lerpf(0.35, 1.5, 1.0 - light_level) * (0.94 + 0.06 * sin(_t * 9.0) * sin(_t * 5.3)))
 	Models.plant.set_shader_parameter("t", _t)
 	Models.plant.set_shader_parameter("wind", now.wind * (1.0 + gust * 0.5))
@@ -344,6 +353,8 @@ func _process(d: float) -> void:
 		ocean.mat.set_shader_parameter("rain", now.rain)
 		ocean.mat.set_shader_parameter("storm", clampf((now.amp - 0.9) / 0.9, 0.0, 1.0))
 	var cam := get_viewport().get_camera_3d()
+	if cam and ocean: _speil(cam.global_position, d)
+	_straaler(cam, sun_dir if night < 0.5 else moon_dir, sc, night)
 	if cam:
 		dome.global_position = cam.global_position
 		_layers(cam, horizon, lit, fl, night)
@@ -355,6 +366,82 @@ func _process(d: float) -> void:
 	Sfx.loop("wind", maxf(0.05, st.call(clampf(now.wind * 0.62 * (1.0 + gust * 0.35), 0.05, 1.0))))
 	Sfx.loop("night", st.call(night * 0.55 * (1.0 - now.rain * 0.8)))
 	_news(hour)
+
+static func _g(n: String, v: Variant) -> void:
+	RenderingServer.global_shader_parameter_set(n, v)
+
+static func _v(c: Color, k := 1.0) -> Vector3:
+	var l := c.srgb_to_linear()
+	return Vector3(l.r, l.g, l.b) * k
+
+## Inne er det bare rommets eget lys og egen luft.
+static func innelys(c: Color, tetthet: float) -> void:
+	_g("skygge_topp", Vector3.ZERO)
+	_g("skygge_bunn", Vector3.ZERO)
+	_g("skyskygge", Vector4.ZERO)
+	_g("dis_farge", _v(c))
+	_g("dis_sol", _v(c))
+	_g("dis_tetthet", Vector4(tetthet, 0.0, 10.0, 0.0))
+
+## Farget lys i skyggene, skygger av skyene og dis i lag.
+func _air(horizon: Color, zenith: Color, sc: Color, ld: Vector3, amb: float, night: float, hour: float) -> void:
+	var low := clampf(1.0 - absf(hour - 6.4) / 2.2, 0.0, 1.0) + clampf(1.0 - absf(hour - 19.0) / 2.2, 0.0, 1.0)   # lav sol
+	var fill: float = amb * lerpf(FILL[0], FILL[1], night)
+	# Kaldt ovenfra, og mer fiolett når sola står lavt.
+	var topp: Color = env.ambient_light_color.lerp(Color("5a7f9c"), 0.45 * (1.0 - night)).lerp(Color("6a6a9e"), low * 0.45)
+	var bunn := horizon.lerp(Color("8a6a4c"), 0.55 * (1.0 - night)).lerp(Color("2a4a58"), 0.6 * night)
+	_g("skygge_topp", _v(topp, fill))
+	_g("skygge_bunn", _v(bunn, fill * 0.62))
+	_g("skyskygge", Vector4(_drift.x, _drift.y, clampf(0.25 + now.cloud * 0.55, 0.0, 0.72) * (1.0 - now.gloom * 0.6), lerpf(0.62, 0.34, now.cloud)))
+	var kald := horizon.lerp(topp, 0.30 * (1.0 - now.haze))
+	var varm := horizon.lerp(sc, 0.38 * now.sun * (1.0 - night * 0.6))
+	_g("dis_farge", _v(kald))
+	_g("dis_sol", _v(varm, 1.0 + 0.25 * now.sun))
+	_g("dis_retning", Vector3(ld.x, ld.y * 0.5, ld.z).normalized())
+	var early := smoothstep(3.0, 5.5, hour) * (1.0 - smoothstep(7.0, 9.5, hour))
+	var lag: float = (0.0016 + now.mist * 0.0022 + early * 0.0030 + night * 0.0008) * lerpf(1.0, mood[2], 0.5)
+	_g("dis_tetthet", Vector4(env.fog_density, lag, 15.0, 0.0))
+	env.fog_light_color = kald.lerp(varm, 0.3)
+
+## Stråler fra sola eller månen når den er på skjermen eller like utenfor. Sterkest med lav sol og brutt skydekke.
+func _straaler(cam: Camera3D, retning: Vector3, farge: Color, night: float) -> void:
+	straale = Vector4.ZERO
+	if cam == null: return
+	var fram := -cam.global_basis.z.dot(retning)
+	if fram < 0.15: return
+	var p := cam.unproject_position(cam.global_position + retning * 500.0) / Vector2(cam.get_viewport().get_visible_rect().size)
+	var lav := 1.0 - smoothstep(0.10, 0.42, retning.y)
+	var k: float = lerpf(0.16, 0.42, lav) * (1.0 - now.gloom * 0.75) * smoothstep(0.15, 0.5, fram) * lerpf(1.0, 0.55, night)
+	straale = Vector4(p.x, p.y, k, lerpf(0.42, 0.16, night))
+	straalefarge = farge
+
+## Lykter og vinduer nær kameraet speiles i sjøen som lange, varme striper.
+func _speil(cam: Vector3, d: float) -> void:
+	_lykt_wait -= d
+	if _lykt_wait <= 0.0:
+		_lykt_wait = 0.35
+		_lykter = []
+		var alle: Array = get_parent().lamps
+		for l: Node3D in alle:
+			if not is_instance_valid(l) or not l.is_visible_in_tree(): continue
+			var q := l.global_position.distance_squared_to(cam)
+			if q < 62500.0: _lykter.append([q, l])
+		_lykter.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+		_lykter.resize(mini(_lykter.size(), [3, 6, 8][Settings.q()]))
+	var p := PackedVector4Array()
+	var c := PackedVector3Array()
+	for l in _lykter:
+		var o: OmniLight3D = l[1]
+		if not is_instance_valid(o): continue
+		var g := o.global_position
+		p.append(Vector4(g.x, g.y, g.z, o.light_energy * (1.0 - smoothstep(180.0, 250.0, sqrt(l[0])))))
+		c.append(_v(o.light_color))
+	ocean.mat.set_shader_parameter("lykter", p.size())
+	while p.size() < 8:
+		p.append(Vector4.ZERO)
+		c.append(Vector3.ZERO)
+	ocean.mat.set_shader_parameter("lykt", p)
+	ocean.mat.set_shader_parameter("lyktfarge", c)
 
 func _weather_fx(d: float, _hr: float) -> void:
 	if get_tree().paused: d *= 0.25

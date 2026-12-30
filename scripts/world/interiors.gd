@@ -279,6 +279,7 @@ func build(r: String) -> void:
 	env.glow_intensity = 0.6
 	env.glow_hdr_threshold = 0.95
 	main.rig.cam.environment = env
+	SkyRig.innelys(Color(a[2]), a[3])
 	_daylight()
 	_make_glints()
 

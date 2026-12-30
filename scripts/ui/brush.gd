@@ -15,6 +15,12 @@ func _ready() -> void:
 	Settings.changed.connect(_quality)
 	_quality()
 
+func _process(_d: float) -> void:
+	if not visible: return
+	var m: ShaderMaterial = rect.material
+	m.set_shader_parameter("straale", SkyRig.straale if get_viewport().get_camera_3d() and get_viewport().get_camera_3d().environment == null else Vector4.ZERO)
+	m.set_shader_parameter("straalefarge", SkyRig.straalefarge)
+
 func _quality() -> void:
 	visible = Settings.q() > 0
 	(rect.material as ShaderMaterial).set_shader_parameter("radius", 2 if Settings.q() == 2 else 1)

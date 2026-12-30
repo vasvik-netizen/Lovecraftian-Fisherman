@@ -83,6 +83,7 @@ func _island(id: String) -> void:
 			add_npc(n, Terrain.place(id, n.angle, n.dist), deg_to_rad(-n.angle) + PI, isl.near)
 	Details.dress(isl, self)
 	isl.finish()
+	Lysspill.make(isl.mid)
 
 ## Øya som ikke er på kartet dukker opp midt i spillet.
 func reveal(id: String) -> void:
@@ -266,7 +267,7 @@ func add_lamp(pos: Vector3, c: Color, r: float, parent: Node3D) -> void:
 	var o := OmniLight3D.new()
 	o.light_color = c
 	o.omni_range = r
-	o.omni_attenuation = 1.3
+	o.omni_attenuation = 1.0
 	o.light_specular = 0.4
 	parent.add_child(o)
 	o.global_position = pos
@@ -320,7 +321,7 @@ func _process(dt: float) -> void:
 		b.p = move_toward(b.get("p", 0.0), 1.0 if on else 0.12, dt * 5.0)
 		b.m.set_shader_parameter("power", b.p * (0.02 + 0.34 * dark))
 	marks.tick(dt, t, cp)
-	for l in lamps: l.light_energy = 0.15 + 2.3 * (1.0 - sky.light_level)
+	for l in lamps: l.light_energy = 0.12 + 9.5 * pow(1.0 - sky.light_level, 1.5)
 	for n in npcs:
 		if not n.node.is_visible_in_tree(): continue
 		_idle(n, t, cp)

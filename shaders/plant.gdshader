@@ -17,6 +17,8 @@ void vertex() {
 	VERTEX.x += (sin(t * 1.7 + o.x * 0.3 + o.z * 0.21) * 0.5 + 0.7) * k * wind;
 	VERTEX.z += cos(t * 1.3 + o.x * 0.2) * k * wind * 0.4;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	sol = solflekk(wp);
+	disen = dis(CAMERA_POSITION_WORLD, wp - CAMERA_POSITION_WORLD);
 	seed = fract(sin(dot(floor(o.xz * 0.21), vec2(12.99, 78.23))) * 4375.5);
 }
 void fragment() {
@@ -30,7 +32,7 @@ void fragment() {
 		float g = dot(p, vec3(0.3, 0.6, 0.1));
 		// Hver plante får sin egen tone: rust, oker eller mosebrun. Umåløya er grønnere enn den skal være.
 		vec3 tone = seed < 0.4 ? vec3(1.12, 0.90, 0.78) : (seed < 0.75 ? vec3(1.06, 1.0, 0.80) : vec3(0.88, 0.98, 0.82));
-		p = mix(mix(vec3(g), p, 1.1) * vec3(0.70, 1.22, 0.60), mix(vec3(g), p, 0.80) * tone, clamp(autumn * 1.4, 0.0, 1.0));
+		p = mix(mix(vec3(g), p, 1.1) * vec3(0.84, 0.88, 0.56), mix(vec3(g), p, 0.80) * tone, clamp(autumn * 1.4, 0.0, 1.0));
 		brush = (g - 0.12) * 1.2;
 		ALBEDO = p * (0.80 + 0.45 * fract(seed * 7.0)) * COLOR.rgb * (1.0 - 0.3 * wet);
 	} else if (lag < 30) {
@@ -50,4 +52,6 @@ void fragment() {
 		ALBEDO = c * (1.0 - 0.3 * wet);
 		if (!FRONT_FACING) NORMAL = -NORMAL;
 	}
+	EMISSION = fyll(ALBEDO, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	FOG = disen;
 }

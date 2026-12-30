@@ -33,6 +33,14 @@ func _do(l: String) -> void:
 			get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, a])
 			print("SHOT ", a, " fps=", Engine.get_frames_per_second(), " draws=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 			RenderingServer.render_loop_enabled = false
+		"tegnetid":
+			# Snitt av 25 bilder med tegning på, for å sammenligne før og etter på samme maskin.
+			RenderingServer.render_loop_enabled = true
+			for i in 4: await RenderingServer.frame_post_draw
+			var a2 := Time.get_ticks_usec()
+			for i in 25: await RenderingServer.frame_post_draw
+			print("PERF %s %.1f ms per bilde med tegning" % [a, (Time.get_ticks_usec() - a2) / 25000.0])
+			RenderingServer.render_loop_enabled = false
 		"press", "hold", "release":
 			var e := InputEventAction.new()
 			e.action = a

@@ -54,6 +54,9 @@ void vertex() {
 		v.y += abs(cos(ph)) * act * 0.035;
 	}
 	VERTEX = v;
+	vec3 verden = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	sol = solflekk(verden);
+	disen = dis(CAMERA_POSITION_WORLD, verden - CAMERA_POSITION_WORLD);
 }
 void fragment() {
 	vec3 c = COLOR.rgb;
@@ -68,4 +71,6 @@ void fragment() {
 		c = c * 2.0 + vec3(0.012, 0.015, 0.018) + vec3(0.10, 0.13, 0.15) * pow(1.0 - abs(dot(NORMAL, VIEW)), 2.0) * step(0.35, a.r);
 	}
 	ALBEDO = min(c, vec3(0.40, 0.39, 0.365)) * (1.0 - 0.3 * wet);
+	EMISSION = fyll(ALBEDO, NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	FOG = disen;
 }

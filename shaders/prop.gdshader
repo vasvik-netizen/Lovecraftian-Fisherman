@@ -20,6 +20,9 @@ void vertex() {
 		float s = sin(gait + (VERTEX.x > 0.0 ? 3.1416 : 0.0)) * smoothstep(0.0, 0.04, abs(VERTEX.x));
 		VERTEX.z += s * stride * (0.82 - VERTEX.y);
 	}
+	vec3 verden = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	sol = solflekk(verden);
+	disen = dis(CAMERA_POSITION_WORLD, verden - CAMERA_POSITION_WORLD);
 }
 void fragment() {
 	vec3 c = pow(COLOR.rgb, vec3(lift));
@@ -37,8 +40,9 @@ void fragment() {
 		c = flate(c, t) * (1.0 + 0.34 * (b.a - 0.5));
 		if (detalj > 0.5) {
 			vec3 r = texture(relieff, vec3(UV, float(lag))).rgb;
-			glans = r.b * (0.45 + 0.9 * wet);
-			NORMAL = vipp(NORMAL, r, dFdx(VERTEX), dFdy(VERTEX), dFdx(UV), dFdy(UV), 0.7 * ro);
+			float fin = naer(-VERTEX.z);
+			glans = fin * r.b * (0.45 + 0.9 * wet);
+			NORMAL = vipp(NORMAL, r, dFdx(VERTEX), dFdy(VERTEX), dFdx(UV), dFdy(UV), 0.7 * ro * (0.25 + 0.75 * fin));
 		}
 		ALBEDO = c * (1.0 - 0.35 * wet);
 	} else {
@@ -57,4 +61,6 @@ void fragment() {
 		c = mix(c, mix(c * 0.45, vec3(0.17, 0.056, 0.022), step(0.52, b.a)), run * 0.6);
 		ALBEDO = c * (1.0 - 0.35 * wet);
 	}
+	EMISSION = fyll(ALBEDO, NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	FOG = disen;
 }

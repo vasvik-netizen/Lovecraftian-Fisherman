@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_schlick_ggx, shadows_disabled;
+#include "res://shaders/luft.gdshaderinc"
 uniform sampler2D hmap : filter_linear, repeat_disable;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform sampler2D malt : repeat_enable, filter_linear_mipmap;
@@ -13,6 +14,10 @@ uniform vec3 sky_h : source_color = vec3(0.5);
 uniform vec3 sky_z : source_color = vec3(0.3);
 uniform float rain = 0.0;
 uniform float storm = 0.0;
+uniform int lykter = 0;        // lykter på land og båt som speiles
+uniform vec4 lykt[8];          // sted og styrke
+uniform vec3 lyktfarge[8];
+varying float sol;
 varying vec3 wp;
 varying float att;
 
@@ -31,6 +36,7 @@ void vertex() {
 	float far = 1.0 - smoothstep(500.0, 1100.0, length(VERTEX.xz));
 	VERTEX.y += (wave(w0, wp.xz) + wave(w1, wp.xz) + wave(w2, wp.xz) + wave(w3, wp.xz)) * att * far;
 	wp.y = VERTEX.y;
+	sol = solflekk(wp);
 }
 void fragment() {
 	float d = -texture(hmap, wp.xz / 3200.0 + 0.5).r;
@@ -43,7 +49,7 @@ void fragment() {
 	s += (m.ga - 0.5) * rain * 0.25 * fade;
 	vec3 n = normalize(vec3(-s.x, 1.0, -s.y));
 	vec3 vn = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
-	float fr = 0.03 + 0.90 * pow(1.0 - clamp(dot(vn, VIEW), 0.0, 1.0), 4.6);
+	float fr = 0.09 + 0.86 * pow(1.0 - clamp(dot(vn, VIEW), 0.0, 1.0), 4.6);
 	float crest = wp.y / max(amp, 0.1);
 	float fn = texture(noise, wp.xz * 0.060 + vec2(t * 0.010, 0.0)).g;
 	// Skumkant som i Dredge: ei smal, skarp stripe ved land, og ei tynnere som trekker seg ut og inn.
@@ -53,8 +59,8 @@ void fragment() {
 	shore = max(shore, smoothstep(pull - 0.10, pull - 0.05, edge) * (1.0 - smoothstep(pull + 0.03, pull + 0.09, edge)) * step(0.36, m.a));
 	float caps = smoothstep(0.75, 0.95, crest + (m.r - 0.5) * 0.9 + storm * 0.25) * step(0.52, fn) * smoothstep(0.50, 1.1, amp);
 	float foam = clamp(shore + caps * 0.7, 0.0, 1.0);
-	vec3 dp = mute(deep, 0.008);
-	vec3 sh = mute(shallow, 0.026);
+	vec3 dp = mute(deep, 0.028);
+	vec3 sh = mute(shallow, 0.050);
 	// Grunna i to flate trinn, ikke en myk overgang.
 	float dd = d + (m.a - 0.5) * 3.0;
 	vec3 base = mix(sh, dp, 0.5 * smoothstep(1.6, 2.4, dd) + 0.5 * smoothstep(7.0, 9.0, dd));
@@ -65,8 +71,27 @@ void fragment() {
 	// Himmelen speiles i strøk: hele flekker lyser, resten er mørkt.
 	float dab = 0.55 + 0.35 * step(0.46, m.r) + 0.55 * step(0.70, m.r);
 	ALBEDO = mix(base, vec3(0.50, 0.49, 0.41), foam);
-	EMISSION = mix(refl * fr * 0.62 * dab + base * lum, vec3(0.20, 0.20, 0.17) * lum, foam);
+	vec3 cam = CAMERA_POSITION_WORLD;
+	vec3 til = wp - cam;
+	// Lyset skinner gjennom bølgetoppene når du ser mot sola.
+	float mot = max(dot(normalize(til), vec3(dis_retning.x, 0.0, dis_retning.z)), 0.0);
+	vec3 gjennom = sh * vec3(0.80, 1.15, 1.0) * smoothstep(0.10, 0.75, crest + (m.r - 0.5) * 0.5) * (0.7 + 2.2 * mot * mot) * fade;
+	vec3 ut = (refl * fr * 0.85 * dab + (base + gjennom) * lum) * (0.62 + 0.38 * sol);
+	// Lange, brutte striper av lykteskinn.
+	for (int i = 0; i < lykter; i++) {
+		vec2 a = lykt[i].xz - cam.xz;
+		float la = max(length(a), 0.5);
+		a /= la;
+		float fram = dot(til.xz, a);
+		float side = til.x * a.y - til.z * a.x + dot(s, vec2(a.y, -a.x)) * (1.0 + fram * 0.05) * 2.2;
+		float br = 0.35 + fram * 0.012;
+		float midt = la * cam.y / max(cam.y + lykt[i].y, 0.5);
+		float k = exp(-side * side / (br * br)) * smoothstep(midt * 0.30, midt * 0.95, fram) * (1.0 - smoothstep(la * 0.92, la, fram));
+		ut += lyktfarge[i] * k * lykt[i].w * 0.05 * (0.25 + 0.75 * smoothstep(0.38, 0.62, m.r + s.x * 0.6));
+	}
+	EMISSION = mix(ut, vec3(0.20, 0.20, 0.17) * lum * (0.7 + 0.3 * sol), foam);
+	FOG = dis(cam, til);
 	NORMAL = vn;
-	ROUGHNESS = mix(0.20, 0.6, clamp(dist / 300.0 + foam, 0.0, 1.0));
-	SPECULAR = mix(0.03, 0.42, step(0.60, m.r)) * (1.0 - storm * 0.7);
+	ROUGHNESS = mix(0.30, 0.62, clamp(dist / 220.0 + foam, 0.0, 1.0));
+	SPECULAR = mix(0.05, 0.26, smoothstep(0.52, 0.66, m.r)) * (0.3 + 0.7 * sol) * (1.0 - storm * 0.7);
 }

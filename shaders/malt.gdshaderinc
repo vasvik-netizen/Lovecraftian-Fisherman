@@ -11,7 +11,10 @@ global uniform float detalj;   // 0 på Lav: ingen relieff, så Raspberry Pi sli
 vec3 flate(vec3 c, vec4 t) {
 	vec3 o = t.rgb * t.rgb * (0.50 + 0.40 * t.rgb);
 	o = mix(vec3(dot(o, vec3(0.3, 0.59, 0.11))), o, 0.78);
-	return mix(c * pow(t.rgb * 2.0, vec3(1.55)), o, t.a * 0.92);
+	// Svarte flekker på lyse flater ser ut som kamuflasje. Der blir flekkene svakere og nærmere grunnfargen.
+	float lys = smoothstep(0.08, 0.30, dot(c, vec3(0.3, 0.59, 0.11)));
+	o = mix(o, c * 0.42 + o * 0.35, lys * 0.8);
+	return mix(c * pow(t.rgb * 2.0, vec3(mix(1.55, 0.95, lys))), o, t.a * mix(0.92, 0.55, lys));
 }
 // Vipper normalen etter relieffet. Retningene finnes fra naboene på skjermen, så modellene trenger ikke tangenter.
 vec3 vipp(vec3 n, vec3 r, vec3 dp1, vec3 dp2, vec2 du1, vec2 du2, float k) {

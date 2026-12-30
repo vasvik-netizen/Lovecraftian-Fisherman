@@ -32,11 +32,13 @@ void fragment() {
 	if (lag < 30) {
 		vec4 t = texture(flater, vec3(UV, float(lag)));
 		brush = (dot(t.rgb, vec3(0.333)) - 0.45) * 1.1 + (b.a - 0.5) * 0.5;
+		float ro = 1.0 - 0.65 * smoothstep(0.08, 0.30, dot(c, vec3(0.3, 0.59, 0.11)));   // lyse flater er roligere, også i lyset
+		brush *= ro;
 		c = flate(c, t) * (1.0 + 0.34 * (b.a - 0.5));
 		if (detalj > 0.5) {
 			vec3 r = texture(relieff, vec3(UV, float(lag))).rgb;
 			glans = r.b * (0.45 + 0.9 * wet);
-			NORMAL = vipp(NORMAL, r, dFdx(VERTEX), dFdy(VERTEX), dFdx(UV), dFdy(UV), 0.7);
+			NORMAL = vipp(NORMAL, r, dFdx(VERTEX), dFdy(VERTEX), dFdx(UV), dFdy(UV), 0.7 * ro);
 		}
 		ALBEDO = c * (1.0 - 0.35 * wet);
 	} else {

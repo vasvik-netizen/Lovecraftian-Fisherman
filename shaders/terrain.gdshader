@@ -37,6 +37,7 @@ void fragment() {
 	if (lag == 10.0) c = mix(vec3(0.050, 0.044, 0.047), c, 0.25);
 	else if (lag == 28.0) c = mix(vec3(0.040, 0.037, 0.034), c, 0.35);
 	c = flate(c, t) * (0.72 + 0.62 * b.a);
+	c *= mix(2.1, 1.0, smoothstep(0.0, 0.055, dot(c, vec3(0.3, 0.59, 0.11))));   // svart jord skal ikke bli et hull i bildet
 	glans = 0.0;
 	vec3 n = normalize(mix(NORMAL, fn, 0.85));
 	if (detalj > 0.5) {

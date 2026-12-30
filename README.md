@@ -19,7 +19,7 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - `scripts/ui/`: `Hauling` (trekke teine), `TrawlPanel`, `Salvage` (skrape vrak), `SeaUI` (vinduene).
 - Skrap ligger i lasterommet til man legger til kai (`Game.unload`). Trålt fisk har `q` = 0,55 i lasta.
 - Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
-- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
+- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
 
 ## Regler
 - Aldri endre id-er i `data/`, for lagrede spill bruker dem.

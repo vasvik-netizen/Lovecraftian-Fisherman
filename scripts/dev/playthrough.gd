@@ -64,6 +64,9 @@ func run(args: String) -> void:
 	if opt.has("gang"):
 		await reach()
 		return
+	if opt.has("ruter"):
+		routes()
+		return
 	if opt.has("soner"):
 		var c := {}
 		for d in 12:
@@ -860,6 +863,24 @@ func build_sea() -> void:
 			for i in range(-3, 4):
 				var c := cell(o[0]) + Vector2i(i, j)
 				if sea.is_in_boundsv(c) and centre(c).distance_to(o[0]) < r: sea.set_point_solid(c)
+
+## Kan båten komme til alle kaier og alle funnsteder til havs?
+func routes() -> void:
+	build_sea()
+	var home: Vector3 = main.world.harbors["vardhamna"].berth
+	var a := free_cell(Vector2(home.x, home.z))
+	var to := {}
+	for h in main.world.harbors: to["kai " + h] = main.world.harbors[h].berth
+	for q in Data.list("pois"):
+		if q.has("x"): to["funn " + q.id] = Vector3(q.x, 0, q.z)
+	var ok := 0
+	for k in to:
+		var p := Vector2(to[k].x, to[k].z)
+		var c := free_cell(p)
+		if sea.get_id_path(a, c).is_empty(): print("FAIL ingen seilas til ", k, " ", p)
+		elif centre(c).distance_to(p) > 25.0: print("FAIL for grunt ved ", k, " ", p, " nærmest ", centre(c))
+		else: ok += 1
+	print("OK   " if ok == to.size() else "FAIL ", "seilas: %d av %d" % [ok, to.size()])
 
 func free_cell(p: Vector2) -> Vector2i:
 	var c := cell(p)

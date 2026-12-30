@@ -158,10 +158,11 @@ func sea(p: Dictionary) -> float:
 			orbit.append({"n": _put("steel_cabinet", o), "c": o, "r": 9.0, "w": -0.35, "y": -0.2, "spin": -0.5})
 			return 24.0
 		"kompassrosa":
+			# Åtte skjær rundt hver himmelretning, og fire åpninger på skrå så båten slipper inn.
 			for i in 32:
-				var a := TAU * i / 32.0
-				var big: float = 1.9 if i % 8 == 0 else (1.35 if i % 4 == 0 else 0.95)
-				var q := o + Vector3(sin(a), 0, -cos(a)) * 50.0
+				var a := (floorf(i / 8.0) + (i % 8 - 3.5) * 0.09) * TAU / 4.0
+				var big: float = 1.9 if i % 8 in [3, 4] else (1.25 if i % 8 in [2, 5] else 0.95)
+				var q := o + Vector3(sin(a), 0, -cos(a)) * 52.0
 				_put("small_skerry", q, a, big)
 				_block(q, 1.25 * big)
 			return 22.0

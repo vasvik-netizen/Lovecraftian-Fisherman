@@ -16,12 +16,12 @@ AAR = {ID[n] for n in ('treverk', 'malt_tre', 'dekk', 'tau', 'bein', 'messing')}
 w = lambda s: s.split()
 G = {}
 for g, l in dict(
-    hus='house_a house_b house_c tavern shop boathouse church row_house parsonage rorbu signe_hut barrack summer_house radio_shack stilt_a stilt_b stilt_hall dive_hut sunken_house lychgate shrine honsehus utedo',
+    hus='house_a house_b house_c tavern shop boathouse church row_house parsonage rorbu signe_hut barrack summer_house radio_shack stilt_a stilt_b stilt_hall dive_hut sunken_house lychgate shrine honsehus utedo losvakta stopul paletarn boden bronn',
     steinhus='stone_cottage ruin well tele_well ice_cellar rom_iskjeller', rom='rom_kro rom_butikk rom_kirke rom_fyr rom_bu rom_brev', fyr='lighthouse sounding_tower tide_tower', blikkhus='cannery tin_shed',
-    betong='quay_rail quay_rail_end quay_white quay_white_end mole mole_end station_house station_main karthall punch_hole letter_door height_mark steel_cabinet',
+    betong='quay_rail quay_rail_end quay_white quay_white_end mole mole_end station_house station_main karthall punch_hole letter_door height_mark steel_cabinet loddstativ maalebord maalesnor',
     baat='boat rowboat ghost_ship wreck timber_barge ice_wreck raft raft_end jekt baatdeler sjark skoyte', skip='half_ship bow_half pier_rust pier_rust_end hulk_ribs ruteskip rom_fremad',
-    metall='anchor boiler_house rail_cart rail_track scrap_pile tin_stack boat_winch radio_mast buoy survey_buoy it_skrapjern dregg',
-    berg='cave klippe_a klippe_b klippe_c rock_a rock_b rock_c skerry small_skerry sea_stack kneel_stone lantern_cairn stone_step steingard varde rom_hule',
+    metall='anchor boiler_house rail_cart rail_track scrap_pile tin_stack fiskekran skrueport platevegg kjetting rorbro boat_winch radio_mast buoy survey_buoy it_skrapjern dregg',
+    berg='cave klippe_a klippe_b klippe_c rock_a rock_b rock_c skerry small_skerry sea_stack kneel_stone lantern_cairn stone_step steingard varde rom_hule tangrygg kullhaug',
     hogd='memorial standing_stone verse_stone short_grave long_grave grave merkestein stone_faering sea_idol',
     monster='leviathan lokker sluk tentacle follower blindhval eye_thing whale_carcass sea_legs klynger agn drowned draug haand gast blind_light landmaaler robed',
     bein='rib_ring rib_row it_hvalbein hvalkjeve', messing='instruments it_kompass_syd it_linse it_lommeur it_messing it_sekstant it_skipsklokke it_kobbertraad divider_leg',
@@ -101,6 +101,7 @@ def velg(g, navn, d, hoy):
         if graa and v < .35 and d['areal'] < .6: return 'jern'
         return 'malt_tre' if maling else 'treverk'
     # løse ting
+    if (navn.startswith('rik_') or navn == 'garnvegg') and d['flat'] is False and d['T'] > .05 and d['areal'] > 1.2 and L < 4.2 and not lang and d['lukket'] is False: return 'not'
     if navn in ('net_rack', 'cod_end', 'crab_pot') and not lang and d['areal'] > .4: return 'not'
     if navn == 'boot_row': return 'laer'
     if navn in ('camp', 'clay_camp', 'klessnor', 'smuggler') and d['areal'] > 1.5 and not lang: return 'seilduk'

@@ -13,9 +13,12 @@ static func dress(isl: Island, w: World) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(isl.d.seed) + 1926
 	for h in w.harbors.values():
-		if h.island == isl.d.id: _harbor(isl, w, h)
+		if h.island == isl.d.id:
+			_harbor(isl, w, h)
+			Tun.build(isl, w, h)
 	_cairns(isl, w, rng)
 	_walls(isl, w, rng)
+	Tun.paths(isl, w)
 
 static func _harbor(isl: Island, w: World, h: Dictionary) -> void:
 	var o3: Vector3 = ((h.tip - h.center) * Vector3(1, 0, 1)).normalized()

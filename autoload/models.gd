@@ -98,6 +98,12 @@ func meshes(n: Node) -> Array:
 	for c in n.get_children(): out.append_array(meshes(c))
 	return out
 
+var _bokser := {}
+## Størrelsen på modellen.
+func box(n: String) -> AABB:
+	if not _bokser.has(n): _bokser[n] = mesh(n).get_aabb()
+	return _bokser[n]
+
 func mesh(n: String) -> Mesh:
 	if not has(n): return BoxMesh.new()
 	var s: Node = load("res://assets/models/%s.glb" % n).instantiate()
@@ -106,11 +112,13 @@ func mesh(n: String) -> Mesh:
 	return m
 
 ## Statisk kollisjon fra modellens egne trekanter.
+var _former := {}   # samme modell deler form, ellers bygges den på nytt for hver tønne
 func collider(node: Node3D) -> void:
 	for mi: MeshInstance3D in meshes(node):
 		var sb := StaticBody3D.new()
 		var cs := CollisionShape3D.new()
-		cs.shape = mi.mesh.create_trimesh_shape()
+		if not _former.has(mi.mesh): _former[mi.mesh] = mi.mesh.create_trimesh_shape()
+		cs.shape = _former[mi.mesh]
 		sb.add_child(cs)
 		mi.add_child(sb)
 

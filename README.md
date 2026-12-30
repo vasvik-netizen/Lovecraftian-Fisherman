@@ -74,6 +74,14 @@ Kroa, landhandelen, kirka, fyret, Signes bu, Klokkerhola, Iskjelleren, Brevromme
 
 `scripts/world/landmarks.gd` setter alt på plass og styrer det som rører seg. Modellene lages av `tools/blender/pr_harbors.py` og `pr_sites.py`.
 
+Husene, blikkfangene og utstyret på tunene lages av `tools/blender/pr_rikt.py`. Den bygger videre på husene i `pr_harbors.py`:
+
+- Det store (tårn, bislag, takutstikk, skjeve vegger) ligger i husmodellen og vises alltid.
+- Småtingene (garn, tau, stiger, skodder, ved) ligger i en egen modell, `rik_<hus>`. `Island.put` setter den oppå huset på Middels og Høy, og Lav slipper den.
+- Hver havn har ett blikkfang i `extras`: `losvakta`, `fiskekran`, `stopul`, `paletarn`, `skrueport`, `loddstativ` og `maistang`.
+
+`scripts/world/yards.gd` fyller tunene og stikantene. `tun` for hver havn i `data/places.json` sier hvilke gjerder, store ting og småting som brukes. Skriptet regner ut rutene folk går fra tunet til alt på øya og holder dem åpne. Småting får en rund kollisjonsform, så ingen henger fast. Nye modeller skal inn i gruppene i `tools/teksturer/merk.py` og merkes. Kjør `bake_terrain.tscn` når noe med `r` eller `front` flyttes.
+
 Driveren har fire kommandoer for å se på dette: `view <havn|øy|funnsted> x y z tx ty tz` (fritt kamera), `pois <øy>` (bilde av hvert funnsted fra stien) og `tour <havn>` (går til alle folk, tjenester og funnsteder til fots) og `dock <havn>` (legger båten til kai). `tools/scenarier/turer.txt` går alle sju havnene.
 
 ## Monstre, nattfarer og krefter

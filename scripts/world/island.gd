@@ -83,6 +83,8 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 	n.rotation.y = yaw
 	n.scale = Vector3.ONE * scale
 	if solid: Models.collider(n)
+	# Husene har et eget lag med småting: garn, tau, stiger, skodder og ved.
+	if solid and Settings.q() > 0 and Models.has("rik_" + model): put("rik_" + model, pos, yaw, near, false, scale)
 	# Planter svaier etter høyden over sin egen fot, så de kan ikke slås sammen med resten.
 	if model in Models.KORT:
 		if d.id == "umaloya":
@@ -291,12 +293,23 @@ func _scatter() -> void:
 		if Settings.q() == 0 and kind in ["grass_tuft", "heather", "bregne", "kjeks"]: want = int(want * 0.4)
 		var list: Array[Transform3D] = []
 		var tries := 0
+		var heart := Vector3.ZERO
+		var left := 0
 		while list.size() < want and tries < want * 6:
 			tries += 1
 			var a := rng.randf() * 360.0
 			var t := rng.randf_range(0.93, 1.0) if beach else sqrt(rng.randf()) * 0.95
 			if kind == "kelp_tall": t = rng.randf_range(0.78, 0.98)    # tare på feil side av flomålet
 			var p := Terrain.place(d.id, a, t)
+			# Plantene står i klynger, ikke jevnt utover: noen få spirer, og resten tett rundt dem.
+			if small and not beach and left > 0:
+				left -= 1
+				var off := Vector2.from_angle(a) * (0.4 + rng.randf() * rng.randf() * 3.4)
+				p = Vector3(heart.x + off.x, 0, heart.z + off.y)
+				p.y = Terrain.height(p.x, p.z)
+			elif small:
+				heart = p
+				left = rng.randi_range(3, 11)
 			if p.y < (0.1 if beach else 1.7): continue
 			var sl := Terrain.slope(p.x, p.z).length()
 			if (small or tree) and sl > 0.75: continue

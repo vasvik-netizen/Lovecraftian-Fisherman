@@ -195,7 +195,8 @@ func _do(l: String) -> void:
 			while not main.ui.stack.is_empty() and g < 60:
 				g += 1
 				var b := get_viewport().gui_get_focus_owner()
-				if b is Button:
+				if b is Button and b.text == "Priser andre steder": main.ui.back()     # ellers går det i ring
+				elif b is Button:
 					b.pressed.emit()
 					# Første trykk viser hele teksten, andre går videre.
 					if is_instance_valid(b) and b.is_inside_tree() and not b.is_queued_for_deletion(): b.pressed.emit()

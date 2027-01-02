@@ -39,6 +39,19 @@ Rene, mettede grønn- og turkisfarger brukes ikke. Umåløya er med vilje litt f
 - Tåka er disen i maleriet: den skiller lagene, så øyer bak blir flate silhuetter i 2–3 toner.
 - Natt: det skal være mulig å styre båten uten lykt, men så vidt. Lampelyset er det eneste varme.
 
+- Disen er mørkere oppover under tunge skyer og om natta (`dis_tetthet.w`), så fjell alltid er mørkere enn himmelen bak.
+
+## Sjø
+- Dønningene bærer bildet: mørke daler, litt lysere rygger. Strøkene er bare en svak tone oppå, ellers blir sjøen urolig.
+- Skum er korte strøk på toppene, og vindstriper i storm. Aldri rutenett, og aldri gult.
+- Sol og måne gir ei gate av små glimt. Lyskasteren på båten (`kaster` i `ocean.gdshader`) er ei varm vifte foran baugen.
+- Kjølvann og baugbølge tegnes i ett nett av `Boat._wake` og `_baug`. `UV2.x = 1` er baugbølga.
+
+## Fjell
+- `Terrain._hulhet` regner ut kløfter og rygger og legger tallet i `UV.x`. Shaderen gjør kløfter mørke og kalde og rygger bleke og varme.
+- På avstand leses berget som store flater. Teksturkornet tones ned og fargelagene på skrå gir form.
+- Ikke forskyv teksturkoordinater med `malt.png`. Strøkene har harde kanter og gir marmormønster.
+
 ## Teksturer og materialer
 - Felles penseltekstur: `assets/textures/malt.png` (R = brede strøk, G = renn og rust nedover, B = små strøk, A = flekker). Den legges på i shaderen etter modellens mål, så modellene trenger ikke UV.
 - Modellene har farge i hjørnene. Det `Models.make` lager, får malt materiale av seg selv. Lag ikke egne `StandardMaterial3D`.

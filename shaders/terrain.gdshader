@@ -3,8 +3,10 @@ render_mode specular_disabled;
 #include "res://shaders/malt.gdshaderinc"
 uniform float wet = 0.0;
 varying vec3 wp;
+varying float hul;   // -1 i kløfter, 1 på rygger
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	hul = UV.x;
 	sol = solflekk(wp);
 	disen = dis(CAMERA_POSITION_WORLD, wp - CAMERA_POSITION_WORLD);
 }
@@ -31,7 +33,9 @@ void fragment() {
 	vec4 stor = texture(malt, wp.zx * 0.0041 + wp.y * 0.006);
 	float z = -VERTEX.z;
 	float grov = smoothstep(26.0, 80.0, z + (b.r - 0.5) * 30.0);
-	uv += (stor.rb - 0.5) * m * 1.1;
+	// Myke bølger. Penselstrøkene er for kantete til dette og ga marmormønster i berget.
+	vec2 bolge = vec2(sin(wp.z * 0.11 + 1.5 * sin(wp.x * 0.07)), sin(wp.x * 0.13 + 1.7 * sin(wp.z * 0.06) + wp.y * 0.05));
+	uv += bolge * m * 0.28;
 	vec3 q = vec3(uv / m, lag);
 	// Målestokken settes for hånd, ellers får kanten mellom to lag ei stripe av feil mipmap.
 	vec2 dx = dFdx(wp.xz) / m;
@@ -56,12 +60,26 @@ void fragment() {
 	brush = (dot(t.rgb, vec3(0.333)) - 0.45) * 0.7 + (b.a - 0.5) * 0.5;
 	if (lag == 10.0) c = mix(vec3(0.050, 0.044, 0.047), c, 0.25);
 	else if (lag == 28.0) c = mix(vec3(0.066, 0.060, 0.054), c, 0.35);
+	// På avstand skal berget leses som store flater, ikke som korn.
+	t.rgb = mix(t.rgb, vec3(0.47), 0.45 * grov);
 	c = flate(c, t) * 1.25 * (0.74 + 0.40 * b.a + 0.42 * stor.a);
 	c *= mix(vec3(0.90, 0.97, 1.10), vec3(1.12, 1.0, 0.84), stor.g);   // brede drag av kaldere og varmere farge
 	c.g -= max(c.g - max(c.r, c.b) * 1.02, 0.0) * 0.62;                // ingen neongrønne bakker
 	float ly = dot(c, vec3(0.3, 0.59, 0.11));
 	c = mix(vec3(ly), c, 0.86) / (1.0 + max(ly - 0.065, 0.0) * 7.5);     // lyse marker dempes, så de ikke lyser mer enn himmelen
 	c *= mix(2.1, 1.0, smoothstep(0.0, 0.055, dot(c, vec3(0.3, 0.59, 0.11))));   // svart jord skal ikke bli et hull i bildet
+	// Form: kløfter er mørke og kalde, rygger er bleke og varme, og berget har lag på skrå.
+	float form = hul + (b.r - 0.5) * 0.35;
+	c *= mix(mix(vec3(0.84), vec3(0.50, 0.54, 0.64), smoothstep(8.0, 45.0, z)), vec3(1.0), smoothstep(-0.55, 0.02, form));
+	c *= mix(vec3(1.0), vec3(1.42, 1.34, 1.20), smoothstep(0.12, 0.50, form));
+	if (lag == 10.0) {
+		float band = bolge.x * 0.28 + wp.y * 0.085 + (wp.x * 0.6 + wp.z * 0.8) * 0.018;
+		band = abs(fract(band) - 0.5) * 2.0;
+		c *= 0.80 + 0.34 * smoothstep(0.34, 0.50, band + (b.b - 0.5) * 0.3);
+		// Mose og lyng på hyllene.
+		float hylle = smoothstep(0.80, 0.88, g.y + rag) * smoothstep(0.35, 0.55, stor.b);
+		c = mix(c, dusk(COLOR.rgb) * vec3(0.95, 1.0, 0.70) * (0.7 + 0.6 * b.r), hylle * 0.75);
+	}
 	glans = 0.0;
 	vec3 n = normalize(mix(NORMAL, fn, 0.85));
 	if (detalj > 0.5) {
@@ -74,6 +92,6 @@ void fragment() {
 	c = mix(c, vec3(0.016, 0.019, 0.020) + c * 0.42, 1.0 - smoothstep(0.65, 0.95, y));
 	ALBEDO = c * (1.0 - 0.35 * wet);
 	NORMAL = n;
-	EMISSION = fyll(ALBEDO, NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	EMISSION = fyll(ALBEDO, NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz) * mix(1.45, 0.78 + 0.27 * smoothstep(-0.6, 0.2, hul), smoothstep(6.0, 60.0, z));   // nær deg skal du se hvor du går
 	FOG = disen;
 }

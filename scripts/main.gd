@@ -54,6 +54,8 @@ func _ready() -> void:
 	world.threats.boat = boat
 	world.threats.walker = walker
 	world.gear.boat = boat
+	world.fysikk.boat = boat
+	world.fysikk.walker = walker
 	for n in [world.life, world.traffic, world.routines]:
 		n.boat = boat
 		n.walker = walker
@@ -145,6 +147,7 @@ func _restore() -> void:
 	boat.lamp_on = false
 	boat.fishing = false
 	world.gear.clear()
+	world.fysikk.nullstill()
 	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
 	if Game.S.boat.size() == 3: boat.place(Vector3(Game.S.boat[0], 0, Game.S.boat[1]), Game.S.boat[2])
 	else: boat.place(h.berth, h.yaw)
@@ -282,6 +285,7 @@ func _find_use() -> Dictionary:
 		if l != null: return {"label": func(): return "Gå i land", "act": func(): _foot(l + Vector3(0, 0.1, 0), boat.rotation.y)}
 		return {}
 	var w := walker.position
+	if not world.fysikk.baerer.is_empty(): return world.fysikk.bruk(walker)
 	for u in world.uses:
 		if not u.foot or not u.ok.call(): continue
 		var q := Vector2(u.pos.x - w.x, u.pos.z - w.z).length()
@@ -290,6 +294,7 @@ func _find_use() -> Dictionary:
 			if q < bd:
 				bd = q
 				best = u
+	if best.is_empty(): best = world.fysikk.bruk(walker)
 	if best.is_empty() and Vector2(boat.position.x - w.x, boat.position.z - w.z).length() < (9.0 if _ashore_harbor != "" else 24.0):
 		return {"label": func(): return "Gå om bord i Terna", "act": _board}
 	return best
@@ -341,6 +346,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 	if get_tree().paused or boat.fishing: return
 	if e.is_action_pressed("view"): rig.toggle()
+	elif e.is_action_pressed("reel") and walker.active and not world.fysikk.baerer.is_empty(): world.fysikk.kast()
 	elif e.is_action_pressed("galley"): Galley.open(ui, "byssa" if boat.active else "")
 	elif e.is_action_pressed("gear") and boat.active and world.gear.trawl.is_empty(): ui.sea.menu()
 	elif e.is_action_pressed("use") and not use.is_empty():

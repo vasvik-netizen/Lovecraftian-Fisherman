@@ -33,6 +33,7 @@ func build(data: Dictionary, w: Node3D) -> void:
 	_cliffs()
 
 func finish() -> void:
+	world.fysikk.overta(self)
 	for parent in [mid, near]: _merge(parent)
 
 ## Slår sammen alt som står stille. Uten dette blir ei havn flere hundre tegnekall.
@@ -91,6 +92,11 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 	if model in Models.KORT:
 		if d.id == "umaloya":
 			for mi: MeshInstance3D in Models.meshes(n): mi.set_surface_override_material(0, Models.plant_live)
+		return n
+	if model == "klessnor":
+		for mi: MeshInstance3D in Models.meshes(n):
+			mi.set_surface_override_material(0, Models.plagg())
+			mi.visibility_range_end = 120.0
 		return n
 	statics.append(n)
 	return n

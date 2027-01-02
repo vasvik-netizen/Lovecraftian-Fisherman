@@ -185,6 +185,7 @@ func quit() -> void:
 func _world(show: bool) -> void:
 	var w: World = main.world
 	w.indoors = not show
+	if not show: w.fysikk.slipp()      # det du bar, blir stående ute
 	w.set_meta("inside", not show)
 	w.visible = show
 	main.boat.visible = show

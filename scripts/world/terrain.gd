@@ -578,6 +578,34 @@ const PAL := {
 	"aske": [Color("5f5654"), Color("74594c"), Color("48464b"), Color("6e6660")],
 }
 
+## Hvor åpent hvert punkt ligger: -1 nede i ei kløft, 1 på en rygg. Høyden mot snittet rundt, i to størrelser.
+static func _hulhet(h: PackedFloat32Array, n: int) -> PackedFloat32Array:
+	# Summert tabell, så snittet over en firkant koster fire oppslag uansett størrelse.
+	var w := n + 1
+	var sum := PackedFloat64Array()
+	sum.resize(w * w)
+	for j in n:
+		var rad := 0.0
+		for i in n:
+			rad += maxf(h[j * n + i], -2.0)
+			sum[(j + 1) * w + i + 1] = sum[j * w + i + 1] + rad
+	var ut := PackedFloat32Array()
+	ut.resize(n * n)
+	for j in n:
+		for i in n:
+			var y := maxf(h[j * n + i], -2.0)
+			if y <= -2.0: continue
+			var v := 0.0
+			for r: int in [2, 6]:
+				var i0 := maxi(i - r, 0)
+				var i1 := mini(i + r + 1, n)
+				var j0 := maxi(j - r, 0)
+				var j1 := mini(j + r + 1, n)
+				var snitt: float = (sum[j1 * w + i1] - sum[j0 * w + i1] - sum[j1 * w + i0] + sum[j0 * w + i0]) / ((i1 - i0) * (j1 - j0))
+				v += (y - snitt) / (r * CELL * 0.22)
+			ut[j * n + i] = clampf(v * 0.5, -1.0, 1.0)
+	return ut
+
 static func mesh(id: String, step: int) -> ArrayMesh:
 	var b: Dictionary = isl[id]
 	var n: int = b.n
@@ -600,6 +628,8 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 				if Vector2(i, j).length() * CELL < q[3] + 1.0: damp[(roundi((q[2] - b.oz) / CELL) + j) * n + roundi((q[0] - b.ox) / CELL) + i] = true
 	for s in b.vann.bekker:
 		for p in s: damp[roundi((p.z - b.oz) / CELL) * n + roundi((p.x - b.ox) / CELL)] = true
+	var hul := _hulhet(h, n)
+	var uvs := PackedVector2Array()
 	var m := (n - 1) / step + 1
 	var idx := PackedInt32Array()
 	idx.resize(m * m)
@@ -636,6 +666,7 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 			vs.append(Vector3(wx, y, wz))
 			ns.append(nn)
 			cs.append(c)
+			uvs.append(Vector2(hul[gj * n + gi], 0.0))
 	for j in m - 1:
 		for i in m - 1:
 			var a := idx[j * m + i]
@@ -649,6 +680,7 @@ static func mesh(id: String, step: int) -> ArrayMesh:
 	arr[Mesh.ARRAY_VERTEX] = vs
 	arr[Mesh.ARRAY_NORMAL] = ns
 	arr[Mesh.ARRAY_COLOR] = cs
+	arr[Mesh.ARRAY_TEX_UV] = uvs
 	arr[Mesh.ARRAY_INDEX] = ix
 	var out := ArrayMesh.new()
 	if ix.size() > 0: out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)

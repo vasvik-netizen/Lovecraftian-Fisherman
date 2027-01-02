@@ -7,7 +7,7 @@ global uniform vec3 skygge_bunn;  // gjenskinnet fra bakken og sjøen
 global uniform vec3 dis_farge;    // disen bort fra lyset
 global uniform vec3 dis_sol;      // disen mot sola eller månen
 global uniform vec3 dis_retning;
-global uniform vec4 dis_tetthet;  // tetthet, tetthet i laget nede ved sjøen, høyden på laget, 0
+global uniform vec4 dis_tetthet;  // tetthet, tetthet i laget nede ved sjøen, høyden på laget, hvor mye mørkere disen er oppover
 
 // Hvor mye sol som slipper gjennom skyene over punktet.
 float solflekk(vec3 p) {
@@ -29,5 +29,7 @@ vec4 dis(vec3 cam, vec3 d) {
 		a += max(l - 14.0, 0.0) * dis_tetthet.y * m;
 	}
 	float s = max(dot(d / max(l, 0.01), dis_retning), 0.0);
-	return vec4(mix(dis_farge, dis_sol, s * s * s), 1.0 - exp(-a));
+	// Under mørke skyer og om natta er lufta mørkere høyt oppe. Ellers lyser fjellene mot himmelen.
+	float opp = 1.0 - dis_tetthet.w * smoothstep(0.01, 0.20, d.y / max(l, 0.01));
+	return vec4(mix(dis_farge, dis_sol, s * s * s) * opp, 1.0 - exp(-a));
 }

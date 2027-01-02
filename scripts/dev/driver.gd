@@ -230,6 +230,12 @@ func _do(l: String) -> void:
 			sj.main = main
 			add_child(sj)
 			await sj.call(a)
+		"fysikk":
+			var fy: Node = load("res://scripts/dev/fysikk_test.gd").new()
+			fy.dv = self
+			fy.main = main
+			add_child(fy)
+			await fy.call(a)
 		"skrekk":
 			var sk: Node = load("res://scripts/dev/skrekk_test.gd").new()
 			sk.dv = self

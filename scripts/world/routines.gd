@@ -76,7 +76,7 @@ func _scan(v: Dictionary, count: int) -> void:
 		var z: float = v.o.y + c.y * CELL
 		var h := Terrain.height(x, z)
 		var top := maxf(h, 0.0)
-		var r := PhysicsRayQueryParameters3D.create(Vector3(x, top + 2.2, z), Vector3(x, top - 0.1, z), 0xffffffff, [walker.get_rid()])
+		var r := PhysicsRayQueryParameters3D.create(Vector3(x, top + 2.2, z), Vector3(x, top - 0.1, z), 1, [walker.get_rid()])
 		var hit := sp.intersect_ray(r)
 		if hit.is_empty() and h < 0.95:
 			# Strålen kan falle ned mellom to planker på kaia.

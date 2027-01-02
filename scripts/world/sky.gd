@@ -381,19 +381,20 @@ func _air(horizon: Color, zenith: Color, sc: Color, ld: Vector3, amb: float, nig
 	var low := clampf(1.0 - absf(hour - 6.4) / 2.2, 0.0, 1.0) + clampf(1.0 - absf(hour - 19.0) / 2.2, 0.0, 1.0)   # lav sol
 	var fill: float = amb * lerpf(FILL[0], FILL[1], night)
 	# Kaldt ovenfra, og mer fiolett når sola står lavt.
-	var topp: Color = env.ambient_light_color.lerp(Color("5a7f9c"), 0.45 * (1.0 - night)).lerp(Color("6a6a9e"), low * 0.45)
+	var topp: Color = env.ambient_light_color.lerp(Color("697c8a"), 0.45 * (1.0 - night)).lerp(Color("6a6a9e"), low * 0.45)
 	var bunn := horizon.lerp(Color("8a6a4c"), 0.55 * (1.0 - night)).lerp(Color("2a4a58"), 0.6 * night)
 	_g("skygge_topp", _v(topp, fill))
 	_g("skygge_bunn", _v(bunn, fill * 0.62))
 	_g("skyskygge", Vector4(_drift.x, _drift.y, clampf(0.25 + now.cloud * 0.55, 0.0, 0.72) * (1.0 - now.gloom * 0.6), lerpf(0.62, 0.34, now.cloud)))
-	var kald := horizon.lerp(topp, 0.30 * (1.0 - now.haze))
+	# Samme lysstyrke som horisonten, ellers lyser sjøen og fjellene mot en mørk himmel i regn og skumring.
+	var kald := horizon.lerp(topp * clampf(horizon.get_luminance() / maxf(topp.get_luminance(), 0.01), 0.1, 1.2), 0.30 * (1.0 - now.haze))
 	var varm := horizon.lerp(sc, 0.38 * now.sun * (1.0 - night * 0.6))
 	_g("dis_farge", _v(kald))
 	_g("dis_sol", _v(varm, 1.0 + 0.25 * now.sun))
 	_g("dis_retning", Vector3(ld.x, ld.y * 0.5, ld.z).normalized())
 	var early := smoothstep(3.0, 5.5, hour) * (1.0 - smoothstep(7.0, 9.5, hour))
 	var lag: float = (0.0016 + now.mist * 0.0022 + early * 0.0030 + night * 0.0008) * lerpf(1.0, mood[2], 0.5)
-	_g("dis_tetthet", Vector4(env.fog_density, lag, 15.0, 0.0))
+	_g("dis_tetthet", Vector4(env.fog_density, lag, 15.0, clampf(now.gloom * 0.72 + night * 0.55, 0.0, 0.8) * (1.0 - now.haze * 0.8)))
 	env.fog_light_color = kald.lerp(varm, 0.3)
 
 ## Stråler fra sola eller månen når den er på skjermen eller like utenfor. Sterkest med lav sol og brutt skydekke.

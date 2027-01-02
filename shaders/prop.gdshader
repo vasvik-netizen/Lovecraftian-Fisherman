@@ -34,10 +34,16 @@ void fragment() {
 	glans = 0.0;
 	if (lag < 30) {
 		vec4 t = texture(flater, vec3(UV, float(lag)));
+		if (lag == 14) {   // seilduk: rolige bretter, ikke kamuflasje
+			t = vec4(mix(vec3(0.45), vec3(dot(t.rgb, vec3(0.333))), 0.45), t.a * 0.16);
+			c *= 0.60;
+		}
 		brush = (dot(t.rgb, vec3(0.333)) - 0.45) * 1.1 + (b.a - 0.5) * 0.5;
 		float ro = 1.0 - 0.65 * smoothstep(0.08, 0.30, dot(c, vec3(0.3, 0.59, 0.11)));   // lyse flater er roligere, også i lyset
 		brush *= ro;
 		c = flate(c, t) * (1.0 + 0.34 * (b.a - 0.5));
+		float lv = dot(c, vec3(0.3, 0.59, 0.11));
+		c = mix(vec3(lv), c, 1.0 - 0.28 * smoothstep(0.12, 0.35, lv)) / (1.0 + max(lv - 0.16, 0.0) * 1.9);   // skittenhvit, ikke smørgul
 		if (detalj > 0.5) {
 			vec3 r = texture(relieff, vec3(UV, float(lag))).rgb;
 			float fin = naer(-VERTEX.z);

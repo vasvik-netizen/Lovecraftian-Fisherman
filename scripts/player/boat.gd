@@ -30,6 +30,7 @@ var aground := false
 var _warned := false
 var tow_k := 1.0             # trålen bremser
 var tow := Vector3.ZERO     # det som drar i vaieren
+var vifte := MeshInstance3D.new()   # lyset i lufta foran lyskasteren
 var detail := BoatDetail.new()   # oppgraderinger, styrhus, hender og figuren om bord
 signal bumped(power: float)
 
@@ -50,6 +51,7 @@ func _ready() -> void:
 	spot.light_color = Color(1.0, 0.86, 0.62)
 	spot.light_energy = 12.0
 	add_child(spot)
+	_lysvifte()
 	omni.position = lp + Vector3(0, 0.3, 0)
 	omni.light_color = Color(1.0, 0.7, 0.4)
 	omni.omni_range = 11.0
@@ -57,6 +59,21 @@ func _ready() -> void:
 	_particles()
 	detail.boat = self
 	add_child(detail)
+
+func _lysvifte() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for w in [Vector3(0.42, 0, 0), Vector3(0.22, 0, 0)]:
+		for v in [[-w * 0.3, 0.0, 0.0], [w * 0.3, 1.0, 0.0], [w + Vector3(0, 0, -1), 1.0, 1.0], [-w * 0.3, 0.0, 0.0], [w + Vector3(0, 0, -1), 1.0, 1.0], [-w + Vector3(0, 0, -1), 0.0, 1.0]]:
+			st.set_uv(Vector2(v[1], v[2]))
+			st.add_vertex(v[0])
+	vifte.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/beam.gdshader")
+	m.set_shader_parameter("col", spot.light_color)
+	vifte.material_override = m
+	vifte.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spot.add_child(vifte)
 
 func _particles() -> void:
 	var q := QuadMesh.new()
@@ -85,6 +102,7 @@ func _particles() -> void:
 	var wm := ShaderMaterial.new()
 	wm.shader = load("res://shaders/wake.gdshader")
 	wm.set_shader_parameter("noise", Models.noise)
+	wm.set_shader_parameter("malt", Models.malt)
 	wake.mesh = ImmediateMesh.new()
 	wake.material_override = wm
 	wake.top_level = true
@@ -192,6 +210,17 @@ func _process(d: float) -> void:
 	omni.visible = lamp_on or (Game.playing and world and world.sky.light_level < 0.6)
 	omni.light_energy = 3.2 if lamp_on else 1.2
 	spot.spot_range = Game.up("light") * 1.25 if Game.playing else 40.0
+	if world and world.sky and world.sky.ocean:
+		var om: ShaderMaterial = world.sky.ocean.mat
+		var mork: float = 1.0 - world.sky.light_level
+		var fr := -spot.global_basis.z
+		var gp := spot.global_position
+		om.set_shader_parameter("kaster", Vector4(gp.x, gp.y, gp.z, (0.25 + 0.75 * mork) if lamp_on else 0.0))
+		om.set_shader_parameter("kaster_ret", Vector4(fr.x, fr.y, fr.z, spot.spot_range * 1.1))
+		if lamp_on:
+			var l := spot.spot_range * 0.75
+			vifte.scale = Vector3(l * 0.8, 1.0, l)
+			(vifte.material_override as ShaderMaterial).set_shader_parameter("power", mork * clampf(0.16 + world.sky.env.fog_density * 22.0, 0.16, 0.40))
 	var eng: float = 0.0 if dry else (0.28 + absf(power) * 0.5)
 	Sfx.loop("engine", eng * (1.0 if active else 0.0), 0.75 + absf(power) * 0.75)
 	if randf() < d * 0.035 * (1.0 + Ocean.amp) and active: Sfx.one_of("creak", 3)
@@ -208,7 +237,8 @@ func _wake(d: float, fwd: Vector3, vf: float) -> void:
 	wake.global_transform = Transform3D.IDENTITY
 	for p in trail: p[2] += d
 	if trail.size() < 3: return
-	(wake.material_override as ShaderMaterial).set_shader_parameter("light", 0.18 + 0.62 * world.sky.light_level if world else 0.8)
+	_baug(im, fwd, clampf((vf - 0.8) / 5.5, 0.0, 1.0))
+	(wake.material_override as ShaderMaterial).set_shader_parameter("light", 0.11 + 0.69 * world.sky.light_level if world else 0.8)
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i in range(-1, trail.size()):
 		var p: Vector3 = trail[i][0] if i >= 0 else position - fwd * 3.6
@@ -217,15 +247,35 @@ func _wake(d: float, fwd: Vector3, vf: float) -> void:
 		v.y = 0.0
 		var side := (v.normalized() if v.length() > 0.02 else fwd).cross(Vector3.UP)
 		var age: float = trail[i][2] if i >= 0 else 0.0
-		var w := 1.0 + age * 0.55
+		var w := 1.25 + age * 0.85
 		var a: float = (trail[i][1] if i >= 0 else clampf(vf / 7.0, 0.0, 1.0)) * (1.0 - clampf(age / 7.4, 0.0, 1.0))
 		for s in [-1.0, 1.0]:
 			var q: Vector3 = p + side * w * s
 			q.y = Ocean.height(q.x, q.z) + 0.14 + age * 0.02
 			im.surface_set_color(Color(1, 1, 1, a))
 			im.surface_set_uv(Vector2(s, age))
+			im.surface_set_uv2(Vector2.ZERO)
 			im.surface_add_vertex(q)
 	im.surface_end()
+
+## Baugbølga: skum som skjæres opp i stevnen og glir bakover langs begge sidene.
+func _baug(im: ImmediateMesh, fwd: Vector3, k: float) -> void:
+	if k <= 0.02: return
+	var right := Vector3(-fwd.z, 0, fwd.x)
+	for s in [-1.0, 1.0]:
+		im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+		for i in 9:
+			var f := i / 8.0
+			var inn := 1.45 * sin(minf(f * 1.9, 1.0) * PI * 0.5)     # følger skroget
+			var ut := inn + 0.35 + f * (0.9 + 1.5 * k)
+			for u in 2:
+				var q: Vector3 = position + fwd * lerpf(4.5, -4.6, f) + right * s * (ut if u else maxf(inn - 0.25, 0.0))
+				q.y = Ocean.height(q.x, q.z) + 0.10 + (0.30 * k * (1.0 - f) * (1.0 - f) if u == 0 else 0.0)
+				im.surface_set_color(Color(1, 1, 1, k))
+				im.surface_set_uv(Vector2(u, f))
+				im.surface_set_uv2(Vector2(1, 0))
+				im.surface_add_vertex(q)
+		im.surface_end()
 
 func _float(d: float, fwd: Vector3, right: Vector3, vf: float) -> void:
 	var p := position

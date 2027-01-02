@@ -107,6 +107,27 @@ func check_end() -> void:
 	if opt.has("bilde"): await shot("slutt_" + ended)
 	over = false
 	await press("Legg bort")
+	if opt.has("etter"):      # bli i verden og ta oppdragene som hører til slutten
+		await press("Spill videre")
+		await wait(6.0)
+		await clear_ui()
+		print("OK   " if Game.playing and Game.S.ending == ended and main.walker.active else "FAIL ", "spiller videre etter ", ended)
+		opt.only = {"brent": "e01,e02", "fullfort": "e03,e04", "bli": "e05,e06", "falskt": "e07,e08"}[ended]
+		tried.clear()
+		aborted = false
+		var ids: Array = Array(opt.only.split(","))
+		while fail_n <= 6 and secs() < float(opt.get("secs", "3000")) and not ids.all(func(q): return Game.S.quests.get(q, "") == "done"):
+			if aborted:
+				aborted = false
+				release()
+				await wait(4.0)
+				await clear_ui()
+			elif not await step(): break
+		print("OK   " if ids.all(func(q): return Game.S.quests.get(q, "") == "done") else "FAIL ", "oppdragene etter slutten ", ids)
+		stat("ETTER")
+		return
+	await wait(1.0)
+	await press("Hovedmeny")
 	await wait(3.0)
 	print("OK   " if main.rig.mode == "menu" and not Game.playing else "FAIL ", "slutt fører til menyen")
 	await main.play(0, false)
@@ -278,6 +299,19 @@ func do_stage(q: String) -> void:
 	if q == "s24" and st.id == "s3":
 		await visit("sommervers")
 		return
+	if c is Dictionary and c.has("explored"):      # seil til det stedet kartet er tommest
+		var far: Array = main.world.poi_pos.keys().filter(func(p): return not tried.has("k_" + p))
+		far.sort_custom(func(x, y): return poi2(x).distance_to(pos()) > poi2(y).distance_to(pos()))
+		tried["k_" + far[0]] = 1
+		if not main.boat.active: await board()
+		await sail(poi2(far[0]), 60.0)
+		say("KART", "%d av %d ruter" % [Game.S.explored.size(), int(float(c.explored) * 1024)])
+		return
+	if c is Dictionary and c.has("flags") and q[0] == "e":      # noe å hente hos flere
+		for f in c.flags[1]:
+			if not Game.S.flags.has(f):
+				await talk(f.get_slice("_", 1), f)
+				return
 	for r in needs(st):
 		if Game.count(r[0]) < r[1]:
 			if mk.get("poi", "") != "" and not Game.S.visited.has(mk.poi): break
@@ -304,7 +338,7 @@ func acquire(id: String, n: int) -> void:
 				await visit(p.id)
 				return
 	var it := Data.one("items", id)
-	if it.kind == "material" and id != "dypblyet":
+	if it.kind in ["material", "consumable"] and id != "dypblyet" and it.price > 0:
 		var price := int(it.price * 1.4) * (n - Game.count(id))
 		if Game.S.money < price: await earn(price + 10)
 		if aborted: return

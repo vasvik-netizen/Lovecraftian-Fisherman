@@ -38,14 +38,15 @@
  "npcs": [
   {
    "id": "signe_hjemme",
+   "portrait": "signe",
    "name": "Signe Aarvik",
    "title": "Søsteren din",
    "harbor": "vardhamna",
    "building": null,
    "at": [
     "kai",
-    17.5,
-    20
+    9,
+    200
    ],
    "model": "npc_signe",
    "dialogue": "signe_hjemme",
@@ -226,7 +227,7 @@
    "stages": [
     {
      "id": "s1",
-     "text": "Skaff Halvard en kobbertråd og to vigslede talglys.",
+     "text": "Skaff Halvard en kobbertråd og to vigslede talglys. Landhandelen selger begge deler.",
      "done_if": {
       "flag": "e04_ferdig"
      },
@@ -519,16 +520,26 @@
      "node": "e04_a"
     },
     {
-     "if": {
-      "quest": [
-       "e04",
-       "s1"
-      ],
-      "has": [
-       "talglys",
-       2
-      ]
-     },
+     "if": [
+      {
+       "quest": [
+        "e04",
+        "s1"
+       ]
+      },
+      {
+       "has": [
+        "talglys",
+        2
+       ]
+      },
+      {
+       "has": [
+        "kobbertraad",
+        1
+       ]
+      }
+     ],
      "node": "e04_b"
     },
     {
@@ -635,13 +646,7 @@
      ],
      "choices": [
       {
-       "text": "Her er tråden også.",
-       "if": {
-        "has": [
-         "kobbertraad",
-         1
-        ]
-       },
+       "text": "Nå kan den øve.",
        "do": [
         {
          "take": [
@@ -660,10 +665,6 @@
         }
        ],
        "goto": null
-      },
-      {
-       "text": "Jeg mangler kobbertråden.",
-       "goto": "hub"
       }
      ]
     },

@@ -13,7 +13,7 @@ var wrong := 0.0
 var _wait := 2.5
 
 static func path(npc: Dictionary) -> String:
-	return "res://assets/portretter/%s.webp" % npc.get("id", "")
+	return "res://assets/portretter/%s.webp" % npc.get("portrait", npc.get("id", ""))
 
 static func has(npc: Dictionary) -> bool:
 	return npc.has("id") and ResourceLoader.exists(path(npc))
@@ -33,8 +33,9 @@ func _ready() -> void:
 ## Tomt oppslag er fortelleren: den forrige blir stående i skyggen.
 func show_who(who: Dictionary) -> void:
 	bright = 1.0 if not who.is_empty() else 0.42
-	if who.is_empty() or who.get("id", "") == id: return
-	id = who.get("id", "")
+	var face: String = who.get("portrait", who.get("id", ""))      # samme ansikt kan høre til to innslag
+	if who.is_empty() or face == id: return
+	id = face
 	pic.visible = has(who)
 	if not pic.visible: return
 	pic.texture = load(path(who))

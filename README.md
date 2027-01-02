@@ -29,7 +29,18 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - `scripts/ui/`: `Hauling` (trekke teine), `TrawlPanel`, `Salvage` (skrape vrak), `SeaUI` (vinduene).
 - Skrap ligger i lasterommet til man legger til kai (`Game.unload`). Trålt fisk har `q` = 0,55 i lasta.
 - Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
-- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
+- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `etter=1` spiller videre etter slutten, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
+
+## Fiske, handel, fart og lesbarhet
+
+- **Fiske.** `data/agn.json` har agnene og hva hver art liker: agn, dybde, vær og kampstil (`kamp`). `FishSpots.roll(sone, snøre, agn, dybde)` velger fisken, og `Fishing.KAMP` er de ni måtene den slåss på. Før snøret går ut, velger spilleren agn og dybde (`Fishing.rig`). Valget ligger i `Game.S.rigg`. Måling: `playthrough kamp=alle`. Test: `tools/scenarier/fisk.txt`.
+- **Handel.** `data/handel.json` og `scripts/world/handel.gd` (`Handel`): prisene i hver havn, lageret som synker med omtrent en halvpart i døgnet, og oppslagstavla med nye bestillinger hver dag. Alt ligger i `Game.S.handel`. `frakt` blir liggende i lasta til den er levert. Test: `handel.txt`.
+- **Jevn fart.** `scripts/world/jevn.gd` (`Jevn`) senker 3D-oppløsningen og hvor langt småting vises når bildene kommer for sent, og hever den igjen når det er plass. Menyer og tekst er alltid skarpe. `Settings.v.auto` slår det av og på. Test: `jevn.txt`.
+- **Fartstest.** `scripts/world/fartstest.gd`, fra innstillingene i hovedmenyen eller med `--fartstest` på kommandolinja. Resultatet skrives til `user://fartstest.txt`.
+- **Tekststørrelse.** `Settings.v.text` setter `Style.k`. `Style.label`, `para` og `button` ganger selv. Ny tekst i vinduer må bruke dem eller `Style.px()`. `Hud` vokser ut fra hvert hjørne med `_grow`. Fangstboka og kartet har fast oppsett og vokser ikke.
+- **Egne taster.** `Settings.keys` er tastene som gjelder nå, og `Settings.KEYS` er de som følger med. `rebind` bytter plass hvis tasten er opptatt. Vinduet er `scripts/ui/keys_view.gd`. Test: `lesbart.txt` og `lesbart_sjo.txt`.
+- **Råd underveis.** `scripts/ui/tips.gd` (`Tips`): et nytt råd får en linje i `LIST` og en `ok_<id>()` som sier når det er bruk for det. Viste råd ligger i `Game.S.tips`. De er av i prøver.
+- **Etter slutten.** `data/etter.json` har det folk sier, oppdragene `e01` til `e08`, replikkene og teksten som åpner hver av de fem fortsettelsene. `Game.go_on()` setter flaggene `etter` og `etter_<slutt>`, og koden spør med `Game.after("bli")`. Samtaler her går foran det samme folk sa før. Velger spilleren hovedmenyen etter slutten, står lagringen like før valget. Test: `etter_<slutt>.txt`.
 
 ## Styring og menyer
 - Alle handlinger ligger i `Settings.KEYS` og `Settings.PADS`. `Pad` (`autoload/pad.gd`) vet om spilleren bruker håndkontroll, tegner knappene og rister. Skriv `{action}` i tekst, så setter `Pad.fill` inn riktig tast eller knapp.

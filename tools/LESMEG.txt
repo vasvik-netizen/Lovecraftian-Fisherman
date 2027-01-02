@@ -10,6 +10,11 @@ STYRING
 I båten:  W/S maskin, A/D ror, X stopp, F lykt, H tåkelur
 Til fots: W/A/S/D gå, Shift løp, F lykt
 E bruk/snakk/fisk/legg til, V første/tredje person, J dagbok, M kart, I last, Esc pause
-Fiske:    trykk mellomrom når det napper, hold inne for å dra, slipp når snøret er stramt
+Fiske:    A/D velger agn, W/S velger dybde, mellomrom slipper snøret
+          trykk mellomrom når det napper, hold inne for å dra, slipp når snøret er stramt
+Under Innstillinger kan du velge tekststørrelse og bytte taster.
 
-Går det tregt, velg lavere grafikk eller oppløsning under Innstillinger.
+FART
+Spillet senker oppløsningen selv når det går tregt, og hever den igjen når det går bedre.
+Går det fortsatt tregt, velg lavere grafikk under Innstillinger.
+For å måle farten: velg Innstillinger i hovedmenyen og «Kjør fartstest».

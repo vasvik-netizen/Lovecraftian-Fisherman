@@ -62,10 +62,16 @@ Et oppdrag startes med effekten `{"quest":["id","stage_id"]}`. Når `done_if` er
 Første treff i `start` brukes. Uten `choices` avsluttes samtalen. Tjenester åpnes med effekten `{"open":"market"}`.
 
 ## Vilkår (et objekt = alle må stemme, en liste av objekter = alle må stemme)
-`{"flag":"x"}` `{"not_flag":"x"}` `{"flags":[3,["a","b","c","d"]]}` (minst tre av flaggene) `{"has":["item_eller_fisk",antall]}` `{"money":100}` `{"quest":["id","stage"]}` `{"quest_active":"id"}` `{"quest_done":"id"}` `{"quest_not":"id"}` (ikke startet) `{"time":"natt"|"dag"}` `{"day":3}` (dag 3 eller senere) `{"caught":"fish_id"}` `{"visited":"poi_id"|"harbor_id"}` `{"sanity_below":40}` `{"any":[vilkår,...]}`
+`{"flag":"x"}` `{"not_flag":"x"}` `{"flags":[3,["a","b","c","d"]]}` (minst tre av flaggene) `{"has":["item_eller_fisk",antall]}` `{"money":100}` `{"quest":["id","stage"]}` `{"quest_active":"id"}` `{"quest_done":"id"}` `{"quest_not":"id"}` (ikke startet) `{"time":"natt"|"dag"}` `{"day":3}` (dag 3 eller senere) `{"caught":"fish_id"}` `{"visited":"poi_id"|"harbor_id"}` `{"sanity_below":40}` `{"explored":0.25}` (andel av kartet som er tegnet) `{"any":[vilkår,...]}`
 
 ## Effekter (liste, kjøres i rekkefølge)
 `{"set":"flag"}` `{"clear":"flag"}` `{"give":["item",antall]}` `{"take":["item",antall]}` `{"money":±kr}` `{"quest":["id","stage"]}` `{"note":"note_id"}` `{"sanity":±tall}` `{"hull":±tall}` `{"open":"market|shipyard|store|bed"}` `{"sound":"id"}` `{"message":"tekst"}` `{"hours":antall}` `{"ending":"id"}` `{"event":"id"}` (spesialhendelse i motoren: `leviathan`, `fog`, `calm`, `ghost_ship`)
+
+## Agn: `agn.json`
+`{"baits":[{"id","name","item","hint"}],"fish":{"fiske-id":{"agn":["mark"],"dyp":"topp|midt|bunn","vaer":["regn"],"kamp":"jevn|stup|sprint|tung|rull|slapp|hugg|dyp|takt"}},"items":[...]}`
+
+## Etter slutten: `etter.json`
+`{"epiloger":{"slutt-id":{"quest","text"}},"npcs":[...],"quests":[...],"replikker":[{"text","if"}],"samtaler":{"dialogfil":{"start":[...],"nodes":{...}}}}`. `start` legges foran det som står i samtalefila.
 
 ## Slutter: `endings.json`: `[{"id","title","text":["avsnitt"]}]`
 ## Spillinfo: `game.json`: `{"title","subtitle","start_harbor","start_money","start_quest":["id","stage"],"intro":["avsnitt"]}`

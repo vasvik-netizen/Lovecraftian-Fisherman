@@ -97,7 +97,7 @@ func _draw() -> void:
 	if Pad.on: _pad(c)
 	else: _list()
 	var y := size.y - 18.0
-	draw_string(Style.ital, Vector2(0, y), NOTES[side] if Pad.on else Pad.fill(["Musa ser deg rundt, og hjulet zoomer. Piltastene virker som W, A, S og D.", "Musa ser deg rundt. Hold {run} for å løpe.", "Venstre museknapp virker som {reel}. Trål: Hold farten i det grønne feltet. Sitter den fast, slår du bakk.", "Piltaster og Enter virker i alle menyer."][side]), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Style.DIM)
+	draw_string(Style.ital, Vector2(0, y), NOTES[side] if Pad.on else Pad.fill(["Musa ser deg rundt, og hjulet zoomer. Piltastene virker som {fwd}, {left}, {back} og {right}.", "Musa ser deg rundt. Hold {run} for å løpe.", "Venstre museknapp virker som {reel}. Trål: Hold farten i det grønne feltet. Sitter den fast, slår du bakk.", "Piltaster og Enter virker i alle menyer."][side]), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Style.DIM)
 
 func _list() -> void:
 	var rows: Array = SETS[side][1]

@@ -228,6 +228,7 @@ func givers() -> Array:
 		if not Game.check(n.d.get("if")): continue
 		var dlg := Data.dialogue(n.d.dialogue)
 		for id in dlg.nodes:
+			if dlg.start.any(func(s): return s.node == id and not Game.check(s.get("if"))): continue
 			for c in dlg.nodes[id].get("choices", []):
 				for e in c.get("do", []):
 					if e.has("quest") and not Game.S.quests.has(e.quest[0]) and Game.check(c.get("if")) and not skip.has(e.quest[0]):
@@ -265,7 +266,11 @@ func needs(st: Dictionary) -> Array:
 		var dlg := Data.dialogue(n.dialogue)
 		for id in dlg.nodes:
 			for ch in dlg.nodes[id].get("choices", []):
-				if sets(ch.get("do", []), fl): return has_in(ch.get("if"))
+				if sets(ch.get("do", []), fl):
+					var all := has_in(ch.get("if"))
+					for s in dlg.start:
+						if s.node == id: all.append_array(has_in(s.get("if")))
+					return all
 		for s in dlg.start:
 			if sets(dlg.nodes[s.node].get("do", []), fl): return has_in(s.get("if"))
 	return []
@@ -745,6 +750,7 @@ func score(dlg: Dictionary, c: Dictionary, want: String, used: Dictionary, node:
 	var s := 0.0
 	if used.has(node + c.text): s -= 50.0
 	for e in c.get("do", []):
+		if e.has("quest") and str(e.quest[0])[0] == "e": s += 60.0
 		if e.has("ending"): return 1000.0 if e.ending == opt.get("end", "") else -1000.0
 		if e.has("open") or e.has("hours"): s -= 40.0
 		if e.has("quest") and opt.get("mode", "main") == "main" and not opt.has("only"): s -= 45.0

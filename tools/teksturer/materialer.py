@@ -262,3 +262,6 @@ def strand():
     o, a = ny(); o, a = legg(o, a, '#100e0e', .9*(1-s1)); o, a = legg(o, a, ramp(poster(ta, .35, .6, .85), '#14120c', '#25210f', '#3c331a', '#574a26'), tm); o, a = legg(o, a, '#b5ab98', .7*ss(.975, .98, ns(326, 5))*(1-tm))
     return t, h, o, a, .55*s1+.2*tm
 flate('vadmel', '#3a3534', .7)(vadmel)   # sist, så numrene over ikke flyttes
+# Fotografier i foto/ går foran den malte flata med samme navn. Plassen i lista er den samme.
+import foto
+FLATER[:] = [(nv, fa, (lambda nv=nv, g=g, fa=fa: foto.flate(nv, g, fa)) if foto.har(nv) else f, m) for nv, fa, f, m in FLATER for g in [dict(strand=.3, berg=.1, grus=.15).get(nv, .03)]]

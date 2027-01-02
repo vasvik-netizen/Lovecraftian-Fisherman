@@ -95,6 +95,31 @@ func _do(l: String) -> void:
 		"langs":
 			# langs øy [mål]: bilder i øyehøyde langs stien fra havna til hvert funnsted og hver person på øya.
 			await _along(a.get_slice(" ", 0), a.get_slice(" ", 1) if " " in a else "")
+		"fjaere":
+			# fjaere øy: to bilder i øyehøyde av slake steder i fjæra.
+			var fb: Dictionary = Terrain.isl[a]
+			var tatt := 0
+			for vi in 72:
+				if tatt == 2: break
+				var rt := Vector3.RIGHT.rotated(Vector3.UP, vi * TAU / 72.0)
+				for ri in range(int(fb.d.radius * 1.3), 20, -2):
+					var fp := Vector3(fb.d.x, 0, fb.d.z) + rt * ri
+					var fh: float = Terrain.height(fp.x, fp.z)
+					if fh < 0.7: continue
+					var fi := fp - rt * 7.0
+					if fh < 1.3 and Terrain.height(fi.x, fi.z) < 2.2 and Terrain.height(fi.x, fi.z) > 1.0:
+						main.rig.mode = "free"
+						main.rig.global_position = Vector3(fi.x, Terrain.height(fi.x, fi.z) + 1.8, fi.z)
+						main.rig.look_at(fp + rt.cross(Vector3.UP) * 4.0 + Vector3.UP * 0.6)
+						main.world._tick = 0.0
+						for f in 6: await get_tree().process_frame
+						main.world.sky.snap()
+						for f in 20: await get_tree().process_frame
+						await _do("shot %s_fjaere_%d" % [a, tatt])
+						tatt += 1
+						vi += 12
+					break
+			print("OK   fjære " if tatt > 0 else "FAIL fjære ", a)
 		"funn":
 			# funn øy: bilde av hver ting det går an å se på langs stiene, og av tjernene.
 			var b: Dictionary = Terrain.isl[a]

@@ -144,6 +144,9 @@ Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har
 ## Teksturer
 30 flislagte, malte flater lages av `tools/teksturer` (numpy, scipy, pillow). `materialer.py` beskriver hver flate, `pensel.py` er verktøyene.
 - `python3 tools/teksturer/lag.py [navn]` lager farge, normal, ruhet, høyde og AO i `/tmp/teksturer`. `pakk.py` setter dem sammen til `assets/textures/flater*.webp` og `relieff*.webp` (ett lag per flate).
+- Lyng, gress, grus og strand er laget av fotografier i `tools/teksturer/foto/`. `foto.py` jevner ut lyset, får kantene til å møtes og gjør fotoet om til noen få malte toner i spillets palett. Legg et nytt `<flate>.jpg` der og før det opp i `kilder.json` for å bytte. Uten fila brukes den malte flata.
+- Fotografiene er fra Unsplash (https://unsplash.com/license, fri bruk og endring): strand av John Salzarulo, grus av Avinash Kumar, gress av Yura Stroganov, lyng av Oscar McGlone. Lenkene står i `kilder.json`. Bruk ikke bilder merket Unsplash+.
+- `fjaere <øy>` og `langs <øy> [mål]` i driveren tar bilder av bakken i øyehøyde.
 - `python3 tools/teksturer/merk.py` gir modellene teksturkoordinater og materiale. **Kjør den hver gang modeller er laget på nytt** (`build.sh` gjør det selv). Den kan kjøres om igjen uten skade. Gruppene øverst i fila sier hva slags modell det er, `velg()` velger materiale etter farge og form. Umerkede modeller får det gamle utseendet.
 - Materialnummeret ligger i alfa i hjørnefargen: `(nr * 8 + 4) / 255`. Nye flater legges sist, så numrene ikke flyttes.
 - `Models._flater` bytter lag etter kvalitet. Lav bruker 512-lagene uten relieff, altså like mange teksturoppslag som før (to). Lagene er globale shaderparametre, så kopier av materialene trenger ingenting.

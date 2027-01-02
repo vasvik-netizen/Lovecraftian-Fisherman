@@ -16,6 +16,7 @@ Spillet heter Marbakken: et 3D-fiskespill med skrekk og mysterium, laget i Godot
 3. **Jevn fart.** Spillet senker 3D-oppløsningen når det går tregt. Det finnes en fartstest i innstillingene i hovedmenyen. `scripts/world/jevn.gd`, `scripts/world/fartstest.gd`.
 4. **Lesbarhet og styring.** Fire tekststørrelser, egne taster og råd underveis. `autoload/settings.gd`, `scripts/ui/keys_view.gd`, `scripts/ui/tips.gd`.
 5. **Etter slutten.** Spilleren kan spille videre i en verden som er merket av valget, med åtte nye oppdrag. `data/etter.json`, `Game.go_on()`.
+6. **Bakken.** Lyng, gress, grus og strand er laget av fotografier fra Unsplash som er malt om. `tools/teksturer/foto.py`, kilder i `tools/teksturer/foto/kilder.json`.
 
 ## Regler
 

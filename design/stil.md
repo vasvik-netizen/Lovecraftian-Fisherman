@@ -53,6 +53,7 @@ Rene, mettede grønn- og turkisfarger brukes ikke. Umåløya er med vilje litt f
 - Ikke forskyv teksturkoordinater med `malt.png`. Strøkene har harde kanter og gir marmormønster.
 
 ## Teksturer og materialer
+- Fotografier kan brukes som grunnlag for bakken, men bare gjennom `tools/teksturer/foto.py`, som gjør dem om til malte toner.
 - Felles penseltekstur: `assets/textures/malt.png` (R = brede strøk, G = renn og rust nedover, B = små strøk, A = flekker). Den legges på i shaderen etter modellens mål, så modellene trenger ikke UV.
 - Modellene har farge i hjørnene. Det `Models.make` lager, får malt materiale av seg selv. Lag ikke egne `StandardMaterial3D`.
 - Ingen blank plast. Bare sjø, våt stein, glass og fisk har glans.

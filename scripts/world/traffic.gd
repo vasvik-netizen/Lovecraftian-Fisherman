@@ -155,6 +155,7 @@ func _make(kind: String, b: Dictionary) -> Node3D:
 	var wm := ShaderMaterial.new()
 	wm.shader = load("res://shaders/wake.gdshader")
 	wm.set_shader_parameter("noise", Models.noise)
+	wm.set_shader_parameter("malt", Models.malt)
 	mw.material_override = wm
 	mw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(mw)

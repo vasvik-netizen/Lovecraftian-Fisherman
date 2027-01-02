@@ -29,7 +29,7 @@ void fragment() {
 	vec3 c = mix(best, texture(screen, SCREEN_UV).rgb, 0.40);
 	// Delt toning: blåsvarte skygger, okergule lys.
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
-	c *= mix(vec3(0.90, 0.98, 1.10), vec3(1.05, 1.0, 0.92), smoothstep(0.05, 0.6, l));
+	c *= mix(vec3(0.95, 0.985, 1.04), vec3(1.05, 1.0, 0.92), smoothstep(0.05, 0.6, l));
 	// Lysstråler: det lyse rundt sola trekkes utover, og skyer, master og fjell kaster mørke striper i det.
 	if (straale.z > 0.01) {
 		vec2 mot = straale.xy - SCREEN_UV;
@@ -51,6 +51,6 @@ void fragment() {
 	}
 	// Kontrasten ligger i mellomtonene. Det mørkeste løftes til blåsvart, så det aldri blir et hull.
 	c = mix(c, c * c * (3.0 - 2.0 * c), 0.10);
-	c += vec3(0.020, 0.029, 0.043) * (1.0 - smoothstep(0.0, 0.16, l));
+	c += vec3(0.022, 0.028, 0.035) * (1.0 - smoothstep(0.0, 0.16, l));
 	COLOR = vec4(c, 1.0);
 }

@@ -1,7 +1,9 @@
 MARBAKKEN, versjon 0.1
 
-Raspberry Pi 500: pakk ut, åpne mappa og kjør ./start.sh
-Linux-PC:         pakk ut og kjør ./marbakken.x86_64
+Raspberry Pi 500: installer marbakken-pi500.deb (sudo apt install ./marbakken-pi500.deb),
+                  eller pakk ut marbakken-pi500.tar.gz og kjør ./start.sh
+Linux-PC:         installer marbakken-linux.deb (Debian, Ubuntu, Mint),
+                  eller pakk ut marbakken-linux.tar.gz og kjør ./marbakken.x86_64
 Windows:          pakk ut og kjør Marbakken.exe (Windows kan advare om ukjent utgiver)
 
 STYRING

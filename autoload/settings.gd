@@ -11,8 +11,12 @@ var v := {
 	"quality": 2, "res": 3, "fullscreen": true, "vol_master": 0.9, "vol_music": 0.6, "vol_sfx": 0.9,
 	"sens": 1.0, "invert_y": false, "shake": true, "flash": true, "fps": false,
 	"pad_sens": 1.0, "rumble": true, "pad_icons": 0,
+	"auto": true,
 }
 var is_pi := false
+var scale_k := 1.0      # settes av Jevn når maskinen ikke henger med
+var far_k := 1.0
+var testing := false    # fartstesten kjører
 
 const KEYS := {
 	"fwd": [KEY_W, KEY_UP], "back": [KEY_S, KEY_DOWN], "left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT],
@@ -87,7 +91,7 @@ func apply() -> void:
 	# Bildet tegnes aldri større enn 1920x1080. UI bruker alltid 1920x1080-koordinater.
 	root.content_scale_size = Vector2i(size[0], size[1])
 	root.content_scale_factor = size[0] / 1920.0
-	root.scaling_3d_scale = [0.75, 1.0, 1.0][q()]
+	scale_3d()
 	root.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q()]
 	Engine.max_fps = [30, 60, 120][q()]
 	if DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().has("--windowed"):
@@ -99,6 +103,12 @@ func apply() -> void:
 	_vol("Sfx", v.vol_sfx)
 	_vol("Amb", v.vol_sfx)
 	changed.emit()
+
+## Hvor mange punkter 3D-bildet tegnes med. Aldri grovere enn 360 linjer.
+func scale_3d() -> void:
+	var base: float = [0.75, 1.0, 1.0][q()]
+	var least: float = Jevn.MIN_LINES / (RES[clampi(int(v.res), 0, 3)][1] * base)
+	get_tree().root.scaling_3d_scale = base * clampf(maxf(scale_k, least), 0.1, 1.0)
 
 func _vol(bus: String, x: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(x, 0.0001)))

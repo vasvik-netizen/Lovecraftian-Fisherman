@@ -346,6 +346,25 @@ func vis_tavle(h: String) -> void:
 			main.world._tick = 0.0
 			return
 	print("FAIL ingen tavle i ", h)
+## Jevn: treg maskin går ned, rask går opp igjen, og den pendler ikke.
+func jevn_test() -> void:
+	var j: Jevn = main.jevn
+	j.reset()
+	for i in 4: j.feed(18.0, 2.5, 30.0)
+	var ned := j.step
+	for i in 40: j.feed(30.0, 2.5, 30.0)
+	print("OK   " if ned >= 2 and j.step == 0 else "FAIL ", "jevn ned til %d og opp til %d" % [ned, j.step])
+	j.reset()
+	var bytter := 0
+	for i in 400:      # 1000 sekunder der trinn 2 er det fineste maskinen klarer
+		var f := j.step
+		j.feed(30.0 if j.step >= 2 else 24.0, 2.5, 30.0)
+		bytter += int(f != j.step)
+	print("OK   " if bytter < 24 else "FAIL ", "jevn bytter %d ganger på 1000 s" % bytter)
+	j.reset()
+	for i in 20: j.feed(10.0, 2.5, 30.0)
+	print("OK   " if get_tree().root.scaling_3d_scale * Settings.RES[int(Settings.v.res)][1] >= 359.0 else "FAIL ", "jevn nederste trinn %.2f" % get_tree().root.scaling_3d_scale)
+	j.reset()
 func til_fisk() -> void:
 	var s: Dictionary = main.world.spots.spots[0]
 	main.boat.place(Vector3(s.p.x, 0, s.p.y), 0.0)

@@ -76,7 +76,7 @@ func _draw() -> void:
 		var w := Pad.row(null, Vector2.ZERO, h)
 		Pad.row(self, Vector2(left if left > 0.0 else (W - w) * 0.5, H - 46), h)
 	_meal(Vector2(36, 282))
-	if Settings.v.fps: txt(Vector2(W - 110, H - 14), "%d fps" % Engine.get_frames_per_second(), 20)
+	if Settings.v.fps: txt(Vector2(W - 170, H - 14), "%d fps%s" % [Engine.get_frames_per_second(), "" if Settings.scale_k >= 1.0 else ", %d %%" % int(Settings.scale_k * 100)], 20)
 
 ## Mørk skygge som tones ut, så teksten kan leses mot lys himmel.
 func _soft(r: Rect2, flip := false) -> void:

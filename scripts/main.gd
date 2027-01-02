@@ -16,6 +16,7 @@ var _saved_t := 0.0
 var decor: BoatDecor
 var mood := Mood.new()          # musikk og lydbilde
 var moments := Moments.new()    # små øyeblikk på reisen
+var jevn := Jevn.new()          # senker oppløsningen når det går tregt
 var scener := Scener.new()      # åpning, ankomst og søvn
 
 func _ready() -> void:
@@ -65,6 +66,7 @@ func _ready() -> void:
 	ui.hud.walker = walker
 	ui.hud.world = world
 	ui.hud.rig = rig
+	add_child(jevn)
 	add_child(inne)
 	inne.setup(self)
 	for n in [mood, moments, scener]:
@@ -96,7 +98,12 @@ func _ready() -> void:
 	load_l.queue_free()
 	ready_to_play = true
 	to_menu()
-	if OS.get_cmdline_user_args().size() > 0:
+	if OS.get_cmdline_user_args().has("--fartstest"):
+		await Fartstest.start(self)
+		print(FileAccess.get_file_as_string("user://fartstest.txt"))
+		get_tree().quit()
+	elif OS.get_cmdline_user_args().size() > 0:
+		Settings.v.auto = false     # prøvene skal se like ut på alle maskiner
 		var dv: Node = load("res://scripts/dev/driver.gd").new()
 		dv.main = self
 		add_child(dv)

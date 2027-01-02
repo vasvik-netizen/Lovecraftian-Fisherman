@@ -75,7 +75,7 @@ func _ready() -> void:
 		for r in world.npcs:
 			if is_same(r.d, n): rig.talk(r)
 		ui.talk(n.dialogue, n))
-	world.act_service.connect(func(_h, s): ui.service(s))
+	world.act_service.connect(func(h, s): ui.service(s, h.id))
 	world.threats.scare.connect(func(p):
 		rig.shake = maxf(rig.shake, p)
 		Pad.rumble(p * 0.5, p, 0.6)
@@ -208,6 +208,7 @@ func _process(d: float) -> void:
 		_slow = 0.5
 		ChartView.mark(boat.position if boat.active else walker.position)
 		Game.update_quests()
+		Handel.tick()
 		_music()
 		_hints()
 	_saved_t += d

@@ -4,6 +4,7 @@ extends Node
 var game := {}
 var lists := {}   # navn -> Array
 var ids := {}     # navn -> {id: Dictionary}
+var handel := {}  # priser og tavler per havn, se scripts/world/handel.gd
 var agn := {}     # agn, og hva hver art liker: {baits, fish}
 var places := {}  # særpreg per havn, øy og funnsted (bare utseende)
 
@@ -15,7 +16,8 @@ func _ready() -> void:
 	# krefter.json har merkesteinene, kreftene og det som står om det som går der ute.
 	# mat.json: råvarer, retter og oppskrifter. pynt.json: maling og pynt til båten.
 	agn = read_json("res://data/agn.json", {})
-	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {}), read_json("res://data/mat.json", {}), read_json("res://data/pynt.json", {}), agn]
+	handel = read_json("res://data/handel.json", {})
+	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {}), read_json("res://data/mat.json", {}), read_json("res://data/pynt.json", {}), agn, handel]
 	for n in LISTS:
 		var arr: Array = read_json("res://data/%s.json" % n, [])
 		for x in more:

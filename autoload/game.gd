@@ -28,6 +28,7 @@ func fresh() -> Dictionary:
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 		"meal": {}, "cooked": {}, "look": {}, "book": [],
 		"rigg": {"agn": "blink", "dyp": 1},
+		"handel": {"solgt": {}, "rykte": {}, "tavle": {}, "mine": [], "nr": 0, "levert": 0},
 	}
 
 func start_new(s: int) -> void:
@@ -207,7 +208,7 @@ func unload() -> String:
 	var got := {}
 	for i in range(S.cargo.size() - 1, -1, -1):
 		var id: String = S.cargo[i].id
-		if is_fish(id): continue
+		if is_fish(id) or id == "frakt": continue    # frakt blir om bord til den er framme
 		got[id] = got.get(id, 0) + 1
 		S.items[id] = int(S.items.get(id, 0)) + 1
 		S.cargo.remove_at(i)

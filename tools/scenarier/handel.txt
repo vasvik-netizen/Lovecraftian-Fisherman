@@ -1,0 +1,65 @@
+# Priser, metning, rykte og oppslagstavler.
+do m.play(0,true)
+wait 2
+do m.ui.close_all()
+do setd(G.S.visited,"skjelvika",true)
+do setd(G.S,"money",100)
+do fyll(["torsk","torsk","torsk","torsk","sild"])
+expect H.price(G.S.cargo[0],"vardhamna") > H.price(G.S.cargo[0],"nullkaia")
+do m.ui.service("market","vardhamna")
+wait 0.3
+shot handel_mottak
+do m.ui.close_all()
+do H.sold("vardhamna","torsk")
+do H.sold("vardhamna","torsk")
+expect H.stock("vardhamna","torsk") == 2.0
+expect H.factor("vardhamna","torsk") < H.factor("vardhamna","torsk",-2)
+do setd(G.S,"day",3)
+expect absf(H.stock("vardhamna","torsk") - 0.5) < 0.01
+# Tavla
+do G.S.cargo.clear()
+expect H.notes("vardhamna").size() == 3
+do H.notes("vardhamna")
+expect H.notes("vardhamna")[2].slag == "frakt"
+expect H.accept(H.notes("vardhamna")[2])
+expect G.S.cargo[0].id == "frakt"
+do G.unload()
+expect G.S.cargo.size() == 1
+expect H.accept(H.notes("vardhamna")[0])
+do m.ui.service("board","vardhamna")
+wait 0.3
+shot handel_tavle
+do m.ui.close_all()
+expect not H.deliver(G.S.handel.mine[0],"vardhamna")
+expect H.deliver(G.S.handel.mine[0],"skjelvika")
+expect H.rep("vardhamna") == 1 and G.S.cargo.is_empty()
+do lever_fisk()
+expect G.S.handel.mine.is_empty() and H.rep("vardhamna") == 2
+expect H.accept(H.notes("vardhamna")[0])
+do setd(G.S,"day",20)
+wait 1
+expect G.S.handel.mine.is_empty() and H.rep("vardhamna") == 1
+do G.save()
+expect G.load_slot(0)
+expect H.rep("vardhamna") == 1
+# 300 tavler skal alltid kunne lages
+do mange_tavler()
+# Tavla i havna
+do vis_tavle("vardhamna")
+wait 0.6
+shot tavle_vardhamna
+do vis_tavle("skjelvika")
+wait 0.6
+shot tavle_skjelvika
+do vis_tavle("klokkarhamna")
+wait 0.6
+shot tavle_klokkarhamna
+do vis_tavle("flatehamna")
+wait 0.6
+shot tavle_flatehamna
+do vis_tavle("kroghs_vrak")
+wait 0.6
+shot tavle_kroghs
+do vis_tavle("nullkaia")
+wait 0.6
+shot tavle_nullkaia

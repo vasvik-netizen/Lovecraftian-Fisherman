@@ -251,7 +251,7 @@ func add_npc(d: Dictionary, pos: Vector3, yaw: float, parent: Node3D) -> void:
 		"act": func(): act_npc.emit(d), "ok": func(): return n.visible, "prio": 1}
 	uses.append(rec.use)
 
-const SERVICE := {"market": "Fiskemottak", "shipyard": "Slipp og verksted", "store": "Landhandel", "bed": "Leie seng"}
+const SERVICE := {"market": "Fiskemottak", "shipyard": "Slipp og verksted", "store": "Landhandel", "bed": "Leie seng", "board": "Oppslagstavle"}
 
 func add_service(h: Dictionary, s: String, pos: Vector3, parent: Node3D) -> void:
 	var l := Label3D.new()

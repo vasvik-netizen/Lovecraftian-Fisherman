@@ -1,6 +1,6 @@
 extends Node
 ## Lager bilder av materialer, funn og redskap (modeller som heter it_*). Som bake_icons, men for data/items og data/sjo.
-const EXTRA := {"teine": "crab_pot"}
+const EXTRA := {"teine": "crab_pot", "frakt": "crate"}
 
 func _ready() -> void:
 	var vp := SubViewport.new()

@@ -4,7 +4,7 @@ extends Node
 var main: Node
 var lines := []
 var out := "user://"
-const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt"]
+const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt", "H"]
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -278,13 +278,13 @@ func _do(l: String) -> void:
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, NAMES)
-			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self) else "FAIL ", a)
+			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel], self) else "FAIL ", a)
 		"do":
 			# Kjører ett GDScript-uttrykk der m = main, G = Game.
 			var x := Expression.new()
 			if x.parse(a, NAMES) != OK: print("PARSE ", a, x.get_error_text())
 			else:
-				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self)
+				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel], self)
 				if x.has_execute_failed(): print("FAIL ", a, " ", x.get_error_text())
 				elif r != null: print("= ", a, " -> ", r)
 
@@ -307,6 +307,45 @@ func trekk(z: String, bait: String, lag: int, n: int) -> String:
 	var ks := c.keys()
 	ks.sort_custom(func(a, b): return c[a] > c[b])
 	return ", ".join(ks.slice(0, 9).map(func(k): return "%s %d" % [k, c[k]]))
+func fyll(ids: Array) -> void:
+	Game.S.cargo.clear()
+	for id in ids: Game.add_fish(Game.make_fish(id))
+func lever_fisk() -> void:
+	var o: Dictionary = Game.S.handel.mine[0]
+	for i in int(o.n):
+		var c := Game.make_fish(o.fisk)
+		c.kg = maxf(c.kg, float(o.kg))
+		Game.add_fish(c)
+	print("OK   levert " if Handel.deliver(o, o.til) else "FAIL levert ", Handel.text(o))
+func mange_tavler() -> void:
+	var d0: int = Game.S.day
+	var kinds := {}
+	var kr := 0
+	var n := 0
+	for id in Data.handel.harbors: Game.S.visited[id] = true
+	for d in 50:
+		Game.S.day = d + 100
+		for h in Data.handel.harbors:
+			var l := Handel.notes(h)
+			if l.size() != 3: print("FAIL tavle ", h, d)
+			for o in l:
+				kinds[o.slag] = kinds.get(o.slag, 0) + 1
+				kr += int(o.kr)
+				n += 1
+	Game.S.day = d0
+	print("OK   tavler ", kinds, " snitt %d kr" % (kr / n))
+func vis_tavle(h: String) -> void:
+	for u in main.world.uses:
+		if u.foot and u.label.call() == "Oppslagstavle" and u.pos.distance_to(main.world.harbors[h].center) < 90.0:
+			var c: Vector3 = main.world.harbors[h].center
+			var v: Vector3 = ((c - u.pos) * Vector3(1, 0, 1)).normalized()
+			Game.S.hour = 11.0
+			main.rig.mode = "free"
+			main.rig.global_position = u.pos + v.rotated(Vector3.UP, 0.5) * 6.0 + Vector3(0, 2.2, 0)
+			main.rig.look_at(u.pos - v * 1.5 + Vector3(0, 1.2, 0))
+			main.world._tick = 0.0
+			return
+	print("FAIL ingen tavle i ", h)
 func til_fisk() -> void:
 	var s: Dictionary = main.world.spots.spots[0]
 	main.boat.place(Vector3(s.p.x, 0, s.p.y), 0.0)

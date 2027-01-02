@@ -314,8 +314,12 @@ func _page(dlg: Dictionary, n: Dictionary, texts: Array, i: int, who: Dictionary
 	first.grab_focus.call_deferred()
 
 # --- Tjenester i havna ------------------------------------------------------------
-func service(s: String) -> void:
+var harbor := ""      # havna vi handler i
+
+func service(s: String, h := "") -> void:
+	harbor = h if h != "" else str(Game.S.harbor)
 	match s:
+		"board": Handel.open(self, harbor)
 		"market": _market()
 		"store": _store()
 		"shipyard": _yard()
@@ -336,7 +340,7 @@ func _reopen(sh: Control, f: Callable, stay := true) -> void:
 	if stay and not stack.is_empty(): stack[-1].set_meta("focus_at", at)
 
 func _market() -> void:
-	var w := _window("Fiskemottak", Vector2(1240, 860), "Vekta er justert. Av hvem, står det ikke noe om.")
+	var w := _window("Fiskemottak", Vector2(1240, 860), "Vekta er justert. Av hvem, står det ikke noe om. " + Handel.about(harbor))
 	var sh: Control = w[0]
 	var v: VBoxContainer = w[1]
 	_money_row(v)
@@ -348,11 +352,15 @@ func _market() -> void:
 	var list := VBoxContainer.new()
 	h.add_child(Style.scroll(list))
 	var sum := 0
+	var nth := {}
 	for c in Game.S.cargo:
-		var pr := Game.fish_price(c)
-		sum += pr
-		list.add_child(Style.button("%s, %.1f kg    %d kr" % [Data.thing_name(c.id), c.kg, pr], func():
+		if c.id == "frakt": continue
+		var pr := Handel.price(c, harbor)
+		sum += Handel.price(c, harbor, nth.get(c.id, 0))     # hver ny av samme slag gir litt mindre
+		nth[c.id] = nth.get(c.id, 0) + 1
+		list.add_child(Style.button("%s, %.1f kg    %d kr    %s" % [Data.thing_name(c.id), c.kg, pr, Handel.word(harbor, c.id)], func():
 			Game.S.cargo.erase(c)
+			Handel.sold(harbor, c.id)
 			_sell(pr)
 			_reopen(sh, _market), 24))
 	for id in Game.S.items.keys():
@@ -366,11 +374,15 @@ func _market() -> void:
 	if list.get_child_count() == 0: list.add_child(Style.para("Du har ingenting å selge.", 25, Style.DIM))
 	var r := HBoxContainer.new()
 	v.add_child(r)
-	if Game.S.cargo.size() > 0:
+	if not nth.is_empty():
 		r.add_child(Style.button("Selg all fisk, %d kr" % sum, func():
-			Game.S.cargo.clear()
+			for c in Game.S.cargo.duplicate():
+				if c.id == "frakt": continue
+				Handel.sold(harbor, c.id)
+				Game.S.cargo.erase(c)
 			_sell(sum)
 			_reopen(sh, _market)))
+	r.add_child(Style.button("Priser andre steder", func(): Handel.elsewhere(self)))
 	r.add_child(Style.button("Ferdig", func(): close(sh)))
 	open(sh)
 
@@ -565,6 +577,8 @@ func _tab_quests(v: VBoxContainer, sh: Control) -> void:
 			_reopen(sh, journal.bind("Oppdrag")), 25)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(b)
+	for o in Game.S.handel.mine:
+		list.add_child(Style.para("Bestilling: %s. Leveres i %s, %d kr, %s." % [Handel.text(o), Data.one("harbors", o.til).name, int(o.kr), Handel.due(o)], 24, Style.SEA))
 	for id in Game.S.quests:
 		if Game.S.quests[id] == "done": list.add_child(Style.label("Fullført: " + Data.one("quests", id).title, 23, Style.DIM))
 

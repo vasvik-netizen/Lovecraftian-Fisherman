@@ -42,6 +42,9 @@ vec3 dusk(vec3 c) {
 	float k = l * (0.80 + 0.60 * l) + 0.0055 * smoothstep(0.0, 0.01, l);   // foten løftes, så det mørkeste fortsatt har farge
 	vec3 h = c / max(l, 0.004);
 	h = mix(vec3(1.0), h, 0.86);
+	// Grønt og blått holdes i flaskegrønt og skifer. Smaragd hører ikke hjemme her.
+	float kaldt = max(h.g - h.r, h.b - h.r);
+	h = mix(h, vec3(1.0), 0.45 * smoothstep(0.25, 0.95, kaldt));
 	return h * k * mix(vec3(0.86, 0.96, 1.16), vec3(1.10, 1.0, 0.86), smoothstep(0.0, 0.22, k));
 }
 float steps(float x) {

@@ -1,0 +1,615 @@
+{
+ "baits": [
+  {
+   "id": "blink",
+   "item": "",
+   "name": "Blank pilk",
+   "hint": "Koster ingenting. Rask fisk og rovfisk ser den."
+  },
+  {
+   "id": "mark",
+   "item": "agn_mark",
+   "name": "Fjæremark",
+   "hint": "For flyndre, hyse og det som roter i sanda."
+  },
+  {
+   "id": "skjell",
+   "item": "agn_skjell",
+   "name": "Blåskjell",
+   "hint": "For steinbit, berggylt og andre med harde tenner."
+  },
+  {
+   "id": "fisk",
+   "item": "agn_fisk",
+   "name": "Fiskebiter",
+   "hint": "For den store fisken, og for krabbe."
+  },
+  {
+   "id": "vrang",
+   "item": "agn_vrang",
+   "name": "Vrangagn",
+   "hint": "Skåret av en fisk som ikke er en art. Det trekker på sine egne."
+  }
+ ],
+ "fish": {
+  "sei": {
+   "agn": [
+    "blink",
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skyet",
+    "regn"
+   ],
+   "kamp": "stup"
+  },
+  "torsk": {
+   "agn": [
+    "blink",
+    "fisk",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "jevn"
+  },
+  "hyse": {
+   "agn": [
+    "mark",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart",
+    "skyet"
+   ],
+   "kamp": "jevn"
+  },
+  "hvitting": {
+   "agn": [
+    "mark",
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "jevn"
+  },
+  "lyr": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "skyet",
+    "klart"
+   ],
+   "kamp": "stup"
+  },
+  "lange": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn",
+    "storm"
+   ],
+   "kamp": "rull"
+  },
+  "brosme": {
+   "agn": [
+    "fisk",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "tung"
+  },
+  "lysing": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "stup"
+  },
+  "sild": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "skodde",
+    "skyet"
+   ],
+   "kamp": "sprint"
+  },
+  "makrell": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "brisling": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "horngjel": {
+   "agn": [
+    "blink",
+    "fisk"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "rodspette": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "tung"
+  },
+  "smorflyndre": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "tung"
+  },
+  "piggvar": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn"
+   ],
+   "kamp": "tung"
+  },
+  "kveite": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn",
+    "storm"
+   ],
+   "kamp": "tung"
+  },
+  "blakveite": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "tung"
+  },
+  "steinbit": {
+   "agn": [
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "storm",
+    "skyet"
+   ],
+   "kamp": "rull"
+  },
+  "uer": {
+   "agn": [
+    "blink",
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "jevn"
+  },
+  "breiflabb": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "tung"
+  },
+  "rognkjeks": {
+   "agn": [
+    "mark",
+    "skjell"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "regn"
+   ],
+   "kamp": "slapp"
+  },
+  "berggylt": {
+   "agn": [
+    "skjell",
+    "mark"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "jevn"
+  },
+  "ulke": {
+   "agn": [
+    "mark",
+    "fisk",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "storm"
+   ],
+   "kamp": "slapp"
+  },
+  "knurr": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "jevn"
+  },
+  "tobis": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "sjoorret": {
+   "agn": [
+    "mark",
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "regn",
+    "skyet"
+   ],
+   "kamp": "sprint"
+  },
+  "laks": {
+   "agn": [
+    "blink",
+    "mark"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "regn"
+   ],
+   "kamp": "sprint"
+  },
+  "aal": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn",
+    "storm"
+   ],
+   "kamp": "rull"
+  },
+  "haval": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "storm"
+   ],
+   "kamp": "rull"
+  },
+  "pigghaa": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "hugg"
+  },
+  "haakjerring": {
+   "agn": [
+    "fisk",
+    "vrang"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "hugg"
+  },
+  "skate": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn"
+   ],
+   "kamp": "tung"
+  },
+  "piggskate": {
+   "agn": [
+    "mark",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "tung"
+  },
+  "taskekrabbe": {
+   "agn": [
+    "fisk",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "slapp"
+  },
+  "hummer": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "slapp"
+  },
+  "trollkrabbe": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "storm"
+   ],
+   "kamp": "slapp"
+  },
+  "sjokreps": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "slapp"
+  },
+  "akkar": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "slapp"
+  },
+  "attearma": {
+   "agn": [
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "regn"
+   ],
+   "kamp": "slapp"
+  },
+  "havmus": {
+   "agn": [
+    "mark",
+    "skjell"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "dyp"
+  },
+  "skolest": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "dyp"
+  },
+  "vassild": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "dyp"
+  },
+  "kolmule": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skyet"
+   ],
+   "kamp": "jevn"
+  },
+  "lysprikk": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "dyp"
+  },
+  "svarthaa": {
+   "agn": [
+    "fisk"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "skodde"
+   ],
+   "kamp": "hugg"
+  },
+  "hakskjell": {
+   "agn": [
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "slapp"
+  },
+  "laksestorje": {
+   "agn": [
+    "blink"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "storje": {
+   "agn": [
+    "fisk",
+    "blink"
+   ],
+   "dyp": "topp",
+   "vaer": [
+    "klart"
+   ],
+   "kamp": "sprint"
+  },
+  "sildekonge": {
+   "agn": [
+    "fisk",
+    "vrang"
+   ],
+   "dyp": "midt",
+   "vaer": [
+    "storm"
+   ],
+   "kamp": "dyp"
+  },
+  "stordypulke": {
+   "agn": [
+    "fisk",
+    "mark"
+   ],
+   "dyp": "bunn",
+   "vaer": [
+    "storm"
+   ],
+   "kamp": "slapp"
+  }
+ },
+ "items": [
+  {
+   "id": "agn_mark",
+   "name": "Fjæremark",
+   "kind": "gear",
+   "price": 6,
+   "pack": 6,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Agn til seks napp. Gravd opp på fjære sjø av Nils, som tar betalt etter lengde."
+  },
+  {
+   "id": "agn_skjell",
+   "name": "Blåskjell",
+   "kind": "gear",
+   "price": 6,
+   "pack": 6,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Agn til seks napp. Åpne skjell er døde. Lukkede skjell vet noe."
+  },
+  {
+   "id": "agn_fisk",
+   "name": "Fiskebiter",
+   "kind": "gear",
+   "price": 10,
+   "pack": 6,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Agn til seks napp. Du kan også skjære det selv av fisk i lasterommet."
+  },
+  {
+   "id": "agn_vrang",
+   "name": "Vrangagn",
+   "kind": "gear",
+   "price": 0,
+   "size": [
+    1,
+    1
+   ],
+   "desc": "Skåret av en fisk som ikke er en art. Bitene legger seg på rekke når du ikke ser."
+  }
+ ]
+}

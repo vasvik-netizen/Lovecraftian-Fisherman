@@ -4,7 +4,7 @@ extends Node
 var main: Node
 var lines := []
 var out := "user://"
-const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt"]
+const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt", "H", "Inn", "Tast"]
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -95,6 +95,31 @@ func _do(l: String) -> void:
 		"langs":
 			# langs øy [mål]: bilder i øyehøyde langs stien fra havna til hvert funnsted og hver person på øya.
 			await _along(a.get_slice(" ", 0), a.get_slice(" ", 1) if " " in a else "")
+		"fjaere":
+			# fjaere øy: to bilder i øyehøyde av slake steder i fjæra.
+			var fb: Dictionary = Terrain.isl[a]
+			var tatt := 0
+			for vi in 72:
+				if tatt == 2: break
+				var rt := Vector3.RIGHT.rotated(Vector3.UP, vi * TAU / 72.0)
+				for ri in range(int(fb.d.radius * 1.3), 20, -2):
+					var fp := Vector3(fb.d.x, 0, fb.d.z) + rt * ri
+					var fh: float = Terrain.height(fp.x, fp.z)
+					if fh < 0.7: continue
+					var fi := fp - rt * 7.0
+					if fh < 1.3 and Terrain.height(fi.x, fi.z) < 2.2 and Terrain.height(fi.x, fi.z) > 1.0:
+						main.rig.mode = "free"
+						main.rig.global_position = Vector3(fi.x, Terrain.height(fi.x, fi.z) + 1.8, fi.z)
+						main.rig.look_at(fp + rt.cross(Vector3.UP) * 4.0 + Vector3.UP * 0.6)
+						main.world._tick = 0.0
+						for f in 6: await get_tree().process_frame
+						main.world.sky.snap()
+						for f in 20: await get_tree().process_frame
+						await _do("shot %s_fjaere_%d" % [a, tatt])
+						tatt += 1
+						vi += 12
+					break
+			print("OK   fjære " if tatt > 0 else "FAIL fjære ", a)
 		"funn":
 			# funn øy: bilde av hver ting det går an å se på langs stiene, og av tjernene.
 			var b: Dictionary = Terrain.isl[a]
@@ -195,7 +220,8 @@ func _do(l: String) -> void:
 			while not main.ui.stack.is_empty() and g < 60:
 				g += 1
 				var b := get_viewport().gui_get_focus_owner()
-				if b is Button:
+				if b is Button and b.text == "Priser andre steder": main.ui.back()     # ellers går det i ring
+				elif b is Button:
 					b.pressed.emit()
 					# Første trykk viser hele teksten, andre går videre.
 					if is_instance_valid(b) and b.is_inside_tree() and not b.is_queued_for_deletion(): b.pressed.emit()
@@ -230,6 +256,12 @@ func _do(l: String) -> void:
 			sj.main = main
 			add_child(sj)
 			await sj.call(a)
+		"fysikk":
+			var fy: Node = load("res://scripts/dev/fysikk_test.gd").new()
+			fy.dv = self
+			fy.main = main
+			add_child(fy)
+			await fy.call(a)
 		"skrekk":
 			var sk: Node = load("res://scripts/dev/skrekk_test.gd").new()
 			sk.dv = self
@@ -269,16 +301,17 @@ func _do(l: String) -> void:
 			add_child(pt)
 			await pt.run(a)
 			pt.queue_free()
+		"etter": await etter(a)
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, NAMES)
-			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self) else "FAIL ", a)
+			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel, Settings, KeysView], self) else "FAIL ", a)
 		"do":
 			# Kjører ett GDScript-uttrykk der m = main, G = Game.
 			var x := Expression.new()
 			if x.parse(a, NAMES) != OK: print("PARSE ", a, x.get_error_text())
 			else:
-				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop], self)
+				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel, Settings, KeysView], self)
 				if x.has_execute_failed(): print("FAIL ", a, " ", x.get_error_text())
 				elif r != null: print("= ", a, " -> ", r)
 
@@ -288,6 +321,123 @@ func catch_many(n: int) -> void:
 	for f in Data.list("fish").slice(0, n): Game.caught({"id": f.id, "kg": f.kg[1]})
 func catch_odd(n: int) -> void:
 	for f in Data.list("fish").filter(FishBook.wrong).slice(0, n): Game.caught(Game.make_fish(f.id))
+## Andel av én art i n trekk, og liste over hva som biter.
+func andel(z: String, bait: String, lag: int, id: String, n: int) -> float:
+	var k := 0
+	for i in n: k += int(main.world.spots.roll(z, -1.0, bait, lag).id == id)
+	return float(k) / n
+func trekk(z: String, bait: String, lag: int, n: int) -> String:
+	var c := {}
+	for i in n:
+		var id: String = main.world.spots.roll(z, -1.0, bait, lag).id
+		c[id] = c.get(id, 0) + 1
+	var ks := c.keys()
+	ks.sort_custom(func(a, b): return c[a] > c[b])
+	return ", ".join(ks.slice(0, 9).map(func(k): return "%s %d" % [k, c[k]]))
+func fyll(ids: Array) -> void:
+	Game.S.cargo.clear()
+	for id in ids: Game.add_fish(Game.make_fish(id))
+func lever_fisk() -> void:
+	var o: Dictionary = Game.S.handel.mine[0]
+	for i in int(o.n):
+		var c := Game.make_fish(o.fisk)
+		c.kg = maxf(c.kg, float(o.kg))
+		Game.add_fish(c)
+	print("OK   levert " if Handel.deliver(o, o.til) else "FAIL levert ", Handel.text(o))
+func mange_tavler() -> void:
+	var d0: int = Game.S.day
+	var kinds := {}
+	var kr := 0
+	var n := 0
+	for id in Data.handel.harbors: Game.S.visited[id] = true
+	for d in 50:
+		Game.S.day = d + 100
+		for h in Data.handel.harbors:
+			var l := Handel.notes(h)
+			if l.size() != 3: print("FAIL tavle ", h, d)
+			for o in l:
+				kinds[o.slag] = kinds.get(o.slag, 0) + 1
+				kr += int(o.kr)
+				n += 1
+	Game.S.day = d0
+	print("OK   tavler ", kinds, " snitt %d kr" % (kr / n))
+func vis_tavle(h: String) -> void:
+	for u in main.world.uses:
+		if u.foot and u.label.call() == "Oppslagstavle" and u.pos.distance_to(main.world.harbors[h].center) < 90.0:
+			var c: Vector3 = main.world.harbors[h].center
+			var v: Vector3 = ((c - u.pos) * Vector3(1, 0, 1)).normalized()
+			Game.S.hour = 11.0
+			main.rig.mode = "free"
+			main.rig.global_position = u.pos + v.rotated(Vector3.UP, 0.5) * 6.0 + Vector3(0, 2.2, 0)
+			main.rig.look_at(u.pos - v * 1.5 + Vector3(0, 1.2, 0))
+			main.world._tick = 0.0
+			return
+	print("FAIL ingen tavle i ", h)
+## Jevn: treg maskin går ned, rask går opp igjen, og den pendler ikke.
+func jevn_test() -> void:
+	var j: Jevn = main.jevn
+	j.reset()
+	for i in 4: j.feed(18.0, 2.5, 30.0)
+	var ned := j.step
+	for i in 40: j.feed(30.0, 2.5, 30.0)
+	print("OK   " if ned >= 2 and j.step == 0 else "FAIL ", "jevn ned til %d og opp til %d" % [ned, j.step])
+	j.reset()
+	var bytter := 0
+	for i in 400:      # 1000 sekunder der trinn 2 er det fineste maskinen klarer
+		var f := j.step
+		j.feed(30.0 if j.step >= 2 else 24.0, 2.5, 30.0)
+		bytter += int(f != j.step)
+	print("OK   " if bytter < 24 else "FAIL ", "jevn bytter %d ganger på 1000 s" % bytter)
+	j.reset()
+	for i in 20: j.feed(10.0, 2.5, 30.0)
+	print("OK   " if get_tree().root.scaling_3d_scale * Settings.RES[int(Settings.v.res)][1] >= 359.0 else "FAIL ", "jevn nederste trinn %.2f" % get_tree().root.scaling_3d_scale)
+	j.reset()
+## Velger en slutt, spiller videre og går gjennom oppdragene som hører til, slik en spiller ville svart.
+func etter(id: String) -> void:
+	Game.S.ending = id
+	main._after(id)
+	await get_tree().process_frame
+	var b: Array = main.ui.stack[-1].find_children("*", "Button", true, false).filter(func(x): return x.text in ["Spill videre", "Snu og bli i Nattværet"])
+	print("OK   " if b.size() == 1 else "FAIL ", "kan spille videre etter ", id)
+	b[0].pressed.emit()
+	await get_tree().create_timer(4.0).timeout
+	main.ui.close_all()
+	print("OK   " if Game.S.ending == ("" if id == "hjem" else id) and main.walker.active else "FAIL ", "på kaia etter ", id, " følger ", Game.S.tracked)
+
+func etter_oppdrag(id: String) -> void:
+	for q in {"brent": ["e01", "e02"], "fullfort": ["e03", "e04"], "bli": ["e05", "e06"], "falskt": ["e07", "e08"]}[id]:
+		for i in 30:
+			if Game.S.quests.get(q, "") == "done": break
+			var st := Game.stage(q)
+			for f in st.get("fish", {}):
+				while Game.count(f) < int(st.fish[f]): Game.S.cargo.append(Game.make_fish(f))
+			if st.get("done_if", {}).has("explored"):
+				for k in 300: Game.S.explored["%d,%d" % [k % 32, k / 32]] = 1
+				Game.update_quests()
+			if q == "e04":
+				for it in ["talglys", "kobbertraad"]: Game.S.items[it] = 2
+			for n in Data.etter.samtaler: _svar(n)
+		print("OK   " if Game.S.quests.get(q, "") == "done" else "FAIL ", "oppdrag ", q, " ", Data.one("quests", q).title, " ", Game.S.quests.get(q, "ikke startet"))
+
+func _svar(n: String) -> void:
+	var d := Data.dialogue(n)
+	var mine: Dictionary = Data.etter.samtaler[n].nodes
+	var node := ""
+	for s in d.start:
+		if Game.check(s.get("if")):
+			node = s.node
+			break
+	for i in 6:
+		if not mine.has(node): return
+		Game.apply(d.nodes[node].get("do", []))
+		var c: Array = d.nodes[node].choices.filter(func(x): return Game.check(x.get("if")))
+		if c.is_empty(): print("FAIL uten svar ", n, " ", node)
+		Game.apply(c[0].get("do", []))
+		node = str(c[0].get("goto")) if c[0].get("goto") != null else ""
+
+func til_fisk() -> void:
+	var s: Dictionary = main.world.spots.spots[0]
+	main.boat.place(Vector3(s.p.x, 0, s.p.y), 0.0)
 func vinkel(a: float) -> void: Paintshop._ang = a
 func bok(id: String) -> void:
 	FishBook.sel = id

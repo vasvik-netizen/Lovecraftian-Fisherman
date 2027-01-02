@@ -22,6 +22,7 @@ func _ready() -> void:
 	motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
 	floor_max_angle = deg_to_rad(52)
 	floor_snap_length = 0.4
+	collision_mask = 1 | Fysikk.LOS
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.3
@@ -54,7 +55,7 @@ func _physics_process(d: float) -> void:
 	var run := Pad.running(inp)
 	var f := Vector3(-sin(rig.yaw), 0, -cos(rig.yaw))
 	var r := Vector3(cos(rig.yaw), 0, -sin(rig.yaw))
-	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9) * (1.0 + 0.2 * Game.buff("bein"))
+	var want := (f * inp.y + r * inp.x) * (5.2 if run else 2.9) * (1.0 + 0.2 * Game.buff("bein")) * world.fysikk.sink()
 	var h := ground()
 	# Bratt berg og dypt vann stopper deg.
 	if want.length() > 0.1 and not inside:
@@ -74,6 +75,7 @@ func _physics_process(d: float) -> void:
 	velocity = Vector3(hv.x, velocity.y - 20.0 * d, hv.z)
 	if on_ground and velocity.y < 0.0: velocity.y = -1.0
 	move_and_slide()
+	if not inside: world.fysikk.dytt(self, want, d)
 	h = ground()
 	on_ground = is_on_floor()
 	if position.y <= h + 0.02 or (on_ground and position.y < h + 0.15):
@@ -107,6 +109,7 @@ func _footing(want: Vector3) -> bool:
 	if Terrain.height(p.x, p.z) > -0.6: return true
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 1.2, 0), p + Vector3(0, -1.2, 0))
 	q.exclude = [get_rid()]
+	q.collision_mask = 1
 	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 func _slide(want: Vector3) -> Vector3:
@@ -125,7 +128,9 @@ func _animate(d: float, sp: float) -> void:
 		model.walk = move_toward(model.walk, clampf(sp / 2.4, 0.0, 1.0), d * 6.0)
 		model.run = move_toward(model.run, run, d * 4.0)
 		model.stride = lerpf(0.58, 0.82, model.run)
-		model.arm_r = 0.9 if lamp_on else null
+		var holder: bool = not world.fysikk.baerer.is_empty()
+		model.arm_r = 0.9 if lamp_on or holder else null
+		model.arm_l = 0.9 if holder else null
 	step_acc += sp * d
 	if step_acc > PI / per and on_ground:
 		step_acc = 0.0

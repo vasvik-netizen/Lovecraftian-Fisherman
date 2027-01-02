@@ -33,6 +33,7 @@ func build(data: Dictionary, w: Node3D) -> void:
 	_cliffs()
 
 func finish() -> void:
+	world.fysikk.overta(self)
 	for parent in [mid, near]: _merge(parent)
 
 ## Slår sammen alt som står stille. Uten dette blir ei havn flere hundre tegnekall.
@@ -70,7 +71,7 @@ func _block(p: Vector3, r: float) -> void:
 
 func update(cam: Vector3) -> void:
 	var q: float = Vector2(cam.x - d.x, cam.z - d.z).length() - d.radius
-	var s: float = [0.7, 1.0, 1.4][Settings.q()]
+	var s: float = [0.7, 1.0, 1.4][Settings.q()] * Settings.far_k
 	high.visible = q < [90.0, 200.0, 360.0][Settings.q()]
 	low.visible = not high.visible
 	near.visible = q < 110.0 * s
@@ -91,6 +92,11 @@ func put(model: String, pos: Vector3, yaw: float, parent: Node3D, solid := false
 	if model in Models.KORT:
 		if d.id == "umaloya":
 			for mi: MeshInstance3D in Models.meshes(n): mi.set_surface_override_material(0, Models.plant_live)
+		return n
+	if model == "klessnor":
+		for mi: MeshInstance3D in Models.meshes(n):
+			mi.set_surface_override_material(0, Models.plagg())
+			mi.visibility_range_end = 120.0
 		return n
 	statics.append(n)
 	return n
@@ -215,6 +221,35 @@ func _harbor(h: Dictionary) -> void:
 		# Egne hus har «front» tett på veggen, så tjenesten må stå utenfor den.
 		var inn := 0.5 if bi < pl.get("buildings", []).size() else 1.4
 		world.add_service(h, s, dr2.p - dr2.f * inn - dr2.s * (cnt2 * 2.4), near)
+	if Handel.has_board(h.id): _board(h, c, start, o3, side, yaw)
+
+## Oppslagstavla står der kaia møter land, på den siden det er plass.
+func _board(h: Dictionary, c: Vector3, start: Vector3, o3: Vector3, side: Vector3, yaw: float) -> void:
+	var best := Vector3.INF
+	var far := -1.0
+	for back in [1.5, 3.5, 5.5, 7.5, 9.5]:
+		for k in [3.4, -3.4, 4.6, -4.6]:
+			var p: Vector3 = start - o3 * back + side * k
+			p.y = Terrain.height(p.x, p.z)
+			if p.y < 1.0: continue
+			var room := 9.0
+			for s in statics: room = minf(room, Vector2(s.global_position.x - p.x, s.global_position.z - p.z).length())
+			for u in world.uses: room = minf(room, Vector2(u.pos.x - p.x, u.pos.z - p.z).length() - 1.5)
+			if room > far + 0.3:
+				far = room
+				best = p
+	if far < 0.0: best = Landmarks.at(c, o3, 3.4, 6.0)
+	var m := MeshInstance3D.new()
+	m.mesh = Handel.board_mesh(h.id)
+	m.material_override = Models.body
+	m.visibility_range_end = 140.0
+	near.add_child(m)
+	m.global_position = best
+	m.rotation.y = yaw        # lappene vender inn mot tunet
+	_block(best, 2.5)
+	tight.append([Vector2(best.x, best.z), 1.2])
+	world.trunks.append([Vector2(best.x, best.z), 0.5])
+	world.add_service(h, "board", best - o3 * 1.5, near)
 
 func _props(h: Dictionary, c: Vector3, rr: float, side: Vector3, o3: Vector3, doors: Array) -> void:
 	var kinds: Array = ["crate", "barrel", "net_rack", "fish_rack", "rope_coil", "crab_pot", "cart", "bench", "anchor", "lamp_post", "crate", "barrel", "fish_rack", "crab_pot"]

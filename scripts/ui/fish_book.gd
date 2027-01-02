@@ -66,6 +66,7 @@ static func members(i: int) -> Array:
 static func build(ui: UI, sh: Control, v: VBoxContainer) -> void:
 	var b := FishBook.new()
 	b.custom_minimum_size = SIZE
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(b)
 	var again := func(): ui._reopen(sh, ui.journal.bind("Fisk"), false)
 	if sel != "":
@@ -90,6 +91,7 @@ func _put(c: Control, p: Vector2, s := Vector2.ZERO) -> Control:
 
 func _text(t: String, p: Vector2, w: float, size := 26, font: Font = null, col := INK, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Style.para(t, size, col, font)
+	l.add_theme_font_size_override("font_size", size)     # boka har fast oppsett
 	l.horizontal_alignment = align
 	_put(l, p, Vector2(w, 0))
 	return l
@@ -109,6 +111,7 @@ func _pic(id: String, r: Rect2, got: bool) -> void:
 
 func _paper_button(t: String, act: Callable, size := 24) -> Button:
 	var b := Style.button(t, act, size)
+	b.add_theme_font_size_override("font_size", size)
 	var none := StyleBoxEmpty.new()
 	none.set_content_margin_all(6)
 	b.add_theme_stylebox_override("normal", none)
@@ -211,6 +214,10 @@ func _detail(sh: Control, again: Callable) -> void:
 		if _ticks[2]: _text("for sterk for snøret ditt", Vector2(rx + 420, y - 4), 240, 28, Style.hand, RED)
 		y += 56
 	if got:
+		var ta := Data.taste(f)
+		_text("Tar", Vector2(rx, y - 14), 120, 24, Style.ital, Color(INK, 0.75))
+		_text("%s, %s. Helst i %s." % [_cap(", ".join(ta.agn.map(func(b): return Data.bait(b).name.to_lower()))), {"topp": "nær overflata", "midt": "midt i sjøen", "bunn": "ved bunnen"}[ta.dyp], " og ".join(ta.vaer.map(func(w): return {"klart": "klarvær", "skyet": "skyet vær"}.get(w, w)))], Vector2(rx + 130, y - 14), 480, 24)
+		y += 70
 		_rule.append(y)
 		y += 14
 		_text("Rekorden", Vector2(rx, y), 400, 32, Style.caps, RED)

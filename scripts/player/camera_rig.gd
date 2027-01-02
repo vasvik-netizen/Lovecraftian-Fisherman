@@ -50,6 +50,7 @@ func talk(n: Dictionary) -> void:
 	var want = head + v.rotated(Vector3.UP, 0.42) * 1.75 + Vector3(0, 0.12, 0)
 	var q := PhysicsRayQueryParameters3D.create(head + v * 0.5, want)
 	q.exclude = [walker.get_rid()]
+	q.collision_mask = 1
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if hit: want = head + (hit.position - head) * 0.85
 	want.y = maxf(want.y, _under(want) + 0.5)
@@ -144,6 +145,7 @@ func _orbit(c: Vector3, dist: float, d: float, clear: float) -> void:
 	if mode == "walk3":
 		var qy := PhysicsRayQueryParameters3D.create(c, c + dir * k)
 		qy.exclude = [walker.get_rid()]
+		qy.collision_mask = 1
 		var hit := get_world_3d().direct_space_state.intersect_ray(qy)
 		if hit: k = minf(k, maxf(0.5, c.distance_to(hit.position) - 0.25))
 	var want := c + dir * k

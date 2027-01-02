@@ -16,6 +16,7 @@ var _saved_t := 0.0
 var decor: BoatDecor
 var mood := Mood.new()          # musikk og lydbilde
 var moments := Moments.new()    # små øyeblikk på reisen
+var jevn := Jevn.new()          # senker oppløsningen når det går tregt
 var scener := Scener.new()      # åpning, ankomst og søvn
 
 func _ready() -> void:
@@ -54,6 +55,8 @@ func _ready() -> void:
 	world.threats.boat = boat
 	world.threats.walker = walker
 	world.gear.boat = boat
+	world.fysikk.boat = boat
+	world.fysikk.walker = walker
 	for n in [world.life, world.traffic, world.routines]:
 		n.boat = boat
 		n.walker = walker
@@ -63,6 +66,7 @@ func _ready() -> void:
 	ui.hud.walker = walker
 	ui.hud.world = world
 	ui.hud.rig = rig
+	add_child(jevn)
 	add_child(inne)
 	inne.setup(self)
 	for n in [mood, moments, scener]:
@@ -73,7 +77,7 @@ func _ready() -> void:
 		for r in world.npcs:
 			if is_same(r.d, n): rig.talk(r)
 		ui.talk(n.dialogue, n))
-	world.act_service.connect(func(_h, s): ui.service(s))
+	world.act_service.connect(func(h, s): ui.service(s, h.id))
 	world.threats.scare.connect(func(p):
 		rig.shake = maxf(rig.shake, p)
 		Pad.rumble(p * 0.5, p, 0.6)
@@ -94,7 +98,13 @@ func _ready() -> void:
 	load_l.queue_free()
 	ready_to_play = true
 	to_menu()
-	if OS.get_cmdline_user_args().size() > 0:
+	if OS.get_cmdline_user_args().has("--fartstest"):
+		await Fartstest.start(self)
+		print(FileAccess.get_file_as_string("user://fartstest.txt"))
+		get_tree().quit()
+	elif OS.get_cmdline_user_args().size() > 0:
+		Settings.v.auto = false     # prøvene skal se like ut på alle maskiner
+		Settings.v.tips = false
 		var dv: Node = load("res://scripts/dev/driver.gd").new()
 		dv.main = self
 		add_child(dv)
@@ -145,6 +155,7 @@ func _restore() -> void:
 	boat.lamp_on = false
 	boat.fishing = false
 	world.gear.clear()
+	world.fysikk.nullstill()
 	var h: Dictionary = world.harbors.get(Game.S.harbor, world.harbors.values()[0])
 	if Game.S.boat.size() == 3: boat.place(Vector3(Game.S.boat[0], 0, Game.S.boat[1]), Game.S.boat[2])
 	else: boat.place(h.berth, h.yaw)
@@ -205,6 +216,7 @@ func _process(d: float) -> void:
 		_slow = 0.5
 		ChartView.mark(boat.position if boat.active else walker.position)
 		Game.update_quests()
+		Handel.tick()
 		_music()
 		_hints()
 	_saved_t += d
@@ -282,6 +294,7 @@ func _find_use() -> Dictionary:
 		if l != null: return {"label": func(): return "Gå i land", "act": func(): _foot(l + Vector3(0, 0.1, 0), boat.rotation.y)}
 		return {}
 	var w := walker.position
+	if not world.fysikk.baerer.is_empty(): return world.fysikk.bruk(walker)
 	for u in world.uses:
 		if not u.foot or not u.ok.call(): continue
 		var q := Vector2(u.pos.x - w.x, u.pos.z - w.z).length()
@@ -290,6 +303,7 @@ func _find_use() -> Dictionary:
 			if q < bd:
 				bd = q
 				best = u
+	if best.is_empty(): best = world.fysikk.bruk(walker)
 	if best.is_empty() and Vector2(boat.position.x - w.x, boat.position.z - w.z).length() < (9.0 if _ashore_harbor != "" else 24.0):
 		return {"label": func(): return "Gå om bord i Terna", "act": _board}
 	return best
@@ -341,6 +355,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 	if get_tree().paused or boat.fishing: return
 	if e.is_action_pressed("view"): rig.toggle()
+	elif e.is_action_pressed("reel") and walker.active and not world.fysikk.baerer.is_empty(): world.fysikk.kast()
 	elif e.is_action_pressed("galley"): Galley.open(ui, "byssa" if boat.active else "")
 	elif e.is_action_pressed("gear") and boat.active and world.gear.trawl.is_empty(): ui.sea.menu()
 	elif e.is_action_pressed("use") and not use.is_empty():
@@ -369,7 +384,7 @@ func _locked() -> bool:
 func _fish(s: Dictionary) -> void:
 	boat.fishing = true
 	boat.gear = 1
-	ui.fishing.begin(world.spots.roll(s.zone), s, maxf(4.0, -Terrain.quick(boat.position.x, boat.position.z)))
+	ui.fishing.rig(s, maxf(4.0, -Terrain.quick(boat.position.x, boat.position.z)), world.spots)
 
 func _fished(c: Dictionary, s: Dictionary) -> void:
 	boat.fishing = false
@@ -421,7 +436,9 @@ func _salvaged(s: Dictionary, got: Array, lost: bool) -> void:
 
 func _poi(p: Dictionary) -> void:
 	var talks: bool = p.get("do", []).any(func(e): return e.has("talk"))
-	if Game.S.visited.has(p.id) and not talks:
+	if p.id == "blanke_felt" and Game.S.flags.has("etter"):
+		ui.read(p.name, ["Det er bare hav her nå, samme vei du ser." if not Game.after("fullfort") else "Det er ikke blankt lenger. Det står et tall i vannet, og det er riktig."])
+	elif Game.S.visited.has(p.id) and not talks:
 		ui.read(p.name, p.get("after", p.text))
 	elif not Game.check(p.get("if")):
 		ui.read(p.name, [p.get("hint", "Her er det ingenting å gjøre ennå.")])
@@ -447,7 +464,29 @@ func _request(kind: String, a: Variant) -> void:
 			save_now()
 			ui.close_all()
 			Sfx.music("ending")
-			ui.read(en.get("title", "Slutt"), en.get("text", []), func(): to_menu())
+			ui.read(en.get("title", "Slutt"), en.get("text", []), func(): _after(a))
+
+## Etter slutten: bli i Nattværet, eller gå til menyen. Går du til menyen, står lagringen like før valget.
+func _after(id: String) -> void:
+	var w := ui._window("Og så?", Vector2(820, 470), "Velger du å bli, gjelder slutten resten av dette spillet." if id != "hjem" else "")
+	w[0].set_meta("locked", true)
+	w[1].add_child(Style.button("Snu og bli i Nattværet" if id == "hjem" else "Spill videre", func(): _go_on(id)))
+	w[1].add_child(Style.button("Hovedmeny", func():
+		ui.close_all()
+		to_menu()))
+	ui.open(w[0])
+
+func _go_on(id: String) -> void:
+	ui.close_all()
+	await ui.black(1.0, 1.0)
+	world.threats.clear()
+	Game.go_on()
+	_restore()
+	world.sky.snap()
+	save_now()
+	Sfx.music("")
+	ui.read("Senere", Data.etter.epiloger[id].text)
+	await ui.black(0.0, 2.0)
 
 func _blackout(reason: String) -> void:
 	boat.active = false

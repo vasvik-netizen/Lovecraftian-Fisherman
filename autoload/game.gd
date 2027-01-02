@@ -27,6 +27,8 @@ func fresh() -> Dictionary:
 		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "", "pity": 0,
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 		"meal": {}, "cooked": {}, "look": {}, "book": [],
+		"tips": [], "rigg": {"agn": "blink", "dyp": 1},
+		"handel": {"solgt": {}, "rykte": {}, "tavle": {}, "mine": [], "nr": 0, "levert": 0},
 	}
 
 func start_new(s: int) -> void:
@@ -97,6 +99,7 @@ func _check1(k: String, a: Variant) -> bool:
 		"day": return S.day >= int(a)
 		"caught": return S.caught.has(a)
 		"visited": return S.visited.has(a)
+		"explored": return S.explored.size() >= float(a) * ChartView.N * ChartView.N
 		"sanity_below": return S.sanity < float(a)
 		"any":
 			for x in a:
@@ -179,6 +182,18 @@ func take(id: String, n: int) -> void:
 		S.items[id] = int(S.items.get(id, 0)) - n
 		if S.items[id] <= 0: S.items.erase(id)
 
+## Hvor mange av et agn som er igjen. Pilken tar aldri slutt.
+func baits(id: String) -> int:
+	var it: String = Data.bait(id).item
+	return 99 if it == "" else count(it)
+
+## Fisk i lasta kan skjæres til agn. Forvrengt fisk gir vrangagn.
+func cut_bait(c: Dictionary) -> int:
+	var n := clampi(ceili(float(c.kg) * 3.0), 2, 8)
+	S.cargo.erase(c)
+	give("agn_vrang" if Data.one("fish", c.id).get("aberration_of") != null else "agn_fisk", n)
+	return n
+
 func make_fish(id: String) -> Dictionary:
 	var f := Data.one("fish", id)
 	var t := pow(randf(), 1.6 - 0.6 * buff("nese"))
@@ -194,7 +209,7 @@ func unload() -> String:
 	var got := {}
 	for i in range(S.cargo.size() - 1, -1, -1):
 		var id: String = S.cargo[i].id
-		if is_fish(id): continue
+		if is_fish(id) or id == "frakt": continue    # frakt blir om bord til den er framme
 		got[id] = got.get(id, 0) + 1
 		S.items[id] = int(S.items.get(id, 0)) + 1
 		S.cargo.remove_at(i)
@@ -339,6 +354,37 @@ func update_quests() -> void:
 			quest_changed.emit(id, next == null)
 	_busy_quests = false
 	if guard > 1: changed.emit()
+
+# --- Livet etter slutten ---------------------------------------------------
+## Gjør valget til en del av verden. Kalles når spilleren velger å spille videre.
+func go_on() -> void:
+	var id: String = S.ending
+	S.hour = 8.0
+	S.sanity = maxf(S.sanity, 80.0)
+	S.cargo = S.cargo.filter(func(c): return not is_fish(c.id) and c.id != "frakt")
+	unload()
+	S.harbor = Data.game.start_harbor
+	S.boat = []
+	S.pos = []
+	S.on_foot = true
+	if id == "hjem":              # du snudde, og historien er der du slapp den
+		S.ending = ""
+		S.flags.erase("hjem_spurt")
+		S.day += 2
+		return
+	S.day += 7
+	S.flags["etter"] = true
+	S.flags["etter_" + id] = true
+	S.handel.mine.clear()
+	S.hull = up("hull")
+	S.fuel = FUEL_MAX
+	if id == "brent":
+		S.explored = {}
+		S.items.erase("sjokartet")
+	start_quest(Data.etter.epiloger[id].quest, "s0")
+	S.tracked = Data.etter.epiloger[id].quest
+
+func after(id: String) -> bool: return S.get("flags", {}).has("etter_" + id)
 
 # --- Tap av båt eller forstand ---------------------------------------------
 func faint(reason: String) -> void:

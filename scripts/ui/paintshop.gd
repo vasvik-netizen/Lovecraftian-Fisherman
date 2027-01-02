@@ -23,7 +23,7 @@ static func open(ui: UI) -> void:
 	var sh: Control = w[0]
 	var v: VBoxContainer = w[1]
 	sh.color = Color(0, 0, 0, 0)
-	sh.get_child(0).position = Vector2(1080, 60)
+	sh.get_child(0).position = Vector2(1880 - sh.get_child(0).size.x, 60 if sh.get_child(0).size.y < 970 else 15)
 	var eye := Paintshop.new()
 	eye.ui = ui
 	sh.add_child(eye)

@@ -441,10 +441,24 @@ func hang(m: String) -> void:
 	if side: side.queue_free()
 	side = null
 	if m == "": return
-	side = Models.make(m)
-	side.position = Vector3(0, 3.3, 4.7) if m == "cod_end" else Vector3(-2.2, 1.45, -0.9)
-	if m == "crab_pot": side.rotation.y = 0.5
+	# Opphenget sitter over tingen, så den kan svinge som en pendel når båten ruller.
+	side = Node3D.new()
+	side.position = Vector3(0, 4.5, 4.7) if m == "cod_end" else Vector3(-2.2, 2.65, -0.9)
+	var n := Models.make(m)
+	n.position.y = -1.2
+	if m == "crab_pot": n.rotation.y = 0.5
+	side.add_child(n)
+	_pendel = Vector4(0.25, 0.0, 0.35, 0.0)
 	boat.add_child(side)
+
+var _pendel := Vector4.ZERO    # vinkel og fart om x, vinkel og fart om z, mot loddlinja
+func _sving(dt: float) -> void:
+	dt = minf(dt, 0.05)
+	_pendel.y += (-Fysikk.G / 1.2 * sin(_pendel.x) - _pendel.y * 0.5 - boat.pitch_acc) * dt
+	_pendel.x = clampf(_pendel.x + _pendel.y * dt, -0.9, 0.9)
+	_pendel.w += (-Fysikk.G / 1.2 * sin(_pendel.z) - _pendel.w * 0.5 - boat.roll_acc) * dt
+	_pendel.z = clampf(_pendel.z + _pendel.w * dt, -0.9, 0.9)
+	side.rotation = Vector3(_pendel.x - boat.rotation.x, 0, _pendel.z - boat.rotation.z)
 
 func _make_rig() -> void:
 	var mt := StandardMaterial3D.new()
@@ -511,11 +525,9 @@ func drop_flotsam(p := Vector3.INF) -> void:
 		var a := boat.rotation.y + randf_range(-0.9, 0.9)
 		p = boat.position + Vector3(-sin(a), 0, -cos(a)) * randf_range(150, 260)
 	if -Terrain.quick(p.x, p.z) < 4.0 or not _free(Vector2(p.x, p.z), 20.0): return
-	var n := Models.make(["barrel", "crate", "barrel", "chest"].pick_random())
-	add_child(n)
-	n.position = p
-	n.rotation.y = randf() * TAU
-	flotsam.append({"n": n, "t": 0.0, "roll": randf_range(-0.9, 0.9), "v": Vector3(randf_range(-0.25, 0.25), 0, randf_range(-0.25, 0.25))})
+	var n := world.fysikk.legg_ut(["barrel", "crate", "barrel", "chest"].pick_random(), p)
+	n.linear_velocity = Vector3(randf_range(-0.25, 0.25), 0, randf_range(-0.25, 0.25))
+	flotsam.append({"n": n, "t": 0.0})
 
 func flotsam_near(p: Vector3, r := 7.5) -> Dictionary:
 	for f in flotsam:
@@ -552,6 +564,7 @@ func clear() -> void:
 func _process(dt: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or boat == null: return
+	if side: _sving(dt)
 	var cp := cam.global_position
 	var t := Ocean.time
 	_ring_mat.set_shader_parameter("t", t * 0.35)
@@ -566,9 +579,17 @@ func _process(dt: float) -> void:
 		n.visible = Vector2(p.x - cp.x, p.z - cp.z).length() < 520.0
 		if not n.visible: continue
 		var ph: bool = p.get("ph", false)
-		n.position = Vector3(p.x, Ocean.height(p.x, p.z), p.z)
+		n.position.x = p.x
+		n.position.z = p.z
 		# Den du ikke har satt, står helt i ro. Flagget dens peker mot vinden.
-		n.rotation = Vector3(0, 2.2 + PI, 0) if ph else Vector3(sin(t * 1.3 + i) * 0.13, 2.2 + sin(t * 0.4 + i) * 0.25, cos(t * 1.1 + i) * 0.15)
+		if ph:
+			n.position.y = Ocean.height(p.x, p.z)
+			n.rotation = Vector3(0, 2.2 + PI, 0)
+		else:
+			if not n.has_meta("ri"): n.set_meta("ri", {"str": n.scale})
+			var f: Dictionary = n.get_meta("ri")
+			f.vend = 2.2 + sin(t * 0.4 + i) * 0.25
+			world.fysikk.ri(f, n, dt)
 	for s in sites:
 		var near := Vector2(s.p.x - cp.x, s.p.y - cp.z).length() < 260.0
 		s.n.visible = near and left(s) > 0
@@ -576,9 +597,6 @@ func _process(dt: float) -> void:
 	for i in range(flotsam.size() - 1, -1, -1):
 		var f: Dictionary = flotsam[i]
 		f.t += dt
-		f.n.position += f.v * dt
-		f.n.position.y = Ocean.height(f.n.position.x, f.n.position.z) - 0.28
-		f.n.rotation = Vector3(sin(t * 0.9 + i) * 0.2 + 0.5, f.n.rotation.y + dt * 0.05, f.roll + cos(t * 0.7 + i) * 0.15)
 		if f.t > 400.0 or f.n.position.distance_to(boat.position) > 420.0:
 			f.n.queue_free()
 			flotsam.remove_at(i)

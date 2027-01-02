@@ -36,6 +36,8 @@ static func _harbor(isl: Island, w: World, h: Dictionary) -> void:
 		p.y = 0.0
 		var n := Models.make(e[0])
 		w._float(n, p)
+		w.floaters[-1].lang = 1.4 if e[0] == "rowboat" else 2.6    # lange skrog rir roligere
+		w.floaters[-1].krenk = 0.8 if e[0] == "rowboat" else 0.5
 		n.rotation.y = h.yaw + deg_to_rad(e[3])
 		for mi: MeshInstance3D in Models.meshes(n): mi.visibility_range_end = [110.0, 200.0, 300.0][Settings.q()]
 		w.obstacles.append([Vector2(p.x, p.z), 1.2 if e[0] == "rowboat" else 1.9])

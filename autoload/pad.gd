@@ -112,7 +112,7 @@ func tag(action: String) -> String:
 		if DPAD.has(b): return DPAD[b]
 		var i := ORDER.find(b)
 		return NAMES[brand()][i] if i >= 0 else "?"
-	var ks: Array = Settings.KEYS.get(action, [])
+	var ks: Array = Settings.keys.get(action, [])
 	if ks.is_empty(): return "?"
 	return WORDS.get(ks[0], OS.get_keycode_string(ks[0]))
 

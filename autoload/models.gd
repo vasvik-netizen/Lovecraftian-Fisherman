@@ -95,6 +95,14 @@ func paint(n: Node, tint: Variant, fx: bool) -> void:
 			else:
 				mi.set_surface_override_material(i, body)
 
+var _plagg: ShaderMaterial
+## Klær på snor. De blafrer i vinden, så de kan ikke slås sammen med resten av øya.
+func plagg() -> ShaderMaterial:
+	if _plagg == null:
+		_plagg = body.duplicate()
+		_tints["plagg"] = _plagg    # så regnet gjør dem våte
+	return _plagg
+
 func _folk_mat(id: String, tint: Variant) -> ShaderMaterial:
 	var k := id if tint == null else "%s %s" % [id, tint]
 	if not _folk.has(k):

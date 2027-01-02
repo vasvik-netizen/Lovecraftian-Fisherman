@@ -8,6 +8,8 @@ uniform float wear = 1.0;      // slitasje, rust og renn
 uniform float wet = 0.0;
 uniform float gait = 0.0;      // folk som går: fase og skrittlengde, se Routines
 uniform float stride = 0.0;
+uniform float flagre = 0.0;    // klær på snor: vindstyrken, 0 på alt annet
+uniform float vt = 0.0;
 uniform float lift = 1.0;      // under 1 løfter mørke flater (inne, der bakt skygge ellers gjør alt svart)
 varying flat int lag;   // materialet, fra alfa i hjørnefargen (tools/teksturer/merk.py). 31 = umerket
 varying vec3 lp;
@@ -19,6 +21,13 @@ void vertex() {
 	if (stride > 0.0 && VERTEX.y < 0.82) {
 		float s = sin(gait + (VERTEX.x > 0.0 ? 3.1416 : 0.0)) * smoothstep(0.0, 0.04, abs(VERTEX.x));
 		VERTEX.z += s * stride * (0.82 - VERTEX.y);
+	}
+	if (flagre > 0.0) {
+		// Alt under snora henger fritt: fritt nederst, fast øverst.
+		float lost = lag == 14 ? max(1.86 - VERTEX.y, 0.0) : 0.0;
+		float ph = VERTEX.x * 2.6 + vt * (3.0 + 2.5 * flagre);
+		VERTEX.z += lost * flagre * (0.42 + 0.26 * sin(ph) + 0.10 * sin(ph * 2.7 + 1.0));
+		VERTEX.y += lost * lost * flagre * 0.22;
 	}
 	vec3 verden = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	sol = solflekk(verden);
@@ -34,10 +43,16 @@ void fragment() {
 	glans = 0.0;
 	if (lag < 30) {
 		vec4 t = texture(flater, vec3(UV, float(lag)));
+		if (lag == 14) {   // seilduk: rolige bretter, ikke kamuflasje
+			t = vec4(mix(vec3(0.45), vec3(dot(t.rgb, vec3(0.333))), 0.45), t.a * 0.16);
+			c *= 0.60;
+		}
 		brush = (dot(t.rgb, vec3(0.333)) - 0.45) * 1.1 + (b.a - 0.5) * 0.5;
 		float ro = 1.0 - 0.65 * smoothstep(0.08, 0.30, dot(c, vec3(0.3, 0.59, 0.11)));   // lyse flater er roligere, også i lyset
 		brush *= ro;
 		c = flate(c, t) * (1.0 + 0.34 * (b.a - 0.5));
+		float lv = dot(c, vec3(0.3, 0.59, 0.11));
+		c = mix(vec3(lv), c, 1.0 - 0.28 * smoothstep(0.12, 0.35, lv)) / (1.0 + max(lv - 0.16, 0.0) * 1.9);   // skittenhvit, ikke smørgul
 		if (detalj > 0.5) {
 			vec3 r = texture(relieff, vec3(UV, float(lag))).rgb;
 			float fin = naer(-VERTEX.z);

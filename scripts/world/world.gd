@@ -11,6 +11,7 @@ var gear: Gear
 var life: Wildlife
 var traffic: Traffic
 var routines: Routines
+var fysikk := Fysikk.new()
 var rocks := {}          # sjøstein: modell -> [Transform3D]
 var indoors := false
 var marks: Landmarks
@@ -36,6 +37,8 @@ func build(progress: Callable) -> void:
 	terrain_mat.set_shader_parameter("malt", Models.malt)
 	await progress.call("Lodder dybdene", 0.05)
 	Terrain.setup()
+	fysikk.world = self
+	add_child(fysikk)
 	marks = Landmarks.new()
 	marks.world = self
 	add_child(marks)
@@ -162,7 +165,7 @@ func _sea() -> void:
 				obstacles.append([Vector2(p.x, p.z), 1.0])
 		_register_poi(p, pos, r, false)
 	for c in get_children():
-		if c is Island or c is SkyRig or c is Ocean: continue
+		if c is Island or c is SkyRig or c is Ocean or c is Fysikk: continue
 		for mi: MeshInstance3D in Models.meshes(c): mi.visibility_range_end = 900.0
 	# Skjær og drangar rundt øyene, aldri i innseilinga.
 	var made := 0
@@ -248,7 +251,7 @@ func add_npc(d: Dictionary, pos: Vector3, yaw: float, parent: Node3D) -> void:
 		"act": func(): act_npc.emit(d), "ok": func(): return n.visible, "prio": 1}
 	uses.append(rec.use)
 
-const SERVICE := {"market": "Fiskemottak", "shipyard": "Slipp og verksted", "store": "Landhandel", "bed": "Leie seng"}
+const SERVICE := {"market": "Fiskemottak", "shipyard": "Slipp og verksted", "store": "Landhandel", "bed": "Leie seng", "board": "Oppslagstavle"}
 
 func add_service(h: Dictionary, s: String, pos: Vector3, parent: Node3D) -> void:
 	var l := Label3D.new()
@@ -308,13 +311,18 @@ func _process(dt: float) -> void:
 	for f in floaters:
 		var n: Node3D = f.n
 		if n.position.distance_squared_to(cp) > 250000.0: continue
+		if f.tilt and n.position.distance_squared_to(cp) < 40000.0:
+			if not f.has("vend"):
+				f.vend = n.rotation.y
+				f.str = n.scale
+			fysikk.ri(f, n, dt, f.get("lang", 1.0), f.get("krenk", 1.0))
+			continue
 		n.position.y = Ocean.height(n.position.x, n.position.z) + f.off
-		if f.tilt: n.rotation = Vector3(sin(t * 1.1) * 0.12, n.rotation.y, cos(t * 0.9) * 0.12)
 	for m in swirl_mats:
 		m.set_shader_parameter("t", t)
 		m.set_shader_parameter("light", 0.35 + 0.65 * sky.light_level)
 	# Fire blink og pause. Med lav forstand teller du fem.
-	var blinks := 5 if Game.S.get("sanity", 100.0) < 30.0 else 4
+	var blinks := 5 if Game.S.get("sanity", 100.0) < 30.0 or Game.after("fullfort") and not Game.S.flags.has("e04_ferdig") else 4
 	var cyc := fposmod(t, blinks * 0.9 + 3.0)
 	var on := cyc < blinks * 0.9 and fmod(cyc, 0.9) < 0.5
 	for b in beams:

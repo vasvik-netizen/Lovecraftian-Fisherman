@@ -85,6 +85,9 @@ func _ink() -> void:
 		var q4 := to_map(m.x, m.z)
 		var main: bool = id == Game.S.tracked
 		over.draw_arc(q4, 13 if main else 9, 0.3, TAU + 0.1, 18, Color("a5351c") if main else Color("8a6a2c"), 3.0)
+	for o in Game.S.handel.mine:     # bestillinger: en liten lapp ved havna
+		var t := to_map(hud.world.harbors[o.til].tip.x, hud.world.harbors[o.til].tip.z)
+		over.draw_rect(Rect2(t - Vector2(14, 16), Vector2(9, 11)), Color("3f6a63"))
 	var me := hud.walker.position if hud.walker.active else hud.boat.position
 	var yaw := hud.walker.model.rotation.y if hud.walker.active else hud.boat.rotation.y
 	var c := to_map(me.x, me.z)

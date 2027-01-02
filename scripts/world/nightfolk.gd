@@ -47,7 +47,7 @@ func _spot(dist: float) -> Vector3:
 
 func tick(dt: float) -> float:
 	var foot: bool = T.walker != null and T.walker.active
-	if not foot or not Game.is_night() or T.in_harbor(_walker(), 105.0) or not allowed():
+	if not foot or Game.after("falskt") or Game.after("bli") or not Game.is_night() or T.in_harbor(_walker(), 105.0) or not allowed():
 		if not out.is_empty() or dark_t > 0.0: clear()
 		return 0.0
 	dark_t = 0.0 if T.walker.lamp_on else dark_t + dt

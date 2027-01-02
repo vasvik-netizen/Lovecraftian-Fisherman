@@ -253,7 +253,8 @@
   "model": "npc_signe",
   "dialogue": "signe",
   "if": {
-   "flag": "alle_vers"
+   "flag": "alle_vers",
+   "not_flag": "etter"
   }
  },
  {

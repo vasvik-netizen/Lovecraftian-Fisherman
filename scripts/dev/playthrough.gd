@@ -31,6 +31,7 @@ const WANT := [["rod", 1], ["hold", 1], ["engine", 1], ["rod", 2], ["hull", 1], 
 ## Hvor ofte hånda ser på måleren (sekunder), og når den drar og slipper.
 const HAND := {"rask": [0.14, 0.3, 0.5, 0.76], "vanlig": [0.3, 0.6, 0.45, 0.8], "treg": [0.5, 1.0, 0.4, 0.84]}
 var hand := "vanlig"
+var mal := ""             # fisken vi er ute etter, så dybden blir riktig
 const PICK := {"nils": "nils_rett", "tall": "tall_falske", "knebel": "knebel_gudrun", "nattverd": "m10_ga", "anton": "anton_borte", "falck": "falck_vendt"}
 
 func run(args: String) -> void:
@@ -106,6 +107,27 @@ func check_end() -> void:
 	if opt.has("bilde"): await shot("slutt_" + ended)
 	over = false
 	await press("Legg bort")
+	if opt.has("etter"):      # bli i verden og ta oppdragene som hører til slutten
+		await press("Spill videre")
+		await wait(6.0)
+		await clear_ui()
+		print("OK   " if Game.playing and Game.S.ending == ended and main.walker.active else "FAIL ", "spiller videre etter ", ended)
+		opt.only = {"brent": "e01,e02", "fullfort": "e03,e04", "bli": "e05,e06", "falskt": "e07,e08"}[ended]
+		tried.clear()
+		aborted = false
+		var ids: Array = Array(opt.only.split(","))
+		while fail_n <= 6 and secs() < float(opt.get("secs", "3000")) and not ids.all(func(q): return Game.S.quests.get(q, "") == "done"):
+			if aborted:
+				aborted = false
+				release()
+				await wait(4.0)
+				await clear_ui()
+			elif not await step(): break
+		print("OK   " if ids.all(func(q): return Game.S.quests.get(q, "") == "done") else "FAIL ", "oppdragene etter slutten ", ids)
+		stat("ETTER")
+		return
+	await wait(1.0)
+	await press("Hovedmeny")
 	await wait(3.0)
 	print("OK   " if main.rig.mode == "menu" and not Game.playing else "FAIL ", "slutt fører til menyen")
 	await main.play(0, false)
@@ -206,6 +228,7 @@ func givers() -> Array:
 		if not Game.check(n.d.get("if")): continue
 		var dlg := Data.dialogue(n.d.dialogue)
 		for id in dlg.nodes:
+			if dlg.start.any(func(s): return s.node == id and not Game.check(s.get("if"))): continue
 			for c in dlg.nodes[id].get("choices", []):
 				for e in c.get("do", []):
 					if e.has("quest") and not Game.S.quests.has(e.quest[0]) and Game.check(c.get("if")) and not skip.has(e.quest[0]):
@@ -243,7 +266,11 @@ func needs(st: Dictionary) -> Array:
 		var dlg := Data.dialogue(n.dialogue)
 		for id in dlg.nodes:
 			for ch in dlg.nodes[id].get("choices", []):
-				if sets(ch.get("do", []), fl): return has_in(ch.get("if"))
+				if sets(ch.get("do", []), fl):
+					var all := has_in(ch.get("if"))
+					for s in dlg.start:
+						if s.node == id: all.append_array(has_in(s.get("if")))
+					return all
 		for s in dlg.start:
 			if sets(dlg.nodes[s.node].get("do", []), fl): return has_in(s.get("if"))
 	return []
@@ -277,6 +304,19 @@ func do_stage(q: String) -> void:
 	if q == "s24" and st.id == "s3":
 		await visit("sommervers")
 		return
+	if c is Dictionary and c.has("explored"):      # seil til det stedet kartet er tommest
+		var far: Array = main.world.poi_pos.keys().filter(func(p): return not tried.has("k_" + p))
+		far.sort_custom(func(x, y): return poi2(x).distance_to(pos()) > poi2(y).distance_to(pos()))
+		tried["k_" + far[0]] = 1
+		if not main.boat.active: await board()
+		await sail(poi2(far[0]), 60.0)
+		say("KART", "%d av %d ruter" % [Game.S.explored.size(), int(float(c.explored) * 1024)])
+		return
+	if c is Dictionary and c.has("flags") and q[0] == "e":      # noe å hente hos flere
+		for f in c.flags[1]:
+			if not Game.S.flags.has(f):
+				await talk(f.get_slice("_", 1), f)
+				return
 	for r in needs(st):
 		if Game.count(r[0]) < r[1]:
 			if mk.get("poi", "") != "" and not Game.S.visited.has(mk.poi): break
@@ -303,7 +343,7 @@ func acquire(id: String, n: int) -> void:
 				await visit(p.id)
 				return
 	var it := Data.one("items", id)
-	if it.kind == "material" and id != "dypblyet":
+	if it.kind in ["material", "consumable"] and id != "dypblyet" and it.price > 0:
 		var price := int(it.price * 1.4) * (n - Game.count(id))
 		if Game.S.money < price: await earn(price + 10)
 		if aborted: return
@@ -506,7 +546,10 @@ func fish_for(id: String, n: int) -> void:
 				if not Game.add_fish(Game.make_fish(id)): Game.S.cargo.append(Game.make_fish(id))
 			say("JUKS", id)
 			return
-		if not await cast_at(base.zone): return
+		mal = id
+		var gikk: bool = await cast_at(base.zone)
+		mal = ""
+		if not gikk: return
 	if Game.count(id) >= n: say("FISK", "%s ×%d etter %d kast" % [id, n, tried.get(id, 0)])
 
 func cast_at(zones: Array) -> bool:
@@ -545,6 +588,11 @@ func cast_at(zones: Array) -> bool:
 	while f.state != "off" and not aborted and t < 180.0:
 		await frames(1)
 		t += 1.0 / 60.0
+		if f.state == "rig":
+			if t < 0.3: continue
+			var vil: int = FishSpots.LAG.find(Data.taste(Data.one("fish", mal)).dyp) if mal != "" else 1
+			await tap("reel" if f.lag == vil else ("back" if f.lag < vil else "fwd"))
+			continue
 		if f.state == "bite":
 			if cd < 0.0: cd = randf_range(0.25, 0.75)
 			cd -= 1.0 / 60.0
@@ -591,46 +639,45 @@ func reach() -> void:
 			if not await walk(u.pos, 1.6, u.label.call()): bad += 1
 	print("OK   " if bad == 0 else "FAIL ", "gangveger: %d av %d nås" % [n - bad, n])
 
-## Prøver fiskekampen alene: andel vunnet og sekunder per kamp.
+## Prøver fiskekampen alene: andel vunnet og sekunder per kamp, for hver kampstil. kamp=<stil,stil|alle>
 func fights() -> void:
 	main._sail()
 	var f: Control = main.ui.fishing
-	for c in [[2, 3], [3, 3], [5, 3], [6, 6], [8, 6], [10, 8], [10, 10]]:
-		var u := {3: 0, 4: 1, 6: 2, 8: 3, 10: 4}
-		Game.S.upgrades["rod"] = u[c[1]]
-		var line := "KAMP fisk %d snøre %d:" % c
-		for h in ["vanlig", "treg"]:
-			var won := 0
-			var tt := 0.0
-			for k in 10:
-				var fd: Dictionary = Data.one("fish", "torsk").duplicate()
-				fd.strength = c[0]
-				main.boat.fishing = true
-				f.begin(fd, {"stock": 1}, 45.0)
-				f.state = "fight"
-				f.length = f.start_len
-				f.tension = 0.45
-				var hold := false
-				var react := 0.2
-				var t := 0.0
-				while f.state == "fight" and t < 120.0:
-					await frames(1)
-					t += 1.0 / 60.0
-					react -= 1.0 / 60.0
-					if react <= 0.0:
-						react = randf_range(HAND[h][0], HAND[h][1])
-						hold = f.tension < (HAND[h][3] if hold else HAND[h][2])
-					key("reel", hold)
-				key("reel", false)
-				tt += t
-				if not main.ui.stack.is_empty(): won += 1
-				await clear_ui()
-				Game.S.cargo.clear()
-				await frames(2)
-			line += "  %s %d/10 %.0fs" % [h, won, tt / 10.0]
-		print(line)
+	f.set_process(false)
+	for c in f.done.get_connections(): f.done.disconnect(c.callable)
+	for st in (Fishing.KAMP.keys() if opt.kamp == "alle" else Array(opt.kamp.split(","))):
+		for c in [[3, 3], [5, 3], [8, 6], [10, 10]]:
+			Game.S.upgrades["rod"] = {3: 0, 4: 1, 6: 2, 8: 3, 10: 4}[c[1]]
+			var line := "KAMP %-6s fisk %2d snøre %2d:" % [st, c[0], c[1]]
+			for h in ["rask", "vanlig", "treg"]:
+				var won := 0
+				var tt := 0.0
+				var n := 60
+				for k in n:
+					var fd: Dictionary = Data.one("fish", "torsk").duplicate()
+					fd.strength = c[0]
+					f.begin(fd, {"stock": 1}, 45.0)
+					f.style = st
+					f.state = "fight"
+					f.length = f.start_len
+					f.tension = 0.45
+					f.prove = false
+					var react := 0.2
+					var t := 0.0
+					while f.state == "fight" and t < 120.0:   # regnes ut her, uten å vente på bilder
+						t += 1.0 / 60.0
+						f.t += 1.0 / 60.0
+						react -= 1.0 / 60.0
+						if react <= 0.0:
+							react = randf_range(HAND[h][0], HAND[h][1])
+							f.prove = f.tension < (HAND[h][3] if f.prove else HAND[h][2])
+						f._fight(1.0 / 60.0)
+					tt += t
+					won += int(f.length <= 0.0)
+					f.state = "off"
+				line += "  %s %d %% %.0fs" % [h, won * 100 / n, tt / n]
+			print(line)
 
-# --- Folk og steder ------------------------------------------------------------
 func npc_rec(id: String) -> Dictionary:
 	for n in main.world.npcs:
 		if n.d.id == id: return n
@@ -703,6 +750,7 @@ func score(dlg: Dictionary, c: Dictionary, want: String, used: Dictionary, node:
 	var s := 0.0
 	if used.has(node + c.text): s -= 50.0
 	for e in c.get("do", []):
+		if e.has("quest") and str(e.quest[0])[0] == "e": s += 60.0
 		if e.has("ending"): return 1000.0 if e.ending == opt.get("end", "") else -1000.0
 		if e.has("open") or e.has("hours"): s -= 40.0
 		if e.has("quest") and opt.get("mode", "main") == "main" and not opt.has("only"): s -= 45.0
@@ -1003,8 +1051,9 @@ func land_grid(id: String) -> Dictionary:
 			if h < 0.35 or on_pier(id, Vector2(x, z), h): continue
 			var free := true
 			var bru: bool = Terrain.isl[id].vann.klopper.any(func(q): return Vector2(q[0] - x, q[2] - z).length() < 3.9)
-			for up in [0.62, 1.2, 0.5]:
-				sp.radius = 0.35 if up == 0.5 else 0.45
+			# Den øverste kula når like høyt som hodet, så vi ikke går inn under et lavt takskjegg.
+			for up in [0.62, 1.2, 0.5, 1.45]:
+				sp.radius = 0.35 if up in [0.5, 1.45] else 0.45
 				sh.transform = Transform3D(Basis(), Vector3(x, h + up, z))
 				if not bru and not space.intersect_shape(sh, 1).is_empty(): free = false
 			if not free: continue
@@ -1030,6 +1079,7 @@ func land_grid(id: String) -> Dictionary:
 				if ys[k2] < -50.0: continue
 				if o[0] != 0 and o[1] != 0 and (ys[j * n + i2] < -50.0 or ys[j2 * n + i] < -50.0): continue
 				if absf(ys[k] - ys[k2]) > 2.2: continue
+				if _vegg(space, Vector3(x, ys[k], z), Vector3(b.ox + i2 * LC, ys[k2], b.oz + j2 * LC)): continue
 				g.connect_points(k, k2)
 	# Kaia går vi midt på, fra plassen og ut.
 	var next := n * n
@@ -1048,6 +1098,12 @@ func land_grid(id: String) -> Dictionary:
 			next += 1
 	land[id] = {"g": g, "n": n}
 	return land[id]
+
+## Husene er hule, så et punkt inne i et hus kan se ledig ut. Da er det veggen mellom punktene som stenger.
+func _vegg(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> bool:
+	for up in [0.9, 1.6]:
+		if not space.intersect_ray(PhysicsRayQueryParameters3D.create(a + Vector3.UP * up, b + Vector3.UP * up, 1, [main.walker.get_rid()])).is_empty(): return true
+	return false
 
 func on_pier(id: String, p: Vector2, h: float) -> bool:
 	if h > 1.3: return false

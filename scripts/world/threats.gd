@@ -53,6 +53,10 @@ func fear() -> float:
 	if Game.is_night(): f += 0.5
 	f += (100.0 - Game.S.sanity) / 100.0 * 0.6
 	f += powers.measured() / 100.0 * 0.25      # de kjenner deg bedre jo mer målt du er
+	# Valget i slutten merkes resten av spillet.
+	if Game.after("falskt"): return 0.0
+	if Game.after("bli"): f *= 0.45
+	if Game.after("fullfort"): f += 0.2
 	return f
 
 func has(id: String) -> bool:
@@ -443,7 +447,7 @@ func _do_tellere(a: Dictionary, dt: float, pos: Vector3) -> float:
 # --- Til fots om natta: rører seg bare når du ser bort ----------------------------
 func _stalk(dt: float) -> float:
 	var foot: bool = walker != null and walker.active
-	if not foot or not Game.is_night() or in_harbor(walker.global_position, 120.0) or not land.allowed():
+	if not foot or not Game.is_night() or Game.after("falskt") or in_harbor(walker.global_position, 120.0) or not land.allowed():
 		for s in stalkers: s.n.queue_free()
 		stalkers.clear()
 		return 0.0

@@ -1,0 +1,6 @@
+{
+ "strand": {"foto": "John Salzarulo", "side": "https://unsplash.com/photos/aerial-photography-of-gray-and-white-stone-lot-wtjrpjZABcQ", "kraft": 1.0, "dekke": 0.55},
+ "grus": {"foto": "Avinash Kumar", "side": "https://unsplash.com/photos/dark-brown-soil-with-stones-rEIDzqczN7s", "kraft": 0.9, "dekke": 0.4},
+ "gress": {"foto": "Yura Stroganov", "side": "https://unsplash.com/photos/a-close-up-view-of-lush-green-grass-5dGaTQRo-aI", "kraft": 1.35, "dekke": 0.3},
+ "lyng": {"foto": "Oscar McGlone", "side": "https://unsplash.com/photos/a-close-up-of-a-patch-of-green-moss-4ZZKKzaJQ10", "kraft": 1.35, "dekke": 0.3}
+}

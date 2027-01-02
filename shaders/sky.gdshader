@@ -113,6 +113,6 @@ void fragment() {
 			c = mix(c, mix(shade, horizon, 0.45), smoothstep(0.35, 0.9, s) * rain * 0.6 * smoothstep(0.42, 0.05, el) * smoothstep(0.0, 0.05, el));
 		}
 	}
-	c = mix(c, horizon * (1.0 + bolt * 0.8), max(haze * exp(-h * 1.6), exp(-h * 38.0) * 0.85));
+	c = mix(c, horizon * (1.0 + bolt * 0.8), max(haze * exp(-h * 1.6), exp(-h * mix(mix(38.0, 15.0, night), 7.0, smoothstep(0.1, 0.9, rain))) * 0.85));
 	ALBEDO = c;
 }

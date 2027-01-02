@@ -5,11 +5,11 @@ extends Control
 const SETS := [
 	["I båten", [["styr", "Styr roret"], ["gear_up", "Mer fart"], ["gear_down", "Mindre fart, så bakk"], ["stop", "Stopp maskinen"], ["use", "Bruk, fisk, legg til"],
 		["gear", "Redskapskasse"], ["galley", "Bysse"], ["lamp", "Lykt"], ["horn", "Tåkelur"], ["view", "Synsvinkel"], ["zoom", "Avstand"], ["power", "Krefter"]]],
-	["Til fots", [["styr", "Gå"], ["run", "Løp"], ["use", "Bruk og snakk"], ["lamp", "Lykt"], ["view", "Synsvinkel"], ["zoom", "Avstand"], ["galley", "Spis"], ["power", "Krefter"]]],
+	["Til fots", [["styr", "Gå"], ["run", "Løp"], ["use", "Bruk, snakk, løft"], ["reel", "Kast det du bærer"], ["lamp", "Lykt"], ["view", "Synsvinkel"], ["zoom", "Avstand"], ["galley", "Spis"], ["power", "Krefter"]]],
 	["Fiske og redskap", [["reel", "Dra inn, hev, løft trålen"], ["use", "Sett kroken, kapp"], ["styr", "Styr dreggen"], ["stop", "Avbryt"], ["rotate", "Snu lasta"]]],
 	["Bøker og menyer", [["journal", "Dagbok"], ["map", "Kart"], ["hold", "Last"], ["pause", "Pause"], ["tab_prev", "Forrige side"], ["tab_next", "Neste side"]]]]
 const NOTES := ["Håndkontroll: Maskintelegrafen tar ett hakk for hvert trykk. Roret følger stikka.",
-	"Til fots er det nok å trykke stikka inn én gang. Du løper til du stopper.",
+	"Til fots er det nok å trykke stikka inn én gang. Du løper til du stopper. Kasser, tønner og steiner kan dyttes, løftes og kastes.",
 	"Fiske: Trykk når det napper. Hold inne for å dra, og slipp når snøret er for stramt.",
 	"Styrekrysset eller stikka velger. I lasterommet løfter du med samme knapp som velger."]
 static var side := 0
@@ -97,7 +97,7 @@ func _draw() -> void:
 	if Pad.on: _pad(c)
 	else: _list()
 	var y := size.y - 18.0
-	draw_string(Style.ital, Vector2(0, y), NOTES[side] if Pad.on else Pad.fill(["Musa ser deg rundt, og hjulet zoomer. Piltastene virker som W, A, S og D.", "Musa ser deg rundt. Hold {run} for å løpe.", "Venstre museknapp virker som {reel}. Trål: Hold farten i det grønne feltet. Sitter den fast, slår du bakk.", "Piltaster og Enter virker i alle menyer."][side]), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Style.DIM)
+	draw_string(Style.ital, Vector2(0, y), NOTES[side] if Pad.on else Pad.fill(["Musa ser deg rundt, og hjulet zoomer. Piltastene virker som {fwd}, {left}, {back} og {right}.", "Musa ser deg rundt. Hold {run} for å løpe.", "Venstre museknapp virker som {reel}. Trål: Hold farten i det grønne feltet. Sitter den fast, slår du bakk.", "Piltaster og Enter virker i alle menyer."][side]), HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Style.DIM)
 
 func _list() -> void:
 	var rows: Array = SETS[side][1]

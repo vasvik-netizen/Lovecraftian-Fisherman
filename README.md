@@ -29,7 +29,18 @@ Kommandoene står i `scripts/dev/driver.gd`. Scenarioene ligger i `tools/scenari
 - `scripts/ui/`: `Hauling` (trekke teine), `TrawlPanel`, `Salvage` (skrape vrak), `SeaUI` (vinduene).
 - Skrap ligger i lasterommet til man legger til kai (`Game.unload`). Trålt fisk har `q` = 0,55 i lasta.
 - Test: `tools/scenarier/sjo_a.txt` til `sjo_e.txt`. Bilder av ting lages med `tools/bake_items.tscn`, modellene med `tools/blender/pr_sjo.py`.
-- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
+- Automatisk spiller: `tools/scenarier/gjennomspilling.txt` spiller hele hovedhistorien (`mode=all` tar alle oppdragene, `end=brent|fullfort|bli|hjem|falskt` velger slutt, `etter=1` spiller videre etter slutten, `from=`/`snap=` starter fra og lagrer mellom oppdrag). `gangveger.txt` går til alle folk og tjenester i havnene, `seilas.txt` sjekker at båten kommer til alle kaier og funnsteder. Kjør med `--headless --fixed-fps 60`. Linjer med `FAIL` er feil, `Q` er fullførte oppdrag. Koden ligger i `scripts/dev/playthrough.gd`.
+
+## Fiske, handel, fart og lesbarhet
+
+- **Fiske.** `data/agn.json` har agnene og hva hver art liker: agn, dybde, vær og kampstil (`kamp`). `FishSpots.roll(sone, snøre, agn, dybde)` velger fisken, og `Fishing.KAMP` er de ni måtene den slåss på. Før snøret går ut, velger spilleren agn og dybde (`Fishing.rig`). Valget ligger i `Game.S.rigg`. Måling: `playthrough kamp=alle`. Test: `tools/scenarier/fisk.txt`.
+- **Handel.** `data/handel.json` og `scripts/world/handel.gd` (`Handel`): prisene i hver havn, lageret som synker med omtrent en halvpart i døgnet, og oppslagstavla med nye bestillinger hver dag. Alt ligger i `Game.S.handel`. `frakt` blir liggende i lasta til den er levert. Test: `handel.txt`.
+- **Jevn fart.** `scripts/world/jevn.gd` (`Jevn`) senker 3D-oppløsningen og hvor langt småting vises når bildene kommer for sent, og hever den igjen når det er plass. Menyer og tekst er alltid skarpe. `Settings.v.auto` slår det av og på. Test: `jevn.txt`.
+- **Fartstest.** `scripts/world/fartstest.gd`, fra innstillingene i hovedmenyen eller med `--fartstest` på kommandolinja. Resultatet skrives til `user://fartstest.txt`.
+- **Tekststørrelse.** `Settings.v.text` setter `Style.k`. `Style.label`, `para` og `button` ganger selv. Ny tekst i vinduer må bruke dem eller `Style.px()`. `Hud` vokser ut fra hvert hjørne med `_grow`. Fangstboka og kartet har fast oppsett og vokser ikke.
+- **Egne taster.** `Settings.keys` er tastene som gjelder nå, og `Settings.KEYS` er de som følger med. `rebind` bytter plass hvis tasten er opptatt. Vinduet er `scripts/ui/keys_view.gd`. Test: `lesbart.txt` og `lesbart_sjo.txt`.
+- **Råd underveis.** `scripts/ui/tips.gd` (`Tips`): et nytt råd får en linje i `LIST` og en `ok_<id>()` som sier når det er bruk for det. Viste råd ligger i `Game.S.tips`. De er av i prøver.
+- **Etter slutten.** `data/etter.json` har det folk sier, oppdragene `e01` til `e08`, replikkene og teksten som åpner hver av de fem fortsettelsene. `Game.go_on()` setter flaggene `etter` og `etter_<slutt>`, og koden spør med `Game.after("bli")`. Samtaler her går foran det samme folk sa før. Velger spilleren hovedmenyen etter slutten, står lagringen like før valget. Test: `etter_<slutt>.txt`.
 
 ## Styring og menyer
 - Alle handlinger ligger i `Settings.KEYS` og `Settings.PADS`. `Pad` (`autoload/pad.gd`) vet om spilleren bruker håndkontroll, tegner knappene og rister. Skriv `{action}` i tekst, så setter `Pad.fill` inn riktig tast eller knapp.
@@ -60,6 +71,18 @@ Kroa, landhandelen, kirka, fyret, Signes bu, Klokkerhola, Iskjelleren, Brevromme
 - `lift` i `prop.gdshader` løfter mørke flater inne (`loft` i `rom.json`). Uten det blir bakt skygge svart.
 - `"mork": true` tenner lykta når man går inn.
 - Test: `tools/scenarier/rom.txt` går inn i alle rommene, ser at alt kan nås til fots og bruker alt. `rom inn <id>` og `rom se x,y,z,tx,ty,tz` i driveren er for skjermbilder.
+
+## Fysikk
+- Motoren er Godots egen. Jolt ble prøvd, men da hekter spilleren seg fast i møbler og gjerder han før gled forbi. Lagene er 1 hus og folk, 2 bakken, 4 løse ting og 8 skroget på Terna. Stråler som leter etter vegger og golv, må ha maske 1.
+- `scripts/world/fysikk.gd` (`world.fysikk`): tønner, kasser, kister, teiner, tauverk, rekved, glasskuler og småstein. `TING` har vekt, flyteevne (`flyt` er delen under vann i ro, over 1 synker), form og lyd. Alt av disse slagene som settes ut med `put(..., near)`, blir løst av seg selv i `Island.finish()`.
+- Tingene tegnes av ett MultiMesh per slag og øy, og får først en kropp når spilleren er innen 24 til 42 m. Bakken får kollisjon i ruter på 48 m etter behov. I ro sover alt og koster ingenting.
+- Spilleren dytter ved å gå mot noe, løfter med {use} (opptil 30 kg), kaster med {reel} og velter tønner. Plassen til tingene lagres ikke. De står der de hører hjemme når spillet lastes.
+- Oppdrift regnes i seks punkter mot havflata. `plask` og `_smell` lager lyd og sprut, og skremmer dyr i nærheten.
+- `Fysikk.vind` er vinden i m/s med kast. Den driver båten, tauene, løvet og bøyene. `ri()` er fjæra som bøyer, blåser og fortøyde båter duver på.
+- `scripts/world/tau.gd`: fortøyningene mellom Terna og kaia (Verlet).
+- `Boat._float` har treghet i hiv, stamp og rulling, og `_naturen` er vind, bølgedrag og fortøyning. Full last gjør båten tyngre.
+- Planter bøyer seg med kastene og viker for den som går (`plant.gdshader`: `trykk`). Klær på snor blafrer (`Models.plagg()`, `flagre` i `prop.gdshader`).
+- Test: `tools/scenarier/fysikk_*.txt`. Bilder: `fysikk_bilder.txt` og `fysikk_bilder2.txt`.
 
 ## Regler
 - Lydsløyfer må ikke få ny styrke hvert bilde. Rund av til trinn, ellers kan lydtråden i Godot krasje.
@@ -121,6 +144,9 @@ Reglene står i `design/stil.md` i prosjektmappa. `shaders/malt.gdshaderinc` har
 ## Teksturer
 30 flislagte, malte flater lages av `tools/teksturer` (numpy, scipy, pillow). `materialer.py` beskriver hver flate, `pensel.py` er verktøyene.
 - `python3 tools/teksturer/lag.py [navn]` lager farge, normal, ruhet, høyde og AO i `/tmp/teksturer`. `pakk.py` setter dem sammen til `assets/textures/flater*.webp` og `relieff*.webp` (ett lag per flate).
+- Lyng, gress, grus og strand er laget av fotografier i `tools/teksturer/foto/`. `foto.py` jevner ut lyset, får kantene til å møtes og gjør fotoet om til noen få malte toner i spillets palett. Legg et nytt `<flate>.jpg` der og før det opp i `kilder.json` for å bytte. Uten fila brukes den malte flata.
+- Fotografiene er fra Unsplash (https://unsplash.com/license, fri bruk og endring): strand av John Salzarulo, grus av Avinash Kumar, gress av Yura Stroganov, lyng av Oscar McGlone. Lenkene står i `kilder.json`. Bruk ikke bilder merket Unsplash+.
+- `fjaere <øy>` og `langs <øy> [mål]` i driveren tar bilder av bakken i øyehøyde.
 - `python3 tools/teksturer/merk.py` gir modellene teksturkoordinater og materiale. **Kjør den hver gang modeller er laget på nytt** (`build.sh` gjør det selv). Den kan kjøres om igjen uten skade. Gruppene øverst i fila sier hva slags modell det er, `velg()` velger materiale etter farge og form. Umerkede modeller får det gamle utseendet.
 - Materialnummeret ligger i alfa i hjørnefargen: `(nr * 8 + 4) / 255`. Nye flater legges sist, så numrene ikke flyttes.
 - `Models._flater` bytter lag etter kvalitet. Lav bruker 512-lagene uten relieff, altså like mange teksturoppslag som før (to). Lagene er globale shaderparametre, så kopier av materialene trenger ingenting.

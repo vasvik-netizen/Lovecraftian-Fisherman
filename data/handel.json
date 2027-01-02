@@ -1,0 +1,125 @@
+{
+ "harbors": {
+  "vardhamna": {
+   "god": [
+    "torsk"
+   ],
+   "daarlig": [
+    "krabbe"
+   ],
+   "kjenner": [
+    "Magda skal ha til butikken.",
+    "Halvard orker ikke ro ut selv.",
+    "Kroa har lovet bort mer middag enn den har.",
+    "Birger har veddet på det."
+   ]
+  },
+  "skjelvika": {
+   "god": [
+    "sild",
+    "flyndre"
+   ],
+   "daarlig": [
+    "hai",
+    "blekksprut"
+   ],
+   "kjenner": [
+    "Hermetikken stopper uten.",
+    "Doktor Winge spør ikke hva det er til.",
+    "Ragna betaler kontant og teller to ganger.",
+    "Skiftet vil ha det klokka seks."
+   ]
+  },
+  "klokkarhamna": {
+   "god": [
+    "aal"
+   ],
+   "daarlig": [
+    "rokke"
+   ],
+   "kjenner": [
+    "Presten skal ha gjester. Han sier ikke hvor mange.",
+    "Oline trenger det til et likfølge.",
+    "Tormod spiser når ingen ser på.",
+    "Gudrun har skrevet «takk» på tavla på forhånd."
+   ]
+  },
+  "flatehamna": {
+   "god": [
+    "krabbe",
+    "blekksprut"
+   ],
+   "daarlig": [
+    "torsk"
+   ],
+   "kjenner": [
+    "Mor Åse sier at det er nok til alle hvis det kommer litt til.",
+    "Knut bytter helst, men han har hørt om penger.",
+    "Det er til en fest. Det er alltid til en fest.",
+    "Mor Taske vil ha det fort og uten spørsmål."
+   ]
+  },
+  "kroghs_vrak": {
+   "god": [
+    "hai",
+    "rokke"
+   ],
+   "daarlig": [
+    "sild"
+   ],
+   "kjenner": [
+    "Krogh sier det er til museet. Det er til middag.",
+    "Tuva har en kjøper i et land hun ikke vil si navnet på.",
+    "Aslak fyrer med alt som er feitt nok.",
+    "Ingen adresse. Legg det ved skorsteinen."
+   ]
+  },
+  "nullkaia": {
+   "god": [
+    "dyphav"
+   ],
+   "daarlig": [
+    "torsk",
+    "sild"
+   ],
+   "kjenner": [
+    "Kompaniet skal ha den til måling.",
+    "Petra trenger noe å se på som ikke er tall.",
+    "Messa serverer nøyaktig like porsjoner.",
+    "Severin vil tegne den før den blir spist."
+   ]
+  }
+ },
+ "grupper": {
+  "torsk": "torskefisk",
+  "sild": "sild og makrell",
+  "flyndre": "flyndre",
+  "aal": "ål og lange",
+  "rokke": "skate",
+  "hai": "hai",
+  "krabbe": "krabbe og hummer",
+  "blekksprut": "blekksprut",
+  "dyphav": "fisk fra djupet"
+ },
+ "frakt": [
+  "To kasser hermetikk. De er tyngre enn de var i går.",
+  "Et pendelur. Det går.",
+  "Salt, spiker og et brev ingen har villet skrive under på.",
+  "Ei kasse med huller i lokket. Ikke gi den vann.",
+  "Kirkelys, tolv dusin. Noen har telt dem åpent.",
+  "En grammofon og én plate. Spill den ikke på sjøen."
+ ],
+ "items": [
+  {
+   "id": "frakt",
+   "name": "Fraktkasse",
+   "kind": "quest",
+   "price": 0,
+   "size": [
+    2,
+    2
+   ],
+   "desc": "Skal leveres på oppslagstavla i havna som står på lokket. Den må bli i lasterommet til du er framme."
+  }
+ ]
+}

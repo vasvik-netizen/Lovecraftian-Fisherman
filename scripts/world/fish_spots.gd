@@ -84,19 +84,34 @@ func near(pos: Vector3, r := 14.0) -> Dictionary:
 		if s.stock > 0 and s.p.distance_to(Vector2(pos.x, pos.z)) < r: return s
 	return {}
 
-func roll(z: String, rod := -1.0) -> Dictionary:
+const LAG := ["topp", "midt", "bunn"]
+
+## Hvor godt agn, dybde og vær passer for en art. 1 er midt på treet.
+func lokk(f: Dictionary, bait: String, lag: int) -> float:
+	var t := Data.taste(f)
+	var k := 1.0
+	if t.agn.has(bait): k = 2.6
+	elif bait != "blink": k = 0.45 if bait == "vrang" else 0.3
+	k *= [1.7, 0.6, 0.2][absi(LAG.find(t.dyp) - lag)]
+	if t.vaer.has(world.sky.weather): k *= 1.5
+	return k
+
+## Arter som kan bite her og nå med dette snøret.
+func possible(z: String, rod: float) -> Array:
+	return Data.list("fish").filter(func(f): return f.get("aberration_of") == null and f.zone.has(z) and Game.check(f.get("if")) and (f.time == "alle" or (f.time == "natt") == Game.is_night()) and f.strength <= rod + 2.0)
+
+## Uten bait (trål) får alt samme sjanse, uansett dybde og vær.
+func roll(z: String, rod := -1.0, bait := "", lag := 1) -> Dictionary:
 	if rod < 0.0:
 		rod = Game.up("rod")
-		var hunted := _hunted(z, rod)
+		var hunted := _hunted(z, rod, bait, lag)
 		if not hunted.is_empty(): return hunted
 	var pool := []
 	var sum := 0.0
-	for f in Data.list("fish"):
-		if f.get("aberration_of") != null or not f.zone.has(z) or not Game.check(f.get("if")): continue
-		if f.time != "alle" and (f.time == "natt") != Game.is_night(): continue
-		if f.strength > rod + 2.0: continue
+	for f in possible(z, rod):
 		# Grovt snøre skremmer småfisken, så bedre utstyr gir bedre fangst.
 		var w: float = f.rarity * (0.25 if f.strength > rod else 1.0) * clampf(1.0 - (rod - f.strength - 2.0) * 0.16, 0.2, 1.0)
+		if bait != "": w *= lokk(f, bait, lag)
 		pool.append([f, w])
 		sum += w
 	if pool.is_empty(): return Data.one("fish", "torsk")
@@ -109,6 +124,7 @@ func roll(z: String, rod := -1.0) -> Dictionary:
 			break
 	var bad = world.threats.powers.lure + 0.03 + (0.12 if Game.is_night() else 0.0) + (100.0 - Game.S.sanity) * 0.002
 	bad += 0.3 * Game.buff("feil")
+	if bait == "vrang": bad += 0.35
 	if randf() < bad:
 		var alt := Data.list("fish").filter(func(f): return f.get("aberration_of") == pick.id and Game.check(f.get("if")))
 		if alt.size() > 0: pick = alt.pick_random()
@@ -116,7 +132,7 @@ func roll(z: String, rod := -1.0) -> Dictionary:
 
 ## Fisk et oppdrag ber om, biter før eller siden når plass, tid og snøre stemmer.
 ## Sjansen øker for hvert kast uten hell. Storfisk lar vente lenger på seg.
-func _hunted(z: String, rod: float) -> Dictionary:
+func _hunted(z: String, rod: float, bait := "", lag := 1) -> Dictionary:
 	var pool := []
 	for id in Game.quest_fish():
 		var f := Data.one("fish", id)
@@ -126,6 +142,7 @@ func _hunted(z: String, rod: float) -> Dictionary:
 	if pool.is_empty(): return {}
 	var f: Dictionary = pool.pick_random()
 	var step := 0.04 if f.rarity < 0.15 else 0.08
+	if bait != "" and lokk(f, bait, lag) > 3.0: step *= 2.0      # riktig agn på riktig dybde
 	Game.S.pity = int(Game.S.get("pity", 0)) + 1
 	if randf() > step * (1.0 + Game.S.pity): return {}
 	Game.S.pity = 0

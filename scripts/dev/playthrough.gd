@@ -1003,8 +1003,9 @@ func land_grid(id: String) -> Dictionary:
 			if h < 0.35 or on_pier(id, Vector2(x, z), h): continue
 			var free := true
 			var bru: bool = Terrain.isl[id].vann.klopper.any(func(q): return Vector2(q[0] - x, q[2] - z).length() < 3.9)
-			for up in [0.62, 1.2, 0.5]:
-				sp.radius = 0.35 if up == 0.5 else 0.45
+			# Den øverste kula når like høyt som hodet, så vi ikke går inn under et lavt takskjegg.
+			for up in [0.62, 1.2, 0.5, 1.45]:
+				sp.radius = 0.35 if up in [0.5, 1.45] else 0.45
 				sh.transform = Transform3D(Basis(), Vector3(x, h + up, z))
 				if not bru and not space.intersect_shape(sh, 1).is_empty(): free = false
 			if not free: continue
@@ -1030,6 +1031,7 @@ func land_grid(id: String) -> Dictionary:
 				if ys[k2] < -50.0: continue
 				if o[0] != 0 and o[1] != 0 and (ys[j * n + i2] < -50.0 or ys[j2 * n + i] < -50.0): continue
 				if absf(ys[k] - ys[k2]) > 2.2: continue
+				if _vegg(space, Vector3(x, ys[k], z), Vector3(b.ox + i2 * LC, ys[k2], b.oz + j2 * LC)): continue
 				g.connect_points(k, k2)
 	# Kaia går vi midt på, fra plassen og ut.
 	var next := n * n
@@ -1048,6 +1050,12 @@ func land_grid(id: String) -> Dictionary:
 			next += 1
 	land[id] = {"g": g, "n": n}
 	return land[id]
+
+## Husene er hule, så et punkt inne i et hus kan se ledig ut. Da er det veggen mellom punktene som stenger.
+func _vegg(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> bool:
+	for up in [0.9, 1.6]:
+		if not space.intersect_ray(PhysicsRayQueryParameters3D.create(a + Vector3.UP * up, b + Vector3.UP * up, 1, [main.walker.get_rid()])).is_empty(): return true
+	return false
 
 func on_pier(id: String, p: Vector2, h: float) -> bool:
 	if h > 1.3: return false

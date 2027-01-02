@@ -104,6 +104,7 @@ func _ready() -> void:
 		get_tree().quit()
 	elif OS.get_cmdline_user_args().size() > 0:
 		Settings.v.auto = false     # prøvene skal se like ut på alle maskiner
+		Settings.v.tips = false
 		var dv: Node = load("res://scripts/dev/driver.gd").new()
 		dv.main = self
 		add_child(dv)
@@ -435,7 +436,9 @@ func _salvaged(s: Dictionary, got: Array, lost: bool) -> void:
 
 func _poi(p: Dictionary) -> void:
 	var talks: bool = p.get("do", []).any(func(e): return e.has("talk"))
-	if Game.S.visited.has(p.id) and not talks:
+	if p.id == "blanke_felt" and Game.S.flags.has("etter"):
+		ui.read(p.name, ["Det er bare hav her nå, samme vei du ser." if not Game.after("fullfort") else "Det er ikke blankt lenger. Det står et tall i vannet, og det er riktig."])
+	elif Game.S.visited.has(p.id) and not talks:
 		ui.read(p.name, p.get("after", p.text))
 	elif not Game.check(p.get("if")):
 		ui.read(p.name, [p.get("hint", "Her er det ingenting å gjøre ennå.")])
@@ -461,7 +464,29 @@ func _request(kind: String, a: Variant) -> void:
 			save_now()
 			ui.close_all()
 			Sfx.music("ending")
-			ui.read(en.get("title", "Slutt"), en.get("text", []), func(): to_menu())
+			ui.read(en.get("title", "Slutt"), en.get("text", []), func(): _after(a))
+
+## Etter slutten: bli i Nattværet, eller gå til menyen. Går du til menyen, står lagringen like før valget.
+func _after(id: String) -> void:
+	var w := ui._window("Og så?", Vector2(820, 470), "Velger du å bli, gjelder slutten resten av dette spillet." if id != "hjem" else "")
+	w[0].set_meta("locked", true)
+	w[1].add_child(Style.button("Snu og bli i Nattværet" if id == "hjem" else "Spill videre", func(): _go_on(id)))
+	w[1].add_child(Style.button("Hovedmeny", func():
+		ui.close_all()
+		to_menu()))
+	ui.open(w[0])
+
+func _go_on(id: String) -> void:
+	ui.close_all()
+	await ui.black(1.0, 1.0)
+	world.threats.clear()
+	Game.go_on()
+	_restore()
+	world.sky.snap()
+	save_now()
+	Sfx.music("")
+	ui.read("Senere", Data.etter.epiloger[id].text)
+	await ui.black(0.0, 2.0)
 
 func _blackout(reason: String) -> void:
 	boat.active = false

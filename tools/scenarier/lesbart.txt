@@ -1,0 +1,54 @@
+# Største tekst, egne taster og hjelp underveis.
+do m.play(0,true)
+wait 1
+do m.ui.close_all()
+do setd(Inn.v,"text",3)
+do Inn.apply()
+do setd(Inn.v,"tips",true)
+expect P.tag("use") == "E"
+do Inn.rebind("use",70)
+expect P.tag("use") == "F" and P.tag("lamp") == "E"
+do Inn.rebind("fwd",84)
+expect Inn.keys["gear_up"] == Inn.keys["fwd"]
+expect Inn.keys["fwd"].size() == 2
+wait 4
+expect G.S.tips.has("ga")
+shot les_land
+do m.ui.settings()
+wait 0.3
+shot les_innstillinger
+do Tast.open(m.ui)
+wait 0.3
+shot les_taster
+do m.ui.close_all()
+do setd(Inn.v,"keys",{})
+do Inn.bind_keys()
+expect P.tag("use") == "E"
+do m.ui.journal("Oppdrag")
+wait 0.3
+shot les_dagbok
+do m.ui.close_all()
+do fyll(["torsk","torsk","sild","sild"])
+do m.ui.service("market","vardhamna")
+wait 0.3
+shot les_mottak
+do m.ui.close_all()
+do m.ui.service("board","vardhamna")
+wait 0.3
+shot les_tavle
+do m.ui.close_all()
+do m.ui.service("store","vardhamna")
+wait 0.3
+shot les_butikk
+do m.ui.close_all()
+do m.ui.service("shipyard","vardhamna")
+wait 0.3
+shot les_slipp
+do m.ui.close_all()
+do m.ui.journal("Last")
+wait 0.3
+shot les_last
+do m.ui.close_all()
+do m.ui.pause()
+wait 0.3
+shot les_pause

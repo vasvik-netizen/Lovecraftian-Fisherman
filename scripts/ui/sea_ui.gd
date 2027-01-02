@@ -90,7 +90,7 @@ func _haul_page(ttl: String, sub: String, bag: Array, done: Callable, extra: Arr
 	var sh: Control = w[0]
 	sh.set_meta("locked", true)
 	# Til høyre, så du ser det som henger i daviten.
-	sh.get_child(0).position = Vector2(1010, 60)
+	sh.get_child(0).position = Vector2(1890 - sh.get_child(0).size.x, 60 if sh.get_child(0).size.y < 970 else 15)
 	sh.color = Color(0, 0.01, 0.015, 0.2)
 	var v: VBoxContainer = w[1]
 	var h := HBoxContainer.new()

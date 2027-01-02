@@ -90,10 +90,7 @@
     },
     {
      "text": "Kan du ta meg med hjem?",
-     "if": {
-      "quest_done": "m04",
-      "not_flag": "hjem_spurt"
-     },
+     "if": [{"quest_done": "m04", "not_flag": "hjem_spurt"}, {"not_flag": "etter"}],
      "do": [
       {
        "set": "hjem_spurt"
@@ -103,9 +100,7 @@
     },
     {
      "text": "Jeg vil hjem, Ellen. Nå.",
-     "if": {
-      "flag": "hjem_spurt"
-     },
+     "if": {"flag": "hjem_spurt", "not_flag": "etter"},
      "goto": "hjem2"
     },
     {

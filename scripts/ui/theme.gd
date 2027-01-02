@@ -9,6 +9,10 @@ const SEA := Color("6fa39b")
 const INK := Color("241f1c")
 const DARK := Color(0.063, 0.055, 0.063, 0.94)
 const WINE := Color("5a1f24")
+static var k := 1.0      # tekststørrelsen fra innstillingene
+
+static func px(size: float) -> int: return roundi(size * k)
+
 static var body: Font
 static var ital: Font
 static var head: Font
@@ -42,7 +46,7 @@ static func setup() -> Theme:
 	hand = load("res://assets/fonts/ReenieBeanie.ttf")
 	theme = Theme.new()
 	theme.default_font = body
-	theme.default_font_size = 26
+	theme.default_font_size = 26     # bare for det som ikke går gjennom px()
 	theme.set_color("font_color", "Label", BONE)
 	theme.set_color("font_color", "Button", BONE)
 	theme.set_color("font_hover_color", "Button", Color.WHITE)
@@ -65,7 +69,7 @@ static func setup() -> Theme:
 static func label(t: String, size := 26, col := BONE, font: Font = null) -> Label:
 	var l := Label.new()
 	l.text = t
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", px(size))
 	l.add_theme_color_override("font_color", col)
 	if font: l.add_theme_font_override("font", font)
 	return l
@@ -90,7 +94,7 @@ static func para(t: String, size := 26, col := BONE, font: Font = null) -> Label
 static func button(t: String, cb: Callable, size := 26) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_font_size_override("font_size", px(size))
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
 		Sfx.play("ui_click")

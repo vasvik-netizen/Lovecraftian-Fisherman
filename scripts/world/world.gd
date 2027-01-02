@@ -322,7 +322,7 @@ func _process(dt: float) -> void:
 		m.set_shader_parameter("t", t)
 		m.set_shader_parameter("light", 0.35 + 0.65 * sky.light_level)
 	# Fire blink og pause. Med lav forstand teller du fem.
-	var blinks := 5 if Game.S.get("sanity", 100.0) < 30.0 else 4
+	var blinks := 5 if Game.S.get("sanity", 100.0) < 30.0 or Game.after("fullfort") and not Game.S.flags.has("e04_ferdig") else 4
 	var cyc := fposmod(t, blinks * 0.9 + 3.0)
 	var on := cyc < blinks * 0.9 and fmod(cyc, 0.9) < 0.5
 	for b in beams:

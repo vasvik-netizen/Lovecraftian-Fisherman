@@ -1,0 +1,21 @@
+# Livet etter slutten «bli»: spill videre, oppdragene og hvordan verden er blitt.
+do m.play(0,true)
+wait 1
+do m.ui.close_all()
+do setd(G.S.explored,"3,3",2)
+do G.S.cargo.append(G.make_fish("torsk"))
+etter bli
+expect G.S.flags.has("etter_bli")
+expect G.S.cargo.is_empty()
+expect G.S.explored.has("3,3") == true
+do setd(G.S,"hour",23.0)
+do setd(G.S,"sanity",60.0)
+expect m.world.threats.fear() < 0.5
+do setd(G.S,"hour",10.0)
+do m.world.sky.snap()
+wait 1
+shot etter_bli
+do etter_oppdrag("bli")
+do m.save_now()
+expect G.load_slot(0)
+expect G.S.flags.has("etter_bli")

@@ -27,7 +27,7 @@ func fresh() -> Dictionary:
 		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "", "pity": 0,
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 		"meal": {}, "cooked": {}, "look": {}, "book": [],
-		"rigg": {"agn": "blink", "dyp": 1},
+		"tips": [], "rigg": {"agn": "blink", "dyp": 1},
 		"handel": {"solgt": {}, "rykte": {}, "tavle": {}, "mine": [], "nr": 0, "levert": 0},
 	}
 
@@ -99,6 +99,7 @@ func _check1(k: String, a: Variant) -> bool:
 		"day": return S.day >= int(a)
 		"caught": return S.caught.has(a)
 		"visited": return S.visited.has(a)
+		"explored": return S.explored.size() >= float(a) * ChartView.N * ChartView.N
 		"sanity_below": return S.sanity < float(a)
 		"any":
 			for x in a:
@@ -353,6 +354,37 @@ func update_quests() -> void:
 			quest_changed.emit(id, next == null)
 	_busy_quests = false
 	if guard > 1: changed.emit()
+
+# --- Livet etter slutten ---------------------------------------------------
+## Gjør valget til en del av verden. Kalles når spilleren velger å spille videre.
+func go_on() -> void:
+	var id: String = S.ending
+	S.hour = 8.0
+	S.sanity = maxf(S.sanity, 80.0)
+	S.cargo = S.cargo.filter(func(c): return not is_fish(c.id) and c.id != "frakt")
+	unload()
+	S.harbor = Data.game.start_harbor
+	S.boat = []
+	S.pos = []
+	S.on_foot = true
+	if id == "hjem":              # du snudde, og historien er der du slapp den
+		S.ending = ""
+		S.flags.erase("hjem_spurt")
+		S.day += 2
+		return
+	S.day += 7
+	S.flags["etter"] = true
+	S.flags["etter_" + id] = true
+	S.handel.mine.clear()
+	S.hull = up("hull")
+	S.fuel = FUEL_MAX
+	if id == "brent":
+		S.explored = {}
+		S.items.erase("sjokartet")
+	start_quest(Data.etter.epiloger[id].quest, "s0")
+	S.tracked = Data.etter.epiloger[id].quest
+
+func after(id: String) -> bool: return S.get("flags", {}).has("etter_" + id)
 
 # --- Tap av båt eller forstand ---------------------------------------------
 func faint(reason: String) -> void:

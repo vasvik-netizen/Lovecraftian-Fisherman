@@ -1,0 +1,2319 @@
+{
+ "epiloger": {
+  "brent": {
+   "quest": "e01",
+   "text": [
+    "Det går noen dager. Terna ligger i Vardhamna, og kartet om bord er hvitt fra kant til kant.",
+    "Fisken biter fortsatt. Den er det ingen som har fortalt noe."
+   ]
+  },
+  "fullfort": {
+   "quest": "e03",
+   "text": [
+    "Dere holdt ut i tre uker i byen. Trinnene i trappa ble flere for hver natt, og alle var like høye.",
+    "Nå ligger Terna i Vardhamna igjen. Halvard tok imot trossa uten å si noe. Signe sitter på kaia og sier hvor mange måker det er."
+   ]
+  },
+  "bli": {
+   "quest": "e05",
+   "text": [
+    "Hver kveld gir du den noen feil. Mens den regner på dem, får du gå opp.",
+    "En morgen står du på kaia i Vardhamna med loddet i lomma. Klærne er tørre. Signe sitter der og har ventet."
+   ]
+  },
+  "falskt": {
+   "quest": "e07",
+   "text": [
+    "Det går noen dager. Havet er fullt av fisk, vind og helt vanlig mørke.",
+    "Signe har fått låne et rom hos Magda. Terna ligger ved kaia og gnisser mot fenderne. Det er ingenting under henne som hører etter."
+   ]
+  },
+  "hjem": {
+   "text": [
+    "Du står lenge med brevet i hånda. Så teller du trinnene ned. Det er fire. Det femte tar du likevel.",
+    "Ellen spør ikke om noe. Hun har holdt av plassen. Terna ligger der du forlot henne, og kartet ligger på bordet."
+   ]
+  }
+ },
+ "npcs": [
+  {
+   "id": "signe_hjemme",
+   "name": "Signe Aarvik",
+   "title": "Søsteren din",
+   "harbor": "vardhamna",
+   "building": null,
+   "at": [
+    "kai",
+    17.5,
+    20
+   ],
+   "model": "npc_signe",
+   "dialogue": "signe_hjemme",
+   "if": {
+    "any": [
+     {
+      "flag": "etter_fullfort"
+     },
+     {
+      "flag": "etter_bli"
+     },
+     {
+      "flag": "etter_falskt"
+     }
+    ]
+   }
+  }
+ ],
+ "quests": [
+  {
+   "id": "e01",
+   "title": "Et kart med feil i",
+   "type": "side",
+   "giver": "halvard",
+   "summary": "Nattværet er visket ut. Folk ror ut og kommer ikke på hvor de skulle.",
+   "stages": [
+    {
+     "id": "s0",
+     "text": "Snakk med Halvard på Vardholmen.",
+     "done_if": {
+      "flag": "e01_snakk"
+     },
+     "next": "s1",
+     "marker": {
+      "npc": "halvard"
+     }
+    },
+    {
+     "id": "s1",
+     "text": "Seil rundt og tegn kartet på nytt. En fjerdedel av det holder lenge.",
+     "done_if": {
+      "explored": 0.25
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "Vis Halvard det nye kartet.",
+     "done_if": {
+      "flag": "e01_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "halvard"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 200
+    },
+    {
+     "give": [
+      "talglys",
+      2
+     ]
+    },
+    {
+     "sanity": 15
+    }
+   ]
+  },
+  {
+   "id": "e02",
+   "title": "Tre brev uten adresse",
+   "type": "side",
+   "giver": "ellen",
+   "summary": "Postbåten kommer aldri mer. Brevene som ligger igjen, må likevel fram.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Lever brevene til doktor Winge på Skjelvøya, Gudrun på Klokkarøya og Mor Åse på Taraværet.",
+     "done_if": {
+      "flags": [
+       3,
+       [
+        "e02_alma",
+        "e02_gudrun",
+        "e02_aase"
+       ]
+      ]
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "Gå tilbake til Ellen.",
+     "done_if": {
+      "flag": "e02_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "ellen"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 160
+    },
+    {
+     "give": [
+      "lefse",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e03",
+   "title": "Skritt i trappa",
+   "type": "side",
+   "giver": "signe_hjemme",
+   "summary": "Noe går i trappa om natta og kjenner etter hvor høye trinnene er.",
+   "stages": [
+    {
+     "id": "s0",
+     "text": "Snakk med Signe på kaia i Vardhamna.",
+     "done_if": {
+      "flag": "e03_snakk"
+     },
+     "next": "s1",
+     "marker": {
+      "npc": "signe_hjemme"
+     }
+    },
+    {
+     "id": "s1",
+     "text": "Spør Mor Åse på Taraværet hva en gjør med en gjest som ikke går.",
+     "done_if": {
+      "flag": "e03_aase"
+     },
+     "next": "s2",
+     "marker": {
+      "npc": "aase"
+     }
+    },
+    {
+     "id": "s2",
+     "text": "Ta med tre kamskjell til Signe. De kan skrapes opp i fjæra og på grunt myrvann.",
+     "done_if": {
+      "flag": "e03_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "signe_hjemme"
+     },
+     "fish": {
+      "hakskjell": 3
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 150
+    },
+    {
+     "sanity": 25
+    }
+   ]
+  },
+  {
+   "id": "e04",
+   "title": "Det femte blinket",
+   "type": "side",
+   "giver": "halvard",
+   "summary": "Fyret blinker fem ganger nå, hver natt, og Halvard får ikke sove.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Skaff Halvard en kobbertråd og to vigslede talglys.",
+     "done_if": {
+      "flag": "e04_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "halvard"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 180
+    },
+    {
+     "give": [
+      "ambra",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e05",
+   "title": "Dagens feil",
+   "type": "side",
+   "giver": "signe_hjemme",
+   "summary": "Den der nede vil ha svar. Du trenger flere gale svar enn du klarer å finne på selv.",
+   "stages": [
+    {
+     "id": "s0",
+     "text": "Snakk med Signe på kaia i Vardhamna.",
+     "done_if": {
+      "flag": "e05_snakk"
+     },
+     "next": "s1",
+     "marker": {
+      "npc": "signe_hjemme"
+     }
+    },
+    {
+     "id": "s1",
+     "text": "Be om ei god løgn av Trebein-Birger, Cornelia Bang og Reidar Krogh.",
+     "done_if": {
+      "flags": [
+       3,
+       [
+        "e05_birger",
+        "e05_cornelia",
+        "e05_krogh"
+       ]
+      ]
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "Fortell løgnene til Signe.",
+     "done_if": {
+      "flag": "e05_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "signe_hjemme"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 150
+    },
+    {
+     "sanity": 25
+    }
+   ]
+  },
+  {
+   "id": "e06",
+   "title": "Kaffe som smaker tau",
+   "type": "side",
+   "giver": "magda",
+   "summary": "Signe går ikke ut av huset om kveldene. Magda vil at dere skal spise sammen.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Ta med to torsk og én hyse til Magda.",
+     "done_if": {
+      "flag": "e06_mat"
+     },
+     "next": "s2",
+     "marker": {
+      "npc": "magda"
+     },
+     "fish": {
+      "torsk": 2,
+      "hyse": 1
+     }
+    },
+    {
+     "id": "s2",
+     "text": "Spis middag med Signe.",
+     "done_if": {
+      "flag": "e06_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "signe_hjemme"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "give": [
+      "kaffe",
+      3
+     ]
+    },
+    {
+     "sanity": 30
+    }
+   ]
+  },
+  {
+   "id": "e07",
+   "title": "Førtifire år",
+   "type": "side",
+   "giver": "signe_hjemme",
+   "summary": "Signe er hjemme. Hun er blitt eldre på én natt, og hun er sulten.",
+   "stages": [
+    {
+     "id": "s0",
+     "text": "Snakk med Signe på kaia i Vardhamna.",
+     "done_if": {
+      "flag": "e07_snakk"
+     },
+     "next": "s1",
+     "marker": {
+      "npc": "signe_hjemme"
+     }
+    },
+    {
+     "id": "s1",
+     "text": "Fisk ei kveite til Signe. Den står djupt, på sokkelen eller lenger ute.",
+     "done_if": {
+      "flag": "e07_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "signe_hjemme"
+     },
+     "fish": {
+      "kveite": 1
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 120
+    },
+    {
+     "sanity": 30
+    }
+   ]
+  },
+  {
+   "id": "e08",
+   "title": "Et åttende vers",
+   "type": "side",
+   "giver": "sanna",
+   "summary": "Méd-visa har gjort jobben sin. Sanna vil ha et vers til, for dem som ble igjen.",
+   "stages": [
+    {
+     "id": "s1",
+     "text": "Be om ei linje av Halvard, Gudrun og Mor Åse.",
+     "done_if": {
+      "flags": [
+       3,
+       [
+        "e08_halvard",
+        "e08_gudrun",
+        "e08_aase"
+       ]
+      ]
+     },
+     "next": "s2"
+    },
+    {
+     "id": "s2",
+     "text": "Syng linjene for Sanna på Taraværet.",
+     "done_if": {
+      "flag": "e08_ferdig"
+     },
+     "next": null,
+     "marker": {
+      "npc": "sanna"
+     }
+    }
+   ],
+   "reward": [
+    {
+     "money": 150
+    },
+    {
+     "give": [
+      "ambra",
+      1
+     ]
+    },
+    {
+     "sanity": 20
+    }
+   ]
+  }
+ ],
+ "replikker": [
+  {
+   "text": "Skulle jeg nordover eller sørover? Jeg hadde det på tunga.",
+   "if": {
+    "flag": "etter_brent"
+   }
+  },
+  {
+   "text": "Det er fint med hvitt. Det er plass på det.",
+   "if": {
+    "flag": "etter_brent"
+   }
+  },
+  {
+   "text": "Du har alltid stått akkurat der.",
+   "if": {
+    "flag": "etter_fullfort"
+   }
+  },
+  {
+   "text": "Vi er like mange i dag som i går. Jeg sjekket.",
+   "if": {
+    "flag": "etter_fullfort"
+   }
+  },
+  {
+   "text": "Hils der nede. Si at det er torsdag. Det er det ikke.",
+   "if": {
+    "flag": "etter_bli"
+   }
+  },
+  {
+   "text": "Rolig natt. Takk skal du ha.",
+   "if": {
+    "flag": "etter_bli"
+   }
+  },
+  {
+   "text": "Jeg sovnet på kaia i går. Ingenting skjedde.",
+   "if": {
+    "flag": "etter_falskt"
+   }
+  },
+  {
+   "text": "Bare vær i dag. Bare helt vanlig vær.",
+   "if": {
+    "flag": "etter_falskt"
+   }
+  }
+ ],
+ "samtaler": {
+  "halvard": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e01",
+       "s0"
+      ]
+     },
+     "node": "e01_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e01",
+       "s2"
+      ]
+     },
+     "node": "e01_c"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "quest_not": "e04"
+     },
+     "node": "e04_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e04",
+       "s1"
+      ],
+      "has": [
+       "talglys",
+       2
+      ]
+     },
+     "node": "e04_b"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_halvard"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "quest": [
+       "e08",
+       "s1"
+      ],
+      "not_flag": "e08_halvard"
+     },
+     "node": "e08_x"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_halvard"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "e01_a": {
+     "text": [
+      "Der er du. Jeg så røyken. Så glemte jeg hva jeg så på, og så husket jeg det igjen.",
+      "Nordover er alt hvitt nå. Folk ror ut og kommer ikke på hvor de skulle. I går møtte jeg Birger på trappa mi. Han trodde at han var hjemme."
+     ],
+     "choices": [
+      {
+       "text": "Hva kan jeg gjøre?",
+       "goto": "e01_b"
+      }
+     ]
+    },
+    "e01_b": {
+     "text": [
+      "Tegn det på nytt. Seil rundt, og tegn det du ser.",
+      "Men tegn noe av det galt. Et skjær for mye, ei vik som vender feil veg. Da kan vi bruke det, og ingen andre."
+     ],
+     "choices": [
+      {
+       "text": "Galt kan jeg få til.",
+       "do": [
+        {
+         "set": "e01_snakk"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e01_c": {
+     "text": [
+      "La meg se. Den odden finnes ikke. Og der har du glemt ei hel øy.",
+      "Det er det beste kartet jeg har sett. Signe ville ha blitt rasende."
+     ],
+     "choices": [
+      {
+       "text": "Ja. Det ville hun.",
+       "do": [
+        {
+         "set": "e01_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e04_a": {
+     "text": [
+      "Fem. Hver natt. Jeg har talt dem, for nå er det jo ikke noe vits i å la være.",
+      "Den femte er ikke min. Den kommer fra lykta likevel. Jeg tror den har flyttet inn.",
+      "Skaff meg en kobbertråd og to av lysene fra kirka, så skal jeg lage et eget lite fyr til den. På kjøkkenet."
+     ],
+     "choices": [
+      {
+       "text": "Den skal få et fyr.",
+       "do": [
+        {
+         "quest": [
+          "e04",
+          "s1"
+         ]
+        }
+       ],
+       "goto": null
+      },
+      {
+       "text": "Ikke nå. Noe annet.",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e04_b": {
+     "text": [
+      "Slik. Ei blikkboks, et lys og en tråd som går rundt.",
+      "Se på kjøkkenvinduet i natt. Én blink, om og om igjen. Den er så stolt at hele huset rister."
+     ],
+     "choices": [
+      {
+       "text": "Her er tråden også.",
+       "if": {
+        "has": [
+         "kobbertraad",
+         1
+        ]
+       },
+       "do": [
+        {
+         "take": [
+          "talglys",
+          2
+         ]
+        },
+        {
+         "take": [
+          "kobbertraad",
+          1
+         ]
+        },
+        {
+         "set": "e04_ferdig"
+        }
+       ],
+       "goto": null
+      },
+      {
+       "text": "Jeg mangler kobbertråden.",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Jeg hørte skrittene dine i trappa. Lette. Du pleide å gå tungt.",
+      "Det er stille der ute nå. Helt vanlig stille. Jeg vet hva det koster, og jeg skal ikke si det høyt."
+     ],
+     "do": [
+      {
+       "set": "e_bli_halvard"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e08_x": {
+     "text": [
+      "Ei linje? Jeg er fyrvokter, ikke dikter.",
+      "«Tenn lykta om kvelden for den som er her.» Går det an? Så synger dere det pent."
+     ],
+     "do": [
+      {
+       "set": "e08_halvard"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Fire blink. Jeg har stått her i tre netter og ventet på den femte. Den kommer ikke.",
+      "Og Signe gikk tungt i trappa mi i går. Tyngre enn før. Det var det fineste jeg har hørt."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_halvard"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "ellen": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "quest_done": "e01",
+      "quest_not": "e02"
+     },
+     "node": "e02_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e02",
+       "s2"
+      ]
+     },
+     "node": "e02_b"
+    }
+   ],
+   "nodes": {
+    "e02_a": {
+     "text": [
+      "Jeg var på veg ut med sekken, og så var det ingen steder å dra. Trikken, Bergen, hele resten. Det er visst vi som er borte.",
+      "Det ligger tre brev igjen. De er hit ut og har ingen adresse, men jeg kjenner igjen en som venter på noe. Tar du dem?"
+     ],
+     "choices": [
+      {
+       "text": "Ja, det gjør jeg.",
+       "do": [
+        {
+         "quest": [
+          "e02",
+          "s1"
+         ]
+        }
+       ],
+       "goto": null
+      },
+      {
+       "text": "Ikke nå. Noe annet.",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e02_b": {
+     "text": [
+      "Alle tre? Da er sekken tom. Jeg har aldri sett bunnen av den før.",
+      "Her. Lefsene skulle egentlig til Bergen."
+     ],
+     "choices": [
+      {
+       "text": "Takk, Ellen.",
+       "do": [
+        {
+         "set": "e02_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    }
+   }
+  },
+  "alma": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e02",
+       "s1"
+      ],
+      "not_flag": "e02_alma"
+     },
+     "node": "e02_x"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_alma"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_alma"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_alma"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "e02_x": {
+     "text": [
+      "Et brev. Ikke noe navn utenpå. Det er fra fakultetet. De beklager at stillingen er besatt.",
+      "Jeg søkte i 1909. Vet du hva, jeg er lettet."
+     ],
+     "do": [
+      {
+       "set": "e02_alma"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Jeg har undersøkt søsteren din. Hun er frisk. Hun er nøyaktig like frisk som i 1911.",
+      "Pulsen er seksti. Den er alltid seksti. Jeg skrev det ikke ned."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_alma"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Du er kald, men det er du vel vant til. Hjertet slår. Det går litt etter klokka.",
+      "Kom innom hver gang du er oppe. Jeg vil bare se at du har tid til det."
+     ],
+     "do": [
+      {
+       "set": "e_bli_alma"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Ingen har kommet opp av sjøen på ei uke. Jeg har ikke annet enn vanlige forkjølelser.",
+      "Jeg har sittet og sett på en av dem i timevis. Helt vanlig snørr."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_alma"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "gudrun": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e02",
+       "s1"
+      ],
+      "not_flag": "e02_gudrun"
+     },
+     "node": "e02_x"
+    },
+    {
+     "if": {
+      "quest": [
+       "e08",
+       "s1"
+      ],
+      "not_flag": "e08_gudrun"
+     },
+     "node": "e08_x"
+    }
+   ],
+   "nodes": {
+    "e02_x": {
+     "text": [
+      "Hun leser brevet, og så skriver hun på tavla: «Fra broren min. Han spør om klokka fortsatt ringer.»",
+      "Så visker hun det ut og skriver: «Jeg svarer ja.»"
+     ],
+     "do": [
+      {
+       "set": "e02_gudrun"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e08_x": {
+     "text": [
+      "Hun tenker lenge. Så skriver hun på tavla: «Og ring bare klokka for lyden den har.»",
+      "Hun nynner den. Det er første gang du hører stemmen hennes."
+     ],
+     "do": [
+      {
+       "set": "e08_gudrun"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "aase": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e02",
+       "s1"
+      ],
+      "not_flag": "e02_aase"
+     },
+     "node": "e02_x"
+    },
+    {
+     "if": {
+      "quest": [
+       "e03",
+       "s1"
+      ]
+     },
+     "node": "e03_c"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_aase"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_aase"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "quest": [
+       "e08",
+       "s1"
+      ],
+      "not_flag": "e08_aase"
+     },
+     "node": "e08_x"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_aase"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "e02_x": {
+     "text": [
+      "Enda et brev! Ta det med bort til ovnen, kjære deg. Der ligger de andre.",
+      "Det var snilt tenkt av noen."
+     ],
+     "do": [
+      {
+       "set": "e02_aase"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e03_c": {
+     "text": [
+      "En gjest som kjenner på alt? Ja, slik er barn.",
+      "Gi den noe å holde på med. Skjell, for eksempel. Det finnes ikke to som er like, og når en er ferdig med det siste, har en glemt det første."
+     ],
+     "choices": [
+      {
+       "text": "Takk, Mor Åse.",
+       "do": [
+        {
+         "set": "e03_aase"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Det kom noen og spurte hvor mange vi er. Jeg sa at vi er passe mange.",
+      "Den satt her hele kvelden og prøvde å regne det ut. Den fikk suppe."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_aase"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Nå har den noen å snakke med. Det var alt den manglet.",
+      "Og du? Hvem snakker du med? Sett deg. Vi sier ingenting en stund."
+     ],
+     "do": [
+      {
+       "set": "e_bli_aase"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e08_x": {
+     "text": [
+      "«Og spør de deg hvor, kan du svare dem: Der.»",
+      "Det er ikke jeg som har funnet på det. Det er bare slik det er."
+     ],
+     "do": [
+      {
+       "set": "e08_aase"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Nå har den et sted å være. Det var alt som skulle til. Det er det som oftest."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_aase"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "magda": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_magda"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_magda"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "quest_not": "e06"
+     },
+     "node": "e06_a"
+    },
+    {
+     "if": [
+      {
+       "quest": [
+        "e06",
+        "s1"
+       ]
+      },
+      {
+       "has": [
+        "torsk",
+        2
+       ]
+      },
+      {
+       "has": [
+        "hyse",
+        1
+       ]
+      }
+     ],
+     "node": "e06_b"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_magda"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Ny konto. Jeg har strøket den gamle, for jeg får ikke øye på den.",
+      "Kaffen er på slutten. Når den er tom, er den tom. Da får vi koke noe annet og kalle det kaffe."
+     ],
+     "do": [
+      {
+       "set": "e_brent_magda"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Signe var innom. Hun betalte kontant. Hun visste hva jeg skulle si før jeg sa det.",
+      "Jeg er glad på dine vegne. Det er bare det at varene står så rett i hyllene nå."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_magda"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e06_a": {
+     "text": [
+      "Du ser ut som en som ikke har spist på land på lenge. Det gjør hun også.",
+      "Hun sitter med et brev fra deg i hånda og fyrer i ovnen. Slik kan dere ikke ha det. To torsk og ei hyse, så lager jeg middag. Jeg skriver det på deg."
+     ],
+     "choices": [
+      {
+       "text": "Ja, det gjør jeg.",
+       "do": [
+        {
+         "quest": [
+          "e06",
+          "s1"
+         ]
+        }
+       ],
+       "goto": null
+      },
+      {
+       "text": "Ikke nå. Noe annet.",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e06_b": {
+     "text": [
+      "To torsk og ei hyse. Det er riktig. Og det er lov å si det her inne.",
+      "Ta gryta. Gå før den blir kald. Jeg skal ha den tilbake."
+     ],
+     "choices": [
+      {
+       "text": "Takk, Magda.",
+       "do": [
+        {
+         "take": [
+          "torsk",
+          2
+         ]
+        },
+        {
+         "take": [
+          "hyse",
+          1
+         ]
+        },
+        {
+         "set": "e06_mat"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Peder har ikke vært innom på ei hel uke. Disken står der den står.",
+      "Jeg savner ham nesten. Ikke si det til noen."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_magda"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "jorn": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_jorn"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_jorn"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_jorn"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_jorn"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Jeg skulle bestille spiker fra byen. Så sto jeg der med pennen. Hvilken by?",
+      "Det er godt med skrapjern på bunnen her. Vi klarer oss."
+     ],
+     "do": [
+      {
+       "set": "e_brent_jorn"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Alle plankene jeg sager, blir like lange. Jeg måler ikke engang.",
+      "Det er godt arbeid. Jeg liker det ikke."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_jorn"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Terna har ikke en skramme. Ikke en skjellrur. Det er noe der nede som holder henne ren for deg."
+     ],
+     "do": [
+      {
+       "set": "e_bli_jorn"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Jeg målte en planke i dag, og ingen målte tilbake. Jeg måtte sette meg ned."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_jorn"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "elias": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_elias"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_elias"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_elias"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Jeg fikk ikke lest teksten på søndag. Sidene var hvite fra Jona og utover.",
+      "Jeg fortalte det jeg husket. Det var flere enn vanlig som hørte etter."
+     ],
+     "do": [
+      {
+       "set": "e_brent_elias"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Det sto en ekstra benk i kirka på søndag. Den passet inn mellom de andre på millimeteren.",
+      "Jeg ba de som satt der om å hilse hjem. De sa at de var hjemme."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_elias"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Det kom ti til gudstjenesten. Alle pustet.",
+      "Jeg glemte prekenen av bare glede."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_elias"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "krogh": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_krogh"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_krogh"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "quest": [
+       "e05",
+       "s1"
+      ],
+      "not_flag": "e05_krogh"
+     },
+     "node": "e05_x"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_krogh"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_krogh"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "«Fremad» står ikke på noe kart lenger. Jeg måtte banke i skroget i morges for å være sikker.",
+      "Hun er her. Det er jeg også. Det er mer enn jeg hadde håpet på."
+     ],
+     "do": [
+      {
+       "set": "e_brent_krogh"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Du skrev det, altså. Jeg kjente det i hele vraket. Alle naglene satt fast samtidig.",
+      "Kartet er ferdig. Da er det vel bare å bo i det."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_krogh"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e05_x": {
+     "text": [
+      "Jeg har aldri løyet i mitt liv.",
+      "Der. Værsågod."
+     ],
+     "do": [
+      {
+       "set": "e05_krogh"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Det var jeg som fant henne, vet du. I Terna, med hendene fulle av hvitt papir. Hun spurte hvem som var statsminister.",
+      "Jeg visste det ikke. Vi ble enige om at det var det samme."
+     ],
+     "do": [
+      {
+       "set": "e_bli_krogh"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Vraket har begynt å ruste igjen. Femten år uten ei flekk, og nå faller rekka av.",
+      "Endelig blir ting gamle her."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_krogh"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "falck": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_falck"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_falck"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_falck"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_falck"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Femten års arbeid. Hvitt. Jeg satt og bladde i det hele natta.",
+      "På den siste sida sto det noe likevel, med min egen skrift. «Han het Johan.» Ingen mål. Bare det."
+     ],
+     "do": [
+      {
+       "set": "e_brent_falck"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Det er fullført. Jeg burde holde en tale.",
+      "Jeg sitter på kontoret og hører sønnen min gå i gangen. Han er like høy som sist. Han kommer alltid til å være det."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_falck"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Min sønn kom opp av sjøen i natt. Han så på meg, og så sa han feil navn.",
+      "Det er deg, ikke sant? Du lærer dem opp til å ta feil. Jeg gråt av glede."
+     ],
+     "do": [
+      {
+       "set": "e_bli_falck"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Ekkoloddet viser bunn. Bare bunn. Mudder og stein og et gammelt støvlepar.",
+      "Johan gikk i natt. Han snudde seg i døra, og han var blitt stor."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_falck"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "sanna": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_sanna"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort",
+      "not_flag": "e_fullfort_sanna"
+     },
+     "node": "etter_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli",
+      "not_flag": "e_bli_sanna"
+     },
+     "node": "etter_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "quest_not": "e08"
+     },
+     "node": "e08_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e08",
+       "s2"
+      ]
+     },
+     "node": "e08_b"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Jeg sang i natt, og det var noe som sang med, langt ute. Det lette etter tonen.",
+      "Det finner den ikke. Men det er fint at den prøver."
+     ],
+     "do": [
+      {
+       "set": "e_brent_sanna"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_fullfort": {
+     "text": [
+      "Vannet svarer før jeg synger. Det kan alle versene mine nå, også de jeg ikke har lagd ennå."
+     ],
+     "do": [
+      {
+       "set": "e_fullfort_sanna"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_bli": {
+     "text": [
+      "Du lukter av bunnen. Det er ikke en vond lukt. Som ei kiste en åpner etter lang tid."
+     ],
+     "do": [
+      {
+       "set": "e_bli_sanna"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e08_a": {
+     "text": [
+      "Den sang hele vegen ned. Hørte du? Den kunne visa utenat til slutt.",
+      "Men den slutter der. «Og la stå.» Vi står jo her ennå. Jeg vil ha et vers til, til oss. Kan du be om ei linje av Halvard, Gudrun og Åse?"
+     ],
+     "choices": [
+      {
+       "text": "Jeg samler linjene.",
+       "do": [
+        {
+         "quest": [
+          "e08",
+          "s1"
+         ]
+        }
+       ],
+       "goto": null
+      },
+      {
+       "text": "Ikke nå. Noe annet.",
+       "goto": "hub"
+      }
+     ]
+    },
+    "e08_b": {
+     "text": [
+      "«Tenn lykta om kvelden for den som er her, og ring bare klokka for lyden den har ...»",
+      "Den siste linja kan vi synge sammen. Vannet ligger helt stille. Det hører ikke etter lenger. Det er bare vann."
+     ],
+     "choices": [
+      {
+       "text": "«Og spør de deg hvor, kan du svare dem: Der.»",
+       "do": [
+        {
+         "set": "e08_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    }
+   }
+  },
+  "petra": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_petra"
+     },
+     "node": "etter_brent"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Alle instrumentene viser null. De er ikke ødelagte. De har bare ingenting å måle mot.",
+      "Jeg har skrudd dem fra hverandre og lagd en vekkerklokke."
+     ],
+     "do": [
+      {
+       "set": "e_brent_petra"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "berit": {
+   "start": [
+    {
+     "if": {
+      "flag": "etter_brent",
+      "not_flag": "e_brent_berit"
+     },
+     "node": "etter_brent"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt",
+      "not_flag": "e_falskt_berit"
+     },
+     "node": "etter_falskt"
+    }
+   ],
+   "nodes": {
+    "etter_brent": {
+     "text": [
+      "Jeg gikk bort til vinduet for å se etter båten hans. Så kom jeg på at det ikke er noen båt. Og så gikk det bra."
+     ],
+     "do": [
+      {
+       "set": "e_brent_berit"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    },
+    "etter_falskt": {
+     "text": [
+      "Det var tomt i sjøen i dag. Jeg hengte ut klær, og det var bare vind i dem."
+     ],
+     "do": [
+      {
+       "set": "e_falskt_berit"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "signe_hjemme": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e03",
+       "s0"
+      ]
+     },
+     "node": "e03_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e03",
+       "s2"
+      ],
+      "has": [
+       "hakskjell",
+       3
+      ]
+     },
+     "node": "e03_d"
+    },
+    {
+     "if": {
+      "quest": [
+       "e05",
+       "s0"
+      ]
+     },
+     "node": "e05_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e05",
+       "s2"
+      ]
+     },
+     "node": "e05_c"
+    },
+    {
+     "if": {
+      "quest": [
+       "e06",
+       "s2"
+      ]
+     },
+     "node": "e06_c"
+    },
+    {
+     "if": {
+      "quest": [
+       "e07",
+       "s0"
+      ]
+     },
+     "node": "e07_a"
+    },
+    {
+     "if": {
+      "quest": [
+       "e07",
+       "s1"
+      ],
+      "has": [
+       "kveite",
+       1
+      ]
+     },
+     "node": "e07_c"
+    },
+    {
+     "if": {
+      "flag": "etter_fullfort"
+     },
+     "node": "hub_fullfort"
+    },
+    {
+     "if": {
+      "flag": "etter_bli"
+     },
+     "node": "hub_bli"
+    },
+    {
+     "if": {
+      "flag": "etter_falskt"
+     },
+     "node": "hub_falskt"
+    }
+   ],
+   "nodes": {
+    "e03_a": {
+     "text": [
+      "God morgen. Sov du? Det gjorde ikke jeg. Den var oppe i trappa seks ganger.",
+      "Den er så forsiktig. Den løfter føttene over det trinnet som knirker, for jeg skrev ned at det knirker."
+     ],
+     "choices": [
+      {
+       "text": "Kan vi be den gå?",
+       "goto": "e03_b"
+      }
+     ]
+    },
+    "e03_b": {
+     "text": [
+      "Den vet ikke hvor den skulle gå. Den har jo alt nå. Det er litt synd på den.",
+      "Spør Mor Åse. Hun har hatt gjester i mange år og aldri telt en eneste."
+     ],
+     "choices": [
+      {
+       "text": "Jeg drar til Taraværet.",
+       "do": [
+        {
+         "set": "e03_snakk"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e03_d": {
+     "text": [
+      "Skjell? Å. Ja. Så klart.",
+      "Jeg legger dem på det nederste trinnet. Der. Nå sitter den der og snur på dem. Hører du? Det er nesten hyggelig."
+     ],
+     "choices": [
+      {
+       "text": "Sov godt, Signe.",
+       "do": [
+        {
+         "take": [
+          "hakskjell",
+          3
+         ]
+        },
+        {
+         "set": "e03_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e05_a": {
+     "text": [
+      "Du er tørr. Du pleide å være våt når du kom opp.",
+      "Jeg så deg ikke i går. Jeg sa til Magda at du var på jobb. Det er vel det du er."
+     ],
+     "choices": [
+      {
+       "text": "Den regner på feilene mine. Da får jeg fri.",
+       "goto": "e05_b"
+      }
+     ]
+    },
+    "e05_b": {
+     "text": [
+      "Hvor mange har du igjen? Nei, ikke si det. Få, altså.",
+      "Du lyver dårlig, Småsei. Det har du alltid gjort. Birger lyver godt. Cornelia lyver med bilder. Og Krogh tror på sine egne. Gå og spør dem."
+     ],
+     "choices": [
+      {
+       "text": "Jeg henter tre gode.",
+       "do": [
+        {
+         "set": "e05_snakk"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e05_c": {
+     "text": [
+      "Et bein til salgs. Elleve på ei tom kai. Og Krogh som aldri har løyet. Den siste er så god at jeg får lyst til å rette på den.",
+      "Jeg gjør det ikke. Ser du? Jeg lar den ligge."
+     ],
+     "choices": [
+      {
+       "text": "Jeg er stolt av deg.",
+       "do": [
+        {
+         "set": "e05_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e06_c": {
+     "text": [
+      "Dere spiser på trappa. Hun koker kaffe etterpå, og den smaker tau.",
+      "«Brevene dine,» sier Signe. «Jeg legger dem i ovnen, som vi avtalte. Men jeg holder dem opp mot lyset først. Det var ikke avtalt.»"
+     ],
+     "choices": [
+      {
+       "text": "Hva står det i dem?",
+       "goto": "e06_d"
+      }
+     ]
+    },
+    "e06_d": {
+     "text": [
+      "Bare feil. Du har skrevet at jeg synger pent.",
+      "Hun ler høyt, og noen på andre sida av havna ser opp."
+     ],
+     "choices": [
+      {
+       "text": "Sitt litt til.",
+       "do": [
+        {
+         "set": "e06_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e07_a": {
+     "text": [
+      "Jeg har vondt i ryggen. Det er helt fantastisk. Jeg har fått en hel rygg å ha vondt i.",
+      "Og jeg er sulten. Det sto ikke noe om det på arkene. Jeg glemte at folk spiser."
+     ],
+     "choices": [
+      {
+       "text": "Hva vil du ha?",
+       "goto": "e07_b"
+      }
+     ]
+    },
+    "e07_b": {
+     "text": [
+      "Kveite. Med smør. Jeg har tenkt på det siden 1911.",
+      "Og ikke si hvor stor den er når du kommer. Bare vis meg den."
+     ],
+     "choices": [
+      {
+       "text": "Jeg fisker ei til deg.",
+       "do": [
+        {
+         "set": "e07_snakk"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "e07_c": {
+     "text": [
+      "Å. Den er så ... den er passe.",
+      "Hun smiler, for hun visste hva hun holdt på å si, og hun lot være. Dere spiser med fingrene."
+     ],
+     "choices": [
+      {
+       "text": "Smaker det?",
+       "do": [
+        {
+         "take": [
+          "kveite",
+          1
+         ]
+        },
+        {
+         "set": "e07_ferdig"
+        }
+       ],
+       "goto": null
+      }
+     ]
+    },
+    "hub_fullfort": {
+     "text": [
+      "Jeg vet hvor mange fisk du har om bord. Jeg skal ikke si det.",
+      "Går det bra med deg? Du står akkurat slik jeg beskrev deg."
+     ],
+     "choices": [
+      {
+       "text": "Kom du på noe fra før?",
+       "goto": "for_fullfort"
+      },
+      {
+       "text": "Ha det, Signe.",
+       "goto": null
+      }
+     ]
+    },
+    "hub_bli": {
+     "text": [
+      "Du skal ned igjen til kvelden. Jeg vet det. Ikke se på klokka, den har jeg stoppet.",
+      "Ta med deg noe varmt. Jeg vet at det ikke hjelper."
+     ],
+     "choices": [
+      {
+       "text": "Kom du på noe fra før?",
+       "goto": "for_bli"
+      },
+      {
+       "text": "Ha det, Signe.",
+       "goto": null
+      }
+     ]
+    },
+    "hub_falskt": {
+     "text": [
+      "Terna er din. Jeg har funnet ut at jeg liker kaia. Den ligger stille.",
+      "Ser du vannet der? Jeg aner ikke hvor djupt det er."
+     ],
+     "choices": [
+      {
+       "text": "Kom du på noe fra før?",
+       "goto": "for_falskt"
+      },
+      {
+       "text": "Ha det, Signe.",
+       "goto": null
+      }
+     ]
+    },
+    "for_fullfort": {
+     "text": [
+      "Alt som sto på arkene. Ikke noe mer.",
+      "Jeg husker at jeg hadde en yndlingsfarge. Jeg husker ikke å ha likt den."
+     ],
+     "choices": [
+      {
+       "text": "Den var grønn.",
+       "goto": null
+      }
+     ]
+    },
+    "for_bli": {
+     "text": [
+      "Jeg drømmer at noen spør meg om ting. Så svarer du, før jeg rekker det.",
+      "Takk for det. Jeg sover så godt at jeg skammer meg."
+     ],
+     "choices": [
+      {
+       "text": "Bare sov.",
+       "goto": null
+      }
+     ]
+    },
+    "for_falskt": {
+     "text": [
+      "Femten år på én natt. Det er som å ha sovet på armen sin, bare over alt.",
+      "Jeg var redd hele tida, vet du. Det sto ikke på arket. Det var det eneste den aldri fikk, og det var det som var meg."
+     ],
+     "choices": [
+      {
+       "text": "Jeg vet det.",
+       "goto": null
+      }
+     ]
+    }
+   }
+  },
+  "birger": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e05",
+       "s1"
+      ],
+      "not_flag": "e05_birger"
+     },
+     "node": "e05_x"
+    }
+   ],
+   "nodes": {
+    "e05_x": {
+     "text": [
+      "Ei løgn? Gratis? Da får du den beste. Jeg har tre bein fordi jeg hadde fire og solgte det ene.",
+      "Nei, ikke se ned. Da virker den ikke."
+     ],
+     "do": [
+      {
+       "set": "e05_birger"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  },
+  "cornelia": {
+   "start": [
+    {
+     "if": {
+      "quest": [
+       "e05",
+       "s1"
+      ],
+      "not_flag": "e05_cornelia"
+     },
+     "node": "e05_x"
+    }
+   ],
+   "nodes": {
+    "e05_x": {
+     "text": [
+      "Ta dette bildet. Det er av kaia, og det står elleve mennesker på det. Det var ingen der da jeg tok det.",
+      "Hils og si at det er en familie. Den kommer til å bruke uker på hvem som er onkelen."
+     ],
+     "do": [
+      {
+       "set": "e05_cornelia"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fortsett",
+       "goto": "hub"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

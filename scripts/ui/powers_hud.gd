@@ -22,6 +22,7 @@ func _process(d: float) -> void:
 
 func _draw() -> void:
 	var o := Vector2(382, 868)
+	draw_set_transform(Vector2(0, 1080 * (1.0 - Style.k)), 0.0, Vector2.ONE * Style.k)
 	draw_style_box(_box, Rect2(o - Vector2(3, 3), Vector2(262, 178)))
 	var gw := Pad.glyph(self, o + Vector2(12, 23), "power", 28.0)
 	base_txt(o + Vector2(20 + gw, 30), "Lånte krefter", 22, Style.BONE)
@@ -29,6 +30,7 @@ func _draw() -> void:
 		var c := o + Vector2(38 + (i % 3) * 62, 66 + (i / 3) * 60)
 		_weight(c, ORDER[i])
 	_tape(Rect2(o + Vector2(206, 42), Vector2(36, 118)))
+	draw_set_transform(Vector2.ZERO)
 	for f in powers.found: _mark(f[0], f[1])
 	if powers.on("blankt"): draw_rect(Rect2(700, 14, 520, 60), Color(0.05, 0.045, 0.05, 0.93))
 

@@ -35,6 +35,10 @@ func txt(p: Vector2, s: String, size := 24, col := Style.BONE, font: Font = null
 	draw_string_outline(f, p, s, align, w, size, 4, Color(0, 0, 0, 0.45))
 	draw_string(f, p, s, align, w, size, col)
 
+## Alt som tegnes etter dette, vokser ut fra punktet a.
+func _grow(a: Vector2, k: float) -> void:
+	draw_set_transform(a * (1.0 - k), 0.0, Vector2(k, k))
+
 func panel(r: Rect2) -> void:
 	draw_style_box(_box, r.grow(3))
 
@@ -43,8 +47,17 @@ func _draw() -> void:
 	var S := Game.S
 	var W := 1920.0
 	var H := 1080.0
+	var k := Style.k
+	# Når det fiskes, står det en ramme til høyre, og da må resten holde seg i hjørnene.
+	var kr := 1.0 if boat.fishing or not world.gear.trawl.is_empty() else k
+	if Game.S.tracked != "":
+		_grow(Vector2(W, 0), kr)
+		_soft(Rect2(W - 500, 0, 500, 150), true)
+		_quest(Vector2(W - 470, 52))
+	draw_set_transform(Vector2.ZERO)     # det er ikke plass til større kompass mellom rammene
+	_compass(Vector2(W * 0.5, 44))
+	_grow(Vector2.ZERO, k)
 	_soft(Rect2(0, 0, 420, 254))
-	if Game.S.tracked != "": _soft(Rect2(W - 500, 0, 500, 150), true)
 	# Klokke og penger
 	var hh := int(S.hour)
 	var mm := int((S.hour - hh) * 6.0) * 10
@@ -54,12 +67,14 @@ func _draw() -> void:
 	_candle(Vector2(196, 122), S.sanity / 100.0)
 	_hullbar(Vector2(250, 60), S.hull / Game.up("hull"))
 	_sky(Vector2(84, 206))
-	_compass(Vector2(W * 0.5, 44))
-	_quest(Vector2(W - 470, 52))
+	_meal(Vector2(36, 282))
 	if boat.active:
+		_grow(Vector2(0, H), k)
 		_telegraph(Vector2(40, H - 218))
-		_sonar(Rect2(W - 400, H - 210, 360, 170))
 		_fuel(Vector2(214, H - 212))
+		_grow(Vector2(W, H), kr)
+		_sonar(Rect2(W - 400, H - 210, 360, 170))
+	_grow(Vector2(W * 0.5, H), k)
 	if prompt != "":
 		var kw := Pad.glyph_w("use", 36.0)
 		var w := Style.body.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 48 + kw
@@ -70,12 +85,14 @@ func _draw() -> void:
 	if hint != "": txt(Vector2(0, H - 40), hint, 22, Style.DIM, null, HORIZONTAL_ALIGNMENT_CENTER, W)
 	if not hints.is_empty():
 		# Har du krefter, ligger loddene til venstre. Da vises bare så mange knapper som får plass ved siden av.
+		_grow(Vector2(0, H), k)
+		var full := W / k       # bredden i denne målestokken
 		var left := 660.0 if Game.S.flags.has("kraft_noen") or Game.S.get("measured", 0.0) > 0.0 else 0.0
 		var h := hints.duplicate()
-		while left > 0.0 and h.size() > 1 and Pad.row(null, Vector2.ZERO, h) > 840.0: h.pop_back()
+		while h.size() > 1 and Pad.row(null, Vector2.ZERO, h) > (full - left - 420.0 if left > 0.0 else full - (900.0 if boat.active and k > 1.0 else 60.0)): h.pop_back()
 		var w := Pad.row(null, Vector2.ZERO, h)
-		Pad.row(self, Vector2(left if left > 0.0 else (W - w) * 0.5, H - 46), h)
-	_meal(Vector2(36, 282))
+		Pad.row(self, Vector2(left if left > 0.0 else (full - w) * 0.5, H - 46), h)
+	draw_set_transform(Vector2.ZERO)
 	if Settings.v.fps: txt(Vector2(W - 170, H - 14), "%d fps%s" % [Engine.get_frames_per_second(), "" if Settings.scale_k >= 1.0 else ", %d %%" % int(Settings.scale_k * 100)], 20)
 
 ## Mørk skygge som tones ut, så teksten kan leses mot lys himmel.

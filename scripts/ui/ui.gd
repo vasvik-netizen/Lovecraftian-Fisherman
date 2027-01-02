@@ -6,6 +6,7 @@ var hud: Hud
 var fishing: Fishing
 var hauling: Hauling
 var salvage: Salvage
+var tips := Tips.new()
 var trawl_panel: TrawlPanel
 var sea := SeaUI.new()
 var nav := PadNav.new()
@@ -48,7 +49,11 @@ func _ready() -> void:
 	root.add_child(salvage)
 	trawl_panel = TrawlPanel.new()
 	root.add_child(trawl_panel)
+	tips.main = main
+	root.add_child(tips)
 	sea.ui = self
+	Settings.changed.connect(_text_size)
+	_text_size()
 	nav.ui = self
 	root.add_child(nav)
 	toasts.position = Vector2(36, 250)
@@ -76,6 +81,17 @@ func _ready() -> void:
 	root.add_child(fade)
 	Game.message.connect(toast)
 	Game.quest_changed.connect(_quest)
+
+## Rammene for fiske og redskap er tegnet for hånd, så de vokser som helhet.
+func _text_size() -> void:
+	for e in [[fishing, Vector2(1880, 510), 1.2], [hauling, Vector2(1880, 510), 1.2], [trawl_panel, Vector2(1880, 450), 1.4]]:
+		e[0].set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)     # uten størrelse tegnes ikke en skalert ramme
+		e[0].pivot_offset = e[1]
+		e[0].scale = Vector2.ONE * minf(Style.k, e[2])
+	toasts.position.y = 250.0 * Style.k
+	banner.add_theme_font_size_override("font_size", Style.px(64))
+	banner_sub.add_theme_font_size_override("font_size", Style.px(30))
+	banner_sub.offset_top = 200 + 80 * Style.k
 
 func _process(d: float) -> void:
 	banner_t -= d
@@ -172,6 +188,7 @@ func _shade() -> Control:
 func _window(ttl: String, size: Vector2, sub := "") -> Array:
 	var sh := _shade()
 	var p := PanelContainer.new()
+	size = (size * Style.k).min(Vector2(1860, maxf(size.y, 1050)))
 	p.size = size
 	p.position = (Vector2(1920, 1080) - size) * 0.5
 	sh.add_child(p)
@@ -189,8 +206,8 @@ func read(ttl: String, paras: Array, cb := Callable(), author := "") -> void:
 	st.shadow_color = Color(0, 0, 0, 0.5)
 	st.shadow_size = 18
 	p.add_theme_stylebox_override("panel", st)
-	p.position = Vector2(560, 90)
-	p.size = Vector2(800, 900)
+	p.size = Vector2(800 * Style.k, 900)
+	p.position = Vector2(960 - p.size.x * 0.5, 90)
 	sh.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 18)
@@ -661,6 +678,12 @@ func settings() -> void:
 	var again := func():
 		Settings.save()
 		_reopen(sh, settings)
+	var all := v
+	v = VBoxContainer.new()
+	all.add_child(Style.scroll(v))
+	v.add_child(Style.button("Tekststørrelse: " + Settings.TEXT[int(Settings.v.text)][0], func():
+		Settings.v.text = (int(Settings.v.text) + 1) % 4
+		again.call()))
 	v.add_child(Style.button("Grafikk: " + Settings.QUALITY[Settings.q()], func():
 		Settings.v.quality = (Settings.q() + 1) % 3
 		again.call()))
@@ -668,14 +691,14 @@ func settings() -> void:
 	v.add_child(Style.button("Oppløsning: %d × %d" % [rs[0], rs[1]], func():
 		Settings.v.res = (int(Settings.v.res) + 1) % 4
 		again.call()))
-	for o in [["fullscreen", "Fullskjerm"], ["shake", "Kamerarystelser"], ["flash", "Sterke lynglimt"], ["invert_y", "Omvendt opp og ned"], ["fps", "Vis bilder per sekund"], ["auto", "Senk oppløsningen når det går tregt"]]:
+	for o in [["fullscreen", "Fullskjerm"], ["shake", "Kamerarystelser"], ["flash", "Sterke lynglimt"], ["invert_y", "Omvendt opp og ned"], ["fps", "Vis bilder per sekund"], ["auto", "Senk oppløsningen når det går tregt"], ["tips", "Hjelp underveis"]]:
 		v.add_child(Style.button("%s: %s" % [o[1], "på" if Settings.v[o[0]] else "av"], func():
 			Settings.v[o[0]] = not Settings.v[o[0]]
 			again.call()))
 	for o in [["vol_master", "Lydstyrke", 1.0], ["vol_music", "Musikk", 1.0], ["vol_sfx", "Lyder", 1.0], ["sens", "Musefølsomhet", 3.0]]:
 		var h := HBoxContainer.new()
 		var l := Style.label(o[1], 26)
-		l.custom_minimum_size.x = 260
+		l.custom_minimum_size.x = 260 * Style.k
 		h.add_child(l)
 		var s := HSlider.new()
 		s.min_value = 0.0 if o[2] == 1.0 else 0.2
@@ -690,8 +713,9 @@ func settings() -> void:
 		h.add_child(s)
 		v.add_child(h)
 	if not Game.playing: v.add_child(Style.button("Kjør fartstest, omtrent et halvt minutt", func(): Fartstest.start(main)))
+	v.add_child(Style.button("Taster", func(): KeysView.open(self)))
 	v.add_child(Style.button("Håndkontroll", func(): ControlsView.settings(self)))
-	v.add_child(Style.button("Ferdig", func(): close(sh)))
+	all.add_child(Style.button("Ferdig", func(): close(sh)))
 	open(sh)
 
 # --- Hovedmeny ---------------------------------------------------------------------------

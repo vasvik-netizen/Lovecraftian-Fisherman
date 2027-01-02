@@ -5,6 +5,7 @@ var game := {}
 var lists := {}   # navn -> Array
 var ids := {}     # navn -> {id: Dictionary}
 var handel := {}  # priser og tavler per havn, se scripts/world/handel.gd
+var etter := {}   # livet etter slutten: {epiloger, npcs, quests, replikker, samtaler}
 var agn := {}     # agn, og hva hver art liker: {baits, fish}
 var places := {}  # særpreg per havn, øy og funnsted (bare utseende)
 
@@ -17,7 +18,8 @@ func _ready() -> void:
 	# mat.json: råvarer, retter og oppskrifter. pynt.json: maling og pynt til båten.
 	agn = read_json("res://data/agn.json", {})
 	handel = read_json("res://data/handel.json", {})
-	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {}), read_json("res://data/mat.json", {}), read_json("res://data/pynt.json", {}), agn, handel]
+	etter = read_json("res://data/etter.json", {})
+	var more := [read_json("res://data/sjo.json", {}), read_json("res://data/krefter.json", {}), read_json("res://data/mat.json", {}), read_json("res://data/pynt.json", {}), agn, handel, etter]
 	for n in LISTS:
 		var arr: Array = read_json("res://data/%s.json" % n, [])
 		for x in more:
@@ -54,7 +56,13 @@ func one(n: String, id: String) -> Dictionary:
 	return ids[n].get(id, {})
 
 func dialogue(id: String) -> Dictionary:
-	return read_json("res://data/dialogues/%s.json" % id, {})
+	var d: Dictionary = read_json("res://data/dialogues/%s.json" % id, {"start": [], "nodes": {}})
+	# Det folk sier etter slutten, går foran det de sa før.
+	var e: Dictionary = etter.get("samtaler", {}).get(id, {})
+	if not e.is_empty():
+		d.start = e.start + d.start
+		d.nodes.merge(e.nodes)
+	return d if not d.start.is_empty() else {}
 
 func thing_name(id: String) -> String:
 	if ids.fish.has(id): return ids.fish[id].name

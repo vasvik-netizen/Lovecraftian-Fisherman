@@ -4,7 +4,7 @@ extends Node
 var main: Node
 var lines := []
 var out := "user://"
-const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt", "H"]
+const NAMES := ["m", "G", "D", "T", "O", "P", "Bok", "Kok", "Pynt", "H", "Inn", "Tast"]
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
@@ -275,16 +275,17 @@ func _do(l: String) -> void:
 			add_child(pt)
 			await pt.run(a)
 			pt.queue_free()
+		"etter": await etter(a)
 		"expect":
 			var ex := Expression.new()
 			ex.parse(a, NAMES)
-			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel], self) else "FAIL ", a)
+			print("OK   " if ex.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel, Settings, KeysView], self) else "FAIL ", a)
 		"do":
 			# Kjører ett GDScript-uttrykk der m = main, G = Game.
 			var x := Expression.new()
 			if x.parse(a, NAMES) != OK: print("PARSE ", a, x.get_error_text())
 			else:
-				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel], self)
+				var r: Variant = x.execute([main, Game, Data, Terrain, Ocean, Pad, FishBook, Galley, Paintshop, Handel, Settings, KeysView], self)
 				if x.has_execute_failed(): print("FAIL ", a, " ", x.get_error_text())
 				elif r != null: print("= ", a, " -> ", r)
 
@@ -365,6 +366,49 @@ func jevn_test() -> void:
 	for i in 20: j.feed(10.0, 2.5, 30.0)
 	print("OK   " if get_tree().root.scaling_3d_scale * Settings.RES[int(Settings.v.res)][1] >= 359.0 else "FAIL ", "jevn nederste trinn %.2f" % get_tree().root.scaling_3d_scale)
 	j.reset()
+## Velger en slutt, spiller videre og går gjennom oppdragene som hører til, slik en spiller ville svart.
+func etter(id: String) -> void:
+	Game.S.ending = id
+	main._after(id)
+	await get_tree().process_frame
+	var b: Array = main.ui.stack[-1].find_children("*", "Button", true, false).filter(func(x): return x.text in ["Spill videre", "Snu og bli i Nattværet"])
+	print("OK   " if b.size() == 1 else "FAIL ", "kan spille videre etter ", id)
+	b[0].pressed.emit()
+	await get_tree().create_timer(4.0).timeout
+	main.ui.close_all()
+	print("OK   " if Game.S.ending == ("" if id == "hjem" else id) and main.walker.active else "FAIL ", "på kaia etter ", id, " følger ", Game.S.tracked)
+
+func etter_oppdrag(id: String) -> void:
+	for q in {"brent": ["e01", "e02"], "fullfort": ["e03", "e04"], "bli": ["e05", "e06"], "falskt": ["e07", "e08"]}[id]:
+		for i in 30:
+			if Game.S.quests.get(q, "") == "done": break
+			var st := Game.stage(q)
+			for f in st.get("fish", {}):
+				while Game.count(f) < int(st.fish[f]): Game.S.cargo.append(Game.make_fish(f))
+			if st.get("done_if", {}).has("explored"):
+				for k in 300: Game.S.explored["%d,%d" % [k % 32, k / 32]] = 1
+				Game.update_quests()
+			if q == "e04":
+				for it in ["talglys", "kobbertraad"]: Game.S.items[it] = 2
+			for n in Data.etter.samtaler: _svar(n)
+		print("OK   " if Game.S.quests.get(q, "") == "done" else "FAIL ", "oppdrag ", q, " ", Data.one("quests", q).title, " ", Game.S.quests.get(q, "ikke startet"))
+
+func _svar(n: String) -> void:
+	var d := Data.dialogue(n)
+	var mine: Dictionary = Data.etter.samtaler[n].nodes
+	var node := ""
+	for s in d.start:
+		if Game.check(s.get("if")):
+			node = s.node
+			break
+	for i in 6:
+		if not mine.has(node): return
+		Game.apply(d.nodes[node].get("do", []))
+		var c: Array = d.nodes[node].choices.filter(func(x): return Game.check(x.get("if")))
+		if c.is_empty(): print("FAIL uten svar ", n, " ", node)
+		Game.apply(c[0].get("do", []))
+		node = str(c[0].get("goto")) if c[0].get("goto") != null else ""
+
 func til_fisk() -> void:
 	var s: Dictionary = main.world.spots.spots[0]
 	main.boat.place(Vector3(s.p.x, 0, s.p.y), 0.0)

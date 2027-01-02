@@ -31,12 +31,12 @@ func _ready() -> void:
 		l.modulate.a = 0.0
 		main.ui.root.add_child(l)
 	_line.add_theme_font_override("font", Style.ital)
-	_line.add_theme_font_size_override("font_size", 38)
+	_line.add_theme_font_size_override("font_size", Style.px(38))
 	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_line.position = Vector2(410, 480)
 	_line.size = Vector2(1100, 130)
-	_hint.add_theme_font_size_override("font_size", 22)
+	_hint.add_theme_font_size_override("font_size", Style.px(22))
 	_hint.add_theme_color_override("font_color", Style.DIM)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint.position = Vector2(1360, 1014)

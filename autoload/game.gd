@@ -27,6 +27,7 @@ func fresh() -> Dictionary:
 		"on_foot": true, "pos": [], "boat": [], "seed": randi() % 100000, "played": 0.0, "ending": "", "pity": 0,
 		"pots": [], "sites": {}, "trawl_torn": false, "extra_day": 0,
 		"meal": {}, "cooked": {}, "look": {}, "book": [],
+		"rigg": {"agn": "blink", "dyp": 1},
 	}
 
 func start_new(s: int) -> void:
@@ -178,6 +179,18 @@ func take(id: String, n: int) -> void:
 	else:
 		S.items[id] = int(S.items.get(id, 0)) - n
 		if S.items[id] <= 0: S.items.erase(id)
+
+## Hvor mange av et agn som er igjen. Pilken tar aldri slutt.
+func baits(id: String) -> int:
+	var it: String = Data.bait(id).item
+	return 99 if it == "" else count(it)
+
+## Fisk i lasta kan skjæres til agn. Forvrengt fisk gir vrangagn.
+func cut_bait(c: Dictionary) -> int:
+	var n := clampi(ceili(float(c.kg) * 3.0), 2, 8)
+	S.cargo.erase(c)
+	give("agn_vrang" if Data.one("fish", c.id).get("aberration_of") != null else "agn_fisk", n)
+	return n
 
 func make_fish(id: String) -> Dictionary:
 	var f := Data.one("fish", id)

@@ -31,6 +31,7 @@ const WANT := [["rod", 1], ["hold", 1], ["engine", 1], ["rod", 2], ["hull", 1], 
 ## Hvor ofte hånda ser på måleren (sekunder), og når den drar og slipper.
 const HAND := {"rask": [0.14, 0.3, 0.5, 0.76], "vanlig": [0.3, 0.6, 0.45, 0.8], "treg": [0.5, 1.0, 0.4, 0.84]}
 var hand := "vanlig"
+var mal := ""             # fisken vi er ute etter, så dybden blir riktig
 const PICK := {"nils": "nils_rett", "tall": "tall_falske", "knebel": "knebel_gudrun", "nattverd": "m10_ga", "anton": "anton_borte", "falck": "falck_vendt"}
 
 func run(args: String) -> void:
@@ -506,7 +507,10 @@ func fish_for(id: String, n: int) -> void:
 				if not Game.add_fish(Game.make_fish(id)): Game.S.cargo.append(Game.make_fish(id))
 			say("JUKS", id)
 			return
-		if not await cast_at(base.zone): return
+		mal = id
+		var gikk: bool = await cast_at(base.zone)
+		mal = ""
+		if not gikk: return
 	if Game.count(id) >= n: say("FISK", "%s ×%d etter %d kast" % [id, n, tried.get(id, 0)])
 
 func cast_at(zones: Array) -> bool:
@@ -545,6 +549,11 @@ func cast_at(zones: Array) -> bool:
 	while f.state != "off" and not aborted and t < 180.0:
 		await frames(1)
 		t += 1.0 / 60.0
+		if f.state == "rig":
+			if t < 0.3: continue
+			var vil: int = FishSpots.LAG.find(Data.taste(Data.one("fish", mal)).dyp) if mal != "" else 1
+			await tap("reel" if f.lag == vil else ("back" if f.lag < vil else "fwd"))
+			continue
 		if f.state == "bite":
 			if cd < 0.0: cd = randf_range(0.25, 0.75)
 			cd -= 1.0 / 60.0
@@ -591,46 +600,45 @@ func reach() -> void:
 			if not await walk(u.pos, 1.6, u.label.call()): bad += 1
 	print("OK   " if bad == 0 else "FAIL ", "gangveger: %d av %d nås" % [n - bad, n])
 
-## Prøver fiskekampen alene: andel vunnet og sekunder per kamp.
+## Prøver fiskekampen alene: andel vunnet og sekunder per kamp, for hver kampstil. kamp=<stil,stil|alle>
 func fights() -> void:
 	main._sail()
 	var f: Control = main.ui.fishing
-	for c in [[2, 3], [3, 3], [5, 3], [6, 6], [8, 6], [10, 8], [10, 10]]:
-		var u := {3: 0, 4: 1, 6: 2, 8: 3, 10: 4}
-		Game.S.upgrades["rod"] = u[c[1]]
-		var line := "KAMP fisk %d snøre %d:" % c
-		for h in ["vanlig", "treg"]:
-			var won := 0
-			var tt := 0.0
-			for k in 10:
-				var fd: Dictionary = Data.one("fish", "torsk").duplicate()
-				fd.strength = c[0]
-				main.boat.fishing = true
-				f.begin(fd, {"stock": 1}, 45.0)
-				f.state = "fight"
-				f.length = f.start_len
-				f.tension = 0.45
-				var hold := false
-				var react := 0.2
-				var t := 0.0
-				while f.state == "fight" and t < 120.0:
-					await frames(1)
-					t += 1.0 / 60.0
-					react -= 1.0 / 60.0
-					if react <= 0.0:
-						react = randf_range(HAND[h][0], HAND[h][1])
-						hold = f.tension < (HAND[h][3] if hold else HAND[h][2])
-					key("reel", hold)
-				key("reel", false)
-				tt += t
-				if not main.ui.stack.is_empty(): won += 1
-				await clear_ui()
-				Game.S.cargo.clear()
-				await frames(2)
-			line += "  %s %d/10 %.0fs" % [h, won, tt / 10.0]
-		print(line)
+	f.set_process(false)
+	for c in f.done.get_connections(): f.done.disconnect(c.callable)
+	for st in (Fishing.KAMP.keys() if opt.kamp == "alle" else Array(opt.kamp.split(","))):
+		for c in [[3, 3], [5, 3], [8, 6], [10, 10]]:
+			Game.S.upgrades["rod"] = {3: 0, 4: 1, 6: 2, 8: 3, 10: 4}[c[1]]
+			var line := "KAMP %-6s fisk %2d snøre %2d:" % [st, c[0], c[1]]
+			for h in ["rask", "vanlig", "treg"]:
+				var won := 0
+				var tt := 0.0
+				var n := 60
+				for k in n:
+					var fd: Dictionary = Data.one("fish", "torsk").duplicate()
+					fd.strength = c[0]
+					f.begin(fd, {"stock": 1}, 45.0)
+					f.style = st
+					f.state = "fight"
+					f.length = f.start_len
+					f.tension = 0.45
+					f.prove = false
+					var react := 0.2
+					var t := 0.0
+					while f.state == "fight" and t < 120.0:   # regnes ut her, uten å vente på bilder
+						t += 1.0 / 60.0
+						f.t += 1.0 / 60.0
+						react -= 1.0 / 60.0
+						if react <= 0.0:
+							react = randf_range(HAND[h][0], HAND[h][1])
+							f.prove = f.tension < (HAND[h][3] if f.prove else HAND[h][2])
+						f._fight(1.0 / 60.0)
+					tt += t
+					won += int(f.length <= 0.0)
+					f.state = "off"
+				line += "  %s %d %% %.0fs" % [h, won * 100 / n, tt / n]
+			print(line)
 
-# --- Folk og steder ------------------------------------------------------------
 func npc_rec(id: String) -> Dictionary:
 	for n in main.world.npcs:
 		if n.d.id == id: return n

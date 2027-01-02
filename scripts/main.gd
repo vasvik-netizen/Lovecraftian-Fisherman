@@ -375,7 +375,7 @@ func _locked() -> bool:
 func _fish(s: Dictionary) -> void:
 	boat.fishing = true
 	boat.gear = 1
-	ui.fishing.begin(world.spots.roll(s.zone), s, maxf(4.0, -Terrain.quick(boat.position.x, boat.position.z)))
+	ui.fishing.rig(s, maxf(4.0, -Terrain.quick(boat.position.x, boat.position.z)), world.spots)
 
 func _fished(c: Dictionary, s: Dictionary) -> void:
 	boat.fishing = false

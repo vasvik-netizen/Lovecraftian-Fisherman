@@ -211,6 +211,10 @@ func _detail(sh: Control, again: Callable) -> void:
 		if _ticks[2]: _text("for sterk for snøret ditt", Vector2(rx + 420, y - 4), 240, 28, Style.hand, RED)
 		y += 56
 	if got:
+		var ta := Data.taste(f)
+		_text("Tar", Vector2(rx, y - 14), 120, 24, Style.ital, Color(INK, 0.75))
+		_text("%s, %s. Helst i %s." % [_cap(", ".join(ta.agn.map(func(b): return Data.bait(b).name.to_lower()))), {"topp": "nær overflata", "midt": "midt i sjøen", "bunn": "ved bunnen"}[ta.dyp], " og ".join(ta.vaer.map(func(w): return {"klart": "klarvær", "skyet": "skyet vær"}.get(w, w)))], Vector2(rx + 130, y - 14), 480, 24)
+		y += 70
 		_rule.append(y)
 		y += 14
 		_text("Rekorden", Vector2(rx, y), 400, 32, Style.caps, RED)

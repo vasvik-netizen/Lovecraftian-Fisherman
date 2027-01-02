@@ -1,0 +1,55 @@
+# Agn, dybde, vær og kampstil. Kampstilene måles med: playthrough kamp=alle
+do m.play(0,true)
+wait 2
+do m.ui.close_all()
+expect D.agn.fish.size() == 50
+expect D.taste(D.one("fish","talltorsk")).kamp == "takt"
+do setd(G.S.flags,"terna_faatt",true)
+do m._board()
+do m.world.sky.force("regn", 900.0)
+do trekk("kyst","blink",0,300)
+do trekk("kyst","mark",2,300)
+do trekk("kyst","skjell",2,300)
+do trekk("kyst","fisk",2,300)
+do trekk("kyst","vrang",1,300)
+expect andel("kyst","mark",2,"rodspette",300) > 2.0 * andel("kyst","blink",0,"rodspette",300)
+expect andel("kyst","fisk",2,"piggvar",300) > 2.0 * andel("kyst","mark",0,"piggvar",300)
+# Fiske med tastene
+do til_fisk()
+wait 0.5
+do G.give("agn_mark", 6)
+press use
+wait 0.5
+expect m.ui.fishing.state == "rig"
+press right
+expect m.ui.fishing.bait == "mark"
+press back
+expect m.ui.fishing.lag == 2
+shot fisk_rigg
+press reel
+wait 0.2
+expect m.ui.fishing.state == "cast"
+expect G.S.rigg.agn == "mark"
+do seti(m.ui.fishing,"state","bite")
+do seti(m.ui.fishing,"timer",5.0)
+press reel
+expect m.ui.fishing.state == "fight"
+expect G.count("agn_mark") == 5
+wait 2
+shot fisk_kamp
+press stop
+expect m.ui.fishing.state == "off"
+expect not m.boat.fishing
+# Skjære agn
+do G.S.cargo.clear()
+do G.add_fish(G.make_fish("talltorsk"))
+do G.cut_bait(G.S.cargo[0])
+expect G.count("agn_vrang") > 1 and G.S.cargo.is_empty()
+do m.ui.service("store")
+wait 0.3
+shot butikk
+do m.ui.close_all()
+do G.caught(G.make_fish("torsk"))
+do bok("torsk")
+wait 0.3
+shot bok

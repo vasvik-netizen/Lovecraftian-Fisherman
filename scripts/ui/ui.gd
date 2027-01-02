@@ -390,9 +390,9 @@ func _store() -> void:
 	for it in Data.list("items"):
 		if it.price <= 0 or it.get("unsold", false) or not (it.kind in ["consumable", "gear", "food"] or (it.kind == "material" and it.id != "dypblyet")): continue
 		var pr := int(it.price * (1.4 if it.kind == "material" else 1.0))
-		var b := Style.button("%s    %d kr    (har %d)\n%s" % [it.name, pr, Game.count(it.id), it.desc], func():
+		var b := Style.button("%s%s    %d kr    (har %d)\n%s" % [it.name, " ×%d" % it.pack if it.has("pack") else "", pr, Game.count(it.id), it.desc], func():
 			Game.S.money -= pr
-			Game.give(it.id, 1)
+			Game.give(it.id, int(it.get("pack", 1)))
 			_sell(0)
 			_reopen(sh, _store), 24)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -586,6 +586,10 @@ func _tab_hold(v: VBoxContainer, sh: Control) -> void:
 		info.add_child(Style.label(f.name, 36, Style.BONE, Style.caps))
 		info.add_child(Style.label("%.1f kg    %d kr    %d %% fersk%s" % [c.kg, Game.fish_price(c), int(Game.freshness(c) * 100), "    klemt i trål" if c.has("q") else ""] if Game.is_fish(c.id) else "%d kr" % Game.fish_price(c), 25))
 		info.add_child(Style.para(f.desc, 24, Color("cfc8b2")))
+		if Game.is_fish(c.id): info.add_child(Style.button("Skjær til agn", func():
+			Game.cut_bait(c)
+			Sfx.play("ui_click")
+			_reopen(sh, journal.bind("Last")), 24))
 		info.add_child(Style.button("Kast på sjøen", func():
 			Game.S.cargo.erase(c)
 			Sfx.play("splash", -8.0)

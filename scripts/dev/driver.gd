@@ -294,6 +294,22 @@ func catch_many(n: int) -> void:
 	for f in Data.list("fish").slice(0, n): Game.caught({"id": f.id, "kg": f.kg[1]})
 func catch_odd(n: int) -> void:
 	for f in Data.list("fish").filter(FishBook.wrong).slice(0, n): Game.caught(Game.make_fish(f.id))
+## Andel av én art i n trekk, og liste over hva som biter.
+func andel(z: String, bait: String, lag: int, id: String, n: int) -> float:
+	var k := 0
+	for i in n: k += int(main.world.spots.roll(z, -1.0, bait, lag).id == id)
+	return float(k) / n
+func trekk(z: String, bait: String, lag: int, n: int) -> String:
+	var c := {}
+	for i in n:
+		var id: String = main.world.spots.roll(z, -1.0, bait, lag).id
+		c[id] = c.get(id, 0) + 1
+	var ks := c.keys()
+	ks.sort_custom(func(a, b): return c[a] > c[b])
+	return ", ".join(ks.slice(0, 9).map(func(k): return "%s %d" % [k, c[k]]))
+func til_fisk() -> void:
+	var s: Dictionary = main.world.spots.spots[0]
+	main.boat.place(Vector3(s.p.x, 0, s.p.y), 0.0)
 func vinkel(a: float) -> void: Paintshop._ang = a
 func bok(id: String) -> void:
 	FishBook.sel = id

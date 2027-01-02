@@ -1,0 +1,5 @@
+do m.play(1,true)
+wait 3
+do m.ui.close_all()
+do G.S.flags.set("terna_faatt",true)
+fysikk kai

@@ -222,7 +222,7 @@ func _find_perches(id: String) -> void:
 	for t in 90:
 		var p: Vector3 = h.center + Vector3(_rng.randf_range(-30, 30), 0, _rng.randf_range(-30, 30)) if t % 3 else h.center.lerp(h.tip, _rng.randf_range(0.5, 1.05)) + Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-3, 3))
 		var g := maxf(Terrain.height(p.x, p.z), 1.2)
-		var hit := sp.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x, g + 26.0, p.z), Vector3(p.x, g + 1.7, p.z)))
+		var hit := sp.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x, g + 26.0, p.z), Vector3(p.x, g + 1.7, p.z), 1))
 		if hit and hit.normal.y > 0.55: _perched[id].append(hit.position)
 		if _perched[id].size() >= 14: break
 

@@ -385,9 +385,16 @@ func snag() -> void:
 	main.boat._gear(3)
 	var t := 0.0
 	var shown := false
-	while t < 170.0 and not g.trawl.is_empty() and g.trawl.state == "ute":
+	while t < 255.0 and not g.trawl.is_empty() and g.trawl.state == "ute":
 		await get_tree().process_frame
 		t += 1.0 / 60.0
+		# Går båten i ring over rein bunn, flyttes den og prøver en annen kurs.
+		if fmod(t, 85.0) > 84.98:
+			g._trawl_off()
+			await at(open_water(18.0, 40.0) + Vector3(0, 0, t), 1.0 + t * 0.02)
+			g.shoot()
+			g.trawl.next_pull = 9999.0
+			main.boat._gear(3)
 		_steer(main.boat)
 		var dir: Vector3 = (main.boat.position - g.trawl.p).normalized()
 		var c: Vector3 = g.trawl.p + dir * 16.0

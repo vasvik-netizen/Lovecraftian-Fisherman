@@ -61,6 +61,18 @@ Kroa, landhandelen, kirka, fyret, Signes bu, Klokkerhola, Iskjelleren, Brevromme
 - `"mork": true` tenner lykta når man går inn.
 - Test: `tools/scenarier/rom.txt` går inn i alle rommene, ser at alt kan nås til fots og bruker alt. `rom inn <id>` og `rom se x,y,z,tx,ty,tz` i driveren er for skjermbilder.
 
+## Fysikk
+- Motoren er Godots egen. Jolt ble prøvd, men da hekter spilleren seg fast i møbler og gjerder han før gled forbi. Lagene er 1 hus og folk, 2 bakken, 4 løse ting og 8 skroget på Terna. Stråler som leter etter vegger og golv, må ha maske 1.
+- `scripts/world/fysikk.gd` (`world.fysikk`): tønner, kasser, kister, teiner, tauverk, rekved, glasskuler og småstein. `TING` har vekt, flyteevne (`flyt` er delen under vann i ro, over 1 synker), form og lyd. Alt av disse slagene som settes ut med `put(..., near)`, blir løst av seg selv i `Island.finish()`.
+- Tingene tegnes av ett MultiMesh per slag og øy, og får først en kropp når spilleren er innen 24 til 42 m. Bakken får kollisjon i ruter på 48 m etter behov. I ro sover alt og koster ingenting.
+- Spilleren dytter ved å gå mot noe, løfter med {use} (opptil 30 kg), kaster med {reel} og velter tønner. Plassen til tingene lagres ikke. De står der de hører hjemme når spillet lastes.
+- Oppdrift regnes i seks punkter mot havflata. `plask` og `_smell` lager lyd og sprut, og skremmer dyr i nærheten.
+- `Fysikk.vind` er vinden i m/s med kast. Den driver båten, tauene, løvet og bøyene. `ri()` er fjæra som bøyer, blåser og fortøyde båter duver på.
+- `scripts/world/tau.gd`: fortøyningene mellom Terna og kaia (Verlet).
+- `Boat._float` har treghet i hiv, stamp og rulling, og `_naturen` er vind, bølgedrag og fortøyning. Full last gjør båten tyngre.
+- Planter bøyer seg med kastene og viker for den som går (`plant.gdshader`: `trykk`). Klær på snor blafrer (`Models.plagg()`, `flagre` i `prop.gdshader`).
+- Test: `tools/scenarier/fysikk_*.txt`. Bilder: `fysikk_bilder.txt` og `fysikk_bilder2.txt`.
+
 ## Regler
 - Lydsløyfer må ikke få ny styrke hvert bilde. Rund av til trinn, ellers kan lydtråden i Godot krasje.
 - Aldri endre id-er i `data/`, for lagrede spill bruker dem.

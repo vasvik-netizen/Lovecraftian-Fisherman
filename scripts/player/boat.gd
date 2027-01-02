@@ -25,6 +25,16 @@ var trail := []          # [punkt, fart, alder]
 var _drop := 0.0
 var smoke := CPUParticles3D.new()
 var tilt := Vector2.ZERO
+var tilt_v := Vector2.ZERO      # hvor fort hun stamper og ruller
+var pitch_acc := 0.0
+var roll_acc := 0.0
+var heave := 0.0                # fart opp og ned
+var last := 0.0                 # hvor full lasta er, 0 til 1
+var anker := Vector3.INF        # der hun ligger når ingen er om bord
+var anker_yaw := 0.0
+var _flate := 0.0
+var _slamp := 0.0
+var _veid := 0.0
 var hit_cd := 0.0
 var aground := false
 var _warned := false
@@ -59,6 +69,7 @@ func _ready() -> void:
 	_particles()
 	detail.boat = self
 	add_child(detail)
+	_skrog()
 
 func _lysvifte() -> void:
 	var st := SurfaceTool.new()
@@ -138,6 +149,10 @@ func speed() -> float:
 
 func place(p: Vector3, yaw: float) -> void:
 	position = p
+	tilt = Vector2.ZERO
+	tilt_v = Vector2.ZERO
+	heave = 0.0
+	anker = Vector3.INF
 	trail.clear()
 	rotation = Vector3(0, yaw, 0)
 	vel = Vector3.ZERO
@@ -172,6 +187,10 @@ func _gear(g: int) -> void:
 
 func _process(d: float) -> void:
 	hit_cd -= d
+	_veid -= d
+	if _veid <= 0.0:
+		_veid = 1.0
+		last = _fylt()
 	if fishing: gear = 1
 	var steer := Input.get_axis("right", "left") if active and not fishing and not get_tree().paused else 0.0
 	rudder = move_toward(rudder, steer, d * 1.6)
@@ -191,9 +210,11 @@ func _process(d: float) -> void:
 	var vf := vel.dot(fwd)
 	var vs := vel.dot(right)
 	# Skyvekraft mot fart: bremses mye mer sidelengs enn framover.
-	vf += (power * top - vf) * d * (0.42 if absf(power) > 0.05 else 0.28)
+	# Full last gjør henne tyngre å få opp i fart, og tyngre å stanse.
+	vf += (power * top - vf) * d * (0.42 if absf(power) > 0.05 else 0.28) / (1.0 + last * 0.30)
 	vs -= vs * d * 1.5
 	vel = fwd * vf + right * vs
+	_naturen(d, fwd, right)
 	var bite := clampf(vf / 4.0, -1.0, 1.0) * 0.75 + (0.16 * absf(power))
 	yaw_rate = lerpf(yaw_rate, rudder * bite, 1.0 - exp(-d * 1.7))
 	rotation.y += yaw_rate * d
@@ -277,17 +298,88 @@ func _baug(im: ImmediateMesh, fwd: Vector3, k: float) -> void:
 				im.surface_add_vertex(q)
 		im.surface_end()
 
+## Vekta av fangsten, 1 er tungt lastet.
+func _fylt() -> float:
+	var kg := 0.0
+	for c in Game.S.get("cargo", []): kg += float(c.get("kg", 0.0))
+	return clampf(kg / 260.0, 0.0, 1.0)
+
+## Skroget som løse ting i sjøen støter mot.
+func _skrog() -> void:
+	var b := AnimatableBody3D.new()
+	b.sync_to_physics = false
+	b.collision_layer = Fysikk.SKROG
+	b.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var f := ConvexPolygonShape3D.new()
+	f.points = PackedVector3Array([Vector3(0, 1.4, -4.6), Vector3(0, -0.5, -3.6), Vector3(-1.35, 1.1, -1.6), Vector3(1.35, 1.1, -1.6), Vector3(-1.45, 1.0, 3.0), Vector3(1.45, 1.0, 3.0),
+		Vector3(-1.1, 1.0, 4.5), Vector3(1.1, 1.0, 4.5), Vector3(-0.9, -0.7, 3.8), Vector3(0.9, -0.7, 3.8), Vector3(-0.9, -0.7, -1.0), Vector3(0.9, -0.7, -1.0)])
+	c.shape = f
+	b.add_child(c)
+	add_child(b)
+
+## Vind og sjø skyver på skroget. Uten noen om bord holder fortøyning eller anker henne på plass.
+func _naturen(d: float, fwd: Vector3, right: Vector3) -> void:
+	if active and not fishing:
+		anker = Vector3.INF
+		if not Game.playing or world.threats.in_harbor(position, 110.0): return
+		var v := Fysikk.vind
+		# Mest tak i siden, minst rett forfra. I lette vinder merkes det knapt.
+		vel += (fwd * v.dot(fwd) * 0.45 + right * v.dot(right)) * v.length() * 0.0011 * d
+		# Nedover bølga går det av seg selv, oppover må maskina arbeide.
+		vel += fwd * -sin(tilt.x) * Fysikk.G * 0.16 * d
+		return
+	if anker.distance_to(position) > 8.0:      # også når ankeret ikke er satt
+		anker = position
+		anker_yaw = rotation.y
+	var til := (anker - position) * Vector3(1, 0, 1)
+	var v2 := Fysikk.vind * (0.25 if fishing else 1.0)
+	vel += (til * 0.9 - vel * 0.7 + v2 * v2.length() * 0.0016) * d
+	yaw_rate += angle_difference(rotation.y, anker_yaw) * 0.5 * d
+
+## Hiv, stamp og rulling som en tung kropp i sjøen: oppdrifta er ei fjær, og farten hun har, bærer henne forbi likevekta.
 func _float(d: float, fwd: Vector3, right: Vector3, vf: float) -> void:
 	var p := position
 	var b := Ocean.height(p.x + fwd.x * 3.4, p.z + fwd.z * 3.4)
 	var s := Ocean.height(p.x - fwd.x * 3.4, p.z - fwd.z * 3.4)
 	var l := Ocean.height(p.x - right.x * 1.3, p.z - right.z * 1.3)
 	var r := Ocean.height(p.x + right.x * 1.3, p.z + right.z * 1.3)
-	position.y = lerpf(position.y, (b + s + l + r) * 0.25 + 0.05, 1.0 - exp(-d * 5.0))
-	var want := Vector2(atan2(b - s, 6.8) + vf * 0.009 * maxf(power, 0.0), atan2(r - l, 2.6) * 0.7 + yaw_rate * vf * 0.05)
-	tilt = tilt.lerp(want, 1.0 - exp(-d * 3.2))
+	var h := (b + s + l + r) * 0.25
+	var stig := clampf((h - _flate) / maxf(d, 0.001), -3.0, 3.0)
+	_flate = h
+	if absf(position.y - h) > 4.0: position.y = h     # flyttet hit nå
+	_slamp -= d
+	var tung := 1.0 + last * 0.30
+	var v := Fysikk.vind if Game.playing else Vector3.ZERO
+	var le := 0.35 if world and world.threats and world.threats.in_harbor(position, 110.0) else 1.0
+	var heel := -v.dot(right) * v.length() * 0.00035 * le
+	var want := Vector2(atan2(b - s, 6.8) + vf * 0.009 * maxf(power, 0.0), atan2(r - l, 2.6) * 0.7 + yaw_rate * vf * 0.05 + heel)
+	var n := maxi(1, ceili(d / 0.017))
+	var dt := minf(d, 0.1) / n
+	for i in n:
+		var dyp := h + 0.05 - last * 0.14 - position.y
+		var opp := dyp * 16.0 / tung - (heave - stig) * 3.6
+		if dyp < -0.30: opp = maxf(opp, -Fysikk.G)     # kjølen er ute av sjøen, bare tyngden drar
+		var falt := heave - stig
+		heave += opp * dt
+		position.y += heave * dt
+		if falt < -1.5 and dyp > -0.12 and dyp < 0.25 and _slamp <= 0.0 and active: _smell(-falt)
+		pitch_acc = ((want.x - tilt.x) * 9.5 - tilt_v.x * 2.6) / tung
+		roll_acc = ((want.y - tilt.y) * 6.2 - tilt_v.y * 1.5) / tung
+		tilt_v += Vector2(pitch_acc, roll_acc) * dt
+		tilt += tilt_v * dt
+	tilt = tilt.clamp(Vector2(-0.5, -0.55), Vector2(0.5, 0.55))
 	rotation.x = tilt.x
 	rotation.z = tilt.y
+
+## Baugen slår ned i ei bølge.
+func _smell(k: float) -> void:
+	_slamp = 1.6
+	k = clampf((k - 1.2) * 0.8, 0.2, 1.0)
+	var f := -global_basis.z
+	for s in [-1.0, 1.0]: world.fysikk.plask(position + f * 3.9 + global_basis.x * s * 0.9 + Vector3(0, 0.3, 0), 0.5 + k)
+	vel *= 1.0 - 0.10 * k
+	bumped.emit(0.18 * k)
 
 func _collide(fwd: Vector3, right: Vector3) -> void:
 	aground = false

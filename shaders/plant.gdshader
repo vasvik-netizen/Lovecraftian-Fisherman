@@ -4,6 +4,8 @@ render_mode specular_disabled, cull_disabled;
 uniform float t = 0.0;
 uniform float wind = 0.4;
 uniform float bend = 0.06;
+uniform vec4 trykk[4];         // den som går i gresset, og det som ruller: sted og radius
+uniform int trykk_n = 0;
 uniform float wet = 0.0;
 uniform float autumn = 0.72;   // 0 på Umåløya, der alt er for grønt
 uniform sampler2D planter : repeat_disable, filter_linear_mipmap;   // malte planter fra tools/teksturer/planter.py
@@ -13,9 +15,31 @@ varying float seed;
 void vertex() {
 	lag = int(COLOR.a * 255.0 + 0.5) / 8;
 	vec3 o = MODEL_MATRIX[3].xyz;
+	// Vindkastene går som bølger over øya, og alt bøyer seg samme veg i det de passerer.
+	const vec2 RET = vec2(0.929, 0.371);
+	float langs = dot(o.xz, RET);
+	float tvers = dot(o.xz, vec2(-RET.y, RET.x));
+	float kast = 0.5 + 0.5 * sin(langs * 0.085 - t * 1.25 + 1.6 * sin(tvers * 0.05 + t * 0.11));
+	float dirr = sin(t * (2.1 + 1.6 * wind) + o.x * 1.3 + o.z * 0.9);
 	float k = VERTEX.y * VERTEX.y * bend * 0.12 + VERTEX.y * bend;
-	VERTEX.x += (sin(t * 1.7 + o.x * 0.3 + o.z * 0.21) * 0.5 + 0.7) * k * wind;
-	VERTEX.z += cos(t * 1.3 + o.x * 0.2) * k * wind * 0.4;
+	float ut = k * wind * (0.28 + 1.05 * kast * kast + 0.22 * dirr);
+	vec2 flytt = RET * ut + vec2(-RET.y, RET.x) * k * wind * 0.16 * sin(t * 1.3 + o.z * 0.4);
+	float ned = ut * ut / max(2.0 * VERTEX.y, 0.3);     // stengelen er like lang når den bøyer seg
+	if (lag == 30) {
+		float hy = smoothstep(0.0, 0.45, VERTEX.y) * (1.0 - smoothstep(1.3, 2.0, VERTEX.y));
+		for (int i = 0; i < trykk_n; i++) {
+			vec2 v = o.xz - trykk[i].xz;
+			float l = length(v);
+			float n = (1.0 - smoothstep(0.15, trykk[i].w, l)) * hy * step(abs(o.y - trykk[i].y), 1.5);
+			flytt += v / max(l, 0.05) * n * 0.45;
+			ned += n * 0.30;
+		}
+	}
+	// Plantene er snudd hver sin veg, så retningen regnes om til modellens egne akser.
+	mat3 mr = mat3(MODEL_MATRIX);
+	float s2 = max(dot(mr[0], mr[0]), 0.0001);
+	VERTEX += transpose(mr) * vec3(flytt.x, 0.0, flytt.y) / s2;
+	VERTEX.y -= ned;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	sol = solflekk(wp);
 	disen = dis(CAMERA_POSITION_WORLD, wp - CAMERA_POSITION_WORLD);

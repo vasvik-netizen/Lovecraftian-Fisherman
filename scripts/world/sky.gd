@@ -56,6 +56,8 @@ var mood := [Color.GRAY, 0.0, 1.0]      # farge, styrke og dis på øya du er ve
 var mood_to := [Color.GRAY, 0.0, 1.0]
 var bolt_dir := Vector3(0, 0.3, 1)
 var gust := 0.0
+var _sving := 0.4
+var _sving_v := 0.0
 var ground: ShaderMaterial
 var _wet := 0.0
 var _t := 0.0
@@ -337,7 +339,13 @@ func _process(d: float) -> void:
 	if Lysspill.mat: Lysspill.mat.set_shader_parameter("power", 0.15 + 2.5 * (1.0 - light_level))
 	Models.glow.set_shader_parameter("energy", lerpf(0.35, 1.5, 1.0 - light_level) * (0.94 + 0.06 * sin(_t * 9.0) * sin(_t * 5.3)))
 	Models.plant.set_shader_parameter("t", _t)
-	Models.plant.set_shader_parameter("wind", now.wind * (1.0 + gust * 0.5))
+	# Trærne er tunge: de henger etter vindkastet og svinger forbi når det slipper.
+	var dv := minf(d, 0.05)
+	_sving_v += ((now.wind * (1.0 + gust * 0.5) - _sving) * 7.0 - _sving_v * 1.3) * dv
+	_sving += _sving_v * dv
+	Models.plant.set_shader_parameter("wind", maxf(_sving, 0.0))
+	Models.plagg().set_shader_parameter("flagre", clampf(now.wind * (1.0 + gust * 0.6), 0.05, 1.6))
+	Models.plagg().set_shader_parameter("vt", _t)
 	# Våt bakke tørker sakte.
 	_wet = move_toward(_wet, clampf(now.rain * 1.6, 0.0, 1.0), d * (0.08 if now.rain > 0.1 else 0.02))
 	for wm: ShaderMaterial in [Models.body, Models.plant, ground] + Models._tints.values():
